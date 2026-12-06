@@ -790,6 +790,34 @@
         }
       }
 
+      const HANDY_IDS = new Set([
+        "ds1", "ds2", "ge1", "wa2", "wa3", "fb1", "fb2", "fb3", "ig1", "ig2",
+        "yt1", "yt2", "yt3", "sc1", "sc2", "sc3", "tt1", "tt2", "tt3",
+        "h1", "h2", "h3", "ki1", "ki2", "ki3", "fn1", "fn2", "fn3",
+        "be1", "be2", "be3", "ek1", "ek2", "ek3"
+      ]);
+      const POSTFACH_IDS = new Set(["ek-post1", "termin", "einladung", "service", "paket", "sicherheit", "anhang"]);
+      const LERNKREIS_IDS = new Set(["ds1", "fb2", "wa_ruhe", "es_handy", "be_sp1", "tildas_samstag", "begleiten_ueben"]);
+
+      function sichereUebungsroute(id, gespeicherteRoute) {
+        if (typeof id !== "string") return "index.html#themen";
+        const folge = /^tildas_samstag-([1-4])$/.exec(id);
+        if (folge) return "lernkreis/index.html?ex=tildas_samstag&folge=" + folge[1];
+
+        if (LERNKREIS_IDS.has(id)) {
+          const lernkreisRoute = "lernkreis/index.html?ex=" + id;
+          // Gemeinsame Kennungen können aus dem Lernkreis oder Übungs-Handy kommen.
+          if (!HANDY_IDS.has(id) || gespeicherteRoute === lernkreisRoute) return lernkreisRoute;
+        }
+
+        if (id === "ek3" && gespeicherteRoute === "index.html#postfach:ek3") {
+          return "index.html#postfach:ek-post1";
+        }
+        if (HANDY_IDS.has(id)) return "index.html#handy:" + id;
+        if (POSTFACH_IDS.has(id)) return "index.html#postfach:" + id;
+        return "index.html#themen";
+      }
+
       function renderOptionalConsentProgress(freigabe) {
         const body = document.getElementById("ml-geuebt-body");
         if (!body) return;
@@ -797,9 +825,9 @@
         const seen = new Set();
         const sessionList = Array.isArray(p3.ausprobiert) ? p3.ausprobiert : [];
         sessionList.forEach((entry) => {
-          if (entry && entry.id && !seen.has(entry.id)) {
+          if (entry && typeof entry.id === "string" && entry.id && !seen.has(entry.id)) {
             seen.add(entry.id);
-            items.push({ titel: entry.titel || entry.id, href: entry.href || "index.html#themen" });
+            items.push({ titel: entry.titel || entry.id, href: sichereUebungsroute(entry.id, entry.href) });
           }
         });
         const ls = holeAktivenProfilLernstand(freigabe);
@@ -808,8 +836,8 @@
             if (ls.handyWege[k] && ls.handyWege[k].abgeschlossen && !seen.has(k)) {
               seen.add(k);
               items.push({
-                titel: WEG_TITEL[k] || "Übung im Handy",
-                href: `index.html#handy:${encodeURIComponent(k)}`
+                titel: Object.hasOwn(WEG_TITEL, k) ? WEG_TITEL[k] : "Übung im Handy",
+                href: HANDY_IDS.has(k) ? "index.html#handy:" + k : "index.html#themen"
               });
             }
           });
@@ -818,9 +846,10 @@
           Object.keys(ls.postfachWege).forEach((k) => {
             if (ls.postfachWege[k] && ls.postfachWege[k].abgeschlossen && !seen.has("pf_" + k)) {
               seen.add("pf_" + k);
+              const postfachId = k === "ek3" ? "ek-post1" : k;
               items.push({
                 titel: "E-Mail-Übung (" + k + ")",
-                href: `index.html#postfach:${encodeURIComponent(k)}`
+                href: POSTFACH_IDS.has(postfachId) ? "index.html#postfach:" + postfachId : "index.html#themen"
               });
             }
           });
