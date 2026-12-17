@@ -20,8 +20,7 @@
     return `<section class="workshop-zugang" aria-label="Workshop für Kursleitungen"><h3>Workshop für Gruppen: ${escapeHtml(daten.name)}</h3>`
       + `<p><a class="workshop-start" href="workshop.html#${escapeHtml(daten.name.toLowerCase())}/durchfuehren/1">Workshop durchführen: ${escapeHtml(daten.name)}</a></p>`
       + `<p><a href="workshop.html#${escapeHtml(daten.name.toLowerCase())}">Workshop-Material ${escapeHtml(daten.name)} öffnen</a> – ${folien} Folien mit Notizen, Trainerleitfaden, ${material} Druckvorlagen und Quiz.</p>`
-      + (daten.zuordnung.status==='vorläufig'?'<p>Cybermobbing bleibt ein eigenständiger Workshop. Die fachliche Zuordnung zu Hilfe bei Problemen ist vorläufig.</p>':'')
-      + `<p>Private Prüffassung. Bildplatzhalter und offene Rechte beachten.</p></section>`+basis+angebote;
+      + `</section>`+basis+angebote;
   };
   // Der Kursleitungszugang steht nach dem Öffnen sofort vor den längeren Begleithinweisen.
   // Deren Inhalt und Druckfunktion bleiben vollständig erhalten.

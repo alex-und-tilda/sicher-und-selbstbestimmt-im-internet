@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mineral-context="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="light dark" />
@@ -12,34 +12,40 @@
   <link rel="stylesheet" href="designsystem.css" />
   <link rel="stylesheet" href="lernhandy/so-lerne-ich.css" />
   <link rel="stylesheet" href="plattform-nav.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="orientierung.css" />
+  <script defer src="kachel-wechsel.js"></script>
   <style>
-    body { background: var(--at-bg); color: var(--at-ink); font-family: var(--at-font); }
-    .static-page { max-width: 860px; }
-    .static-page .card { background: var(--at-surface); border: 1px solid var(--at-line); border-radius: var(--at-radius-lg); box-shadow: none; }
-    .static-page .plain-back-button { background: var(--at-surface); border-color: var(--at-line); color: var(--at-accent); border-radius: 999px; }
-    .static-page a { color: var(--at-accent); }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
   </style>
 </head>
 <body>
   <div id="at-plattform-nav"></div>
-  <main class="static-page">
-    <nav class="static-nav" aria-label="Zurück zur Plattform">
-      <a class="plain-back-button" href="zugang.html">← Zum Bildungsportal</a>
-      <a class="plain-back-button" href="index.html#themen">← Zur Lern-App</a>
-    </nav>
+  <main class="info-seite">
+    <header class="seitenkopf seitenkopf--statisch">
+      <nav class="seiten-rueckwege" aria-label="Rückweg">
+        <a class="seitenkopf-rueckweg" href="index.html#start"><span aria-hidden="true">←</span> <span>Zur Startseite</span></a>
+      </nav>
+      <div class="seitenkopf-zeile"><h1 class="seitenkopf-titel">Barrierefreiheit der Lernplattform</h1></div>
+    </header>
 
-    <article class="card">
-      <h1>Barrierefreiheit der Lernplattform</h1>
+    <article class="info-text">
       <p>
-        Stand: 20. November 2026. Diese Erklärung beschreibt die Lernplattform „Alex und Tilda – Beta 5“ (Beta 5 – Testversion).
+        Stand: 10. Dezember 2026. Diese Erklärung beschreibt die Lernplattform „Alex und Tilda“.
         Sie ist keine Bestätigung vollständiger Barrierefreiheit.
+        Die Plattform ist eine Erprobungsfassung: Du kannst sie ausprobieren, sie wird noch entwickelt.
       </p>
 
       <h2>Technische Prüfungen</h2>
       <p>
-        Datum der dokumentierten automatisierten Prüfung der Lernplattform (Beta 5): <time datetime="2026-11-20">20. November 2026</time>.
-        Die vollständige automatisierte Prüfung von Beta 4 fand am 16. November 2026 statt. Für Beta 5 wurden die geänderten Wege gezielt automatisiert geprüft und auf je einem iPhone und Android-Handy ausprobiert, auch mit VoiceOver und TalkBack.
+        Datum der letzten automatisierten technischen Prüfung des Entwicklungsstands v2026-195-medien: 10. Dezember 2026.
+        Diese gezielte Prüfung betraf die neue Bilddarstellung. In Chrome wurden mehrere Fenstergrößen,
+        die Bildvergrößerung und die Anzeige der Bildherkunft geprüft. Dieser Nachweis gilt für die getesteten
+        Abläufe und den genannten Stand.
+      </p>
+      <p>
+        Datum einer früheren dokumentierten Prüfung der Lernplattform: <time datetime="2026-11-20">20. November 2026</time>.
+        Die vorherige vollständige automatisierte Prüfung fand am 16. November 2026 statt. Am 20. November 2026 wurden die damals geänderten Wege gezielt automatisiert geprüft und auf je einem iPhone und Android-Handy ausprobiert, auch mit VoiceOver und TalkBack.
       </p>
       <p>
         Für die Lernplattform bestehen automatisierte Prüfungen für Lernwege, Vorlesen, Wiedereinstieg,
@@ -53,8 +59,9 @@
       <p>
         Verständlichkeit mit Lernenden, echte Gerätestimmen, iPhone und Android sowie physischer Druck und
         Beamerbetrieb sind gesondert zu prüfen. Die PDF-Materialien und Praxisanleitungen sind nicht vollständig
-        durch die automatisierte Prüfung abgedeckt. Eine Prüfung mit VoiceOver wurde nicht durchgeführt. Eine
-        vollständige Übereinstimmung mit WCAG 2.2 AA ist nicht nachgewiesen.
+        durch die automatisierte Prüfung abgedeckt. Ein vollständiger systematischer Screenreader-Durchlauf
+        (VoiceOver, TalkBack, NVDA) sowie eine erneute Geräteprüfung der seit dem 20. November 2026 weiterentwickelten Bereiche
+        der Selbstlern-App stehen noch aus. Eine vollständige Übereinstimmung mit WCAG 2.2 AA ist nicht nachgewiesen.
       </p>
 
       <h2>Ein Problem melden</h2>
@@ -62,15 +69,12 @@
       <p>In der <a href="index.html#hilfe">Hilfe der Lernplattform</a> stehen die vorhandenen Kontaktmöglichkeiten.</p>
     </article>
 
-    <footer class="static-footer">
-      <p>
-        <a href="zugang.html">← Zum Bildungsportal</a> &nbsp;·&nbsp;
-        <a href="index.html#themen">Zur Lern-App</a> &nbsp;·&nbsp;
-        <a href="impressum.html">Impressum</a> &nbsp;·&nbsp;
-        <a href="datenschutz.html">Datenschutz</a> &nbsp;·&nbsp;
-        <a href="barrierefreiheit.html">Barrierefreiheit</a> &nbsp;·&nbsp;
-        <a href="sprachstufen.html">Die Sprachstufen</a>
-      </p>
+    <footer class="info-fuss">
+      <ul class="fuss-links">
+        <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
     </footer>
   </main>
   <script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>

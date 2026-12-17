@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mineral-context="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="light dark" />
@@ -11,72 +11,24 @@
   <link rel="stylesheet" href="designsystem.css" />
   <link rel="stylesheet" href="lernhandy/so-lerne-ich.css" />
   <link rel="stylesheet" href="plattform-nav.css" />
+  <link rel="stylesheet" href="orientierung.css" />
+  <script defer src="kachel-wechsel.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; }
-    .static-page {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-    .legal-card {
-      background: var(--at-surface);
-      border-radius: var(--at-radius-lg);
-      padding: clamp(20px, 3.5vw, 34px);
-      box-shadow: var(--at-shadow-sm);
-    }
-    .legal-card h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      line-height: 1.2;
-    }
-    .legal-card h2 {
-      margin: 26px 0 8px;
-      font-size: 1.15rem;
-      color: var(--at-accent);
-    }
-    .legal-card p, .legal-card li {
-      color: var(--at-ink);
-      line-height: 1.6;
-    }
-    .notice-box {
-      background: var(--at-accent-soft);
-      border-left: 4px solid var(--at-accent);
-      border-radius: var(--at-radius-sm);
-      padding: 14px 16px;
-      margin: 14px 0 20px;
-    }
-    .placeholder {
-      display: inline-block;
-      background: var(--at-warm-soft);
-      color: var(--at-warm);
-      border: 1px dashed var(--at-warm);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-weight: 700;
-    }
-    .legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--at-line);
-    }
-    .legal-links a {
-      color: var(--at-accent);
-      font-weight: 700;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
   </style>
 </head>
 <body>
   <div id="at-plattform-nav"></div>
-  <main id="main-content" class="static-page">
-    <article class="legal-card">
-      <h1>Datenschutzerklärung</h1>
+  <main id="main-content" class="info-seite">
+    <header class="seitenkopf seitenkopf--statisch">
+      <nav class="seiten-rueckwege" aria-label="Rückweg">
+        <a class="seitenkopf-rueckweg" href="index.html#start"><span aria-hidden="true">←</span> <span>Zur Startseite</span></a>
+      </nav>
+      <div class="seitenkopf-zeile"><h1 class="seitenkopf-titel">Datenschutzerklärung</h1></div>
+    </header>
+
+    <article class="info-text">
       <p>Diese Erklärung ist in Einfacher Sprache geschrieben.</p>
 
       <div class="notice-box">
@@ -88,7 +40,20 @@
         <strong>Das Wichtigste zum Datenschutz:</strong> Diese Seite fragt nicht nach deinem Namen. Es gibt keine Cookies, keine Werbung, kein Tracking und keine Anmeldung. Schriften und Bilder liegen direkt auf dieser Seite.
       </p>
 
-      <h2>1. Verantwortliche Person (Art. 4 Nr. 7 DSGVO)</h2>
+      <nav class="info-sprung" aria-label="Auf dieser Seite"><details>
+        <summary>Auf dieser Seite</summary>
+        <ul>
+          <li><a href="#verantwortlich">1. Verantwortliche Person</a></li>
+          <li><a href="#einstellungen">2. Einstellungen während deines Besuchs</a></li>
+          <li><a href="#lernstand">3. Profile und Lernstand</a></li>
+          <li><a href="#vorlesen">4. Vorlesen über dein Gerät</a></li>
+          <li><a href="#hosting">5. Hosting</a></li>
+          <li><a href="#e-mail">6. Nachrichten per E-Mail</a></li>
+          <li><a href="#rechte">7. Deine Rechte</a></li>
+        </ul>
+      </details></nav>
+
+      <h2 id="verantwortlich">1. Verantwortliche Person (Art. 4 Nr. 7 DSGVO)</h2>
       <p>
         Verantwortlich für dieses unabhängige, ehrenamtliche und nicht kommerzielle Bildungsangebot ist:<br />
         <strong>Frank Runge</strong> (Privater Betreiber)<br />
@@ -100,43 +65,44 @@
         <em>Hinweis zum geltenden Recht:</em> Für dieses privat getragene Angebot gelten die Datenschutz-Grundverordnung (<strong>DSGVO</strong>), das Bundesdatenschutzgesetz (<strong>BDSG</strong>) und das Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (<strong>TDDDG</strong>). Kirchliche Datenschutzregelungen (wie das KDG) finden keine Anwendung.
       </p>
 
-      <h2>2. Einstellungen während deines Besuchs (Tab-Speicher, Komforteinstellungen und Wiedereinstieg)</h2>
+      <h2 id="einstellungen">2. Einstellungen während deines Besuchs (Tab-Speicher, Komforteinstellungen und Wiedereinstieg)</h2>
       <p>
-        In der aktuellen Fassung von Alex &amp; Tilda (Public Beta 5 – Testfassung) bleiben deine Einstellungen aus „So lerne ich“ auf der Startseite und den Begleitseiten – wie Sprache (Leicht, Einfach oder Alltag), Schriftgröße, Hell-/Dunkelmodus, Lernumgebung sowie freiwillige Ziele und ausprobierte Übungen unter „Mein Lernweg“ – zunächst ausschließlich im flüchtigen Tab-Speicher deines Browsers (<code>window.name</code>). Beim Wechsel in die zentrale Lern-App werden Sprache, Schriftgröße und Bewegung ohne neuen Gerätespeicher-Eintrag übernommen.
+        In der aktuellen Fassung von Alex &amp; Tilda (Erprobungsfassung) bleiben deine Einstellungen aus „So lerne ich“ auf der Startseite und den Begleitseiten – wie Sprache (Leicht, Einfach oder Alltag), Schriftgröße, Hell-/Dunkelmodus, Lernumgebung, die Darstellung „Ein Satz pro Seite.“ sowie freiwillige Ziele und ausprobierte Übungen unter „Mein Lernweg“ – zunächst ausschließlich im flüchtigen Tab-Speicher deines Browsers (<code>sessionStorage</code>). Beim Wechsel in die zentrale Lern-App werden Sprache, Schriftgröße und Bewegung ohne neuen Gerätespeicher-Eintrag übernommen.
       </p>
       <ul>
         <li>Es wird kein Name gespeichert und nichts an einen Server geschickt.</li>
-        <li>Sobald du das Browser-Fenster oder den Tab schließt, ist der flüchtige Tab-Speicher (<code>window.name</code>) wieder gelöscht.</li>
-        <li><strong>Komforteinstellungen in der Lern-App:</strong> Wenn du innerhalb der zentralen Lern-App (<code>index.html</code>) gezielt Anzeige- oder Bedienhilfen umstellst (z. B. Sprache, Schriftgröße, Lesehilfen, Vorlese-Tempo, Töne, reduzierte Bewegung oder Unterstützungswahl), speichert dein Browser diese technischen Einstellungen im lokalen Gerätespeicher (<code>localStorage</code>), damit deine Barrierefreiheits-Wahl erhalten bleibt.</li>
+        <li>Der Tab-Speicher (<code>sessionStorage</code>) gehört zu dieser Web-Adresse. Websites mit einer anderen Herkunft, etwa einer anderen Domain, können ihn nicht lesen. Er gehört zum geöffneten Tab und kann bei einer Browser-Wiederherstellung erneut vorhanden sein.</li>
+        <li><strong>Komforteinstellungen in der Lern-App:</strong> Wenn du innerhalb der zentralen Lern-App (<code>index.html</code>) gezielt Anzeige- oder Bedienhilfen umstellst (z. B. Sprache, Schriftgröße, Hell-/Dunkelmodus, Lesehilfen, Vorlese-Tempo, Töne, reduzierte Bewegung oder Unterstützungswahl), speichert dein Browser diese technischen Einstellungen im lokalen Gerätespeicher (<code>localStorage</code>), damit deine Barrierefreiheits-Wahl erhalten bleibt.</li>
+        <li><strong>Offline-Nutzung:</strong> Der Browser hält Programmdateien, Bilder und Lernseiten in einem eigenen Cache bereit. Neue Lernseiten werden dort ohne URL-Abfrageparameter gespeichert.</li>
         <li><strong>Wiedereinstieg (technische Orientierungshilfe):</strong> Damit du nach einer Pause ohne Suchen an derselben Stelle weiterlesen kannst, merkt sich die Lern-App deinen aktuellen Ort (Thema und Lektionsschritt ohne Antworten oder Punkte), deine Wahl zwischen kurzem und ausführlichem Lernweg sowie die Ansicht der Handlungspläne im lokalen Gerätespeicher (<code>localStorage</code>). Diesen Wiedereinstieg kannst du unter „Mein Lernweg“ jederzeit getrennt über den Knopf <strong>„Wiedereinstieg löschen“</strong> entfernen.</li>
         <li>Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG (technisch erforderlich für die von dir gewünschte Barrierefreiheits- und Lernfunktion) sowie Art. 6 Abs. 1 lit. f DSGVO.</li>
       </ul>
 
-      <h2>3. Freiwillige Profile und einwilligungspflichtiges Merken des Lernstands</h2>
+      <h2 id="lernstand">3. Freiwillige Profile und einwilligungspflichtiges Merken des Lernstands</h2>
       <p>
-        Für gemeinsam genutzte Geräte kannst du freiwillig ein <strong>Profil ohne Namen</strong> anlegen (nur gewähltes Zeichen, Farbe, Zahl und optional ein Bild-Code). Die zugehörigen Profileinstellungen und Hinweise speichert dein Browser lokal auf dem Gerät (<code>localStorage</code>). Du kannst jedes Profil jederzeit zurücksetzen oder vollständig löschen.
+        Für gemeinsam genutzte Geräte kannst du freiwillig ein <strong>Profil ohne Namen</strong> anlegen (nur gewähltes Zeichen, Farbe, Zahl und optional ein Bild-Code). Das Profil mit Zeichen und optionalem Bild-Code liegt in der lokalen Datenbank (<code>IndexedDB</code>). Technische Anzeige-Einstellungen können im lokalen Gerätespeicher (<code>localStorage</code>) liegen. Der Bild-Code hilft gegen Verwechslungen. Er ist kein Passwort. Du kannst jedes Profil jederzeit zurücksetzen oder vollständig löschen.
       </p>
       <p>
-        <strong>Einwilligungspflichtiger Lernstand:</strong> Dein persönlicher Lernstand (abgeschlossene Themen, geschaffte Übungs-Handy- und Postfach-Wege, gesammelte Regeln, Wiederholungszeitpunkte sowie Antworten einer unterbrochenen Runde) wird ausschließlich nach deiner ausdrücklichen Einwilligung in einer lokalen Datenbank deines Browsers gespeichert (<code>IndexedDB</code>) und bleibt auf deinem Gerät, bis du ihn widerrufst oder löschst.
+        <strong>Einwilligungspflichtiger Lernstand:</strong> Dein persönlicher Lernstand (abgeschlossene Themen, geschaffte Übungs-Handy- und Postfach-Wege, die Stelle in einer eigenständigen Übung, gesammelte Regeln, Wiederholungszeitpunkte sowie Antworten einer unterbrochenen Runde) wird ausschließlich nach deiner ausdrücklichen Einwilligung in einer lokalen Datenbank deines Browsers gespeichert (<code>IndexedDB</code>) und bleibt auf deinem Gerät, bis du ihn widerrufst oder löschst.
       </p>
       <ul>
         <li>Rechtsgrundlage für den gespeicherten Lernstand: § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO (deine jederzeit widerrufliche Einwilligung unter „Mein Lernweg“ oder „Einstellungen“).</li>
-        <li>Ohne diese Einwilligung wird kein Lernstand im dauerhaften Gerätespeicher (<code>IndexedDB</code>, <code>localStorage</code>, <code>sessionStorage</code>, Cookies) abgelegt; dein Fortschritt gilt dann nur für den aktuellen Besuch im Arbeitsspeicher.</li>
-        <li><strong>Schutz auf gemeinsam genutzten Geräten:</strong> Damit niemand im falschen Profil lernt oder löscht, merkt sich jeder Tab im flüchtigen Tab-Speicher (<code>window.name</code>), welches Profil dort gewählt wurde, ob der Tab sichtbar ist und seit wann er verborgen ist. War ein Tab auf einem gemeinsam genutzten Gerät 3 Minuten oder länger verborgen, wählst du dein Zeichen neu. Ein gespeicherter Lernstand trägt dazu eine technische Kennung seines Profils (zufällige Profil-Kennung sowie die Zeitpunkte von „Neu anfangen“ und Widerruf). Im Gerätespeicher steht unter <code>weg-seit</code> nur noch das Wort „gesperrt“, ohne Zeitangabe; es sperrt Tabs einer älteren Fassung der App.</li>
+        <li>Ohne diese Einwilligung wird kein Lernstand im dauerhaften Gerätespeicher (<code>IndexedDB</code>, <code>localStorage</code> oder Cookies) abgelegt; dein Fortschritt gilt dann nur für den aktuellen Besuch im Arbeitsspeicher.</li>
+        <li><strong>Schutz auf gemeinsam genutzten Geräten:</strong> Damit niemand im falschen Profil lernt oder löscht, merkt sich jeder Tab im flüchtigen Tab-Speicher (<code>sessionStorage</code>), welches Profil dort gewählt wurde, ob der Tab sichtbar ist und seit wann er verborgen ist. War ein Tab auf einem gemeinsam genutzten Gerät 3 Minuten oder länger verborgen, wählst du dein Zeichen neu. Ein gespeicherter Lernstand trägt dazu eine technische Kennung seines Profils (zufällige Profil-Kennung sowie die Zeitpunkte von „Neu anfangen“ und Widerruf). Im Gerätespeicher steht unter <code>weg-seit</code> nur noch das Wort „gesperrt“, ohne Zeitangabe; es sperrt Tabs einer älteren Fassung der App.</li>
         <li><strong>Bei Widerruf, „Neu anfangen“ oder Löschen</strong> entfernt die App die betroffenen Daten aus der lokalen Datenbank. Eine technische Kennung verhindert, dass ein alter Tab sie dort wieder einträgt. Der gespeicherte Wiedereinstieg im Übungs-Handy ist deinem Zeichen und deiner Übung zugeordnet. Kann der Browser das Löschen nicht bestätigen, zeigt die App einen Hinweis.</li>
-        <li><strong>Beim Wechsel auf diese Fassung</strong> übernimmt die App eindeutig zugeordnete, gültige Lernstände einmalig in die lokale Datenbank (<code>IndexedDB</code>) und bereinigt danach die übernommenen Kopien im bisherigen Speicher. Alte Übungs-Handy-Zwischenstände ohne eindeutige Profil-Zuordnung werden verworfen und entfernt.</li>
+        <li><strong>Beim Wechsel auf diese Fassung</strong> übernimmt die App eindeutig zugeordnete, gültige Lernstände einmalig in die lokale Datenbank (<code>IndexedDB</code>) und bereinigt danach die übernommenen Kopien im bisherigen Speicher. Alte Übungs-Zwischenstände ohne nachweisbare Zuordnung und Einwilligung werden verworfen. Die Stelle in einer Lektion bleibt erhalten.</li>
         <li><strong>Wichtige Grenze für noch geöffnete alte Tabs:</strong> Seiten einer älteren Fassung, die schon vor einem Update in einem anderen Tab geöffnet waren, kennen die neue Datenbank vor dem Neuladen noch nicht. Ein Klick auf „Lernstand löschen“, „Neu anfangen“ oder „Profil löschen“ in einem solchen noch nicht neu geladenen Alt-Tab kann bereits übernommene Daten in der neuen Datenbank nicht zuverlässig löschen. Bitte lade nach einem Update alle offenen Tabs neu und führe Löschungen in der aktuellen Fassung aus.</li>
-        <li>Beim Öffnen des druckbaren Lernprofils merkt sich der Tab kurz, von welcher Seite du kommst. Eine einmal verwendbare technische Kennung verbindet beide Seiten. Dafür werden keine Lerninhalte gespeichert.</li>
+        <li>Beim Wechsel zwischen der zentralen Lern-App, dem druckbaren Lernprofil und den sieben gemeinsamen Übungen unter „Entdecken &amp; Ausprobieren“ (<code>lernkreis/</code>) und der Druckkarte „Mein Alltagsfall“ merkt sich der Tab kurz, von welcher Seite du kommst. Eine kurzlebige, nur einmal verwendbare technische Kennung verbindet ausschließlich diese bekannten Seiten derselben Web-Adresse. Dafür werden keine Lerninhalte gespeichert.</li>
         <li>Rechtsgrundlage für diese Schutz-Angaben: § 25 Abs. 2 Nr. 2 TDDDG (technisch erforderlich, damit Profile auf einem gemeinsam genutzten Gerät getrennt bleiben) und Art. 6 Abs. 1 lit. f DSGVO.</li>
-        <li><em>Hinweis zur Testfassung:</em> Diese Angaben beschreiben den technischen Stand der Public Beta 5 (Testfassung); eine gesonderte externe Rechts- oder Datenschutzfreigabe ist damit nicht abgeschlossen.</li>
+        <li><em>Hinweis zur Erprobungsfassung:</em> Diese Angaben beschreiben den technischen Stand dieser Erprobungsfassung; eine gesonderte externe Rechts- oder Datenschutzfreigabe ist damit nicht abgeschlossen.</li>
       </ul>
 
-      <h2>4. Vorlesen über dein Gerät</h2>
+      <h2 id="vorlesen">4. Vorlesen über dein Gerät</h2>
       <p>
         Die Funktion „Vorlesen“ nutzt ausschließlich die eingebaute Sprachausgabe deines eigenen Geräts (Web Speech API). Texte werden dafür nicht an einen externen Dienst oder an uns gesendet.
       </p>
 
-      <h2>5. Hosting (Bereitstellung im Internet)</h2>
+      <h2 id="hosting">5. Hosting (Bereitstellung im Internet)</h2>
       <p>
         Diese statische Webseite wird kostenlos über <strong>GitHub Pages</strong> bereitgestellt (Anbieter: GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Beim Abruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten (wie IP-Adresse, Zeitpunkt des Abrufs und Browsertyp), um die Seite sicher auszuliefern.
       </p>
@@ -144,7 +110,7 @@
         Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung des Bildungsangebots). GitHub, Inc. ist nach dem <strong>EU-U.S. Data Privacy Framework (DPF)</strong> zertifiziert. Weitere Informationen stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">Datenschutzerklärung von GitHub</a>.
       </p>
 
-      <h2>6. Nachrichten per E-Mail</h2>
+      <h2 id="e-mail">6. Nachrichten per E-Mail</h2>
       <p>
         Du kannst freiwillig eine E-Mail an <a href="mailto:beta.lab@icloud.com">beta.lab@icloud.com</a> schreiben, zum Beispiel mit der kurzen Rückmeldung auf der Hilfe-Seite. Die Rückmeldung öffnet dafür dein eigenes E-Mail-Programm. Die Lernplattform selbst schickt nichts ab.
       </p>
@@ -155,20 +121,22 @@
         Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung deiner Nachricht).
       </p>
 
-      <h2>7. Deine Rechte</h2>
+      <h2 id="rechte">7. Deine Rechte</h2>
       <p>
         Du hast nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21 DSGVO). Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO).
       </p>
       <p>
-        <em>Stand: 20.11.2026 (Public Beta 5 – Testfassung).</em>
+        <em>Stand: 16.12.2026 (Erprobungsfassung).</em>
       </p>
-
-      <div class="legal-links">
-        <a href="impressum.html">Zum Impressum</a>
-        <a href="barrierefreiheit.html">Zur Barrierefreiheit</a>
-        <a href="zugang.html">Zur Startseite</a>
-      </div>
     </article>
+
+    <footer class="info-fuss">
+      <ul class="fuss-links">
+        <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
+      </ul>
+    </footer>
   </main>
   <script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
   <script src="plattform-nav.js" data-at-root=""></script>

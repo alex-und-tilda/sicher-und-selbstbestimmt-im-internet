@@ -73,56 +73,50 @@
    ============================================================ */
 
 :root {
-  --pictogram-backdrop: #ffffff; /* Gemeinsame SVG-Farben brauchen auch dunkel eine helle Fläche. */
-  --scene-backdrop: rgba(10, 92, 149, 0.08);
-  --bg: #eef3f9;
-  --bg-grad-1: #f4f8fc;
-  --bg-grad-2: #e7eef7;
-  --surface: #ffffff;
-  --surface-soft: #f6faff;
-  --ink: #16222e;
-  --ink-soft: #3d506a;   /* WCAG AA: ~5.2:1 Kontrast auf --bg */
-  --line: #d7e0ea;
-  --accent: #00528f;
-  --accent-dark: #003a66;
-  --accent-soft: #e3eef7;
+  --pictogram-backdrop: #fcfbf7; /* Gemeinsame SVG-Farben brauchen auch dunkel eine helle Fläche. */
+  --scene-backdrop: rgba(13, 72, 85, 0.08);
+  --bg: #f6f3ed;
+  --bg-grad-1: #f6f3ed;
+  --bg-grad-2: #f6f3ed;
+  --surface: var(--bg);
+  --simulation-surface: #ffffff;
+  --surface-soft: #e7eeeb;
+  --ink: #182627;
+  --ink-soft: #2c4345;   /* Mineral Sekundärschrift: >9.5:1 Kontrast auf --bg */
+  --line: #b5c7c9;
+  --accent: #195b5d;
+  --accent-dark: #0d4855;
+  --accent-soft: #d6eeee;
   /* Schrift auf einer Flaeche in --accent. Hell-Modus: Akzent ist dunkel -> weiss.
      Dark Mode ueberschreibt das auf dunkel (siehe unten). */
   --on-accent: #ffffff;
-  --good: #15803d;
-  --good-bg: #e8f6ee;
-  /* Grüne Schrift, die frei auf dem Seitenverlauf steht (ohne --good-bg).
-     --good hat dort nur 4,29:1 bis 4,68:1; verlangt sind 4,5:1 (WCAG 1.4.3).
-     --good-text: 6,1:1 am dunkleren Ende des Verlaufs, 7,1:1 auf Weiß. */
-  --good-text: #166534;
-  --warn: #b45309;
-  --warn-bg: #fdf1e0;
-  --bad: #b91c1c;
-  --bad-bg: #fdecec;
-  --remember: #00528f;
-  --remember-bg: #e6f0f9;
-  --focus: #b45309;
+  --good: #294c34;
+  --good-bg: #dfebdd;
+  --good-text: #294c34;
+  --warn: #594b31;
+  --warn-bg: #f5eddc;
+  --bad: #8b302b;
+  --bad-bg: #f3dedb;
+  --learn-wrong-ink: #303c3c;
+  --learn-wrong-bg: #e9ebe8;
+  --learn-wrong-border: #6f8283;
+  --remember: #195b5d;
+  --remember-bg: #e7f0ee;
+  --focus: #182627;
   --radius-l: 26px;
   --radius-m: 18px;
   --radius-s: 12px;
-  --shadow: 0 1px 2px rgba(20, 34, 49, 0.04), 0 8px 24px rgba(20, 34, 49, 0.07);
-  --shadow-small: 0 1px 3px rgba(20, 34, 49, 0.08);
-  --shadow-hover: 0 4px 10px rgba(20, 34, 49, 0.08), 0 18px 40px rgba(20, 34, 49, 0.12);
+  --shadow: 0 1px 2px rgba(24, 38, 39, 0.04), 0 8px 24px rgba(24, 38, 39, 0.06);
+  --shadow-small: 0 1px 3px rgba(24, 38, 39, 0.06);
+  --shadow-hover: 0 4px 10px rgba(24, 38, 39, 0.07), 0 18px 40px rgba(24, 38, 39, 0.10);
   --topic-color: var(--accent);
-  --topic-ring: rgba(0, 82, 143, 0.25);
-  --topic-hover-bg: rgba(0, 82, 143, 0.08);
+  --topic-ring: rgba(25, 91, 93, 0.25);
+  --topic-hover-bg: rgba(25, 91, 93, 0.08);
   --topic-icon-bg: var(--accent-soft);
-  /* Hauptmenü (Tab-Leiste): aktive Unterlegung = Tilbeck-Hellblau #d8eaf2.
-     Text darauf: --accent-dark #003a66 (Kontrast > 9:1, AA ✓). */
-  --tab-active-bg: #d8eaf2;
-  /* Fortschrittsbalken (WCAG 2.2, 1.4.11 Nicht-Text-Kontrast).
-     Die Rinne bleibt weiss, weil die Themenfarben unveraendert bleiben:
-     nur gegen Weiss erreicht jede Fuellung 3:1 (engster Fall WhatsApp
-     #1DA855 = 3,10:1, Snapchat #A88A00 = 3,33:1). Die Form des Balkens
-     traegt deshalb die Kontur: #5b7186 auf --surface = 5,06:1
-     (vorher: Rinne #e3eef7 auf weisser Karte = 1,18:1, also unsichtbar). */
+  /* Hauptmenü (Tab-Leiste): aktive Unterlegung = Hell-Petrol #d6eeee. */
+  --tab-active-bg: #d6eeee;
   --track-bg: #ffffff;
-  --track-line: #5b7186;
+  --track-line: #537d80;
   /* In rem, damit das Menü mitwächst, wenn die Schrift auf A+ / A++ steht */
   --tabbar-h: 4.7rem;
 }
@@ -168,8 +162,6 @@ body {
   margin: 0;
   min-height: 100vh;
   background: var(--bg);
-  background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
-  background-attachment: fixed;
   color: var(--ink);
   font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
   line-height: 1.65;
@@ -627,6 +619,7 @@ html.no-motion *::after {
 }
 
 .language-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -635,17 +628,14 @@ html.no-motion *::after {
   cursor: pointer;
   font: inherit;
   color: var(--ink);
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-l);
+  background: var(--kachel-farbe, var(--at-feedback-soft));
+  border: 2px solid var(--kachel-rand, var(--at-control-border));
+  border-radius: 12px;
   padding: 24px 22px;
-  box-shadow: var(--shadow-small);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .language-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
+  background: var(--kachel-hell, var(--at-bg));
   border-color: var(--accent);
 }
 
@@ -655,7 +645,6 @@ html.no-motion *::after {
   border-radius: var(--radius-m);
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
 }
 
 .language-icon img {
@@ -1341,7 +1330,7 @@ html.no-motion *::after {
   font-size: var(--fs-gross);
   font-weight: 700;
   color: var(--accent-dark);
-  background: #ffffff;
+  background: var(--surface);
   border: none;
   border-radius: 999px;
   cursor: pointer;
@@ -1788,7 +1777,7 @@ html.no-motion *::after {
   height: 22px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   border: 2px solid var(--line);
   font-size: 0.8rem;
@@ -1855,7 +1844,7 @@ html.no-motion *::after {
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 0.95rem;
-  background: #fff; border: 2px solid var(--line); color: var(--ink-soft);
+  background: var(--surface); border: 2px solid var(--line); color: var(--ink-soft);
 }
 .step-dot.is-done { background: var(--good); border-color: var(--good); color: #fff; }
 .step-dot.is-current {
@@ -2381,6 +2370,8 @@ html.no-motion *::after {
   font-size: var(--fs-gross);
   font-weight: 700;
   cursor: pointer;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .path-details > .path-details-summary:focus-visible {
@@ -2444,6 +2435,8 @@ html.no-motion *::after {
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .path-next-label {
@@ -3214,9 +3207,9 @@ html.no-motion *::after {
 }
 
 .answer-option.answer-wrong {
-  border-color: var(--bad);
-  background: var(--bad-bg);
-  color: var(--bad);
+  border-color: var(--learn-wrong-border);
+  background: var(--learn-wrong-bg);
+  color: var(--learn-wrong-ink);
   text-decoration: line-through;
 }
 
@@ -3233,8 +3226,9 @@ p.feedback-correct {
 p.feedback-wrong {
   padding: 10px 14px;
   border-radius: var(--radius-s);
-  background: var(--bad-bg);
-  color: var(--bad);
+  background: var(--learn-wrong-bg);
+  border-left: 4px solid var(--learn-wrong-border);
+  color: var(--learn-wrong-ink);
   font-weight: 700;
   margin-top: 12px;
 }
@@ -3246,7 +3240,7 @@ p.feedback-wrong {
 }
 
 .feedback-page.feedback-wrong {
-  border-top: 8px solid var(--warn);
+  border-top: 8px solid var(--learn-wrong-border);
 }
 
 .feedback-correct h2 {
@@ -3254,7 +3248,7 @@ p.feedback-wrong {
 }
 
 .feedback-wrong h2 {
-  color: var(--warn);
+  color: var(--learn-wrong-ink);
 }
 
 .feedback-selected,
@@ -3546,8 +3540,8 @@ p.feedback-wrong {
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  background: #1a3a5c;
-  color: #fff;
+  background: #0d4855;
+  color: #ffffff;
   font-size: var(--fs-klein);
   font-weight: 600;
 }
@@ -3687,11 +3681,13 @@ p.feedback-wrong {
    fetter Text mit Strich links, keine Fläche (§10a.1). */
 .hilfe-notfall {
   margin: 4px 0 18px;
-  padding: 2px 0 2px 14px;
-  border-left: 4px solid var(--accent);
+  padding: 10px 16px;
+  border-left: 5px solid var(--bad);
+  border-radius: var(--radius-s);
+  background: var(--bad-bg);
   font-size: var(--fs-text);
   font-weight: 700;
-  color: var(--ink);
+  color: var(--bad);
 }
 .meinung-details .meinung-inhalt { margin-top: 0; }
 
@@ -4835,7 +4831,7 @@ body.simple-mode .practice-box {
   .ls-sentence-pikto,
   .ls-bullet-pikto,
   .einfach-pictogram img {
-    background: rgba(255,255,255,0.12);
+    background: var(--pictogram-backdrop); /* §11: feste SVG-Farben auch dunkel auf heller Fläche */
   }
   .ls-bullet-item {
     background: rgba(255,255,255,0.06);
@@ -5422,54 +5418,7 @@ body.simple-mode .practice-box {
 @media screen and (prefers-color-scheme: dark) {
 
   :root {
-    /* Hintergründe */
-    --bg:           #0e1820;
-    --bg-grad-1:    #0f1825;
-    --bg-grad-2:    #0b1119;
-    --surface:      #18273a;
-    --surface-soft: #111d2c;
-
-    /* Text */
-    --ink:          #e2ecf6;
-    --scene-backdrop: rgba(226, 236, 246, 0.88);
-    --ink-soft:     #a0c2d4;   /* APCA Lc 63 auf --surface ✓ (war #7a9fb8, Lc 45) */
-
-    /* Rahmen */
-    --line:         #233448;
-
-    /* Akzent – APCA Lc 66 als Text auf --surface, Lc 69 auf --bg ✓ */
-    --accent:       #8ecaee;   /* (war #58a8e0, Lc 48) */
-    --accent-dark:  #a0d2f2;
-    --accent-soft:  #152840;
-    /* Akzent ist hier hell -> Schrift darauf muss dunkel sein.
-       Weiss auf #8ecaee waere 1,77:1 und faellt unter AA (4,5:1). Jetzt ca. 11:1. */
-    --on-accent:    #0b1119;
-
-    /* Feedback-Farben */
-    --good:         #4ade80;
-    --good-text:    #4ade80;   /* im Dunkelmodus reicht --good (gemessen 02.10.2026) */
-    --good-bg:      #0a2018;
-    --warn:         #fca55a;   /* APCA Lc 61 auf --surface ✓ (war #fb923c, Lc 54) */
-    --warn-bg:      #2a1400;
-    --bad:          #f87171;
-    --bad-bg:       #2a0d0d;
-
-    /* Merk-Boxen */
-    --remember:     #58a8e0;
-    --remember-bg:  #152840;
-
-    /* Fokus-Farbe */
-    --focus:        #fb923c;
-
-    /* Hauptmenü: aktive Unterlegung im Dark Mode (Text --accent-dark hell, AA ✓) */
-    --tab-active-bg: #152840;
-
-    /* Fortschrittsbalken dunkel: tiefe Rinne, helle Kontur.
-       Schwaechste Fuellung (Instagram #f472b6) gegen Rinne = 6,63:1;
-       Kontur #8aa0b8 gegen --surface = 5,61:1
-       (vorher: Rinne #233448 auf --surface = 1,19:1). */
-    --track-bg:     #0f1a26;
-    --track-line:   #8aa0b8;
+    /* Farben im Dunkeln: gemeinsamer Block „F3/E74 Vereinheitlichung“ weiter unten */
 
     /* Schatten stärker auf dunklem Grund */
     --shadow:       0 2px 8px rgba(0,0,0,0.5), 0 14px 32px rgba(0,0,0,0.55);
@@ -5536,11 +5485,6 @@ body.simple-mode .practice-box {
   .certificate-card {
     background: var(--surface) !important;
     color: var(--ink) !important;
-  }
-
-  /* Offline-Banner bereits dunkel — leicht aufhellen */
-  #offline-banner {
-    background: #1e3a58;
   }
 
   /* Scrollbalken (Webkit) */
@@ -6279,12 +6223,12 @@ button.sz-runde:focus-visible { border-color: var(--accent); }
 }
 
 .sz-feedback.is-correct { border-color: var(--good); background: var(--good-bg); }
-.sz-feedback.is-wrong   { border-color: var(--warn); background: var(--warn-bg); }
+.sz-feedback.is-wrong   { border-color: var(--learn-wrong-border); background: var(--learn-wrong-bg); }
 .sz-feedback.is-hidden  { display: none; }
 
 .sz-feedback-kopf { margin: 0 0 6px; font-size: var(--fs-text); font-weight: 700; }
 .sz-feedback.is-correct .sz-feedback-kopf { color: var(--good); }
-.sz-feedback.is-wrong   .sz-feedback-kopf { color: var(--warn); }
+.sz-feedback.is-wrong   .sz-feedback-kopf { color: var(--learn-wrong-ink); }
 .sz-feedback-text { margin: 0 0 8px; font-size: var(--fs-text); line-height: 1.5; }
 .sz-feedback-merk { margin: 0; font-size: var(--fs-text); font-weight: 700; }
 
@@ -6559,7 +6503,7 @@ button.sz-runde:focus-visible { border-color: var(--accent); }
 }
 .alltag-screen h3 { margin-top: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .alltag-screen .alltag-actions { flex-direction: column; }
-.alltag-message { background: var(--surface); padding: 16px; border-radius: var(--radius-s); border: 1px solid var(--line); }
+.alltag-message { background: var(--simulation-surface); padding: 16px; border-radius: var(--radius-s); border: 1px solid var(--line); }
 .alltag-guidance { padding: 16px; background: var(--accent-soft); border-radius: var(--radius-s); }
 .alltag-help { margin-block: 20px; border-top: 1px solid var(--line); }
 .alltag-help summary { min-height: 58px; padding: 16px 4px; cursor: pointer; font-weight: 700; }
@@ -7075,10 +7019,10 @@ button.sz-runde:focus-visible { border-color: var(--accent); }
 
 @media (prefers-contrast: more) {
   :root {
-    --ink-soft: #22334a;   /* statt #3d506a: ~8,9:1 auf --bg */
-    --line:     #5b7186;   /* Raender sichtbar statt angedeutet */
-    --accent:      #003f6e;
-    --accent-dark: #002845;
+    --ink-soft:    #182627;   /* Graphit: höchster Kontrast auf --bg */
+    --line:        #537d80;   /* Ränder sichtbar statt angedeutet */
+    --accent:      #0d4855;
+    --accent-dark: #182627;
   }
 
   /* Bedienelemente bekommen eine klare Kante. */
@@ -7097,14 +7041,7 @@ button.sz-runde:focus-visible { border-color: var(--accent); }
   .link-action { text-decoration-thickness: 2px; }
 }
 
-@media screen and (prefers-color-scheme: dark) and (prefers-contrast: more) {
-  :root {
-    --ink-soft: #d3e6f2;
-    --line:     #6d8399;
-    --accent:      #a9d8f5;
-    --accent-dark: #c3e4fa;
-  }
-}
+/* Dunkel mit mehr Kontrast: deutliche Linien stehen in design-a.css (App) und orientierung.css (eigene Seiten). */
 
 /* ============================================================
    Windows-Kontrastdesigns (forced-colors)
@@ -7594,13 +7531,6 @@ p.feedback-auch {
   line-height: 1.4;
   vertical-align: middle;
 }
-.small-footer-notice .test-hinweis {
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-s);
-  background: var(--accent-soft);
-  color: var(--ink);
-  padding: 8px 12px;
-}
 
 /* Nur noch ein Logo (27.09.2026): schmaler Kasten statt ganzer Breite */
 .footer-logos {
@@ -7608,7 +7538,6 @@ p.feedback-auch {
   margin: 0 auto;
   padding: 10px 20px;
 }
-.small-footer-notice .test-meinung { margin-top: 4px; font-size: var(--fs-text); }
 
 /* Weiterlern-Bereich (28.09.2026): sichtbar als ZUSATZ abgesetzt –
    gestrichelter Rahmen statt der durchgezogenen Themen-Kästen. Farben nur
@@ -7790,65 +7719,112 @@ p.feedback-auch {
 
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #eef3f9;
-  --bg-grad-1: #f4f8fc;
-  --bg-grad-2: #e7eef7;
-  --surface: #ffffff;
-  --surface-soft: #f6faff;
-  --ink: #16222e;
-  --scene-backdrop: rgba(10, 92, 149, 0.08);
-  --ink-soft: #3d506a;
-  --line: #d7e0ea;
-  --accent: #00528f;
-  --accent-dark: #003a66;
-  --accent-soft: #e3eef7;
+  --bg: #f6f3ed;
+  --bg-grad-1: #f6f3ed;
+  --bg-grad-2: #f6f3ed;
+  --surface: var(--bg);
+  --simulation-surface: #ffffff;
+  --surface-soft: #e7eeeb;
+  --ink: #182627;
+  --scene-backdrop: rgba(13, 72, 85, 0.08);
+  --ink-soft: #2c4345;
+  --line: #b5c7c9;
+  --accent: #195b5d;
+  --accent-dark: #0d4855;
+  --accent-soft: #d6eeee;
   --on-accent: #ffffff;
-  --good: #15803d;
-  --good-text: #166534;
-  --good-bg: #e8f6ee;
-  --warn: #b45309;
-  --warn-bg: #fdf1e0;
-  --bad: #b91c1c;
-  --bad-bg: #fdecec;
-  --remember: #00528f;
-  --remember-bg: #e6f0f9;
-  --focus: #b45309;
-  --shadow: 0 1px 2px rgba(20, 34, 49, 0.04), 0 8px 24px rgba(20, 34, 49, 0.07);
-  --shadow-small: 0 1px 3px rgba(20, 34, 49, 0.08);
-  --shadow-hover: 0 4px 10px rgba(20, 34, 49, 0.08), 0 18px 40px rgba(20, 34, 49, 0.12);
+  --good: #294c34;
+  --good-text: #294c34;
+  --good-bg: #dfebdd;
+  --warn: #594b31;
+  --warn-bg: #f5eddc;
+  --bad: #8b302b;
+  --bad-bg: #f3dedb;
+  --learn-wrong-ink: #303c3c;
+  --learn-wrong-bg: #e9ebe8;
+  --learn-wrong-border: #6f8283;
+  --remember: #195b5d;
+  --remember-bg: #e7f0ee;
+  --focus: #182627;
+  --tab-active-bg: #d6eeee;
+  --track-bg: #ffffff;
+  --track-line: #537d80;
+  --shadow: 0 1px 2px rgba(24, 38, 39, 0.04), 0 8px 24px rgba(24, 38, 39, 0.06);
+  --shadow-small: 0 1px 3px rgba(24, 38, 39, 0.06);
+  --shadow-hover: 0 4px 10px rgba(24, 38, 39, 0.07), 0 18px 40px rgba(24, 38, 39, 0.10);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131B17;
-  --bg-grad-1: #131B17;
-  --bg-grad-2: #131B17;
-  --surface: #1B2620;
-  --surface-soft: #23312A;
-  --ink: #F8F6F0;
-  --scene-backdrop: rgba(248, 246, 240, 0.88);
-  --ink-soft: #DFE9D9;
-  --line: #394E43;
-  --accent: #A8C9B3;
-  --accent-dark: #DFE9D9;
-  --accent-soft: #24382D;
-  --on-accent: #131B17;
-  --good: #8FD1A6;
-  --good-text: #8FD1A6;
-  --good-bg: #1B3325;
-  --warn: #F2B84B;
-  --warn-bg: #2D2516;
-  --bad: #F29B92;
-  --bad-bg: #351E1C;
-  --remember: #A8C9B3;
-  --remember-bg: #24382D;
-  --focus: #F2B84B;
-  --tab-active-bg: #24382D;
-  --track-bg: #131B17;
-  --track-line: #6E8D7B;
+  --bg: #0E1D21;
+  --bg-grad-1: #0E1D21;
+  --bg-grad-2: #0E1D21;
+  --surface: #182627;
+  --simulation-surface: var(--surface);
+  --surface-soft: #223438;
+  --ink: #f4f1e8;
+  --scene-backdrop: rgba(244, 241, 232, 0.88);
+  --ink-soft: #d6e2e0;
+  --line: #3b5458;
+  --accent: #c0d7d4;
+  --accent-dark: #e7f0ee;
+  --accent-soft: #233e42;
+  --on-accent: #182627;
+  --good: #a9cfaf;
+  --good-text: #a9cfaf;
+  --good-bg: #1e3324;
+  --warn: #e8c98f;
+  --warn-bg: #332a19;
+  --bad: #f4b8b2;
+  --bad-bg: #3e201e;
+  --learn-wrong-ink: #e4eae9;
+  --learn-wrong-bg: #243133;
+  --learn-wrong-border: #8ba0a1;
+  --remember: #c0d7d4;
+  --remember-bg: #233e42;
+  --focus: #f4f1e8;
+  --tab-active-bg: #233e42;
+  --track-bg: #0E1D21;
+  --track-line: #8aa4a6;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.55);
   --shadow-small: 0 1px 4px rgba(0, 0, 0, 0.55);
   --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.55), 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1D21;
+    --bg-grad-1: #0E1D21;
+    --bg-grad-2: #0E1D21;
+    --surface: #182627;
+    --simulation-surface: var(--surface);
+    --surface-soft: #223438;
+    --ink: #f4f1e8;
+    --scene-backdrop: rgba(244, 241, 232, 0.88);
+    --ink-soft: #d6e2e0;
+    --line: #3b5458;
+    --accent: #c0d7d4;
+    --accent-dark: #e7f0ee;
+    --accent-soft: #233e42;
+    --on-accent: #182627;
+    --good: #a9cfaf;
+    --good-text: #a9cfaf;
+    --good-bg: #1e3324;
+    --warn: #e8c98f;
+    --warn-bg: #332a19;
+    --bad: #f4b8b2;
+    --bad-bg: #3e201e;
+    --learn-wrong-ink: #e4eae9;
+    --learn-wrong-bg: #243133;
+    --learn-wrong-border: #8ba0a1;
+    --remember: #c0d7d4;
+    --remember-bg: #233e42;
+    --focus: #f4f1e8;
+    --tab-active-bg: #233e42;
+    --track-bg: #0E1D21;
+    --track-line: #8aa4a6;
+  }
 }
 
 html[data-theme="light"] .topic-start-button { color: var(--on-accent); }
@@ -7864,14 +7840,12 @@ html[data-theme="light"] .ls-sentence-pikto,
 html[data-theme="light"] .ls-bullet-pikto,
 html[data-theme="light"] .ls-bullet-item { background: transparent; }
 html[data-theme="light"] .hero-card {
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(64, 196, 255, 0.32) 0%, rgba(64, 196, 255, 0) 55%),
-    linear-gradient(135deg, #0a5c95 0%, #0b3f72 60%, #123a82 100%);
+  background: #0d4855;
   box-shadow: none;
 }
 html[data-theme="light"] :where(body.entwurf) .phone-bar { color: inherit; }
 
-html[data-theme="dark"] .topic-start-button { color: #0b1119; }
+html[data-theme="dark"] .topic-start-button { color: var(--on-accent); }
 html[data-theme="dark"] input,
 html[data-theme="dark"] textarea,
 html[data-theme="dark"] select {
@@ -7880,9 +7854,7 @@ html[data-theme="dark"] select {
   border-color: var(--line);
 }
 html[data-theme="dark"] .hero-card {
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(90, 168, 224, 0.26) 0%, rgba(90, 168, 224, 0) 55%),
-    linear-gradient(135deg, #16466f 0%, #0c2c4c 100%);
+  background: #233e42;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
 }
 html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(0.88); }
@@ -7901,7 +7873,7 @@ html[data-theme="dark"] .einfach-done-praise {
 }
 html[data-theme="dark"] .ls-sentence-pikto,
 html[data-theme="dark"] .ls-bullet-pikto {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--pictogram-backdrop);
 }
 html[data-theme="dark"] .ls-bullet-item {
   background: rgba(255, 255, 255, 0.06);
@@ -7940,8 +7912,9 @@ html[data-theme="dark"] .ls-bullet-item {
   }
   .main-tabbar .tab-item .tab-icon svg,
   .main-tabbar .tab-item .tab-icon img {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
   }
   .nav {
     bottom: 16px;
@@ -7962,7 +7935,6 @@ html[data-theme="dark"] .ls-bullet-item {
   border: 1px solid var(--line);
   border-left: 5px solid var(--topic-color, var(--accent));
   border-radius: var(--radius-m);
-  box-shadow: var(--shadow-small);
 }
 
 .topic-praxis-panel h3 {
@@ -7980,12 +7952,6 @@ html[data-theme="dark"] .ls-bullet-item {
   margin: 0 0 8px;
   font-size: var(--fs-text);
   color: var(--ink-soft);
-}
-
-.topic-praxis-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .koennen-heft-link-block {

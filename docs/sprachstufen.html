@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mineral-context="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="light dark" />
@@ -13,24 +13,23 @@
   <link rel="stylesheet" href="lernhandy/so-lerne-ich.css" />
   <link rel="stylesheet" href="plattform-nav.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="orientierung.css" />
+  <script defer src="kachel-wechsel.js"></script>
   <style>
     body { background: var(--at-bg); color: var(--at-ink); font-family: var(--at-font); }
-    .static-page { max-width: 860px; }
-    .static-page .card { background: var(--at-surface); border: 1px solid var(--at-line); border-radius: var(--at-radius-lg); box-shadow: none; }
-    .static-page .plain-back-button { background: var(--at-surface); border-color: var(--at-line); color: var(--at-accent); border-radius: 999px; }
-    .static-page a { color: var(--at-accent); }
   </style>
 </head>
 <body>
   <div id="at-plattform-nav"></div>
-  <main class="static-page">
-    <nav class="static-nav" aria-label="Zurück zur Plattform">
-      <a class="plain-back-button" href="zugang.html">← Zum Bildungsportal</a>
-      <a class="plain-back-button" href="index.html#themen">← Zur Lern-App</a>
-    </nav>
+  <main class="info-seite">
+    <header class="seitenkopf seitenkopf--statisch">
+      <nav class="seiten-rueckwege" aria-label="Rückweg">
+        <a class="seitenkopf-rueckweg" data-rueckweg href="index.html#start"><span aria-hidden="true">←</span> <span data-rueckweg-text>Zur Startseite</span></a>
+      </nav>
+      <div class="seitenkopf-zeile"><h1 class="seitenkopf-titel">Die drei Sprachstufen</h1></div>
+    </header>
 
-    <article class="card">
-      <h1>Die drei Sprachstufen</h1>
+    <article class="info-text">
       <p class="lead">
         Diese Lernplattform gibt es in drei Sprachstufen:
         <strong>Leichte Sprache</strong>, <strong>Einfache Sprache</strong> und
@@ -179,20 +178,25 @@
         </p>
       </div>
 
-      <h2>Quellen und mehr Informationen</h2>
+      <h2>Mehr Informationen</h2>
       <ul>
-        <li>Netzwerk Leichte Sprache: <a href="https://www.leichte-sprache.org" rel="noopener">www.leichte-sprache.org</a></li>
-        <li>Inclusion Europe (Easy-to-Read): <a href="https://www.inclusion-europe.eu" rel="noopener">www.inclusion-europe.eu</a></li>
+        <li>Netzwerk Leichte Sprache: <a href="https://www.leichte-sprache.org" target="_blank" rel="noopener">www.leichte-sprache.org</a></li>
+        <li>Inclusion Europe (Easy-to-Read): <a href="https://www.inclusion-europe.eu" target="_blank" rel="noopener">www.inclusion-europe.eu</a></li>
         <li>DIN SPEC 33429 – Empfehlungen für Deutsche Leichte Sprache</li>
         <li>Bundesministerium für Arbeit und Soziales: Ratgeber Leichte Sprache</li>
       </ul>
     </article>
 
-  <footer class="static-footer">
-    <p><a href="zugang.html">← Zum Bildungsportal</a> &nbsp;·&nbsp; <a href="index.html#themen">Zur Lern-App</a> &nbsp;·&nbsp; <a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutz</a> &nbsp;·&nbsp; <a href="barrierefreiheit.html">Barrierefreiheit</a> &nbsp;·&nbsp; <a href="sprachstufen.html">Die Sprachstufen</a></p>
-  </footer>
+  <footer class="info-fuss">
+      <ul class="fuss-links">
+        <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </footer>
   </main>
-  <script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
+  <script src="rueckweg.js" data-at-root="" data-standard="start"></script>
+<script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
   <script src="plattform-nav.js" data-at-root=""></script>
 </body>
 </html>

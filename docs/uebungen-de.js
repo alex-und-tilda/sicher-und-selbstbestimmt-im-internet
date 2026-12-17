@@ -42,7 +42,8 @@ const EXTRA_PRACTICE = {
 
   whatsapp: {
     lessons: {
-      "WhatsApp nutzen": {
+      "Im Chat schreiben": {
+        id: "whatsapp/lang/WhatsApp nutzen",
         question: "Eine Person aus deinem Sport-Verein schreibt dir sehr oft. Du willst das nicht. Musst du antworten?",
         schluessel: "Eine Person schreibt dir. Musst du antworten?",
         pictogram: "pikto-message",
@@ -54,8 +55,9 @@ const EXTRA_PRACTICE = {
         feedbackCorrect: "Du entscheidest, wem du antwortest. Das ist nicht unhöflich.",
         remember: "Ich entscheide, wem ich antworte."
       },
-      "Die KI in WhatsApp": {
-        question: "Du fragst die KI in WhatsApp: Wo gibt es Pizza? Die KI fragt nach deiner Adresse. Was machst du?",
+      "KI im Chat": {
+        id: "whatsapp/lang/Die KI in WhatsApp",
+        question: "Du fragst die KI in der Chat-App: Wo gibt es Pizza? Die KI fragt nach deiner Adresse. Was machst du?",
         schluessel: "Die KI in WhatsApp fragt nach deiner Adresse. Was tust du?",
         pictogram: "pikto-ki",
         answers: ["Ich schreibe meine Adresse nicht hin.", "Ich schreibe meine Adresse hin. Es ist ja nur ein Programm.", "Ich schreibe nichts mehr. Ich suche selbst im Internet."],
@@ -76,7 +78,7 @@ const EXTRA_PRACTICE = {
         correctIndex: 0,
         auchMoeglich: [2],
         feedbackWrong: [null, "Dann kennt eine fremde Person deinen Namen. Und sie weiß: Hier antwortet jemand. Manche Betrüger schreiben viele Nummern einfach an.", null],
-        feedbackAuch: [null, null, "Du hast die Nummer in WhatsApp blockiert. Nachrichten von dieser Nummer kommen nicht mehr direkt bei dir an."],
+        feedbackAuch: [null, null, "Du hast die Nummer in der Chat-App blockiert. Nachrichten von dieser Nummer kommen nicht mehr direkt bei dir an."],
         feedbackCorrect: "Du antwortest nicht. Du schickst keinen Namen und keine weiteren Angaben. Die Person kann dir weiter schreiben. Du kannst die Nummer später blockieren.",
         remember: "Fremden Nummern sage ich nichts über mich."
       },
@@ -92,8 +94,9 @@ const EXTRA_PRACTICE = {
         feedbackCorrect: "Du kennst die Nummer nicht. Dann bleibt der Link zu. Du verpasst nichts.",
         remember: "Fremde Links tippe ich nicht an."
       },
-      "Dein WhatsApp-Code": {
-        question: "Ein Freund schreibt dir: Schick mir bitte deinen WhatsApp-Code. Was machst du?",
+      "Dein Anmelde-Code": {
+        id: "whatsapp/kurz/Dein WhatsApp-Code",
+        question: "Ein Freund schreibt dir: Schick mir bitte deinen Anmelde-Code. Was machst du?",
         schluessel: "Ein Freund bittet dich um deinen WhatsApp-Code. Was tust du?",
         pictogram: "pikto-code",
         answers: ["Ich schicke ihm den Code. Er ist ja mein Freund.", "Ich schicke den Code nicht.", "Ich schicke den Code nicht. Ich rufe meinen Freund an."],
@@ -110,19 +113,19 @@ const EXTRA_PRACTICE = {
   facebook: {
     lessons: {
       "Profil": {
-        question: "Facebook fragt dich: Willst du deine Telefon-Nummer ins Profil schreiben? Was machst du?",
+        question: "Das soziale Netzwerk fragt dich: Willst du deine Telefon-Nummer ins Profil schreiben? Was machst du?",
         schluessel: "Was heißt „öffentlich“ bei deinem Profil?",
         pictogram: "pikto-globe",
-        answers: ["Ich schreibe sie rein. Facebook fragt ja danach.", "Ich schreibe sie rein. Dann finden mich alte Freunde.", "Ich lasse das Feld leer."],
+        answers: ["Ich schreibe sie rein. Das soziale Netzwerk fragt ja danach.", "Ich schreibe sie rein. Dann finden mich alte Freunde.", "Ich lasse das Feld leer."],
         correctIndex: 2,
-        feedbackWrong: ["Facebook fragt viel. Du musst nicht alles ausfüllen. Deine Telefon-Nummer ist privat.", "Alte Freunde finden dich über deinen Namen. Deine Nummer sehen vielleicht auch fremde Menschen.", null],
+        feedbackWrong: ["Das soziale Netzwerk fragt viel. Du musst nicht alles ausfüllen. Deine Telefon-Nummer ist privat.", "Alte Freunde finden dich über deinen Namen. Deine Nummer sehen vielleicht auch fremde Menschen.", null],
         feedbackCorrect: "Das Feld ist freiwillig. Deine Freunde können dich nach der Nummer fragen.",
         remember: "Ich zeige nicht alles in meinem Profil."
       }
     },
     kurz: {
       "Dein Facebook-Profil": {
-        question: "In deinem Facebook-Profil stehen private Angaben. Zum Beispiel dein Wohn-Ort. Wer soll das sehen?",
+        question: "In deinem Profil im sozialen Netzwerk stehen private Angaben. Zum Beispiel dein Wohn-Ort. Wer soll das sehen?",
         schluessel: "Wer soll dein Profil sehen?",
         pictogram: "pikto-people",
         answers: ["Alle. Ich habe nichts zu verstecken.", "Nur meine Freunde. Das stelle ich ein.", "Niemand. Ich lösche die Angabe."],
@@ -134,7 +137,7 @@ const EXTRA_PRACTICE = {
         remember: "Private Angaben zeige ich nur Freunden."
       },
       "Unbekannte Personen": {
-        question: "Bei Facebook kommt eine Anfrage von Jonas Weber. Ihr habt 2 gemeinsame Freunde. Du kennst Jonas nicht. Was machst du?",
+        question: "Im sozialen Netzwerk kommt eine Anfrage von Jonas Weber. Ihr habt 2 gemeinsame Freunde. Du kennst Jonas nicht. Was machst du?",
         schluessel: "Eine unbekannte Person will dein Freund sein. Was tust du?",
         pictogram: "pikto-stranger",
         answers: ["Ich nehme an. Wir haben ja gemeinsame Freunde.", "Ich frage erst einen von den gemeinsamen Freunden.", "Ich nehme die Anfrage nicht an."],
@@ -146,7 +149,7 @@ const EXTRA_PRACTICE = {
         remember: "Unbekannte Anfragen lehne ich ab."
       },
       "Komische Nachrichten": {
-        question: "Dein Facebook-Freund Markus schreibt dir: Bist du das in dem Video? Schau mal. Dabei ist ein Link. Was machst du?",
+        schluessel: "Deim sozialen Netzwerk-Freund Markus schreibt dir: Bist du das in dem Video? Schau mal. Dabei ist ein Link. Was machst du?", question: "Dein Freund Markus aus dem sozialen Netzwerk schreibt dir: Bist du das in dem Video? Schau mal. Dabei ist ein Link. Was machst du?",
         schluessel: "Jemand schickt dir einen Link und fragt nach Geld. Was tust du?",
         pictogram: "pikto-warning",
         answers: ["Ich tippe nicht auf den Link.", "Ich tippe auf den Link. Ich will das Video sehen.", "Ich tippe nicht. Ich rufe Markus an."],
@@ -164,7 +167,7 @@ const EXTRA_PRACTICE = {
     lessons: {},
     kurz: {
       "Deine Fotos auf Instagram": {
-        question: "Dein Instagram-Konto ist privat. Ein fremdes Profil will dir folgen. Was machst du?",
+        question: "Dein Konto in der Foto-App ist privat. Ein fremdes Profil will dir folgen. Was machst du?",
         schluessel: "Wie stellst du dein Konto am besten ein?",
         pictogram: "pikto-lock",
         answers: ["Ich nehme an. Mein Konto ist ja privat.", "Ich lehne die Anfrage ab.", "Ich schaue mir das Profil erst an."],
@@ -253,14 +256,16 @@ const EXTRA_PRACTICE = {
         remember: "Ich kaufe nichts wegen Werbung."
       },
       "Pausen machen": {
-        question: "Du schaust seit einer Stunde Videos. Deine Augen brennen. Das nächste Video startet schon. Was machst du?",
+        question: "Du schaust schon länger Videos. Du merkst: Du wirst müde. Das nächste Video startet schon. Was machst du?",
         schluessel: "Du schaust seit einer Stunde. Was ist gut für dich?",
         pictogram: "pikto-pause",
         answers: ["Ich schaue weiter. Das Video hat ja schon angefangen.", "Ich stelle einen Wecker. In 10 Minuten höre ich auf.", "Ich mache jetzt Pause."],
         correctIndex: 2,
-        feedbackWrong: ["Das nächste Video startet immer von allein. Die Pause musst du selbst machen.", "Der Wecker ist eine gute Idee. Aber deine Augen brennen schon jetzt. Mach die Pause lieber gleich.", null],
-        feedbackCorrect: "Deine Augen brauchen eine Pause. Du bestimmst das Ende. Nicht YouTube.",
-        remember: "Nach einer Stunde mache ich Pause."
+        auchMoeglich: [1],
+        feedbackWrong: ["Wenn Autoplay an ist, startet oft gleich das nächste Video. Die Pause machst du selbst.", null, null],
+        feedbackAuch: [null, "Ein Wecker kann dir helfen. Du entscheidest, wie lange du noch schaust. Bist du schon müde, kannst du auch gleich Pause machen.", null],
+        feedbackCorrect: "Du merkst, was du brauchst. Du bestimmst das Ende.",
+        remember: "Ich entscheide: Jetzt ist Pause."
       }
     }
   },
@@ -268,29 +273,29 @@ const EXTRA_PRACTICE = {
   snapchat: {
     lessons: {
       "Bild vom Bildschirm": {
-        question: "Du willst einen Snap schicken. Du stellst ein: Nur 3 Sekunden sichtbar. Ist dein Bild dann geschützt?",
+        schluessel: "Du willst einen Foto schicken. Du stellst ein: Nur 3 Sekunden sichtbar. Ist dein Bild dann geschützt?", question: "Du willst ein Foto schicken. Du stellst ein: Nur 3 Sekunden sichtbar. Ist dein Bild dann geschützt?",
         schluessel: "Dein Bild verschwindet nach zehn Sekunden. Ist es dann weg?",
         pictogram: "pikto-screen",
-        answers: ["Ja. In 3 Sekunden schafft das niemand.", "Nein. Ein Bildschirm-Foto geht trotzdem.", "Nein. Aber Snapchat sagt mir dann Bescheid."],
+        answers: ["Ja. In 3 Sekunden schafft das niemand.", "Nein. Ein Bildschirm-Foto geht trotzdem.", "Nein. Aber der Bild-Chat sagt mir dann Bescheid."],
         correctIndex: 1,
-        feedbackWrong: ["Ein Bildschirm-Foto dauert eine Sekunde. Danach ist dein Bild gespeichert.", null, "Snapchat sagt dir oft Bescheid. Aber dann ist das Bild schon gespeichert."],
+        feedbackWrong: ["Ein Bildschirm-Foto dauert eine Sekunde. Danach ist dein Bild gespeichert.", null, "Der Bild-Chat sagt dir oft Bescheid. Aber dann ist das Bild schon gespeichert."],
         feedbackCorrect: "Ein Bildschirm-Foto dauert eine Sekunde. Darum überlegst du vor dem Senden: Darf das Bild bleiben?",
         remember: "Ich denke vor dem Senden nach."
       }
     },
     kurz: {
       "Bilder verschwinden nicht wirklich": {
-        question: "Du hast ein albernes Foto von dir. Du willst es einem Freund als Snap schicken. Was überlegst du vorher?",
+        schluessel: "Du hast ein albernes Foto von dir. Du willst es einem Freund als Foto schicken. Was überlegst du vorher?", question: "Du hast ein albernes Foto von dir. Du willst es einem Freund schicken. Was überlegst du vorher?",
         schluessel: "Welche Bilder schickst du?",
         pictogram: "pikto-photo",
-        answers: ["Nichts. Der Snap ist ja nach 10 Sekunden weg.", "Dürfen auch andere das Foto sehen? Nur dann schicke ich es.", "Ich schicke es. Mein Freund zeigt es bestimmt niemandem."],
+        answers: ["Nichts. Das Foto im Chat ist ja nach 10 Sekunden weg.", "Dürfen auch andere das Foto sehen? Nur dann schicke ich es.", "Ich schicke es. Mein Freund zeigt es bestimmt niemandem."],
         correctIndex: 1,
-        feedbackWrong: ["Der Snap verschwindet nur auf deinem Bildschirm. Dein Freund kann vorher ein Bildschirm-Foto machen.", null, "Vielleicht. Aber sicher weißt du es nicht. Ein Bildschirm-Foto kann er weiter-schicken. Auch aus Versehen."],
+        feedbackWrong: ["Das Foto verschwindet nur auf deinem Bildschirm. Dein Freund kann vorher ein Bildschirm-Foto machen.", null, "Vielleicht. Aber sicher weißt du es nicht. Ein Bildschirm-Foto kann er weiter-schicken. Auch aus Versehen."],
         feedbackCorrect: "Andere können ein Bild speichern. Also prüfst du vorher: Dürfen alle es sehen?",
         remember: "Bilder verschwinden nicht wirklich."
       },
       "Dein Standort": {
-        question: "Du öffnest die Karte bei Snapchat. Du siehst: Alle deine Kontakte sehen deinen Ort. Auch fast fremde Menschen. Was machst du?",
+        question: "Du öffnest die Karte im Bild-Chat. Du siehst: Alle deine Kontakte sehen deinen Ort. Auch fast fremde Menschen. Was machst du?",
         schluessel: "Snapchat zeigt deinen Ort. Was machst du?",
         pictogram: "pikto-location",
         answers: ["Ich lasse es so. Dann finden mich meine Freunde.", "Ich zeige meinen Ort nur noch 2 guten Freunden.", "Ich schalte den Standort aus."],
@@ -300,7 +305,7 @@ const EXTRA_PRACTICE = {
         remember: "Ich schalte den Standort aus."
       },
       "Niemand darf dich zwingen": {
-        question: "Ein Bekannter schreibt dir bei Snapchat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
+        question: "Ein Bekannter schreibt dir im Bild-Chat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
         schluessel: "Jemand macht dir Stress: Schick mir ein Bild! Was gilt?",
         pictogram: "pikto-no",
         answers: ["Ich schreibe: Nein. Das will ich nicht.", "Ich schicke ein Bild. Alle anderen machen es ja auch.", "Ich sage Nein. Dann blockiere ich ihn."],
@@ -329,7 +334,7 @@ const EXTRA_PRACTICE = {
         remember: "Ich muss bei keinem Trend mitmachen."
       },
       "Gefühle und Pausen": {
-        question: "Du schaust abends TikTok. Nach vielen Videos bist du nervös. Du kannst nicht abschalten. Was machst du?",
+        question: "Du schaust abends kurze Videos. Nach vielen Videos bist du nervös. Du kannst nicht abschalten. Was machst du?",
         schluessel: "Ein Video macht dich traurig. Was darfst du?",
         pictogram: "pikto-feel",
         answers: ["Ich schaue weiter. Vielleicht kommt ein ruhiges Video.", "Ich schließe die App. Ich rede mit jemandem.", "Ich schließe die App. Ich lege das Handy weg."],
@@ -337,8 +342,8 @@ const EXTRA_PRACTICE = {
         auchMoeglich: [1],
         feedbackWrong: ["Weiterschauen macht es meistens nicht besser. Das Handy weglegen hilft mehr.", null, null],
         feedbackAuch: [null, "Die App ist zu. Und Reden hilft beim Abschalten.", null],
-        feedbackCorrect: "Du darfst TikTok weglegen. Dein Kopf braucht jetzt Ruhe.",
-        remember: "Ich darf TikTok weglegen."
+        feedbackCorrect: "Du darfst die Video-App schließen. Dein Kopf braucht jetzt Ruhe.",
+        remember: "Ich darf die Video-App schließen."
       },
       "Nicht jedes Video ist echt": {
         question: "Du siehst ein Video. Eine bekannte Ärztin sagt: Diese Tabletten machen dich in 1 Woche schlank. Was machst du?",
@@ -355,7 +360,7 @@ const EXTRA_PRACTICE = {
     },
     kurz: {
       "Was du bei TikTok siehst": {
-        question: "Bei TikTok springen viele von einer hohen Mauer. Ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
+        question: "In der App für kurze Videos springen viele von einer hohen Mauer. Ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
         schluessel: "Viele machen einen gefährlichen Trend nach. Was tust du?",
         pictogram: "pikto-no",
         answers: ["Ich mache nicht mit.", "Ich mache mit. Alle machen es ja.", "Ich mache ein anderes Video. Ohne Gefahr."],
@@ -379,16 +384,16 @@ const EXTRA_PRACTICE = {
         remember: "Fremden Profilen muss ich nicht antworten."
       },
       "Pause machen": {
-        question: "Du willst heute Abend nur 30 Minuten TikTok schauen. Du weißt: Du vergisst oft die Zeit. Was machst du vorher?",
+        question: "Du willst heute Abend ungefähr 30 Minuten kurze Videos ansehen. Danach hast du etwas anderes vor. Du weißt: Du vergisst oft die Zeit. Was machst du vorher?",
         schluessel: "Was hilft dir beim Aufhören?",
         pictogram: "pikto-clock",
-        answers: ["Nichts. Ich merke das schon selbst.", "Ich stelle in TikTok die Pausen-Erinnerung ein.", "Ich stelle einen Timer auf 30 Minuten."],
+        answers: ["Nichts. Ich merke das schon selbst.", "Ich stelle in der Video-App die Pausen-Erinnerung ein.", "Ich stelle einen Timer auf 30 Minuten."],
         correctIndex: 2,
         auchMoeglich: [1],
-        feedbackWrong: ["Die App hört nicht von allein auf. Beim Schauen vergisst man leicht die Zeit. Ein Timer hilft.", null, null],
-        feedbackAuch: [null, "Dann erinnert dich TikTok selbst an die Pause.", null],
-        feedbackCorrect: "Ein Timer erinnert dich. Die App hört nicht von allein auf.",
-        remember: "Ich stelle einen Timer."
+        feedbackWrong: ["Du weißt: Du vergisst oft die Zeit. Dann hilft eine Erinnerung. Zum Beispiel ein Timer.", null, null],
+        feedbackAuch: [null, "Dann erinnert dich die Video-App an die Pause.", null],
+        feedbackCorrect: "Ein Timer erinnert dich an dein Ziel. Die App hört nicht von allein auf, und die Zeit vergeht schnell.",
+        remember: "Ein Timer kann mir helfen. Ich entscheide, wann ich aufhöre."
       }
     }
   },
@@ -410,12 +415,12 @@ const EXTRA_PRACTICE = {
         remember: "KI ist ein Programm. Kein Mensch."
       },
       "Wo triffst du KI?": {
-        question: "In WhatsApp siehst du einen neuen blauen Kreis. Du tippst darauf. Ein Chat geht auf: Frag Meta AI. Was ist das?",
+        question: "In einer Chat-App steht: KI-Assistent. Du öffnest den Chat. Was ist das?",
         schluessel: "Wo kann KI überall stecken?",
         pictogram: "pikto-globe",
-        answers: ["Eine KI. Sie ist in WhatsApp eingebaut.", "Ein neuer Kontakt. Ein Mensch von WhatsApp.", "Ein Fehler. Ich lösche lieber WhatsApp."],
+        answers: ["Eine KI in der Chat-App.", "Ein neuer Kontakt. Ein Mensch schreibt.", "Ein Fehler. Ich lösche die App."],
         correctIndex: 0,
-        feedbackWrong: [null, "Meta AI ist kein Mensch. Es ist eine KI. Sie ist in WhatsApp eingebaut.", "Das ist kein Fehler. Du musst WhatsApp nicht löschen. Du musst die KI auch nicht benutzen."],
+        feedbackWrong: [null, "Hinter dem KI-Assistenten steckt ein Programm. Es antwortet im Chat.", "Der Eintrag gehört zur App. Du entscheidest, ob du den KI-Chat öffnest."],
         feedbackCorrect: "KI ist in vielen Apps eingebaut. Du entscheidest: Will ich sie benutzen?",
         remember: "KI ist in vielen Apps."
       },
@@ -687,14 +692,14 @@ const EXTRA_PRACTICE = {
         remember: "Ein guter Shop zeigt Name und Adresse."
       },
       "Sicher bezahlen": {
-        question: "Du bestellst zum ersten Mal in einem Shop. Du kannst wählen: vorher überweisen, Rechnung oder PayPal. Was nimmst du?",
+        question: "Du bestellst zum ersten Mal in einem Shop. Du kannst wählen: vorher überweisen, Rechnung oder Bezahl-Dienst mit Käufer-Schutz. Was nimmst du?",
         schluessel: "Du kaufst zum ersten Mal in einem Shop. Wie bezahlst du?",
         pictogram: "pikto-bank",
-        answers: ["Ich überweise vorher. Dann kommt das Paket schneller.", "Ich zahle mit PayPal.", "Ich zahle auf Rechnung."],
+        answers: ["Ich überweise vorher. Dann kommt das Paket schneller.", "Ich zahle mit Käufer-Schutz über den Bezahl-Dienst.", "Ich zahle auf Rechnung."],
         correctIndex: 2,
         auchMoeglich: [1],
         feedbackWrong: ["Vorher überweisen heißt Vorkasse. Du zahlst zuerst. Kommt keine Ware? Dann bekommst du dein Geld schwer zurück.", null, null],
-        feedbackAuch: [null, "PayPal hat einen Käufer-Schutz. Kommt keine Ware? Dann kannst du dein Geld zurückfordern.", null],
+        feedbackAuch: [null, "Gilt der Käufer-Schutz für den Einkauf? Dann kannst du bei Problemen eine Rückzahlung beantragen.", null],
         feedbackCorrect: "Bei Rechnung bekommst du zuerst die Ware. Dann zahlst du.",
         remember: "Rechnung ist sicherer als Vorkasse."
       }

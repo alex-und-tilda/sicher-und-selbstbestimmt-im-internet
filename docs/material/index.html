@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-mineral-context="4">
 <head>
+  <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,54 +9,33 @@
 <link rel="stylesheet" href="../designsystem.css">
 <link rel="stylesheet" href="../lernhandy/so-lerne-ich.css">
 <link rel="stylesheet" href="../plattform-nav.css">
+<link rel="stylesheet" href="../orientierung.css">
 <style>
   :root{
-    --navy:#26342D; --red:#9C3E34; --blue:#365B46; --blue2:#365B46;
-    --bluelight:#43544B; --bluebg:var(--at-bg); --gray:#B8C7B9; --ink:var(--at-ink); --green:#365B46; --white:#fff;
-    --card-bg:var(--at-surface); --heading:var(--at-accent); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft); --divider:var(--at-line); --hover-bg:var(--at-surface-soft); --top-bg:var(--at-surface-soft);
+    --ink:var(--at-ink);
+    --card-bg:var(--at-surface); --heading:var(--mineral-brand, #0D4855); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft);
   }
   html[data-theme="dark"]{
-    --navy:#F8F6F0; --red:#F29B92; --blue:#A8C9B3; --blue2:#A8C9B3;
-    --bluelight:#DFE9D9; --bluebg:var(--at-bg); --white:#1B2620; --card-bg:var(--at-surface); --ink:var(--at-ink);
-    --heading:var(--at-accent); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft); --divider:var(--at-line); --hover-bg:var(--at-surface-hover);
-    --top-bg:var(--at-surface-soft); --green:#8FD1A6;
+    --card-bg:var(--at-surface); --ink:var(--at-ink);
+    --heading:var(--mineral-brand, #D6EEEE); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft);
   }
   @media (prefers-color-scheme: dark){
     html:not([data-theme="light"]){
-      --navy:#F8F6F0; --red:#F29B92; --blue:#A8C9B3; --blue2:#A8C9B3;
-      --bluelight:#DFE9D9; --bluebg:var(--at-bg); --white:#1B2620; --card-bg:var(--at-surface); --ink:var(--at-ink);
-      --heading:var(--at-accent); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft); --divider:var(--at-line); --hover-bg:var(--at-surface-hover);
-      --top-bg:var(--at-surface-soft); --green:#8FD1A6;
+      --card-bg:var(--at-surface); --ink:var(--at-ink);
+      --heading:var(--mineral-brand, #D6EEEE); --muted:var(--at-ink-soft); --footer-muted:var(--at-ink-soft);
     }
   }
   *{box-sizing:border-box}
   body{margin:0; background:var(--at-bg); color:var(--at-ink);
     font-family:var(--at-font); font-size:19px; line-height:1.55}
+  body a{color:var(--heading); text-underline-offset:3px}
   .wrap{max-width:860px; margin:0 auto; padding:0 16px 60px}
-  header.top{background:var(--top-bg); color:var(--at-ink); border-bottom:1px solid var(--at-line); padding:26px 16px; text-align:center}
-  header.top h1{margin:0; font-size:clamp(1.6rem,3vw,2rem); color:var(--at-ink)}
-  header.top p{margin:8px 0 0; color:var(--at-ink-soft); font-size:18px}
-  .intro{background:var(--card-bg); border:1px solid var(--at-line); border-radius:16px; padding:16px 18px; margin:20px 0 6px;
+  .intro{padding:8px 18px; margin:12px 0 6px;
     border-left:5px solid var(--at-accent)}
   .intro strong{color:var(--at-ink)}
-  .lbl{font-weight:700; color:var(--at-accent); margin:26px 2px 6px; font-size:21px}
-  .group{background:var(--card-bg); border:1px solid var(--at-line); border-left:5px solid var(--topic-accent, var(--at-accent)); border-radius:16px; padding:8px 18px 14px; margin:12px 0}
-  .group h2{font-size:21px; color:var(--at-ink); margin:14px 0 6px}
-  a.dl{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink);
-    padding:12px 6px; border-top:1px solid var(--divider); min-height:48px}
-  a.dl:first-of-type{border-top:none}
-  a.dl:hover,a.dl:focus-visible{background:var(--hover-bg); border-radius:10px}
-  .ic{width:48px;height:48px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;
-    justify-content:center;font-weight:700;color:#fff;font-size:12px}
-  .ppt{background:#9C3E34;color:#fff} .xls{background:#365B46;color:#fff} .pdf{background:#26342D;color:#fff}
-  .txt{background:#0E7490}
-  .tx{flex:1 1 auto}
-  .tx b{display:block;font-size:18px;color:var(--at-ink)}
-  .tx span{font-size:15px;color:var(--muted)}
-  .go{font-size:24px;color:var(--at-accent);flex:0 0 auto;font-weight:700}
-  .back{display:inline-flex;align-items:center;min-height:44px;margin:18px 0 0;color:var(--at-accent);font-weight:700;text-decoration:none;padding:4px 2px}
-  .back:hover{text-decoration:underline}
-  .back:focus-visible, a.dl:focus-visible{outline:3px solid var(--at-focus);outline-offset:3px;border-radius:8px}
+  .lbl{overflow-wrap:anywhere;font-weight:700; color:var(--heading); margin:28px 0 8px; font-size:1.3rem}
+  .group{margin:18px 0}
+  .group h3{font-size:21px; color:var(--at-ink); margin:14px 0 6px}
   footer{margin-top:28px; font-size:15px; color:var(--footer-muted)}
   footer .note{background:var(--card-bg);border:1px solid var(--at-line);border-radius:14px;padding:16px;border-left:5px solid var(--at-warm)}
   footer .attr{margin-top:14px; color:var(--muted); font-size:14px}
@@ -80,127 +60,151 @@
 }
 </style>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script defer src="../kachel-wechsel.js"></script>
 </head>
 <body>
 <div id="at-plattform-nav"></div>
-<header class="top">
-  <h1>Material zum Download</h1>
-  <p>Für Begleitpersonen und Fachkräfte · Alex und Tilda</p>
-</header>
 <div class="wrap">
-  <nav style="display:flex;gap:12px;margin:18px 0 6px;flex-wrap:wrap;" aria-label="Navigation">
-    <a class="back" href="../zugang.html" style="margin:0;">← Zur Startseite</a>
-    <a class="back" href="../workshop.html" style="margin:0;">← Zur Workshop-Durchführung (Browser)</a>
-    <a class="back" href="../index.html#themen" style="margin:0;">← Zur Lern-App</a>
-  </nav>
+  <header class="seitenkopf seitenkopf--statisch" data-kopf-werkzeuge data-kopf-symbol="paket">
+    <nav class="seiten-rueckwege" aria-label="Rückwege">
+      <a class="seitenkopf-rueckweg" data-rueckweg href="../index.html#begleiten"><span aria-hidden="true">←</span> <span data-rueckweg-text>Zurück zu Lernen begleiten</span></a>
+    </nav>
+    <div class="seitenkopf-zeile">
+      <div>
+        <h1 class="seitenkopf-titel">Material zum Download</h1>
+        <p class="seitenkopf-hinweis">Für Begleitpersonen und Fachkräfte</p>
+      </div>
+    </div>
+  </header>
   <main>
 
-  <div class="intro">
+  <details class="intro">
+    <summary style="min-height:44px;cursor:pointer;font-weight:700;">Mehr ansehen</summary>
     <strong>Dieser Bereich ist für Begleitpersonen und Fachkräfte.</strong><br>
     Pro Workshop gibt es drei Dateien: die <b>PowerPoint</b> (90 Minuten, mit Notizen),
     den <b>Trainerleitfaden</b> (Ablauf, Methode und Hinweise zu jeder Folie)
     und das <b>Kahoot-Quiz</b>. Darunter folgt das <b>Arbeitsmaterial zum Ausdrucken</b> –
     Karten und Plakate für den Workshop. Ein Klick startet den Download.
-  </div>
+    <br>Das Kahoot-Quiz ist freiwillig. Die Antwortkarten reichen für das Quiz.
+  </details>
 
-  <div class="lbl">Die Workshops</div>
+  <nav class="material-kategorien no-print" aria-label="Materialkategorien">
+    <ul class="kachel-raster kachel-raster--angebote kachel-raster--kurz">
+      <li><a class="angebotskachel" href="#material-workshops"><span class="angebotskachel-symbol" aria-hidden="true"><img src="../assets/pictograms/paket.svg" alt=""></span><strong class="angebotskachel-titel">Workshop-Dateien</strong></a></li>
+      <li><a class="angebotskachel" href="#arbeitsmaterial"><span class="angebotskachel-symbol" aria-hidden="true"><img src="../assets/pictograms/drucken.svg" alt=""></span><strong class="angebotskachel-titel">Arbeitsmaterial zum Ausdrucken</strong></a></li>
+    </ul>
+  </nav>
 
-  <div class="group">
-    <h2>Instagram</h2>
-    <a class="dl" href="Instagram_Workshop_Referenzmodul.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>PowerPoint Instagram</b><span>36 Folien · 90 Minuten · mit Notizen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Trainerleitfaden_Instagram.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trainerleitfaden Instagram</b><span>16 Seiten · Ablauf, Methode, Hinweise</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Kahoot_Instagram_Referenzmodul.xlsx" download>
-      <span class="ic xls">XLSX</span>
-      <span class="tx"><b>Kahoot-Quiz Instagram</b><span>6 Fragen · Import in Kahoot</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-  </div>
+  <h2 class="lbl orientierung-abschnitt" id="material-workshops" tabindex="-1"><span class="seitenkopf-symbol" aria-hidden="true"><img src="../assets/pictograms/paket.svg" alt="" width="48" height="48"></span><span>Die Workshops</span></h2>
+  <a class="seitenkopf-rueckweg abschnitt-rueckweg" data-rueckweg href="../index.html#begleiten"><span aria-hidden="true">←</span> <span data-rueckweg-text>Zurück zu Lernen begleiten</span></a>
 
   <div class="group">
-    <h2>Facebook</h2>
-    <a class="dl" href="Facebook_Workshop_Referenzmodul.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>PowerPoint Facebook</b><span>35 Folien · 90 Minuten · mit Notizen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Trainerleitfaden_Facebook.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trainerleitfaden Facebook</b><span>16 Seiten · Ablauf, Methode, Hinweise</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Kahoot_Facebook_Referenzmodul.xlsx" download>
-      <span class="ic xls">XLSX</span>
-      <span class="tx"><b>Kahoot-Quiz Facebook</b><span>6 Fragen · Import in Kahoot</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>Instagram</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Instagram_Workshop_Referenzmodul.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">PowerPoint Instagram</strong><span class="auswahlzeile-text">36 Folien · 90 Minuten · mit Notizen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Trainerleitfaden_Instagram.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trainerleitfaden Instagram</strong><span class="auswahlzeile-text">15 Seiten · Ablauf, Methode, Hinweise</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Kahoot_Instagram_Referenzmodul.xlsx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">XLSX</span>
+      <span><strong class="auswahlzeile-titel">Kahoot-Quiz Instagram</strong><span class="auswahlzeile-text">6 Fragen · Import in Kahoot</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
   <div class="group">
-    <h2>TikTok</h2>
-    <a class="dl" href="TikTok_Workshop_Referenzmodul.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>PowerPoint TikTok</b><span>36 Folien · 90 Minuten · mit Notizen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Trainerleitfaden_TikTok.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trainerleitfaden TikTok</b><span>16 Seiten · Ablauf, Methode, Hinweise</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Kahoot_TikTok_Referenzmodul.xlsx" download>
-      <span class="ic xls">XLSX</span>
-      <span class="tx"><b>Kahoot-Quiz TikTok</b><span>6 Fragen · Import in Kahoot</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>Facebook</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Facebook_Workshop_Referenzmodul.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">PowerPoint Facebook</strong><span class="auswahlzeile-text">35 Folien · 90 Minuten · mit Notizen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Trainerleitfaden_Facebook.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trainerleitfaden Facebook</strong><span class="auswahlzeile-text">15 Seiten · Ablauf, Methode, Hinweise</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Kahoot_Facebook_Referenzmodul.xlsx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">XLSX</span>
+      <span><strong class="auswahlzeile-titel">Kahoot-Quiz Facebook</strong><span class="auswahlzeile-text">6 Fragen · Import in Kahoot</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
   <div class="group">
-    <h2>Snapchat</h2>
-    <a class="dl" href="Snapchat_Workshop_Referenzmodul.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>PowerPoint Snapchat</b><span>35 Folien · 90 Minuten · mit Notizen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Trainerleitfaden_Snapchat.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trainerleitfaden Snapchat</b><span>17 Seiten · Ablauf, Methode, Hinweise</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Kahoot_Snapchat_Referenzmodul.xlsx" download>
-      <span class="ic xls">XLSX</span>
-      <span class="tx"><b>Kahoot-Quiz Snapchat</b><span>5 Fragen · Import in Kahoot</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>TikTok</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="TikTok_Workshop_Referenzmodul.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">PowerPoint TikTok</strong><span class="auswahlzeile-text">36 Folien · 90 Minuten · mit Notizen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Trainerleitfaden_TikTok.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trainerleitfaden TikTok</strong><span class="auswahlzeile-text">15 Seiten · Ablauf, Methode, Hinweise</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Kahoot_TikTok_Referenzmodul.xlsx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">XLSX</span>
+      <span><strong class="auswahlzeile-titel">Kahoot-Quiz TikTok</strong><span class="auswahlzeile-text">6 Fragen · Import in Kahoot</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
   <div class="group">
-    <h2>Cybermobbing</h2>
-    <a class="dl" href="Cybermobbing_Workshop_Referenzmodul.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>PowerPoint Cybermobbing</b><span>35 Folien · 90 Minuten · mit Notizen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Trainerleitfaden_Cybermobbing.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trainerleitfaden Cybermobbing</b><span>17 Seiten · Ablauf, Methode, Hinweise</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="Kahoot_Cybermobbing_Referenzmodul.xlsx" download>
-      <span class="ic xls">XLSX</span>
-      <span class="tx"><b>Kahoot-Quiz Cybermobbing</b><span>6 Fragen · Import in Kahoot</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>Snapchat</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Snapchat_Workshop_Referenzmodul.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">PowerPoint Snapchat</strong><span class="auswahlzeile-text">35 Folien · 90 Minuten · mit Notizen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Trainerleitfaden_Snapchat.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trainerleitfaden Snapchat</strong><span class="auswahlzeile-text">15 Seiten · Ablauf, Methode, Hinweise</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Kahoot_Snapchat_Referenzmodul.xlsx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">XLSX</span>
+      <span><strong class="auswahlzeile-titel">Kahoot-Quiz Snapchat</strong><span class="auswahlzeile-text">5 Fragen · Import in Kahoot</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
-  <div class="lbl" id="arbeitsmaterial">Arbeitsmaterial zum Ausdrucken</div>
+  <div class="group">
+    <h3>Cybermobbing</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Cybermobbing_Workshop_Referenzmodul.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">PowerPoint Cybermobbing</strong><span class="auswahlzeile-text">35 Folien · 90 Minuten · mit Notizen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Trainerleitfaden_Cybermobbing.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trainerleitfaden Cybermobbing</strong><span class="auswahlzeile-text">16 Seiten · Ablauf, Methode, Hinweise</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="Kahoot_Cybermobbing_Referenzmodul.xlsx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">XLSX</span>
+      <span><strong class="auswahlzeile-titel">Kahoot-Quiz Cybermobbing</strong><span class="auswahlzeile-text">6 Fragen · Import in Kahoot</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
+  </div>
+
+  <h2 class="lbl orientierung-abschnitt" id="arbeitsmaterial" tabindex="-1"><span class="seitenkopf-symbol" aria-hidden="true"><img src="../assets/pictograms/drucken.svg" alt="" width="48" height="48"></span><span>Arbeitsmaterial zum Ausdrucken</span></h2>
+  <a class="seitenkopf-rueckweg abschnitt-rueckweg" data-rueckweg href="../index.html#begleiten"><span aria-hidden="true">←</span> <span data-rueckweg-text>Zurück zu Lernen begleiten</span></a>
 
   <div class="intro">
     <strong>Vor dem Workshop ausfüllen und prüfen.</strong><br>
@@ -212,116 +216,123 @@
   </div>
 
   <div class="group">
-    <h2>Zum Drucken</h2>
-    <a class="dl" href="arbeitsmaterial/README.md" download>
-      <span class="ic txt">TXT</span>
-      <span class="tx"><b>Anleitung zum Arbeitsmaterial</b><span>Drucken, Ausfüllen, Laminieren, Datenschutz</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Antwortkarten_ABC.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Antwortkarten A/B/C</b><span>3 Blätter · falten, laminieren · 1 Satz je Person</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Hilfe-Karte „Meine Hilfe“</b><span>4 Karten je Blatt · beidseitig · nicht laminieren</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Ablauf-Plakat.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Ablauf-Plakat</b><span>A3 · eine Seite je Workshop</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Regel-Plakat.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Regel-Plakat</b><span>A3 · für alle Workshops gleich</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Profil-Karten_Facebook.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Profil-Karten Facebook</b><span>9 Karten · Sortier-Übung „Wer darf das sehen?“</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Trend-Karten_TikTok.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Trend-Karten TikTok</b><span>6 Karten · Trend-Ampel</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Situationskarten_Cybermobbing.pdf" download>
-      <span class="ic pdf">PDF</span>
-      <span class="tx"><b>Situationskarten Cybermobbing</b><span>7 Karten · „Streit oder Cybermobbing?“</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>Zum Drucken</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/README.md" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">TXT</span>
+      <span><strong class="auswahlzeile-titel">Anleitung zum Arbeitsmaterial</strong><span class="auswahlzeile-text">Drucken, Ausfüllen, Laminieren, Datenschutz</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Antwortkarten_ABC.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Antwortkarten A/B/C</strong><span class="auswahlzeile-text">3 Blätter · falten, laminieren · 1 Satz je Person</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Hilfe-Karte „Meine Hilfe“</strong><span class="auswahlzeile-text">4 Karten je Blatt · beidseitig · nicht laminieren</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Ablauf-Plakat.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Ablauf-Plakat</strong><span class="auswahlzeile-text">A3 · eine Seite je Workshop</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Regel-Plakat.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Regel-Plakat</strong><span class="auswahlzeile-text">A3 · für alle Workshops gleich</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Profil-Karten_Facebook.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Profil-Karten Facebook</strong><span class="auswahlzeile-text">9 Karten · Sortier-Übung „Wer darf das sehen?“</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Trend-Karten_TikTok.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Trend-Karten TikTok</strong><span class="auswahlzeile-text">6 Karten · Trend-Ampel</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Situationskarten_Cybermobbing.pdf" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PDF</span>
+      <span><strong class="auswahlzeile-titel">Situationskarten Cybermobbing</strong><span class="auswahlzeile-text">7 Karten · „Streit oder Cybermobbing?“</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
   <div class="group">
-    <h2>Zum Bearbeiten</h2>
-    <a class="dl" href="arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Hilfe-Karte „Meine Hilfe“</b><span>hier die Ansprechperson und die Nummern eintragen</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Ablauf-Plakat.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Ablauf-Plakat</b><span>Seite 1 ist leer – für ein eigenes Thema</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Situationskarten_Cybermobbing.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Situationskarten Cybermobbing</b><span>Namen ändern, wenn jemand in der Gruppe so heißt</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Antwortkarten_ABC.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Antwortkarten A/B/C</b><span>PowerPoint-Fassung</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Regel-Plakat.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Regel-Plakat</b><span>PowerPoint-Fassung</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Profil-Karten_Facebook.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Profil-Karten Facebook</b><span>PowerPoint-Fassung</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
-    <a class="dl" href="arbeitsmaterial/Trend-Karten_TikTok.pptx" download>
-      <span class="ic ppt">PPTX</span>
-      <span class="tx"><b>Trend-Karten TikTok</b><span>PowerPoint-Fassung</span></span>
-      <span class="go" aria-hidden="true">↓</span>
-    </a>
+    <h3>Zum Bearbeiten</h3>
+    <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Hilfe-Karte „Meine Hilfe“</strong><span class="auswahlzeile-text">hier die Ansprechperson und die Nummern eintragen</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Ablauf-Plakat.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Ablauf-Plakat</strong><span class="auswahlzeile-text">Seite 1 ist leer – für ein eigenes Thema</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Situationskarten_Cybermobbing.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Situationskarten Cybermobbing</strong><span class="auswahlzeile-text">Namen ändern, wenn jemand in der Gruppe so heißt</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Antwortkarten_ABC.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Antwortkarten A/B/C</strong><span class="auswahlzeile-text">PowerPoint-Fassung</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Regel-Plakat.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Regel-Plakat</strong><span class="auswahlzeile-text">PowerPoint-Fassung</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Profil-Karten_Facebook.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Profil-Karten Facebook</strong><span class="auswahlzeile-text">PowerPoint-Fassung</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    <li><a class="auswahlzeile auswahlzeile--datei" href="arbeitsmaterial/Trend-Karten_TikTok.pptx" download>
+      <span class="auswahlzeile-symbol" aria-hidden="true">PPTX</span>
+      <span><strong class="auswahlzeile-titel">Trend-Karten TikTok</strong><span class="auswahlzeile-text">PowerPoint-Fassung</span></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">↓</span>
+    </a></li>
+    </ul>
   </div>
 
-  <div style="display:flex;gap:16px;margin:24px 0 0;flex-wrap:wrap;">
-    <a class="back" href="../zugang.html" style="margin:0;">← Zur Startseite</a>
-    <a class="back" href="../workshop.html" style="margin:0;">← Zur Workshop-Durchführung (Browser)</a>
-    <a class="back" href="../praxis/index.html" style="margin:0;">← Zur Praxis-Übersicht</a>
-  </div>
+  <h2 class="lbl">Dazu passt</h2>
+  <ul class="auswahlliste bereich-auswahl">
+    <li><a class="auswahlzeile" href="../workshop.html">
+      <span class="auswahlzeile-symbol" aria-hidden="true"><img src="../assets/pictograms/people.svg" alt=""></span>
+      <span><strong class="auswahlzeile-titel">Workshop-Durchführung im Browser</strong></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">›</span>
+    </a></li>
+    <li><a class="auswahlzeile" href="../praxis/index.html">
+      <span class="auswahlzeile-symbol" aria-hidden="true"><img src="../assets/pictograms/handy.svg" alt=""></span>
+      <span><strong class="auswahlzeile-titel">App-Anleitungen zum Mitmachen</strong></span>
+      <span class="auswahlzeile-pfeil" aria-hidden="true">›</span>
+    </a></li>
+  </ul>
 
   </main>
   <footer>
     <div class="note">
-      <strong>Hinweis:</strong> Vor der offiziellen Nutzung sollte eine Prüfgruppe
-      von Menschen mit Lern-Schwierigkeiten die Texte in Leichter Sprache testen.
-      Die App-Menüs ändern sich mit Updates – Schritte am echten Gerät prüfen.
+      <strong>Hinweis:</strong> Die App-Menüs ändern sich mit Updates – Schritte am echten Gerät prüfen.
       Die Hilfe-Nummern vor jedem Workshop prüfen.
     </div>
-    <div class="attr">
-      Bildzeichen: ARASAAC – Autor Sergio Palao (Gobierno de Aragón),
-      Lizenz CC BY-NC-SA · www.arasaac.org<br>
-      Alex &amp; Tilda · Materialgrundlage gefördert durch die Sozialstiftung NRW · Stand: September 2026
+    <div class="info-fuss">
+      <ul class="fuss-links">
+        <li><a href="../ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="../impressum.html">Impressum</a></li>
+        <li><a href="../datenschutz.html">Datenschutz</a></li>
+      </ul>
     </div>
-    <p style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;">
-      <a href="../ueber-alex-und-tilda.html" style="color:var(--at-accent);font-weight:700;">Über Alex &amp; Tilda</a>
-      <a href="../impressum.html" style="color:var(--at-accent);font-weight:700;">Impressum</a>
-      <a href="../datenschutz.html" style="color:var(--at-accent);font-weight:700;">Datenschutz</a>
-      <a href="../barrierefreiheit.html" style="color:var(--at-accent);font-weight:700;">Barrierefreiheit</a>
-    </p>
   </footer>
 
 </div>
+<script src="../rueckweg.js" data-at-root="../" data-standard="begleiten"></script>
 <script src="../profil-kern.js"></script><script src="../lernhandy/so-lerne-ich.js"></script>
 <script src="../plattform-nav.js" data-at-root="../"></script>
 </body>

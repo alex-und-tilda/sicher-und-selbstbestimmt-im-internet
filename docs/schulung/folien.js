@@ -12,11 +12,44 @@ function renderSlide() {
   current = requestedSlide();
   const s = slides[current];
   byId("slide").src = s.image;
-  byId("slide").alt = `Folie ${current + 1}: ${s.title}. Lesefassung unter der Darstellung.`;
+  const bildText = s.bild ? ` Bildbeschreibung: ${s.bild}` : "";
+  byId("slide").alt = `Folie ${current + 1}: ${s.title}.${bildText} Lesefassung unter der Darstellung.`;
   byId("slidetitle").textContent = s.title;
-  byId("slidetext").replaceChildren(...s.text.split(/\n+/).filter(Boolean).map(line => {
-    const p = document.createElement("p"); p.textContent = line; return p;
-  }));
+  const readerNodes = [];
+  if (s.kicker) {
+    const k = document.createElement("p");
+    k.className = "slide-kicker";
+    k.textContent = s.kicker;
+    readerNodes.push(k);
+  }
+  const heading = document.createElement("h3");
+  heading.className = "slide-reader-title";
+  heading.textContent = s.title;
+  readerNodes.push(heading);
+  if (Array.isArray(s.blocks)) {
+    for (const block of s.blocks) {
+      if (block.type === "ul" && Array.isArray(block.items)) {
+        const ul = document.createElement("ul");
+        for (const item of block.items) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        readerNodes.push(ul);
+      } else if (block.text) {
+        const p = document.createElement("p");
+        p.textContent = block.text;
+        readerNodes.push(p);
+      }
+    }
+  } else {
+    for (const line of String(s.text || "").split(/\n+/).filter(Boolean)) {
+      const p = document.createElement("p");
+      p.textContent = line;
+      readerNodes.push(p);
+    }
+  }
+  byId("slidetext").replaceChildren(...readerNodes);
   byId("count").textContent = `Folie ${current + 1} von ${slides.length}`;
   byId("fullcount").textContent = `${current + 1} / ${slides.length}`;
   byId("prev").disabled = current === 0;

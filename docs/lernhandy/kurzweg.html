@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="so-lerne-ich.css">
 <link rel="stylesheet" href="lernkreis-erweiterung.css">
 <link rel="stylesheet" href="../plattform-nav.css">
+  <link rel="stylesheet" href="../bildmedien.css">
+  <script src="../bildherkunft.js"></script>
+  <script src="../bildmedien.js"></script>
 </head>
 <body>
 <div id="at-plattform-nav"></div>
@@ -33,6 +36,7 @@
 <script src="vorschau.js"></script>
 <script src="so-lerne-ich.js"></script>
 <script src="../begleitung-de.js"></script>
+<script src="../zeigekarten.js"></script>
 <script src="bild-slots.js"></script>
 <script src="lernkreis-wege-daten.js"></script>
 <script src="lernkreis-bausteine.js"></script>
@@ -43,9 +47,13 @@ const params = new URLSearchParams(location.search);
 const wahl = params.get("weg");
 const sliState = window.SoLerneIch ? window.SoLerneIch.getState() : { sprache: "leicht", lernform: "allein" };
 const sliStufeMap = { leicht: "leicht", einfach: "einfach", alltag: "standard" };
-let stufeWahl = sliStufeMap[sliState.sprache] || params.get("stufe") || "leicht";
-const weg = KURZWEGE[wahl] || GEMEINSAM[wahl] || KURZWEGE.wa3;
-let aktLage = (weg.lagen && params.get("lage") && weg.lagen[params.get("lage")]) ? params.get("lage") : null;
+let stufeWahl = (Object.hasOwn(sliStufeMap, sliState.sprache) ? sliStufeMap[sliState.sprache] : "") ||
+  (["leicht", "einfach", "standard"].includes(params.get("stufe")) ? params.get("stufe") : "") || "leicht";
+/* V205-S (V204S-07): Nur eigene Einträge, nie geerbte wie „__proto__“. */
+const eigenerEintrag = (sammlung, schluessel) => (typeof schluessel === "string" && Object.hasOwn(sammlung, schluessel)) ? sammlung[schluessel] : null;
+const weg = eigenerEintrag(KURZWEGE, wahl) || eigenerEintrag(GEMEINSAM, wahl) || KURZWEGE.wa3;
+const uebungsname = eigenerEintrag(KURZWEGE, weg.id)?.name || weg.titel || weg.name;
+let aktLage = (weg.lagen && eigenerEintrag(weg.lagen, params.get("lage"))) ? params.get("lage") : null;
 const Q = {
   topics,
   TRAINING_INBOX,
@@ -75,13 +83,21 @@ function ladeLernweg() {
     schritt: params.get("schritt") !== null && !aktLage ? parseInt(params.get("schritt"), 10) : undefined,
     piktogramme: "../assets/pictograms/",
     nachZeichnen: (info) => {
-      document.title = `Schritt ${info.i + 1}: ${weg.lektion || weg.titel || weg.name} – Lern-Handy`;
+      document.title = `Schritt ${info.i + 1}: ${uebungsname} – Lern-Handy`;
       if (window._lkInst) window._lkInst.aktualisieren(info);
       leisteZeigen && leisteZeigen();
     }
   });
 }
 let lw = ladeLernweg();
+document.getElementById("lernweg").addEventListener("click", (event) => {
+  if (!event.target.closest('[data-lh="hilfe"]')) return;
+  const inhalt = event.currentTarget.querySelector('[data-lh="dialog"][open] [data-lh="dtext"]');
+  if (inhalt && !inhalt.querySelector(".zeigekarten")) {
+    inhalt.insertAdjacentHTML("beforeend", Zeigekarten.html("../assets/pictograms/"));
+    inhalt.closest("dialog").addEventListener("close", () => Zeigekarten.schliessen(inhalt), { once: true });
+  }
+});
 if (params.get("lernkreis") !== "0" && window.LernkreisBausteine) {
   window._lkInst = window.LernkreisBausteine.anbinden({
     id: weg.id,
@@ -97,7 +113,7 @@ if (params.get("lernkreis") !== "0" && window.LernkreisBausteine) {
       if (window._lkInst && typeof window._lkInst.setLw === "function") window._lkInst.setLw(lw, nextLage || "jonas");
       if (mitVorschau && vorschauEl) {
         leisteZeigen = vorschauLeiste(vorschauEl, lw, {
-          titel: `${weg.lektion || weg.name || weg.titel} im Lern-Handy`,
+          titel: `${uebungsname} im Lern-Handy`,
           links: vorschauLinks
         });
       }
@@ -106,7 +122,7 @@ if (params.get("lernkreis") !== "0" && window.LernkreisBausteine) {
 }
 if (mitVorschau && vorschauEl) {
   leisteZeigen = vorschauLeiste(vorschauEl, lw, {
-    titel: `${weg.lektion || weg.name || weg.titel} im Lern-Handy`,
+    titel: `${uebungsname} im Lern-Handy`,
     links: vorschauLinks
   });
 }

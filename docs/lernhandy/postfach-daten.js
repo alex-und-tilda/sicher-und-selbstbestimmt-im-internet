@@ -28,7 +28,7 @@
       "standard": "Die Bestellung kommt nicht"
     },
     "regel": "noetig",
-    "szene": "online-einkauf-lieferung",
+    "szene": "online-einkauf-lieferung-entwurf-v1",
     "auftrag": {
       "leicht": "Alex hat vor 10 Tagen Schuhe bestellt. Die Schuhe sind noch nicht da. Im Postfach liegt eine neue E-Mail vom Shop.",
       "einfach": "Alex wartet seit über einer Woche auf seine neuen Schuhe. Das Paket ist überfällig. Im E-Mail-Postfach liegt eine Nachricht vom Händler.",
@@ -480,7 +480,7 @@
           "text": {
             "leicht": "Geschafft. Du hast geübt, einen Termin rechtzeitig und höflich abzusagen.",
             "einfach": "Geschafft: Du hast geübt, einen Termin rechtzeitig abzusagen und einen neuen Termin vorzuschlagen.",
-            "standard": "Erfolgreich geübt: Sie haben eine rechtzeitige und höfliche Terminabsage mit Ausweichvorschlag formuliert."
+            "standard": "Erfolgreich geübt: Du hast eine rechtzeitige und höfliche Terminabsage mit Ausweichvorschlag formuliert."
           }
         },
         "handy": [
@@ -539,7 +539,7 @@
             "rueckmeldung": {
               "leicht": "Die E-Mail sagt rechtzeitig ab. Sie schlägt sofort einen neuen Tag vor. Das ist verlässlich.",
               "einfach": "Du hast höflich und rechtzeitig abgesagt und direkt einen Ausweichtermin vorgeschlagen.",
-              "standard": "Sie haben rechtzeitig und höflich abgesagt sowie direkt einen konkreten Ausweichtermin zur Neuplanung genannt."
+              "standard": "Du hast rechtzeitig und höflich abgesagt sowie direkt einen konkreten Ausweichtermin zur Neuplanung genannt."
             }
           },
           {
@@ -551,9 +551,9 @@
             },
             "wertung": "unpassend",
             "rueckmeldung": {
-              "leicht": "Die Nachricht ist sehr kurz. Es fehlt ein Gruß. Und es fehlt ein Vorschlag für ein neues Treffen.",
-              "einfach": "Zu kurz und unhöflich: Es fehlen eine angemessene Grußformel und ein Terminvorschlag.",
-              "standard": "Unzureichend: Ein respektvoller Umgangston und ein Alternativvorschlag sind für verbindliche Absprachen unerlässlich."
+              "leicht": "Die Nachricht ist sehr kurz. Es fehlt ein Vorschlag für einen neuen Tag. Frau Klein bekommt besser einen höflichen Gruß.",
+              "einfach": "Die Nachricht ist sehr kurz. Es fehlt ein Vorschlag für einen neuen Tag, und ein höflicher Gruß passt hier besser.",
+              "standard": "Für verbindliche Absprachen fehlt ein Vorschlag für einen neuen Termin. Ein höflicher Gruß passt hier besser."
             }
           },
           {
@@ -672,7 +672,7 @@
     "auftrag": {
       "leicht": "Tilda feiert Geburtstag. Tilda lädt Alex ein. Du kannst zusagen, absagen oder um Bedenkzeit bitten.",
       "einfach": "Tilda lädt zu ihrer Geburtstagsfeier am Samstag ein. Schreibe eine klare Antwort: Zusage (mit Mitbringsel), höfliche Absage oder Bitte um Bedenkzeit.",
-      "standard": "Tilda lädt zu ihrer privaten Feier am Samstag ein. Formulieren Sie eine verbindliche Rückmeldung: Zusage (inklusive Buffetbeitrag), höfliche Absage oder Bitte um Bedenkzeit."
+      "standard": "Tilda lädt zu ihrer privaten Feier am Samstag ein. Formuliere eine verbindliche Rückmeldung: Zusage (inklusive Buffetbeitrag), höfliche Absage oder Bitte um Bedenkzeit."
     },
     "schritte": [
       {
@@ -710,7 +710,7 @@
           "text": {
             "leicht": "Tilda fragt: Kommst du am Samstag ab 15 Uhr? Bringst du etwas mit?\nAlex überlegt: Möchte ich zusagen, absagen oder bis Donnerstag überlegen?\nIm Beispiel sagt Alex zu und bringt Kuchen mit.",
             "einfach": "Tildas Einladung stellt zwei Fragen: Teilnahme am Samstag ab 15 Uhr und einen Beitrag zum Buffet. Du kannst verbindlich zusagen (und schreiben, was du mitbringst), höflich absagen oder um Bedenkzeit bis zu einem festen Tag bitten. Im Beispiel sagt Alex zu.",
-            "standard": "Tildas Einladung klärt Teilnahme und Buffetbeitrag für Samstag ab 15 Uhr. Sie können frei und verbindlich entscheiden: zusagen (mit Angabe zum Mitbringsel), höflich absagen oder um Bedenkzeit mit fester Frist bitten. Im Beispiel entscheidet sich Alex für eine Zusage."
+            "standard": "Tildas Einladung klärt Teilnahme und Buffetbeitrag für Samstag ab 15 Uhr. Du kannst frei und verbindlich entscheiden: zusagen (mit Angabe zum Mitbringsel), höflich absagen oder um Bedenkzeit mit fester Frist bitten. Im Beispiel entscheidet sich Alex für eine Zusage."
           }
         },
         "handy": [
@@ -735,8 +735,8 @@
           {
             "typ": "notiz",
             "satz": {
-              "leicht": "Antwort an Tilda:\n• Zusagen + Kuchen mitbringen\n• Oder: Höflich absagen\n• Oder: Bis Donnerstag überlegen",
-              "einfach": "Mögliche Antworten an Tilda:\n• Zusage + Kuchen/Getränk mitbringen\n• Höfliche Absage mit gutem Wunsch\n• Bedenkzeit bis zu einem festen Tag (z. B. Donnerstag)",
+              "leicht": "Antwort an Tilda:\n• Zusagen und Kuchen mitbringen\n• Oder: Höflich absagen\n• Oder: Bis Donnerstag überlegen",
+              "einfach": "Mögliche Antworten an Tilda:\n• Zusage mit Kuchen oder Getränk\n• Höfliche Absage mit gutem Wunsch\n• Bedenkzeit bis zu einem festen Tag (z. B. Donnerstag)",
               "standard": "Antwortoptionen für Tildas Einladung:\n• Verbindliche Zusage inkl. Buffetbeitrag\n• Höfliche, eindeutige Absage\n• Bitte um Bedenkzeit mit fester Rückmeldefrist"
             }
           }
@@ -752,7 +752,7 @@
           "text": {
             "leicht": "Jetzt bist du dran. Antworte Tilda im Postfach. Du kannst zusagen, höflich absagen oder um Bedenkzeit bis Donnerstag bitten.",
             "einfach": "Übe jetzt im Postfach: Antworte Tilda verbindlich – mit einer Zusage (und Mitbringsel), einer höflichen Absage oder einer Bitte um Bedenkzeit bis Donnerstag.",
-            "standard": "Übung im Postfach: Beantworten Sie Tildas Einladung selbstbestimmt und verbindlich – per Zusage, höflicher Absage oder Bitte um Bedenkzeit mit fester Frist."
+            "standard": "Übung im Postfach: Beantworte Tildas Einladung selbstbestimmt und verbindlich – per Zusage, höflicher Absage oder Bitte um Bedenkzeit mit fester Frist."
           }
         },
         "handy": [
@@ -770,7 +770,7 @@
           "text": {
             "leicht": "Geschafft. Du hast auf eine Einladung klar und höflich mit deiner eigenen Entscheidung geantwortet.",
             "einfach": "Geschafft: Du hast geübt, eine Einladung freundlich und verbindlich zu beantworten – mit Zusage, Absage oder Bedenkzeit.",
-            "standard": "Erfolgreich geübt: Sie haben auf eine private Einladung klar, respektvoll und selbstbestimmt geantwortet."
+            "standard": "Erfolgreich geübt: Du hast auf eine private Einladung klar, respektvoll und selbstbestimmt geantwortet."
           }
         },
         "handy": [
@@ -829,7 +829,7 @@
             "rueckmeldung": {
               "leicht": "Die Antwort sagt klar zu. Sie nennt den Kuchen. Tilda kann gut planen.",
               "einfach": "Du hast dich freundlich bedankt, klar zugesagt und einen konkreten Beitrag zum Fest angekündigt.",
-              "standard": "Sie haben beide Fragen freundlich beantwortet: mit einer klaren Zusage und einem konkreten Beitrag zum Buffet."
+              "standard": "Du hast beide Fragen freundlich beantwortet: mit einer klaren Zusage und einem konkreten Beitrag zum Buffet."
             }
           },
           {
@@ -843,7 +843,7 @@
             "rueckmeldung": {
               "leicht": "Ein Vielleicht ohne festen Tag macht das Planen schwer. Besser sind Zusage, Absage oder Bedenkzeit mit festem Tag.",
               "einfach": "Unverbindliche Antworten ohne Terminfrist erschweren die Planung. Wähle eine Zusage, eine höfliche Absage oder eine Bedenkzeit mit festem Datum.",
-              "standard": "Zu unverbindlich: Für die Planung hilft eine klare Zu- oder Absage oder eine verbindliche Bedenkzeit mit konkreter Rückmeldefrist."
+              "standard": "Für die Planung hilft eine klare Zu- oder Absage oder eine verbindliche Bedenkzeit mit konkreter Rückmeldefrist."
             }
           },
           {
@@ -857,7 +857,7 @@
             "rueckmeldung": {
               "leicht": "Du sagst ehrlich und höflich zu und schlägst Saft als Alternative zum Kuchen vor.",
               "einfach": "Du hast klar zugesagt und direkt eine passende Alternative zum Kuchen vorgeschlagen.",
-              "standard": "Sie haben Ihre Zusage mit einem ehrlichen Hinweis und einem praktischen Ausweichvorschlag verbunden."
+              "standard": "Du hast deine Zusage mit einem ehrlichen Hinweis und einem praktischen Ausweichvorschlag verbunden."
             },
             "automatischeAntwort": {
               "id": "mail-einladung-reply-saft",
@@ -892,7 +892,7 @@
             "rueckmeldung": {
               "leicht": "Du hast dich bedankt und freundlich abgesagt. Auch Nein sagen ist völlig in Ordnung.",
               "einfach": "Du hast dich freundlich bedankt, klar abgesagt und Tilda eine schöne Feier gewünscht. So kann sie gut planen.",
-              "standard": "Sie haben sich wertschätzend bedankt und eindeutig abgesagt – das respektiert die eigenen Möglichkeiten und hilft bei der Planung."
+              "standard": "Du hast dich wertschätzend bedankt und eindeutig abgesagt – das respektiert die eigenen Möglichkeiten und hilft bei der Planung."
             },
             "automatischeAntwort": {
               "id": "mail-einladung-reply-absage",
@@ -927,7 +927,7 @@
             "rueckmeldung": {
               "leicht": "Du bittest um Bedenkzeit und nennst einen festen Tag für deine Antwort.",
               "einfach": "Du hast höflich um Bedenkzeit gebeten und mit Donnerstag eine klare Frist genannt.",
-              "standard": "Sie haben verbindlich um Bedenkzeit gebeten und eine klare Rückmeldefrist gesetzt, sodass die Planung verlässlich bleibt."
+              "standard": "Du hast verbindlich um Bedenkzeit gebeten und eine klare Rückmeldefrist gesetzt, sodass die Planung verlässlich bleibt."
             },
             "automatischeAntwort": {
               "id": "mail-einladung-reply-bedenkzeit",
@@ -984,7 +984,7 @@
               "rueckmeldung": {
                 "leicht": "Die Antwort sagt klar zu. Sie nennt den Kuchen. Tilda kann gut planen.",
                 "einfach": "Du hast freundlich zugesagt und angekündigt, einen Kuchen mitzubringen.",
-                "standard": "Sie haben verbindlich zugesagt und einen konkreten Beitrag zum Buffet genannt."
+                "standard": "Du hast verbindlich zugesagt und einen konkreten Beitrag zum Buffet genannt."
               }
             },
             {
@@ -999,7 +999,7 @@
               "rueckmeldung": {
                 "leicht": "Du hast dich bedankt und freundlich abgesagt. Auch Nein sagen ist völlig in Ordnung.",
                 "einfach": "Du hast höflich und klar abgesagt und Tilda eine schöne Feier gewünscht.",
-                "standard": "Sie haben wertschätzend und eindeutig abgesagt, sodass Tilda verlässlich planen kann."
+                "standard": "Du hast wertschätzend und eindeutig abgesagt, sodass Tilda verlässlich planen kann."
               },
               "automatischeAntwort": {
                 "id": "mail-einladung-reply-absage",
@@ -1035,7 +1035,7 @@
               "rueckmeldung": {
                 "leicht": "Du bittest um Bedenkzeit und nennst Donnerstag als festen Tag für deine Antwort.",
                 "einfach": "Du hast freundlich um Bedenkzeit gebeten und mit Donnerstag eine klare Frist genannt.",
-                "standard": "Sie haben verbindlich um Bedenkzeit gebeten und eine konkrete Rückmeldefrist vereinbart."
+                "standard": "Du hast verbindlich um Bedenkzeit gebeten und eine konkrete Rückmeldefrist vereinbart."
               },
               "automatischeAntwort": {
                 "id": "mail-einladung-reply-bedenkzeit",
@@ -1071,7 +1071,7 @@
               "rueckmeldung": {
                 "leicht": "Ein Vielleicht ohne festen Tag macht das Planen schwer. Besser sind Zusage, Absage oder Bedenkzeit mit festem Tag.",
                 "einfach": "Unverbindliche Antworten ohne Terminfrist erschweren die Planung. Wähle eine Zusage, eine höfliche Absage oder eine Bedenkzeit mit festem Datum.",
-                "standard": "Zu unverbindlich: Für die Planung hilft eine klare Zu- oder Absage oder eine verbindliche Bedenkzeit mit konkreter Rückmeldefrist."
+                "standard": "Für die Planung hilft eine klare Zu- oder Absage oder eine verbindliche Bedenkzeit mit konkreter Rückmeldefrist."
               }
             }
           ],
@@ -1235,7 +1235,7 @@
           "text": {
             "leicht": "Geschafft. Du hast geübt, bei einer unklaren Rechnung schriftlich nachzufragen.",
             "einfach": "Geschafft: Du hast geübt, bei unklaren Kosten schriftlich und mit Kundennummer nachzufragen.",
-            "standard": "Erfolgreich geübt: Sie haben sachlich und unter Nennung der Kundennummer nach einer unklaren Rechnungsposition gefragt."
+            "standard": "Erfolgreich geübt: Du hast sachlich und unter Nennung der Kundennummer nach einer unklaren Rechnungsposition gefragt."
           }
         },
         "handy": [
@@ -1294,7 +1294,7 @@
             "rueckmeldung": {
               "leicht": "Die E-Mail ist sachlich. Sie nennt die Kunden-Nummer. Sie fragt nach den 5 Euro.",
               "einfach": "Du hast sachlich geschrieben, deine Kundennummer genannt und genau nach den 5 Euro gefragt.",
-              "standard": "Sie haben Ihr Anliegen sachlich formuliert, die Kundennummer genannt und die unklare Position präzise bezeichnet."
+              "standard": "Du hast dein Anliegen sachlich formuliert, die Kundennummer genannt und die unklare Position präzise bezeichnet."
             }
           },
           {
@@ -1419,9 +1419,9 @@
     "thema": "Gefahren und Schutz",
     "lektion": "Gefälschte Paket-Nachricht",
     "titel": {
-      "leicht": "Verdächtige Paket-Nachricht prüfen",
-      "einfach": "Gefälschte Paket-Benachrichtigung entlarven",
-      "standard": "Phishing-Prävention: Manipulierte Paket-Mails erkennen"
+      "leicht": "Paket-Nachricht prüfen",
+      "einfach": "Paket-Nachricht prüfen",
+      "standard": "Paket-Nachricht prüfen"
     },
     "szene": "phishing-paket",
     "auftrag": {
@@ -1525,7 +1525,7 @@
           "text": {
             "leicht": "Geschafft. Du hast die falsche Paket-Nachricht erkannt und den Link nicht angetippt.",
             "einfach": "Geschafft: Du hast die Phishing-Nachricht erkannt, den verdächtigen Link nicht angeklickt und die E-Mail gemeldet oder gelöscht.",
-            "standard": "Erfolgreich geübt: Sie haben die verdächtige Paket-Nachricht erkannt, den Link nicht geöffnet und sie gemeldet oder gelöscht."
+            "standard": "Erfolgreich geübt: Du hast die verdächtige Paket-Nachricht erkannt, den Link nicht geöffnet und sie gemeldet oder gelöscht."
           }
         },
         "handy": [
@@ -1588,7 +1588,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die verdächtige Nachricht gemeldet und nicht auf den Link getippt.",
             "einfach": "Du hast die gefälschte Paket-Mail gemeldet und den Link nicht angeklickt.",
-            "standard": "Sie haben den Phishing-Versuch gemeldet, den Link unberührt gelassen und keine Daten eingegeben."
+            "standard": "Du hast den Phishing-Versuch gemeldet, den Link unberührt gelassen und keine Daten eingegeben."
           }
         },
         "loeschen": {
@@ -1596,7 +1596,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die gefälschte E-Mail in den Papierkorb geworfen und nicht auf den Link getippt.",
             "einfach": "Du hast die gefälschte Nachricht direkt gelöscht, ohne auf den Zahlungslink zu klicken.",
-            "standard": "Sie haben die Phishing-Mail gelöscht und den verdächtigen Zahlungslink nicht aufgerufen."
+            "standard": "Du hast die Phishing-Mail gelöscht und den verdächtigen Zahlungslink nicht aufgerufen."
           }
         },
         "antworten": {
@@ -1624,9 +1624,9 @@
     "thema": "Gefahren und Schutz",
     "lektion": "Gefälschte Sicherheitswarnung",
     "titel": {
-      "leicht": "Gefälschte Sicherheits-Warnung erkennen",
-      "einfach": "Gefälschte Bank-Warnung entlarven",
-      "standard": "Banking-Sicherheit: Gefälschte Sicherheitswarnungen abwehren"
+      "leicht": "Sicherheits-Warnung prüfen",
+      "einfach": "Sicherheits-Warnung prüfen",
+      "standard": "Sicherheits-Warnung prüfen"
     },
     "szene": "phishing-bank",
     "auftrag": {
@@ -1730,7 +1730,7 @@
           "text": {
             "leicht": "Geschafft. Du hast die falsche Bank-Warnung erkannt. Gib deine PIN nicht über Links weiter.",
             "einfach": "Geschafft: Du hast den Phishing-Versuch erkannt, keine Zugangsdaten über den Link eingegeben und die Nachricht gemeldet oder gelöscht.",
-            "standard": "Erfolgreich geübt: Sie haben Phishing-Merkmale bei einer falschen Bank-Warnung erkannt, nicht auf den Link geklickt und die Nachricht gemeldet oder gelöscht."
+            "standard": "Erfolgreich geübt: Du hast Phishing-Merkmale bei einer falschen Bank-Warnung erkannt, nicht auf den Link geklickt und die Nachricht gemeldet oder gelöscht."
           }
         },
         "handy": [
@@ -1793,7 +1793,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die falsche Bank-Nachricht gemeldet und keine PIN eingegeben.",
             "einfach": "Du hast die Phishing-Nachricht gemeldet und keine Zugangsdaten preisgegeben.",
-            "standard": "Sie haben den Betrugsversuch gemeldet, keine Zugangsdaten eingegeben und den Link nicht geöffnet."
+            "standard": "Du hast den Betrugsversuch gemeldet, keine Zugangsdaten eingegeben und den Link nicht geöffnet."
           }
         },
         "loeschen": {
@@ -1801,7 +1801,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die gefälschte Warnung gelöscht. Eine echte Bank fragt nie per E-Mail nach deiner PIN.",
             "einfach": "Du hast die gefälschte Sicherheitswarnung gelöscht, ohne auf den Link zu klicken.",
-            "standard": "Sie haben die Phishing-Nachricht in den Papierkorb verschoben und den Link nicht aufgerufen."
+            "standard": "Du hast die Phishing-Nachricht in den Papierkorb verschoben und den Link nicht aufgerufen."
           }
         },
         "antworten": {
@@ -1829,9 +1829,9 @@
     "thema": "Gefahren und Schutz",
     "lektion": "Gefährlicher E-Mail-Anhang",
     "titel": {
-      "leicht": "Gefährlichen E-Mail-Anhang erkennen",
-      "einfach": "Unerwartete E-Mail-Anhänge sicher beurteilen",
-      "standard": "Schadsoftware-Prävention: Gefährliche Dateianhänge erkennen"
+      "leicht": "Anhang prüfen",
+      "einfach": "Anhang prüfen",
+      "standard": "Anhang prüfen"
     },
     "szene": "schadsoftware-anhang",
     "auftrag": {
@@ -1935,7 +1935,7 @@
           "text": {
             "leicht": "Geschafft. Du hast den verdächtigen Anhang nicht geöffnet und die E-Mail gemeldet oder gelöscht.",
             "einfach": "Geschafft: Du hast die verdächtige Dateiendung (.exe) erkannt, den Anhang nicht geöffnet und die E-Mail gemeldet oder gelöscht.",
-            "standard": "Erfolgreich geübt: Sie haben die verdächtige Dateiendung (.pdf.exe) geprüft, den Anhang nicht geöffnet und die Nachricht gemeldet oder gelöscht."
+            "standard": "Erfolgreich geübt: Du hast die verdächtige Dateiendung (.pdf.exe) geprüft, den Anhang nicht geöffnet und die Nachricht gemeldet oder gelöscht."
           }
         },
         "handy": [
@@ -1999,7 +1999,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die E-Mail mit dem verdächtigen Anhang gemeldet und die Datei nicht geöffnet.",
             "einfach": "Du hast die verdächtige E-Mail gemeldet und den unbekannten .exe-Anhang nicht geöffnet.",
-            "standard": "Sie haben die E-Mail mit dem verdächtigen .pdf.exe-Anhang gemeldet und die Datei nicht geöffnet."
+            "standard": "Du hast die E-Mail mit dem verdächtigen .pdf.exe-Anhang gemeldet und die Datei nicht geöffnet."
           }
         },
         "loeschen": {
@@ -2007,7 +2007,7 @@
           "rueckmeldung": {
             "leicht": "Du hast die E-Mail mit dem verdächtigen Anhang in den Papierkorb geworfen und die Datei nicht geöffnet.",
             "einfach": "Du hast die E-Mail mit dem verdächtigen .exe-Anhang gelöscht, ohne die Datei zu öffnen.",
-            "standard": "Sie haben die E-Mail mit dem verdächtigen .pdf.exe-Anhang gelöscht, ohne die Datei auszuführen."
+            "standard": "Du hast die E-Mail mit dem verdächtigen .pdf.exe-Anhang gelöscht, ohne die Datei auszuführen."
           }
         },
         "antworten": {
@@ -2015,7 +2015,7 @@
           "rueckmeldung": {
             "leicht": "Pass auf. Antworte unbekannten Absendern nicht. Lösche die E-Mail einfach.",
             "einfach": "Nicht antworten: Eine Antwort auf Viren-Mails bestätigt nur die Gültigkeit deiner Adresse. Besser sofort löschen.",
-            "standard": "Unzweckmäßig: Die Kontaktaufnahme mit Cyberkriminellen bringt keinen Klärungswert und erhöht das Spam-Aufkommen."
+            "standard": "Die Kontaktaufnahme mit Cyberkriminellen bringt keinen Klärungswert und erhöht das Spam-Aufkommen."
           }
         },
         "anhangKlick": {

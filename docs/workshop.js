@@ -17,7 +17,6 @@
     ["material", "Material ausgeben"],
     ["quiz", "Gemeinsam üben"],
     ["teilnehmende", "Für Teilnehmende"],
-    ["hinweise", "Quellen und Freigaben"],
   ];
 
   // Nur vorhandene, zum tatsächlichen Ablauf passende Zeichen. Fehlende
@@ -53,25 +52,25 @@
 
   const WORKSHOP_HANDY_WEGE = {
     facebook: [
-      { weg: "fb2", titel: "Unbekannte Personen – Tilda fragt dich (empfohlen)", meta: "Gemeinsam beraten und abwägen" },
-      { weg: "fb1", titel: "Wer sieht meinen Beitrag?", meta: "Sichtbarkeit einstellen" }
+      { weg: "fb2", meta: "Gemeinsam beraten und abwägen" },
+      { weg: "fb1", meta: "Sichtbarkeit einstellen" }
     ],
     instagram: [
-      { weg: "ig1", titel: "Privat oder öffentlich?", meta: "Konto-Schutz prüfen" },
-      { weg: "ig2", titel: "Echt oder Werbung?", meta: "Beiträge gemeinsam prüfen" }
+      { weg: "ig1", meta: "Konto-Schutz prüfen" },
+      { weg: "ig2", meta: "Über das Teilen eines Fotos entscheiden" }
     ],
     snapchat: [
-      { weg: "sc1", titel: "Verschwindet das wirklich?", meta: "Fotos sicher teilen" },
-      { weg: "sc2", titel: "Standort auf der Karte", meta: "Geist-Modus ausprobieren" }
+      { weg: "sc1", meta: "Fotos sicher teilen" },
+      { weg: "sc2", meta: "Geist-Modus ausprobieren" }
     ],
     tiktok: [
-      { weg: "tt1", titel: "Pause beim Scrollen", meta: "Ruhe bewahren" },
-      { weg: "tt2", titel: "Vor dem Teilen prüfen", meta: "Quellen erkennen" }
+      { weg: "tt1", meta: "Eine passende Video-Auswahl erkennen" },
+      { weg: "tt2", meta: "Über einen Trend entscheiden" }
     ],
     cybermobbing: [
-      { weg: "h2", titel: "Was kann ich selbst tun? (empfohlen)", meta: "Gerät sicher halten" },
-      { weg: "h1", titel: "Blockieren und melden", meta: "Hilfe im Netz" },
-      { weg: "ge1", titel: "Gemeinsam sicher in sozialen Netzwerken", meta: "Alle Plattformen vergleichen" }
+      { weg: "h2", meta: "Ton am Handy prüfen" },
+      { weg: "h1", meta: "Auf einen Fehler beim Senden reagieren" },
+      { weg: "ge1", meta: "Alle Plattformen vergleichen" }
     ]
   };
 
@@ -83,9 +82,9 @@
       <section class="card ws-block">
         <h2>Jetzt gemeinsam im Übungs-Handy ausprobieren</h2>
         <p class="ws-klein">Passend zu diesem Workshop öffnet sich die Übung direkt im integrierten Übungs-Handy der Lern-App – zum gemeinsamen Ausprobieren und Besprechen in der Gruppe, ohne echtes Konto und ohne Anmeldung.</p>
-        <p style="margin:10px 0 12px;"><a class="ws-knopf" href="index.html#handy:${encodeURIComponent(erster.weg)}">Im großen Übungs-Handy öffnen: ${esc(erster.titel)}</a></p>
+        <p style="margin:10px 0 12px;"><a class="ws-knopf" href="index.html#handy:${encodeURIComponent(erster.weg)}">Im großen Übungs-Handy öffnen: ${esc(KURZWEGE[erster.weg].name)}</a></p>
         <ul class="ws-einstiege">
-          ${wege.map((w) => `<li><a href="index.html#handy:${encodeURIComponent(w.weg)}"><span class="ws-mat-titel">${esc(w.titel)}</span><span class="ws-mat-meta">${esc(w.meta)}</span></a></li>`).join("")}
+          ${wege.map((w) => `<li><a href="index.html#handy:${encodeURIComponent(w.weg)}"><span class="ws-mat-titel">${esc(KURZWEGE[w.weg].name)}</span><span class="ws-mat-meta">${esc(w.meta)}</span></a></li>`).join("")}
         </ul>
       </section>`;
   }
@@ -167,17 +166,6 @@
     return w ? w.text : "";
   }
 
-  function quelle(text) {
-    return `<p class="ws-quelle">Quelle: ${text}</p>`;
-  }
-
-  function metadatenHtml(info,version) {
-    const m=info.katalog.metadaten;
-    const feld=(label,v)=>`<dt>${esc(label)}</dt><dd>${esc(Array.isArray(v.wert)?v.wert.join(', '):v.wert)} <span class="ws-klein">(${esc(v.status)})</span></dd>`;
-    return `<details class="ws-aufklapp ws-metadaten"><summary>Quelle, Sprachstufe und Freigaben</summary><dl class="ws-dl">${feld('Thema',m.thema)}${feld('Materialart',m.materialart)}${feld('Zielgruppe',m.zielgruppe)}${feld('Sprachstufe',m.sprachstufe)}
-      <dt>Quelle</dt><dd>${esc(info.seite[1]||info.pfad.split('/').pop())}</dd>
-      <dt>Stand</dt><dd>${esc(version)}</dd><dt>Nutzungsrechte (${esc(info.katalog.rechte_status)})</dt><dd>${esc(info.katalog.rechte)}</dd><dt>Quellenstatus (${esc(info.katalog.freigabe_status)})</dt><dd>${esc(info.katalog.freigabe)}. Ein Bestandsnachweis ist keine institutionelle Freigabe.</dd></dl></details>`;
-  }
 
   function dateiLink(info, text, klasse) {
     return `<a class="${klasse || "ws-datei"}" href="${esc(info.pfad)}" download>`
@@ -221,28 +209,29 @@
     const ziele = weitere(d, "Lernziele des Moduls").split(/\s*\(\d\)\s*/).filter(Boolean);
     const pflicht = d.arbeitsmaterial.filter((a) => a.einsatz.startsWith("Pflicht")).length;
     const karten = [
-      ["folien", "Präsentation im Browser", `${d.folien.length} Folien mit Notizen zu Lernziel, Methode, Zeit und Material`],
-      ["leitfaden", "Trainerleitfaden", `PDF direkt ansehen · ${d.leitfaden.seite.slice(-1)[0] || ""}`],
-      ["material", "Arbeitsmaterial", `${d.arbeitsmaterial.length} Vorlagen, davon ${pflicht} Pflicht · ansehen, drucken, bearbeiten`],
-      ["quiz", "Quiz-Gespräch", `Karten-Quiz aus den Originalfolien · Kahoot nur nach Freigabe`],
-      ["teilnehmende", "Für Teilnehmende", "Klick-Anleitung, QR-Code und Einstiege in die Lernplattform"],
+      ["folien", "lesen", "Präsentation im Browser", `${d.folien.length} Folien mit Notizen zu Lernziel, Methode, Zeit und Material`],
+      ["leitfaden", "card", "Trainerleitfaden", `PDF direkt ansehen · ${d.leitfaden.seite.slice(-1)[0] || ""}`],
+      ["material", "paket", "Arbeitsmaterial", `${d.arbeitsmaterial.length} Vorlagen, davon ${pflicht} Pflicht · ansehen, drucken, bearbeiten`],
+      ["quiz", "quiz", "Quiz-Gespräch", `Karten-Quiz aus den Folien · Kahoot nur nach Freigabe`],
+      ["teilnehmende", "people", "Für Teilnehmende", "Klick-Anleitung, QR-Code und Einstiege in die Lernplattform"],
     ];
     return `
-      ${d.zuordnung.status==='vorläufig'?'<p class="ws-hinweis">Eigenständiger Workshop Cybermobbing. Die fachliche Zuordnung zum Thema Hilfe bei Problemen ist vorläufig.</p>':''}
       <section class="ws-held card">
         <p class="ws-ueber">Workshop für Gruppen · ${esc(d.praesentation.seite.slice(-1)[0] || "")}</p>
         <h2>${esc(f1.titel)}</h2>
         ${unter ? `<p class="ws-held-unter">${esc(unter.text)}</p>` : ""}
         <div class="ws-held-aktionen">
           <a class="ws-knopf primaer" href="#${id}/durchfuehren/1">Workshop durchführen</a>
-          <a class="ws-knopf" href="#${id}/material">Material vorbereiten</a>
           ${dateiLink(d.praesentation, "PowerPoint herunterladen", "ws-knopf ws-knopf-leise")}
         </div>
       </section>
 
-      <section class="ws-raster" aria-label="Bereiche">
-        ${karten.map(([b, t, s]) => `<a class="ws-kachel card" href="#${id}/${b}"><span class="ws-kachel-titel">${esc(t)}</span><span class="ws-kachel-text">${esc(s)}</span></a>`).join("")}
-      </section>
+      <ul class="kachel-raster kachel-raster--angebote ws-bereichsraster" aria-label="Bereiche">
+        ${karten.map(([b, icon, t, s]) => `<li><a class="angebotskachel" href="#${id}/${b}">
+          <span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/${icon}.svg" alt=""></span>
+          <span class="angebotskachel-text-block"><strong class="angebotskachel-titel">${esc(t)}</strong><span class="angebotskachel-text">${esc(s)}</span></span>
+        </a></li>`).join("")}
+      </ul>
 
       ${handyBoxHtml(id, true)}
 
@@ -253,12 +242,10 @@
             const m = s.match(/^(\d+–\d+)\s+(.*)$/);
             return m ? `<li><span class="ws-zeit">${esc(m[1])}</span><span>${esc(m[2])}</span></li>` : `<li><span></span><span>${esc(s)}</span></li>`;
           }).join("")}</ol>
-          ${quelle("Sprechernotiz Folie 1, „Ablauf“")}
         </section>
         <section class="card ws-block">
           <h3>Lernziele</h3>
           <ol class="ws-ziele">${ziele.map((z) => `<li>${esc(z)}</li>`).join("")}</ol>
-          ${quelle("Sprechernotiz Folie 1, „Lernziele des Moduls“")}
         </section>
       </div>
 
@@ -268,18 +255,19 @@
           <dt>Am Vortag</dt><dd>${verlinkt(weitere(d, "Vorbereitung am Vortag"))}</dd>
           <dt>Material gesamt</dt><dd>${verlinkt(weitere(d, "Material gesamt"))}</dd>
         </dl>
-        ${quelle("Sprechernotiz Folie 1")}
       </section>
 
       <details class="card ws-block ws-aufklapp">
         <summary>Sensible Themen</summary>
         <p>${esc(weitere(d, "Sensible Themen"))}</p>
-        ${quelle("Sprechernotiz Folie 1, „Sensible Themen“")}
       </details>
       <details class="card ws-block ws-aufklapp">
         <summary>Was live passiert – und was auf der Lernplattform</summary>
         <p>${verlinkt(weitere(d, "Live oder Lernplattform"))}</p>
-        ${quelle("Sprechernotiz Folie 1, „Live oder Lernplattform“")}
+      </details>
+      <details class="card ws-block ws-aufklapp">
+        <summary>Unterschiede zwischen Workshop und Lernplattform</summary>
+        <p>${esc(weitere(d, "Bekannte Widersprüche zur Lernplattform"))}</p>
       </details>`;
   }
 
@@ -331,14 +319,13 @@
             ${korrekt ? `<details class="ws-aufloesung"><summary>Passende Antwort zeigen</summary><p>${esc(korrekt.marke)}: ${esc(korrekt.text)}</p></details>` : ''}
             <figcaption class="ws-folie-nr">${n} / ${d.folien.length}</figcaption>
           </figure>
-          <p class="ws-klein">Textansicht der Originalfolie. Gestrichelte Rahmen sind Platzhalter, die auch in der PowerPoint noch kein Bild haben.
-            Pfeiltasten blättern. Für den Beamer: ${dateiLink(d.praesentation, "PowerPoint-Original", "ws-link")}.</p>
+          <p class="ws-klein">Textansicht der Folie.
+            Pfeiltasten blättern. Für den Beamer: ${dateiLink(d.praesentation, "PowerPoint-Datei", "ws-link")}.</p>
         </div>
         <aside class="ws-notizen card" tabindex="0" aria-label="Notizen zu Folie ${n}">
           <h2>Notizen für die Leitung</h2>
           <dl class="ws-dl">${notizen || "<dt>Notiz</dt><dd>keine</dd>"}</dl>
           ${modul}
-          ${quelle("Sprechernotizen der PowerPoint, unverändert")}
         </aside>
       </div>`;
   }
@@ -347,8 +334,8 @@
     const v=window.PDF_VORSCHAU?.[info.pfad];
     if(v && v.sha256===info.sha256)return `<div class="ws-pdf-seiten" aria-label="${esc(titel)}">
       <p><a class="ws-knopf" href="${esc(v.druck)}" target="_blank" rel="noopener">Druckansicht der Seiten öffnen</a>
-      <a class="ws-link" href="${esc(info.pfad)}" target="_blank" rel="noopener">Original-PDF öffnen</a></p>
-      ${v.seiten.map((seite,i)=>`<figure><figcaption>Seite ${i+1} von ${v.seiten.length}</figcaption><img src="${esc(seite.bild)}" alt="Originalseite ${i+1} – ${esc(titel)}" loading="lazy"><details><summary>Text dieser Seite</summary><pre>${esc(seite.text)}</pre></details></figure>`).join('')}
+      <a class="ws-link" href="${esc(info.pfad)}" target="_blank" rel="noopener">PDF öffnen</a></p>
+      ${v.seiten.map((seite,i)=>`<figure><figcaption>Seite ${i+1} von ${v.seiten.length}</figcaption><img src="${esc(seite.bild)}" alt="Seite ${i+1} – ${esc(titel)}" loading="lazy"><details><summary>Text dieser Seite</summary><pre>${esc(seite.text)}</pre></details></figure>`).join('')}
     </div>`;
     return `
       <div class="ws-pdf">
@@ -359,7 +346,6 @@
   }
 
   function ansichtLeitfaden(id, d) {
-    const ueber = weitere(d, "Über diesen Leitfaden");
     return `
       <section class="card ws-block">
         <div class="ws-block-kopf">
@@ -369,9 +355,8 @@
             ${dateiLink(d.leitfaden, "Herunterladen", "ws-knopf ws-knopf-leise")}
           </div>
         </div>
-        <p class="ws-hinweis">${esc(ueber.split(". ").slice(-1)[0])} Dieselben Notizen stehen in der
+        <p class="ws-hinweis">Dieselben Notizen stehen in der
           <a href="#${id}/folien/1">Präsentation im Browser</a> neben jeder Folie.</p>
-        ${metadatenHtml(d.leitfaden,d.modulstand.wert)}
         ${pdfAnsicht(d.leitfaden, "Trainerleitfaden " + id)}
       </section>`;
   }
@@ -379,7 +364,7 @@
   function materialWarnung(d, material) {
     return material.datei === 'Hilfe-Karte_Meine_Hilfe'
       ? `<div class="ws-hinweis ws-hinweis-warn"><h4>Vor dem Drucken ausfüllen</h4>${md(readme(d, "2. Was die Einrichtung vor dem Workshop ausfüllt"))}
-        <h4>Datenschutz</h4>${md(readme(d, "6. Datenschutz"))}${quelle("Anleitung zum Arbeitsmaterial, Abschnitte 2 und 6")}</div>` : '';
+        <h4>Datenschutz</h4>${md(readme(d, "6. Datenschutz"))}</div>` : '';
   }
 
   // Dieselben Quellen und dieselbe PDF-Ansicht wie im Materialbereich.
@@ -389,7 +374,6 @@
       <p class="ws-aktionen"><a class="ws-knopf" href="${esc(material.pdf.pfad)}" target="_blank" rel="noopener">Drucken / neuer Tab</a>
       ${dateiLink(material.pptx, 'Zum Bearbeiten', 'ws-knopf ws-knopf-leise')}</p>
       ${materialWarnung(d, material)}
-      ${metadatenHtml(material.pdf, d.arbeitsmaterial_readme.stand+' · '+d.arbeitsmaterial_readme.status)}
       ${pdfAnsicht(material.pdf, material.name)}
     </div>`;
   }
@@ -409,7 +393,6 @@
         <nav class="ws-mat-liste card" aria-label="Arbeitsmaterial ${esc(d.name)}">
           <h2>Arbeitsmaterial</h2>
           <ul>${liste}</ul>
-          <p class="ws-klein">Status laut Anleitung: ${esc(d.arbeitsmaterial_readme.status)}</p>
           <a class="ws-link" href="#${id}/material/druck">Druck- und Laminier-Hinweise</a>
         </nav>
         <section class="card ws-block ws-mat-detail">
@@ -418,7 +401,6 @@
             ${md(readme(d, "3. Drucken"))}
             <h3>Laminieren</h3>${md(readme(d, "4. Was laminiert wird"))}
             <h3>Mitnehmen</h3>${md(readme(d, "5. Was Teilnehmende mitnehmen"))}
-            ${quelle(`Anleitung zum Arbeitsmaterial (<code>${esc(d.arbeitsmaterial_readme.pfad)}</code>), Abschnitte 3–5`)}
           ` : `
             <div class="ws-block-kopf">
               <div>
@@ -431,7 +413,6 @@
               </div>
             </div>
             ${extra}
-            ${metadatenHtml(gewaehlt.pdf,d.arbeitsmaterial_readme.stand+" · "+d.arbeitsmaterial_readme.status)}
             ${pdfAnsicht(gewaehlt.pdf, gewaehlt.name)}
           `}
         </section>
@@ -455,8 +436,8 @@
     }).join("");
     const k = d.kahoot;
     const abgleich = d.quiz_abgleich.length
-      ? `<ul>${d.quiz_abgleich.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
-      : `<p>Automatisch geprüft: Fragen, Antworten und markierte Lösungen der Kahoot-Datei stimmen wörtlich mit den zugehörigen Originalfolien überein.</p>`;
+      ? `<h4>Unterschiede zu den Folien</h4><ul>${d.quiz_abgleich.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+      : "";
     return `
       <section class="card ws-block">
         <h2>Quiz-Gespräch mit Antwortkarten A/B/C</h2>
@@ -465,19 +446,16 @@
           <a class="ws-knopf primaer" href="#${id}/folien/${quiz[0] ? quiz[0].nr : 1}">Quiz in der Präsentation starten</a>
           <a class="ws-knopf" href="#${id}/material/Antwortkarten_ABC">Antwortkarten ansehen</a>
         </div>
-        <p class="ws-klein">Die passende Antwort aus den Originalnotizen erscheint erst auf Wunsch. Erst gemeinsam besprechen, dann aufklappen.</p>
+        <p class="ws-klein">Die passende Antwort aus den Notizen erscheint erst auf Wunsch. Erst gemeinsam besprechen, dann aufklappen.</p>
       </section>
       <ol class="ws-fragen">${fragen}</ol>
       <details class="card ws-block ws-aufklapp">
         <summary>Optionale sensible Gesprächsfrage</summary>
         <p>${verlinkt(weitere(d, "Optionale sensible Gesprächsfrage"))}</p>
-        ${quelle("Sprechernotiz Folie 1")}
       </details>
       <section class="card ws-block ws-kahoot">
         <h3>Kahoot – nur nach Freigabe ${statusChip("optional", "offen")}</h3>
         <ul>${k.hinweise.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
-        ${quelle("Kahoot-Datei, Hinweiszeilen")}
-        <h4>Abgleich mit den Folien</h4>
         ${abgleich}
         ${dateiLink(d.kahoot_datei, "Kahoot-Vorlage herunterladen", "ws-knopf ws-knopf-leise")}
       </section>`;
@@ -493,15 +471,14 @@
           <p class="ws-klein">Öffnet das passende Thema direkt in der Übersicht mit allen Lektionen.</p>
           <ul class="ws-einstiege">
             <li><a href="${themaHref}"><span class="ws-mat-titel">Thema in der Lernplattform öffnen</span><span class="ws-mat-meta">In drei Sprachstufen und mit Vorlesen</span></a></li>
+            <li><a href="index.html#workshop-weiter:${encodeURIComponent(id)}"><span class="ws-mat-titel">Nach dem Workshop: Weiterlernen &amp; Merk-Karte</span><span class="ws-mat-meta">Passende Angebote für den Alltag</span></a></li>
             <li><a href="druckvorlage.html"><span class="ws-mat-titel">Kommunikations-Tafel &amp; Begleit-Karte</span><span class="ws-mat-meta">Zum Ausdrucken und Mitnehmen</span></a></li>
           </ul>
-          ${quelle("Sprechernotizen Folie 1, 24 und 33")}
         </section>
         <section class="card ws-block ws-qr">
           <h2>QR-Code zum Thema</h2>
           <img src="${esc(d.qr)}" alt="QR-Code zum Thema ${esc(id)} der Lernplattform" width="200" height="200">
-          <p class="ws-klein">Vorhandene Datei der Lernplattform (<code>${esc(d.qr)}</code>). Sie führt zur veröffentlichten Plattform.
-            Die QR-Bilder der Originalpräsentation bleiben im Original erhalten. Die Links links daneben öffnen dagegen diese lokale Prüffassung.</p>
+          <p class="ws-klein">Der Code führt zum Thema in der Lernplattform.</p>
         </section>
       </div>
       ${d.klick_anleitung ? `<section class="card ws-block">
@@ -513,69 +490,21 @@
       </section>` : ""}`;
   }
 
-  function ansichtHinweise(id, d) {
-    const dateien = [
-      ["Präsentation", d.praesentation], ["Trainerleitfaden", d.leitfaden], ["Kahoot-Vorlage", d.kahoot_datei],
-      ...d.arbeitsmaterial.flatMap((a) => [[a.name + " (PDF)", a.pdf], [a.name + " (PowerPoint)", a.pptx]]),
-    ];
-    const fragen = {};
-    dateien.forEach(([, i]) => i.katalog.offene_fragen.forEach((q) => { fragen[q.id] = q.frage; }));
-    return `
-      <section class="card ws-block">
-        <h2>Lizenz und Qualitätssicherung</h2>
-        <ul class="ws-status">
-          <li>${statusChip("offen", "offen")} <strong>Lizenz des Workshop-Materials:</strong> Für Folien, Leitfaden, Kahoot und Arbeitsmaterial ist keine eigene Lizenz angegeben (Katalog OF-02).</li>
-          <li>${statusChip("offen", "offen")} <strong>Arbeitsmaterial:</strong> ${esc(d.arbeitsmaterial_readme.status)}</li>
-          <li>${statusChip("bestätigt", "ok")} <strong>Bestand:</strong> Die Originaldateien sind in der vorhandenen Material-Seite der Plattform verlinkt (<code>docs/material</code>). Diese private Prüffassung zeigt sie zusätzlich im Browser. Eine Lizenz- oder QM-Freigabe folgt daraus nicht.</li>
-          <li>${statusChip("offen", "offen")} <strong>Bilder:</strong> Die Präsentation hat Platzhalter statt Bildern. Die konkreten Bildanforderungen stehen in den unveränderten Notizen der jeweiligen Folie. Der Entwurf zeigt keine Bilder außer dem vorhandenen Kopf-Bild und QR-Code der Plattform.</li>
-        </ul>
-      </section>
-      ${metadatenHtml(d.praesentation,d.modulstand.wert)}
-      <section class="card ws-block">
-        <h3>Offene Fragen aus dem Materialkatalog</h3><p>Der technische Verweis von Hilfe auf Cybermobbing ist beauftragt. Die fachliche Zuordnung bleibt vorläufig (OF-10). Rechte und andere Freigaben bleiben davon unberührt.</p>
-        <dl class="ws-dl">${Object.keys(fragen).sort().map((q) => `<dt>${esc(q)}</dt><dd>${esc(fragen[q])}</dd>`).join("")}</dl>
-      </section>
-      <section class="card ws-block">
-        <h3>Offene Punkte laut Anleitung zum Arbeitsmaterial</h3>
-        ${md(readme(d, "8. Offene Punkte"))}
-      </section>
-      <details class="card ws-block ws-aufklapp">
-        <summary>Bekannte Unterschiede zwischen Workshop und Lernplattform</summary>
-        <p>${esc(weitere(d, "Bekannte Widersprüche zur Lernplattform"))}</p>
-        ${quelle("Sprechernotiz Folie 1")}
-      </details>
-      <section class="card ws-block">
-        <h3>Verwendete Dateien (keine Kopien)</h3>
-        <div class="ws-tabelle"><table>
-          <thead><tr><th scope="col">Datei</th><th scope="col">Katalog</th><th scope="col">Rechte</th><th scope="col">Größe</th><th scope="col">SHA-256 (Anfang)</th></tr></thead>
-          <tbody>${dateien.map(([t, i]) => `<tr><td>${esc(t)}<br><code>${esc(i.original)}</code></td><td><code>${esc(i.katalog.id)}</code></td>
-            <td>${statusChip(i.katalog.rechte_status, i.katalog.rechte_status === "bestätigt" ? "ok" : "offen")} ${esc(i.katalog.rechte)}</td>
-            <td>${groesse(i.bytes)}</td><td><code>${esc(i.sha256.slice(0, 12))}</code></td></tr>`).join("")}</tbody>
-        </table></div>
-      </section>`;
-  }
-
   const WS_EINSTIEG_TEXT = {
     leicht: {
-      titel: "Gemeinsam lernen",
-      unter: "Workshops und Lernkreise",
-      lead: "Hier findest du 5 fertige Workshops und Lernkreise für Gruppen. Tippe auf eine Kachel.",
-      lernkreisTitel: "Lernkreise für Gruppen",
-      lernkreisKurz: "6 gemeinsame Übungen im Übungs-Handy zum Sprechen und Ausprobieren in der Gruppe."
+      titel: "Workshops zu einzelnen Apps",
+      lead: "Hier findest du 5 Workshops für Gruppen. Ein Workshop dauert 90 Minuten.",
+      lernkreisTitel: "Gemeinsam üben"
     },
     einfach: {
-      titel: "Gemeinsam lernen",
-      unter: "Workshops und Lernkreise",
-      lead: "Fünf ausgearbeitete Workshopmodule und Lernkreise für gemeinsame Runden in Gruppen.",
-      lernkreisTitel: "Lernkreise für Gruppen",
-      lernkreisKurz: "Sechs gemeinsame Gesprächs- und Entscheidungsübungen direkt im Übungs-Handy."
+      titel: "Workshops zu einzelnen Apps",
+      lead: "Fünf Workshops für Gruppen. Jeder Workshop dauert 90 Minuten.",
+      lernkreisTitel: "Gemeinsam üben"
     },
     alltag: {
-      titel: "Gemeinsam lernen",
-      unter: "Workshops und Lernkreise",
-      lead: "Ausgearbeitete Workshopmodule (Folien, Leitfäden, Material) sowie Lernkreise für gemeinsames Lernen.",
-      lernkreisTitel: "Lernkreise für Gruppen",
-      lernkreisKurz: "Sechs Gesprächs- und Entscheidungsübungen im Übungs-Handy für Gruppenrunden."
+      titel: "Workshops zu einzelnen Apps",
+      lead: "Fünf Workshops mit Folien, Leitfaden und Material. Jeder Workshop dauert 90 Minuten.",
+      lernkreisTitel: "Gemeinsam üben"
     }
   };
 
@@ -585,51 +514,39 @@
     return WS_EINSTIEG_TEXT[s] ? s : "leicht";
   }
 
+  /* Breite Auswahlzeile wie in der App (orientierung.css) */
+  function zeile(ziel, icon, titel, text) {
+    const titelHtml = esc(titel)
+      .replaceAll("Gruppenworkshops", "Gruppen&shy;workshops")
+      .replaceAll("Alltagskompetenz", "Alltags&shy;kompetenz");
+    const textHtml = esc(text || "").replaceAll("Freundschaftsanfragen", "Freundschafts&shy;anfragen");
+    return `<li><a class="auswahlzeile" href="${esc(ziel)}">`
+      + `<span class="auswahlzeile-symbol" aria-hidden="true"><img src="assets/pictograms/${esc(icon)}.svg" alt=""></span>`
+      + `<span><strong class="auswahlzeile-titel">${titelHtml}</strong>${text ? `<span class="auswahlzeile-text">${textHtml}</span>` : ""}</span>`
+      + `<span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a></li>`;
+  }
+
   function ansichtAuswahl() {
     const wt = WS_EINSTIEG_TEXT[aktuelleWsSprache()];
     const themen = Object.keys(DATEN);
     const items = themen.map((t) => {
       const d = DATEN[t];
       const m = WORKSHOP_KACHEL_META[t] || { icon: "people", kurz: "Ausgearbeitetes Workshopmodul für Gruppen." };
-      const seiteMeta = (d.praesentation && d.praesentation.seite && d.praesentation.seite.slice(-1)[0]) || "90 Minuten";
-      const metaStart = /\bFolien\b/i.test(seiteMeta) ? seiteMeta : `${d.folien.length} Folien · ${seiteMeta}`;
-      return `<li class="ws-auswahl-item"><a class="ws-auswahl-kachel" data-ws-thema="${esc(t)}" href="#${esc(t)}">`
-        + `<span class="ws-kachel-icon" aria-hidden="true"><img src="assets/pictograms/${esc(m.icon)}.svg" alt="" width="28" height="28"></span>`
-        + `<span class="ws-kachel-inhalt">`
-        + `<span class="ws-mat-titel">${esc(d.folien[0].titel)}</span>`
-        + `<span class="ws-kachel-kurz">${esc(m.kurz)}</span>`
-        + `<span class="ws-mat-meta">${esc(metaStart)} · Leitfaden &amp; Arbeitsmaterial</span>`
-        + `</span>`
-        + `</a></li>`;
+      /* Folienzahl, Dauer, Leitfaden und Material stehen auf der Seite des Workshops */
+      return zeile("#" + t, m.icon, d.folien[0].titel, m.kurz);
     }).join("");
-    return `<section class="card ws-block ws-auswahl-block">`
-      + `<h2>Workshops nach Thema wählen</h2>`
+    return `<section class="ws-block ws-auswahl-block">`
+      + `<h2 class="sr-only">Workshops</h2>`
       + `<p class="ws-klein" id="ws-auswahl-lead">${esc(wt.lead)}</p>`
-      + `<ul class="ws-einstiege ws-kachel-liste">${items}</ul>`
-      + `<h3 class="ws-zusatz-titel">Lernkreise, Materialien &amp; Praxis-Anleitungen</h3>`
-      + `<div class="ws-zusatz-raster" role="region" aria-label="Lernkreise, Materialien und Praxis-Anleitungen">`
-      + `<a class="ws-auswahl-kachel ws-zusatz-kachel" href="lernkreis/index.html?mode=gemeinsam">`
-      + `<span class="ws-kachel-icon" aria-hidden="true"><img src="assets/pictograms/people.svg" alt="" width="28" height="28"></span>`
-      + `<span class="ws-kachel-inhalt">`
-      + `<span class="ws-mat-titel">${esc(wt.lernkreisTitel)}</span>`
-      + `<span class="ws-kachel-kurz">${esc(wt.lernkreisKurz)}</span>`
-      + `</span>`
-      + `</a>`
-      + `<a class="ws-auswahl-kachel ws-zusatz-kachel" href="material/index.html">`
-      + `<span class="ws-kachel-icon" aria-hidden="true"><img src="assets/pictograms/paket.svg" alt="" width="28" height="28"></span>`
-      + `<span class="ws-kachel-inhalt">`
-      + `<span class="ws-mat-titel">Material zum Download</span>`
-      + `<span class="ws-kachel-kurz">Alle PowerPoint-Folien, Trainerleitfäden (PDF), Arbeitsblätter und Kahoot-Vorlagen herunterladen.</span>`
-      + `</span>`
-      + `</a>`
-      + `<a class="ws-auswahl-kachel ws-zusatz-kachel" href="praxis/index.html">`
-      + `<span class="ws-kachel-icon" aria-hidden="true"><img src="assets/pictograms/handy.svg" alt="" width="28" height="28"></span>`
-      + `<span class="ws-kachel-inhalt">`
-      + `<span class="ws-mat-titel">Praxis-Anleitungen für Apps</span>`
-      + `<span class="ws-kachel-kurz">Schritt-für-Schritt-Anleitungen zum Mitmachen am eigenen Handy (TikTok, Instagram, Facebook, Snapchat, WhatsApp, YouTube).</span>`
-      + `</span>`
-      + `</a>`
-      + `</div>`
+      + `<ul class="auswahlliste bereich-auswahl" aria-label="Workshops">${items}</ul>`
+      + `<h2 class="ws-zusatz-titel">Mehr für Gruppen</h2>`
+      + `<ul class="auswahlliste bereich-auswahl">`
+      + zeile("gruppenworkshop.html", "people", "Gruppenworkshops nach Alltagskompetenz")
+      + zeile("index.html#gemeinsam-ueben", "handy", wt.lernkreisTitel)
+      + zeile("material/index.html", "paket", "Material zum Download")
+      + zeile("praxis/index.html", "einstellungen", "Praxis-Anleitungen für Apps")
+      + `</ul>`
+      + `<p>Alle Inhalte stammen aus dem vorhandenen Materialbestand von Alex &amp; Tilda.</p>`
       + `</section>`;
   }
 
@@ -640,15 +557,21 @@
     const [id, angefragt = "ueberblick", wert = ""] = route.split("/");
     const bereich = BEREICHE.some(([b])=>b===angefragt) ? angefragt : "ueberblick";
     const d = Object.prototype.hasOwnProperty.call(DATEN,id) ? DATEN[id] : null;
+    const kopf = document.querySelector(".ws-kopf");
+    const symbol = d ? (WORKSHOP_KACHEL_META[id]?.icon || "people") : "lesen";
+    kopf.dataset.kopfSymbol = symbol;
+    const kopfBild = kopf.querySelector(".seitenkopf-symbol img");
+    if (kopfBild) kopfBild.src = `assets/pictograms/${symbol}.svg`;
     const zurueckEl = document.getElementById("wsZurueck");
     zurueckEl.hidden = false;
-    zurueckEl.href = d ? "#" : "zugang.html";
-    zurueckEl.textContent = d ? "← Alle Workshops" : "← Zur Startseite";
+    const ausgang = window.AtRueckweg.aktuell();
+    zurueckEl.href = d ? "#" : window.AtRueckweg.ziel(ausgang);
+    zurueckEl.querySelector("[data-ws-ruecktext]").textContent = d ? "Alle Workshops" : ausgang.text;
     if (!d) {
       const wt = WS_EINSTIEG_TEXT[aktuelleWsSprache()];
       document.getElementById('wsTitel').textContent = wt.titel;
-      document.getElementById('wsUnter').textContent = wt.unter;
-      document.getElementById('wsDruckTitel').textContent='Workshop-Material · Private Prüffassung 02.11.2026';
+      document.getElementById('wsUnter').textContent = '';
+      document.getElementById('wsDruckTitel').textContent='Workshop-Material';
       reiter.innerHTML = "";
       document.querySelector('.ws-bereichwahl').hidden=true;
       main.innerHTML = ansichtAuswahl();
@@ -660,13 +583,13 @@
     document.getElementById("wsTitel").textContent = `Workshop ${d.name}`;
     document.getElementById("wsUnter").textContent = titel;
     document.title = `${titel} · Workshop ${id} · Für Kursleitungen`;
-    document.getElementById('wsDruckTitel').textContent=`Workshop ${d.name} · ${titel} · Private Prüffassung 02.11.2026 · keine Lizenz- oder QM-Freigabe`;
+    document.getElementById('wsDruckTitel').textContent=`Workshop ${d.name} · ${titel}`;
     const bereichLink=([b,t])=>`<a href="#${id}/${b}" ${b===bereich?'aria-current="page"':''}>${bereichZeichen(b)}<span>${esc(t)}</span></a>`;
     reiter.innerHTML = BEREICHE.slice(0,3).map(bereichLink).join('')
       + `<details class="ws-weitere-bereiche" ${BEREICHE.slice(3).some(([b])=>b===bereich)?'open':''}><summary>Weitere Bereiche</summary><div>${BEREICHE.slice(3).map(bereichLink).join('')}</div></details>`;
     const ansicht = {
       ueberblick: ansichtUeberblick, durchfuehren:(id,d,wert)=>window.WorkshopDurchfuehrung.html({id,d,wert,esc,verlinkt,quelle,materialVorschau}), folien: ansichtFolien, leitfaden: ansichtLeitfaden,
-      material: ansichtMaterial, quiz: ansichtQuiz, teilnehmende: ansichtTeilnehmende, hinweise: ansichtHinweise,
+      material: ansichtMaterial, quiz: ansichtQuiz, teilnehmende: ansichtTeilnehmende,
     }[bereich] || ansichtUeberblick;
     main.innerHTML = ansicht(id, d, wert);
     // Native Auswahl auf kleinen Displays: Bedeutung zusätzlich als Text,

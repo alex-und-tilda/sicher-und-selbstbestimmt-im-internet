@@ -10,7 +10,7 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-bold.woff2") format("woff2"); }
 
 .lh {
-  --seite: var(--at-bg, #F8F6F0); --flaeche: var(--at-surface, #FFFFFF); --tinte: var(--at-ink, #26342D); --leise: var(--at-ink-soft, #43544B); --linie: var(--at-line, #B8C7B9);
+  --seite: var(--at-bg, #F8F6F0); --flaeche: var(--at-simulation-surface, #FFFFFF); --tinte: var(--at-ink, #26342D); --leise: var(--at-ink-soft, #43544B); --linie: var(--at-line, #B8C7B9);
   --akzent: var(--at-accent, #365B46); --akzent-hell: var(--at-accent-soft, #DFE9D9); --akzent-tinte: var(--at-accent-ink, #FFFFFF);
   --gut: var(--at-ok, #365B46); --gut-text: var(--at-ok, #365B46); --gut-hell: var(--at-ok-soft, #DFE9D9);
   --problem: var(--at-bad, #9C3E34); --problem-text: var(--at-bad, #9C3E34); --problem-hell: var(--at-bad-soft, #FAEEEC);
@@ -21,7 +21,7 @@
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .lh {
-    --seite: var(--at-bg, #131B17); --flaeche: var(--at-surface, #1B2620); --tinte: var(--at-ink, #F8F6F0); --leise: var(--at-ink-soft, #DFE9D9); --linie: var(--at-line, #394E43);
+    --seite: var(--at-bg, #131B17); --flaeche: var(--at-simulation-surface, #1B2620); --tinte: var(--at-ink, #F8F6F0); --leise: var(--at-ink-soft, #DFE9D9); --linie: var(--at-line, #394E43);
     --akzent: var(--at-accent, #A8C9B3); --akzent-hell: var(--at-accent-soft, #24382D); --akzent-tinte: var(--at-accent-ink, #131B17);
     --gut: var(--at-ok, #8FD1A6); --gut-text: var(--at-ok, #8FD1A6); --gut-hell: var(--at-ok-soft, #1B3325);
     --problem: var(--at-bad, #F29B92); --problem-text: #F8F6F0; --problem-hell: var(--at-bad-soft, #351E1C);
@@ -77,7 +77,7 @@
 .lh .home-strich { flex: none; width: 34%; height: 5px; border-radius: 3px; background: #9aa7b3; margin: 7px auto 3px; }
 .lh .display { overflow-wrap: break-word; hyphens: manual; flex: 1 1 auto; min-height: 0; border-radius: calc(var(--hw) * 0.09); overflow: hidden; display: flex; flex-direction: column; gap: 0.6em; padding: 0.8em 0.75em; background: var(--anzeige); color: var(--tinte); }
 .lh .display > * { flex: none; }
-.lh .display.typ-lern { background: var(--flaeche); }
+.lh .display.typ-lern { background: var(--flaeche); overflow-y: auto; }
 .lh .display.typ-anruf { background: var(--anruf-bg); color: var(--anruf-tinte); }
 .lh .display.rand-gut { outline: 6px solid var(--gut); outline-offset: -6px; }
 .lh .display.rand-problem { outline: 6px solid var(--problem); outline-offset: -6px; }
@@ -274,6 +274,15 @@
 
 /* Lernbereich neben/unter dem Handy (folgt der gewählten Schriftgröße) */
 .lh .lernbereich { overflow-wrap: break-word; hyphens: manual; display: grid; gap: 0.8rem; align-content: start; min-width: 0; }
+.lh .lh-blockier-rueckmeldung {
+  display: grid;
+  gap: .55rem;
+  padding: .8rem;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--at-radius, 14px);
+}
+.lh .lh-blockier-rueckmeldung .zweit { justify-self: start; max-width: 100%; }
 .lh .lernbereich > * { min-width: 0; }   /* D6: Ein Grid-Element wäre sonst so breit wie sein längstes Wort; so bricht ein zu langes Wort um (break-word), statt seitlich überzustehen */
 .lh .lernbereich .gross { font-size: 1.1rem; font-weight: 700; }
 .lh .gehoert { background: var(--vorsicht-hell); border: 0; border-radius: 16px 16px 16px 4px; padding: 0.8rem 1rem; box-shadow: var(--at-shadow-sm, 0 2px 10px rgba(23,34,47,.05)); }
@@ -430,7 +439,7 @@
    erhöhter Kontrast und ihr Fokus-Rahmen – ein Erscheinungsbild auf der ganzen Seite (§10). Übernommen werden nur Farben,
    die gleich sind oder mehr Kontrast haben; Linien und das Gerät behalten die Werte des Lern-Handys (WCAG 1.4.11). */
 .lh.eingebettet.farben-seite {
-  --seite: transparent; --flaeche: var(--surface); --karte: var(--surface); --anzeige: var(--surface-soft);
+  --seite: transparent; --flaeche: var(--simulation-surface); --karte: var(--simulation-surface); --anzeige: var(--surface-soft);
   --tinte: var(--ink); --leise: var(--ink-soft);
   --akzent: var(--accent); --akzent-hell: var(--accent-soft); --akzent-tinte: var(--on-accent);
   --info: var(--accent); --info-hell: var(--accent-soft); --fokus: var(--focus);
@@ -441,7 +450,7 @@
 /* Manueller Dunkelmodus (data-theme="dark") synchron mit dem gemeinsamen Designsystem */
 html[data-theme="dark"] .lh {
   --seite: var(--at-bg, #131B17);
-  --flaeche: var(--at-surface, #1B2620);
+  --flaeche: var(--at-simulation-surface, #1B2620);
   --karte: var(--at-surface-soft, #23312A);
   --anzeige: #17201B;
   --tinte: var(--at-ink, #F8F6F0);
@@ -543,3 +552,206 @@ html[data-theme="dark"] .lh .lh-profil-knopf.rot { background: #450a0a; border-c
     min-height: 0;
   }
 }
+
+
+/* Die vier Einstiegsmotive im bestätigten Ausschnitt. */
+.lh .lernbereich .lh-szene--gross {
+  display: block;
+  float: none;
+  width: 144px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  padding: 4px;
+  background: var(--vorsicht-hell);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+.lh .lh-szene-ausschnitt {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+.lh .lh-szene-ausschnitt .lh-szene-bild {
+  display: block;
+  position: absolute;
+  width: var(--bild-breite);
+  left: var(--bild-links);
+  top: var(--bild-oben);
+  max-width: none;
+  height: auto;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Referenz-Lernweg: Folgen im Handy, Orientierung, Entlastung und freiwilliger Alltagstransfer (nur Variablen) */
+.lh .lh-folge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  margin-bottom: 0.35em;
+}
+.lh .chat.ich {
+  align-self: flex-end;
+  max-width: 88%;
+  background: var(--akzent-hell);
+  border-radius: 16px 4px 16px 16px;
+}
+.lh .chat.ich .von {
+  text-align: right;
+}
+.lh .lr-system {
+  align-self: center;
+  margin: 0;
+  max-width: 94%;
+  text-align: center;
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background: var(--flaeche);
+  color: var(--tinte);
+  border: 1px solid var(--linie);
+}
+.lh .lr-tipp {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.75rem;
+  border-inline-start: 4px solid var(--akzent);
+  background: var(--flaeche);
+  border-radius: 0 8px 8px 0;
+  color: var(--tinte);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.lh .lr-ueben {
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--tinte);
+}
+.lh .lr-ueben span {
+  color: var(--akzent);
+  white-space: nowrap;
+}
+.lh .lr-ueben::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.lh .lr-uebung {
+  display: flex;
+  gap: 0.5em;
+  align-items: flex-start;
+  padding: 0.55em 0.75em;
+  border-radius: 12px;
+  background: var(--akzent-hell);
+  color: var(--tinte);
+  font-size: 0.92em;
+}
+.lh .lr-uebung::before {
+  content: "↺";
+  flex: none;
+  font-weight: 700;
+  font-size: 1.25em;
+  line-height: 1;
+  color: var(--akzent);
+}
+.lh .lr-trost {
+  font-weight: 700;
+  color: var(--tinte);
+}
+.lh .lr-bruecke {
+  padding-top: 0.55em;
+  border-top: 1px solid var(--linie);
+  font-weight: 700;
+  color: var(--tinte);
+}
+.lh .lr-sache-gruppe {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--linie);
+  background: var(--flaeche);
+}
+.lh .lr-sache-titel {
+  color: var(--akzent);
+}
+.lh .lr-sache-optionen {
+  display: grid;
+  gap: 0.55rem;
+}
+.lh .lr-sache-btn {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 2px solid var(--linie);
+  background: var(--seite);
+  color: var(--tinte);
+  cursor: pointer;
+}
+.lh .lr-sache-btn strong {
+  color: var(--akzent);
+}
+.lh .lr-sache-btn[aria-pressed="true"] {
+  border-color: var(--akzent);
+  background: var(--akzent-hell);
+}
+.lh .lr-sache-ok {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--gut-hell);
+  color: var(--tinte);
+  font-weight: 700;
+}
+
+
+/* Realitätsnahe, navigierbare Chat-Ansichten im vorhandenen Lern-Handy.
+   Nur markierte Szenen verwenden diesen Baustein; Farben aus dem Designsystem. */
+.lh .lh-chatnav { flex: 1 1 auto; display: flex; flex-direction: column; gap: .6em; min-width: 0; min-height: 100%; }
+.lh .lh-chatnav-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; padding: .4em .55em; background: var(--akzent-hell); border-radius: .55em; }
+.lh .lh-chatnav-titel { display: inline-flex; align-items: center; gap: .35em; font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; min-width: 0; }
+.lh .lh-chatnav-knopf, .lh .lh-chatnav-zeile, .lh .lh-chatnav-app { color: var(--tinte); background: var(--flaeche); border: 1px solid var(--linie); border-radius: .55em; padding: .5em .6em; min-height: 48px; min-width: 0; width: 100%; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.lh .lh-chatnav-zurueck { width: auto; flex: none; padding: .35em .6em; color: var(--tinte); background: var(--flaeche); font-weight: 700; }
+.lh .lh-chatnav-app { display: grid; gap: .3em; justify-items: center; align-content: center; width: auto; max-width: 100%; justify-self: start; text-align: center; padding: .75em .5em; }
+.lh .lh-chatnav-app .pikto { width: 2.35em; height: 2.35em; padding: .3em; background: var(--akzent-hell); border-radius: .55em; }
+.lh .lh-sim-untertitel { font-size: .8em; color: var(--leise); font-weight: 400; }
+.lh .lh-sim-hinweis { color: var(--leise); font-size: .8em; text-align: center; }
+.lh .lh-sim-fuss { margin-top: auto; text-align: center; font-size: .85em; color: var(--leise); padding-top: .4em; }
+.lh .lh-sim-hinweis { text-align: center; font-size: .78em; color: var(--leise); margin: .2em 0 0; }
+.lh .lh-chatnav-zeile { display: flex; align-items: center; gap: .55em; }
+.lh .lh-chatnav-zeile > span { min-width: 0; }
+.lh .lh-chatnav-zeile > span:first-of-type { flex: 1; display: grid; gap: .15em; }
+.lh .lh-sim-linkkarte { border-color: var(--akzent); background: var(--akzent-hell); }
+.lh .lh-chatnav-neu { font-size: .78em; font-weight: 700; padding: .15em .4em; color: var(--tinte); background: var(--akzent-hell); border: 1px solid var(--linie); border-radius: .35em; }
+.lh .lh-chatnav-nachricht { padding: .6em .7em; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .25em .75em .75em .75em; margin-right: .85em; display: grid; gap: .25em; }
+.lh .lh-sim-zeit { justify-self: end; font-size: .75em; color: var(--leise); }
+.lh .lh-chatnav-nummer { display: flex; align-items: center; gap: .4em; overflow-wrap: anywhere; }
+.lh .lh-chatnav-profil { display: grid; justify-items: center; text-align: center; gap: .5em; padding: .75em .5em; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .55em; }
+.lh .lh-chatnav-profil .pikto { width: 2.4em; height: 2.4em; }
+.lh .lh-chatnav-dialog { display: grid; gap: .6em; border: 1px solid var(--linie); background: var(--flaeche); padding: .65em; border-radius: .6em; }
+.lh .lh-chatnav-blockiert { display: flex; align-items: center; gap: .45em; padding: .55em .65em; border: 1px solid var(--linie); background: var(--akzent-hell); border-radius: .5em; font-weight: 700; }
+.lh .lh-chatnav .chat-knoepfe { display: grid; gap: .45em; margin: auto 0 0; padding-top: .45em; border-top: 1px solid var(--linie); }
+.lh .display:has(.lh-chatnav) { overflow-y: auto; }
+.lh .lh-sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55em; }
+.lh .lh-sim-grid .lh-chatnav-app { width: 100%; justify-self: stretch; position: relative; }
+.lh .lh-sim-grid .lh-chatnav-neu { position: absolute; top: .35em; right: .35em; }
+@media (max-width: 22em) { .lh .lh-sim-grid { grid-template-columns: 1fr; } }
+.lh .lh-sim-karte { display: grid; gap: .35em; padding: .65em; background: var(--flaeche); border: 1px solid var(--linie); border-radius: .55em; }
+.lh img.lh-prueffoto { display: block; max-width: 100%; height: auto; }
+.lh .lh-sim-zeile-name { display: flex; align-items: center; gap: .45em; font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
+.lh .lh-sim-blase-eigen { padding: .6em; background: var(--akzent-hell); color: var(--tinte); border: 1px solid var(--linie); border-radius: .75em .25em .75em .75em; margin-left: .85em; }
+.lh .lh-chatnav .lh-browser-leiste { display: flex; align-items: center; gap: .4em; padding: .45em .55em; border: 1px solid var(--linie); border-radius: .45em; background: var(--flaeche); color: var(--tinte); font-weight: 700; overflow-wrap: anywhere; }

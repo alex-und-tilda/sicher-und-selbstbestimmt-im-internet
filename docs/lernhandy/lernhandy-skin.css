@@ -1547,3 +1547,59 @@ body.no-motion :is(.lh-geraet.lh, .lh-geraet .lh) *::after {
     outline: 3px solid Highlight;
   }
 }
+
+/* DS1 im regulären Thema: Die Simulation wächst mit ihren Bedienelementen. */
+.ds1-lernweg .lh-geraet .lh.eingebettet .buehne {
+  gap: 10px;
+  padding: 0 0 8px;
+}
+.ds1-lernweg .lh-geraet .lh.eingebettet .lernbereich {
+  gap: 6px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ds1-lernweg .lh-geraet .lernbereich:empty {
+  display: none;
+}
+.ds1-lernweg .lh-geraet .lh[data-art="transfer"] .handy,
+.ds1-lernweg .lh-geraet .lh[data-art="transfer"] .handy.lese {
+  display: none;
+}
+.ds1-lernweg .lh-geraet .buehne:has(.lernbereich:empty),
+.ds1-lernweg .lh-geraet .lh[data-art="transfer"] .buehne {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ds1-lernweg .lh-geraet .lh.eingebettet .lernbereich details {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.ds1-lernweg .lh-geraet .lernbereich details > summary {
+  display: list-item;
+  align-content: center;
+  min-block-size: 44px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.ds1-lernweg .lh-geraet .lernbereich details > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
+}
+.ds1-lernweg .lh-geraet .lh.eingebettet .handy.lese {
+  height: auto;
+  min-height: 0;
+  max-inline-size: min(100%, 392px);
+  font-size: max(17px, 1rem);
+}
+.ds1-lernweg .lh-geraet .lh.eingebettet .handy.lese .display {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.ds1-lernweg .lh-geraet .display button[data-tun] {
+  min-block-size: max(48px, 2.6rem);
+}

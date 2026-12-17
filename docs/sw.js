@@ -1,10 +1,11 @@
 /* =============================================================
    Service Worker – Sicher und selbstbestimmt im Internet
-   Offline-Fähigkeit: Cache-first für Assets, Network-first für HTML
+   Vorab gespeicherte App-Dateien aus dem Cache der aktiven Fassung,
+   andere HTML-Dokumente und Skripte zuerst aus dem Netz.
    Version: update CACHE_VERSION bei jeder Veröffentlichung
    ============================================================= */
 
-const CACHE_VERSION = "v2026-98-beta5-sicherheitskorrektur";
+const CACHE_VERSION = "v2026-237-erprobungsfassung";
 const CACHE_NAME    = "sicher-im-netz-" + CACHE_VERSION;
 /* Altlast: früher lagen die Piktogramme bei static.arasaac.org.
    Heute sind es eigene SVGs in assets/pictograms/. Dieser alte Cache
@@ -13,6 +14,48 @@ const ALTER_ARASAAC_CACHE = "arasaac-pictograms-v1";
 
 /* Alle Dateien, die sofort beim Installieren gecacht werden */
 const PRECACHE_URLS = [
+  "./assets/scenes/lernhandy-yt2-v216.webp",
+  "./assets/scenes/ba-38-v216.webp",
+  "./assets/scenes/ba-36-v216.webp",
+  "./assets/scenes/lernhandy-h2-v216.webp",
+  "./assets/scenes/lernhandy-fn2-v216.webp",
+  "./assets/scenes/lernhandy-sc3-v216.webp",
+  "./assets/scenes/ba-31-v216.webp",
+  "./assets/scenes/lernhandy-fb3-v216.webp",
+  "./assets/scenes/lernhandy-fn1-v216.webp",
+  "./assets/scenes/lernhandy-be1-v216.webp",
+  "./assets/scenes/anmelde-code-v201.webp",
+  "./assets/scenes/anruf-druck-v201.webp",
+  "./assets/scenes/anruf-selbst-v201.webp",
+  "./assets/scenes/bezahlwege-v201.webp",
+  "./assets/scenes/bild-genau-ansehen-v201.webp",
+  "./assets/scenes/chat-nachricht-v201.webp",
+  "./assets/scenes/foto-mit-brief-v201.webp",
+  "./assets/scenes/gruppe-lesen-v201.webp",
+  "./assets/scenes/kaufen-warten-v201.webp",
+  "./assets/scenes/nachricht-link-v201.webp",
+  "./assets/scenes/profil-ansehen-v201.webp",
+  "./assets/scenes/shop-ansehen-v201.webp",
+  "./assets/scenes/standort-frage-v201.webp",
+  "./assets/scenes/trend-video-v201.webp",
+  "./assets/scenes/unbekannte-nachricht-v201.webp",
+  "./assets/scenes/video-ansehen-v201.webp",
+  "./assets/scenes/wer-darf-sehen-v201.webp",
+  "./assets/figures/auf-augenhoehe-64px-v201.webp",
+  "./assets/scenes/start-selbstlern-app-v1.webp",
+  "./assets/scenes/fn2-polizeiauto.webp",
+  "./assets/scenes/lernhandy-h1-nachricht-haengt-v1.webp",
+  "./assets/scenes/lernhandy-ig2-vor-dem-teilen-fragen-v1.webp",
+  "./assets/scenes/lernhandy-ek1-shop-ansehen-v1.webp",
+  "./assets/scenes/lernhandy-be1-anruf-v3.webp",
+  "./assets/scenes/lernhandy-tt3-pause-v2.webp",
+  "./assets/scenes/lernhandy-be2-geldgewinn-v2.webp",
+  "./assets/scenes/start-lern-treffs-v1.webp",
+  "./assets/scenes/start-digital-begleiter-v1.webp",
+  "./assets/scenes/start-hilfe-bekommen-v4.webp",
+  "./assets/scenes/start-lernen-begleiten-v3.webp",
+  "./assets/scenes/start-gemeinsam-ueben-v2.webp",
+  "./assets/scenes/start-materialien-und-unterlagen-v1.webp",
   "./assets/praxis/n1.png",
   "./assets/praxis/n2.png",
   "./assets/praxis/n3.png",
@@ -26,126 +69,117 @@ const PRECACHE_URLS = [
   "./pdf-vorschau-daten.js",
   "./pdf-vorschau.css",
   "./pdf-vorschau-druck.js",
-  "./pdf-vorschau/3f724cae55148215/seite-01.png",
-  "./pdf-vorschau/3f724cae55148215/seite-02.png",
-  "./pdf-vorschau/3f724cae55148215/seite-03.png",
-  "./pdf-vorschau/3f724cae55148215/seite-04.png",
-  "./pdf-vorschau/3f724cae55148215/seite-05.png",
-  "./pdf-vorschau/3f724cae55148215/seite-06.png",
-  "./pdf-vorschau/3f724cae55148215/seite-07.png",
-  "./pdf-vorschau/3f724cae55148215/seite-08.png",
-  "./pdf-vorschau/3f724cae55148215/seite-09.png",
-  "./pdf-vorschau/3f724cae55148215/seite-10.png",
-  "./pdf-vorschau/3f724cae55148215/seite-11.png",
-  "./pdf-vorschau/3f724cae55148215/seite-12.png",
-  "./pdf-vorschau/3f724cae55148215/seite-13.png",
-  "./pdf-vorschau/3f724cae55148215/seite-14.png",
-  "./pdf-vorschau/3f724cae55148215/seite-15.png",
-  "./pdf-vorschau/3f724cae55148215/seite-16.png",
-  "./pdf-vorschau/3f724cae55148215/index.html",
-  "./pdf-vorschau/65189a7f174eab62/seite-1.png",
-  "./pdf-vorschau/65189a7f174eab62/seite-2.png",
-  "./pdf-vorschau/65189a7f174eab62/seite-3.png",
-  "./pdf-vorschau/65189a7f174eab62/index.html",
-  "./pdf-vorschau/b8ac662d5dbbeb72/seite-1.png",
-  "./pdf-vorschau/b8ac662d5dbbeb72/seite-2.png",
-  "./pdf-vorschau/b8ac662d5dbbeb72/index.html",
-  "./pdf-vorschau/d204e0faec257ce7/seite-1.png",
-  "./pdf-vorschau/d204e0faec257ce7/seite-2.png",
-  "./pdf-vorschau/d204e0faec257ce7/seite-3.png",
-  "./pdf-vorschau/d204e0faec257ce7/seite-4.png",
-  "./pdf-vorschau/d204e0faec257ce7/seite-5.png",
-  "./pdf-vorschau/d204e0faec257ce7/seite-6.png",
-  "./pdf-vorschau/d204e0faec257ce7/index.html",
-  "./pdf-vorschau/77406d518d032897/seite-1.png",
-  "./pdf-vorschau/77406d518d032897/index.html",
-  "./pdf-vorschau/dadb754f161de067/seite-1.png",
-  "./pdf-vorschau/dadb754f161de067/seite-2.png",
-  "./pdf-vorschau/dadb754f161de067/seite-3.png",
-  "./pdf-vorschau/dadb754f161de067/seite-4.png",
-  "./pdf-vorschau/dadb754f161de067/seite-5.png",
-  "./pdf-vorschau/dadb754f161de067/index.html",
-  "./pdf-vorschau/809282db7e81c78c/seite-01.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-02.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-03.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-04.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-05.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-06.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-07.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-08.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-09.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-10.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-11.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-12.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-13.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-14.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-15.png",
-  "./pdf-vorschau/809282db7e81c78c/seite-16.png",
-  "./pdf-vorschau/809282db7e81c78c/index.html",
-  "./pdf-vorschau/64a00d034b989d6a/seite-01.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-02.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-03.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-04.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-05.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-06.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-07.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-08.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-09.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-10.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-11.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-12.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-13.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-14.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-15.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-16.png",
-  "./pdf-vorschau/64a00d034b989d6a/seite-17.png",
-  "./pdf-vorschau/64a00d034b989d6a/index.html",
-  "./pdf-vorschau/32de803d3ce292dd/seite-01.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-02.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-03.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-04.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-05.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-06.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-07.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-08.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-09.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-10.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-11.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-12.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-13.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-14.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-15.png",
-  "./pdf-vorschau/32de803d3ce292dd/seite-16.png",
-  "./pdf-vorschau/32de803d3ce292dd/index.html",
-  "./pdf-vorschau/f78850b869973c1a/seite-1.png",
-  "./pdf-vorschau/f78850b869973c1a/seite-2.png",
-  "./pdf-vorschau/f78850b869973c1a/seite-3.png",
-  "./pdf-vorschau/f78850b869973c1a/index.html",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-01.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-02.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-03.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-04.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-05.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-06.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-07.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-08.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-09.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-10.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-11.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-12.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-13.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-14.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-15.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-16.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/seite-17.png",
-  "./pdf-vorschau/2e15b3e77c449b9a/index.html",
-  "./pdf-vorschau/4420d71cbfd59d75/seite-1.png",
-  "./pdf-vorschau/4420d71cbfd59d75/seite-2.png",
-  "./pdf-vorschau/4420d71cbfd59d75/seite-3.png",
-  "./pdf-vorschau/4420d71cbfd59d75/seite-4.png",
-  "./pdf-vorschau/4420d71cbfd59d75/index.html",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-01.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-02.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-03.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-04.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-05.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-06.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-07.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-08.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-09.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-10.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-11.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-12.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-13.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/seite-14.png",
+  "./pdf-vorschau/ad16cb921ed65a1e/index.html",
+  "./pdf-vorschau/bbdd2214cc715b30/seite-1.png",
+  "./pdf-vorschau/bbdd2214cc715b30/seite-2.png",
+  "./pdf-vorschau/bbdd2214cc715b30/seite-3.png",
+  "./pdf-vorschau/bbdd2214cc715b30/index.html",
+  "./pdf-vorschau/26f028e3976b4b5b/seite-1.png",
+  "./pdf-vorschau/26f028e3976b4b5b/seite-2.png",
+  "./pdf-vorschau/26f028e3976b4b5b/index.html",
+  "./pdf-vorschau/d366114b5d762944/seite-1.png",
+  "./pdf-vorschau/d366114b5d762944/seite-2.png",
+  "./pdf-vorschau/d366114b5d762944/seite-3.png",
+  "./pdf-vorschau/d366114b5d762944/seite-4.png",
+  "./pdf-vorschau/d366114b5d762944/seite-5.png",
+  "./pdf-vorschau/d366114b5d762944/seite-6.png",
+  "./pdf-vorschau/d366114b5d762944/index.html",
+  "./pdf-vorschau/d57db0bbd8e71908/seite-1.png",
+  "./pdf-vorschau/d57db0bbd8e71908/index.html",
+  "./pdf-vorschau/c659a046306ce5c8/seite-1.png",
+  "./pdf-vorschau/c659a046306ce5c8/seite-2.png",
+  "./pdf-vorschau/c659a046306ce5c8/seite-3.png",
+  "./pdf-vorschau/c659a046306ce5c8/seite-4.png",
+  "./pdf-vorschau/c659a046306ce5c8/seite-5.png",
+  "./pdf-vorschau/c659a046306ce5c8/index.html",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-01.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-02.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-03.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-04.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-05.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-06.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-07.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-08.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-09.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-10.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-11.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-12.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-13.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/seite-14.png",
+  "./pdf-vorschau/ce4bf93e6fa0c655/index.html",
+  "./pdf-vorschau/882548db3ee4c005/seite-01.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-02.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-03.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-04.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-05.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-06.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-07.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-08.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-09.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-10.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-11.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-12.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-13.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-14.png",
+  "./pdf-vorschau/882548db3ee4c005/seite-15.png",
+  "./pdf-vorschau/882548db3ee4c005/index.html",
+  "./pdf-vorschau/68886d4770b13c2c/seite-01.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-02.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-03.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-04.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-05.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-06.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-07.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-08.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-09.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-10.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-11.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-12.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-13.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-14.png",
+  "./pdf-vorschau/68886d4770b13c2c/seite-15.png",
+  "./pdf-vorschau/68886d4770b13c2c/index.html",
+  "./pdf-vorschau/c275de4f2b3b1b01/seite-1.png",
+  "./pdf-vorschau/c275de4f2b3b1b01/seite-2.png",
+  "./pdf-vorschau/c275de4f2b3b1b01/seite-3.png",
+  "./pdf-vorschau/c275de4f2b3b1b01/index.html",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-01.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-02.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-03.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-04.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-05.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-06.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-07.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-08.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-09.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-10.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-11.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-12.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-13.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-14.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/seite-15.png",
+  "./pdf-vorschau/aceca8ecaf1e40c2/index.html",
+  "./pdf-vorschau/09c856ca83a56395/seite-1.png",
+  "./pdf-vorschau/09c856ca83a56395/seite-2.png",
+  "./pdf-vorschau/09c856ca83a56395/seite-3.png",
+  "./pdf-vorschau/09c856ca83a56395/seite-4.png",
+  "./pdf-vorschau/09c856ca83a56395/index.html",
   /* PDF-VORSCHAU-END */
-  "./bedienung.css","./bildfuehrung.js","./bildfuehrung.css","./design-a.css","./zugang.html","./zugang.js","./zugang.css","./portal.css","./material-index.js","./workshop-durchfuehrung.js",
+  "./bedienung.css","./bildfuehrung.js","./bildfuehrung.css","./design-a.css","./orientierung.css","./kachel-wechsel.js","./zugang.html","./zugang.js","./zugang.css","./portal.css","./material-index.js","./workshop-durchfuehrung.js",
 "./workshop.html","./workshop.js","./workshop.css","./workshop-daten.js","./workshop-erweiterung.js","./material/Kahoot_Facebook_Referenzmodul.xlsx","./material/Cybermobbing_Workshop_Referenzmodul.pptx","./material/index.html","./material/Trainerleitfaden_TikTok.pdf","./material/Snapchat_Workshop_Referenzmodul.pptx","./material/Kahoot_TikTok_Referenzmodul.xlsx","./material/TikTok_Workshop_Referenzmodul.pptx","./material/Trainerleitfaden_Facebook.pdf","./material/Trainerleitfaden_Snapchat.pdf","./material/Kahoot_Snapchat_Referenzmodul.xlsx","./material/Trainerleitfaden_Instagram.pdf","./material/Trainerleitfaden_Cybermobbing.pdf","./material/Instagram_Workshop_Referenzmodul.pptx","./material/Kahoot_Instagram_Referenzmodul.xlsx","./material/Facebook_Workshop_Referenzmodul.pptx","./material/Kahoot_Cybermobbing_Referenzmodul.xlsx","./material/arbeitsmaterial/Profil-Karten_Facebook.pptx","./material/arbeitsmaterial/Situationskarten_Cybermobbing.pdf","./material/arbeitsmaterial/Situationskarten_Cybermobbing.pptx","./material/arbeitsmaterial/Regel-Plakat.pdf","./material/arbeitsmaterial/Antwortkarten_ABC.pdf","./material/arbeitsmaterial/Trend-Karten_TikTok.pptx","./material/arbeitsmaterial/Profil-Karten_Facebook.pdf","./material/arbeitsmaterial/README.md","./material/arbeitsmaterial/Antwortkarten_ABC.pptx","./material/arbeitsmaterial/Ablauf-Plakat.pdf","./material/arbeitsmaterial/Regel-Plakat.pptx","./material/arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pptx","./material/arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pdf","./material/arbeitsmaterial/Trend-Karten_TikTok.pdf","./material/arbeitsmaterial/Ablauf-Plakat.pptx","./praxis/index.html","./praxis/vorlesen.js","./praxis/facebook.html","./praxis/whatsapp.html","./praxis/youtube.html","./praxis/snapchat.html","./praxis/instagram.html","./praxis/tiktok.html",
 "./entwurf.css", "./entwurf.js", "./entwurf-storage.js", "./profil-kern.js",
   /* Kern */
@@ -175,24 +209,14 @@ const PRECACHE_URLS = [
   "./sprachstufen.html",
   "./ueber-alex-und-tilda.html",
   "./impressum.html",
+  "./quellen.html",
   "./datenschutz.html",
-  "./ersteller.html",
-  "./ersteller-digitale-bildung.html",
-  "./ersteller-digitale-teilhabe.html",
-  "./ersteller-medienkompetenz.html",
-  "./ersteller-ki-bildung.html",
-  "./ersteller-leichte-sprache-uk.html",
-  "./ersteller-smart-home-digitale-assistenz.html",
-  "./ersteller-mediator-eingliederungshilfe.html",
-  "./ersteller-3d-druck-digitale-teilhabe.html",
-  "./ersteller-projekte.html",
-  "./ersteller-projekte-digitale-bildung.html",
   "./barrierearme-lernplattform-einfache-sprache.html",
   "./datenschutz-social-media-lernangebot.html",
 
   /* Wegzeichen-Figuren (Paket W, statisch, transparent) */
   "./assets/figures/alex-tilda-winken.webp",
-  "./assets/brand/alex-tilda-kopf.webp",
+  "./assets/brand/alex-tilda-kopf-v4-nah-v1.webp",
   "./assets/figures/alex-tilda-themen.webp",
   "./assets/figures/alex-tilda-lernweg.webp",
   "./assets/figures/alex-tilda-einstellungen.webp",
@@ -236,6 +260,40 @@ const PRECACHE_URLS = [
   "./assets/scenes/facebook-beitrag.webp",
   "./assets/scenes/facebook-einstellungen.webp",
   "./assets/scenes/facebook-profil.webp",
+  "./bildmedien.css","./bildmedien.js","./bildherkunft.js",
+  "./assets/scenes/betrug-liebe-entwurf-v1.webp",
+  "./assets/scenes/betrug-paket-entwurf-v2.webp",
+  "./assets/scenes/betrug-gewinn-lupenansicht-entwurf-v2.webp",
+  "./assets/scenes/ki-antwort-pruefen-entwurf-v1.webp",
+  "./assets/scenes/betrug-grundwissen-entwurf-v1.webp",
+  "./assets/scenes/betrug-tricks-entwurf-v1.webp",
+  "./assets/scenes/einkaufen-hilfe-entwurf-v1.webp",
+  "./assets/scenes/hilfe-unterstuetzung-entwurf-v1.webp",
+  "./assets/scenes/szene-gefuehle-entwurf-v1.webp",
+  "./assets/scenes/szene-hilfe-holen-entwurf-v1.webp",
+  "./assets/scenes/facebook-anfragen-entwurf-v1.webp",
+  "./assets/scenes/instagram-story-entwurf-v1.webp",
+  "./assets/scenes/snapchat-bilder-entwurf-v1.webp",
+  "./assets/scenes/snapchat-private-bilder-entwurf-v1.webp",
+  "./assets/scenes/tiktok-aehnliche-videos-entwurf-v1.webp",
+  "./assets/scenes/tiktok-video-posten-entwurf-v1.webp",
+  "./assets/scenes/youtube-pausen-entwurf-v1.webp",
+  "./assets/scenes/youtube-werbung-entwurf-v1.webp",
+  "./assets/scenes/einkaufen-versteckte-kosten-entwurf-v5.webp",
+  "./assets/scenes/ds2-v2.webp",
+  "./assets/scenes/ig1-v2.webp",
+  "./assets/scenes/be3-v2.webp",
+  "./assets/scenes/tt1-entwurf-v1.webp",
+  "./assets/scenes/whatsapp-nutzen-entwurf-v3.webp",
+  "./assets/scenes/alex-tilda-unbekannt-innehalten-entwurf-v2.webp",
+  "./assets/scenes/online-einkauf-lieferung-entwurf-v1.webp",
+  "./assets/scenes/hilfe-gespraech-entwurf-v1.webp",
+  "./assets/figures/fragend-entwurf-v1.webp",
+  "./assets/scenes/betrug-danach-ruhig-entwurf-v1.webp",
+  "./assets/pictograms/loeschen-entwurf-v1.svg",
+  "./assets/scenes/betrug-hallo-mama-entwurf-v6.webp",
+  "./assets/scenes/ki-fehler-entwurf-v5.webp",
+  "./assets/scenes/instagram-bearbeitet-entwurf-v5.webp",
   "./assets/scenes/fakes-bilder.webp",
   "./assets/scenes/fakes-pruefen.webp",
   "./assets/scenes/fakes-stimmen.webp",
@@ -364,14 +422,20 @@ const PRECACHE_URLS = [
   "./designsystem.css",
   "./plattform-nav.css",
   "./plattform-nav.js",
+  "./rueckweg.js",
   "./mein-lernweg.html",
   "./testfassung.html",
   "./druckvorlage.html",
+  "./mein-alltagsfall.html",
+  "./alltagsfall-rueckweg.js",
+  "./zeigekarten.js",
   "./lernhandy/index.html",
   "./lernhandy/kurzweg.html",
   "./lernhandy/lernhandy.css",
   "./lernhandy/lernhandy-skin.css",
+  "./lernhandy/satzweise.css",
   "./lernhandy/lernhandy.js",
+  "./lernhandy/satzweise.js",
   "./lernhandy/kurzweg-lernweg.js",
   "./lernhandy/be1-lernweg.js",
   "./lernhandy/ge1-lernweg.js",
@@ -392,6 +456,9 @@ const PRECACHE_URLS = [
   "./lernkreis/lernkreis.css",
   "./lernkreis/lernkreis.js",
   "./lernkreis/uebungen-daten.js",
+  "./kompetenzen-de.js",
+  "./gruppenworkshop.html",
+  "./gruppenworkshop-daten.js",
 ];
 
 /* Einfache Offline-Fallback-Seite (wenn Netz und Cache komplett fehlen) */
@@ -424,7 +491,6 @@ function offlineFallback() {
 
 /* ---- Install ---- */
 self.addEventListener("install", (event) => {
-  self.skipWaiting(); /* Aktiviert den neuen SW sofort */
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       /* Schriften sind optional – falls noch nicht vorhanden, weitermachen */
@@ -448,7 +514,7 @@ self.addEventListener("install", (event) => {
           )
         );
       });
-    })
+    }).then(() => self.skipWaiting())
   );
 });
 
@@ -467,19 +533,25 @@ self.addEventListener("activate", (event) => {
         keys
           .filter((key) =>
             (key.startsWith("sicher-im-netz-") && key !== CACHE_NAME) ||
-            key === "sicher-im-netz-unused")
+            key === ALTER_ARASAAC_CACHE)
           .map((key) => caches.delete(key))
       ).then(() => warUpdate);
-    }).then((warUpdate) => {
-      self.clients.claim();
+    }).then(async (warUpdate) => {
+      await self.clients.claim();
       if (!warUpdate) return;
       /* Alle offenen Tabs informieren: neues Update ist aktiv */
-      self.clients.matchAll({ type: "window" }).then((clients) => {
-        clients.forEach((client) => client.postMessage({ type: "SW_UPDATED" }));
-      });
+      const clients = await self.clients.matchAll({ type: "window" });
+      clients.forEach((client) => client.postMessage({ type: "SW_UPDATED" }));
     })
   );
 });
+
+/* Vorab gespeicherte Seiten, Skripte und Stylesheets bilden zusammen eine
+   Fassung. Netzantworten während eines Updates gehören eventuell schon zur
+   nächsten Fassung und dürfen diese Dateien nicht einzeln ersetzen. */
+const APP_CACHE_PFADE = new Set(PRECACHE_URLS.map(url =>
+  new URL(url, self.registration.scope).pathname
+));
 
 /* ---- Fetch-Strategie ---- */
 self.addEventListener("fetch", (event) => {
@@ -487,36 +559,51 @@ self.addEventListener("fetch", (event) => {
 
 
   /* Nur eigene Anfragen abfangen (kein Cross-Origin) */
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || event.request.method !== "GET") return;
 
   /* Interne Schulung und lokale Verfügbarkeit niemals im Lernapp-Cache speichern. */
   const scopePath = new URL(self.registration.scope).pathname;
   const relativePath = url.pathname.slice(scopePath.length);
   if (relativePath.startsWith("intern/") || relativePath.startsWith("lokal/") || relativePath.startsWith("schulung/") || relativePath === "schulung") return;
 
-  /* HTML, JS und CSS: Network-first (aktueller Inhalt sofort wirksam), Fallback Cache */
+  /* HTML, JS und CSS: vorab gespeicherte Fassung oder Netz mit Ersatzseite. */
   const isCodeOrDoc = Boolean(event.request.headers.get("accept")?.includes("text/html"))
     || /\.(?:html|js|css)(?:$|\?)/i.test(url.pathname);
   if (isCodeOrDoc) {
-    event.respondWith(
-      fetch(event.request)
+    const navigation = event.request.mode === "navigate";
+    const optionen = navigation && typeof AbortSignal.timeout === "function"
+      ? { signal: AbortSignal.timeout(4500) }
+      : undefined;
+    event.respondWith((async () => {
+      if (APP_CACHE_PFADE.has(url.pathname)) {
+        const cached = await caches.match(event.request, { cacheName: CACHE_NAME, ignoreSearch: true });
+        if (cached) return cached;
+      }
+      return fetch(event.request, optionen)
         .then((response) => {
           /* Aktuelle Version im Cache speichern */
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+            caches.open(CACHE_NAME).then((c) => c.put(url.pathname, clone));
           }
           return response;
         })
-        .catch(async () =>
+        .catch(async () => {
           /* Erst das Ergebnis abwarten: ein Promise ist auch ohne Treffer
              wahr und würde die weiteren Ersatzseiten überspringen. */
-          (await caches.match(event.request, { cacheName: CACHE_NAME, ignoreSearch: true })) ||
-          (await caches.match("./index.html", { cacheName: CACHE_NAME })) ||
-          (await caches.match("./404.html", { cacheName: CACHE_NAME })) ||
-          offlineFallback()
-        )
-    );
+          const treffer = await caches.match(event.request, { cacheName: CACHE_NAME, ignoreSearch: true });
+          if (treffer) return treffer;
+          /* V205-S (V204S-08b): Eine Ersatzseite nur für Seiten. Ein fehlendes
+             Skript oder Stylesheet meldet offline einen Fehler statt HTML mit
+             Status 200, damit die Seite den Ausfall erkennt. */
+          if (!navigation && /\.(?:js|css)$/i.test(url.pathname)) {
+            return new Response("", { status: 503, statusText: "Offline", headers: { "Content-Type": "text/plain; charset=utf-8" } });
+          }
+          return (await caches.match("./index.html", { cacheName: CACHE_NAME })) ||
+            (await caches.match("./404.html", { cacheName: CACHE_NAME })) ||
+            offlineFallback();
+        });
+    })());
     return;
   }
 

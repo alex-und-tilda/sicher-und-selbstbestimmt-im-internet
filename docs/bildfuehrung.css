@@ -1,5 +1,5 @@
 /* Ein Zeichen benennt eine Handlung, der sichtbare Text erklärt sie. */
-.orientierung-zeichen{width:28px;height:28px;object-fit:contain;flex:none;background:var(--pictogram-backdrop,#fffefb);border-radius:4px;padding:2px}
+.orientierung-zeichen{width:28px;height:28px;object-fit:contain;flex:none;background:var(--pictogram-backdrop);border-radius:4px;padding:2px}
 .orientierung-aktion{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .orientierung-rolle{display:inline-block;font-size:max(16px,.9rem);font-weight:700;color:var(--a-ink);background:var(--a-soft);padding:3px 8px;border-radius:4px;letter-spacing:normal;white-space:normal}
 body.entwurf .brand-name .orientierung-rolle{margin-left:8px}

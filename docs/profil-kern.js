@@ -1,12 +1,15 @@
 /* Profil-Sitzungskern. Die Datenbank ist für Profilfreigabe und
-   eingewilligte Lerndaten maßgeblich. window.name kennt nur die Tab-Bindung;
+   eingewilligte Lerndaten maßgeblich. sessionStorage enthält nur flüchtigen Tab-Zustand;
    lokale Bedien-Einstellungen verwaltet die App getrennt. */
 (function (global) {
   "use strict";
   if (global.PK) return;
 
   const VERSION = 2;
-  const PREFIX = "AT_SLI_V1:";
+  const TAB_SPEICHER = "at-ps1-tab";
+  try {
+    if (typeof global.name === "string" && global.name.startsWith("AT_SLI_V1:")) global.name = "";
+  } catch (e) { /* Der alte Eintrag wird nicht als Nachweis übernommen. */ }
   const LIMIT_MS = 3 * 60 * 1000;
   const DB_NAME = "alex-tilda-profil-sitzung";
   const STORE = "profilzustand";
@@ -40,6 +43,7 @@
   let daten = null;
   let gast = false;
   let neuLaden = false;
+  let erwarteteRevision = 0;
   let gelesen = 0;
   let lokalVerbergen = tabLesen().pkLernstandVerborgen ?? null;
   let speicherStatus = null;
@@ -71,9 +75,7 @@
 
   function tabLesen() {
     try {
-      const n = global.name;
-      if (typeof n !== "string" || !n.startsWith(PREFIX)) return {};
-      const o = JSON.parse(n.slice(PREFIX.length));
+      const o = JSON.parse(global.sessionStorage.getItem(TAB_SPEICHER));
       return o && typeof o === "object" && !Array.isArray(o) ? o : {};
     } catch (e) { return {}; }
   }
@@ -82,7 +84,7 @@
     Object.keys(patch).forEach(k => {
       if (patch[k] === undefined) delete o[k]; else o[k] = patch[k];
     });
-    try { global.name = PREFIX + JSON.stringify(o); return true; }
+    try { global.sessionStorage.setItem(TAB_SPEICHER, JSON.stringify(o)); return true; }
     catch (e) { return false; }
   }
   function bindung() { const p = tabLesen().pk; return p?.v === VERSION ? p : null; }
@@ -189,6 +191,7 @@
 
   function freigabe(d, p = bindung()) {
     if (!d) return { status: gast ? "gast" : "gesperrt", id: null, grund: gast ? "speicher" : "start" };
+    if (d.rev < erwarteteRevision) return { status: "gesperrt", id: p?.id ?? null, grund: "aktualisierung" };
     if (d.profile.length === 0) return { status: "ohneProfil", id: null, grund: "leer" };
     if (!p) return { status: "gesperrt", id: null, grund: "neuerTab" };
     if (p.z === "gesperrt") return { status: "gesperrt", id: p.id, grund: p.grund };
@@ -417,6 +420,21 @@
       for (let i = 0; i < s.length; i++) schluessel.push(s.key(i));
       const weg = art === "wiedereinstieg";
       const komplett = art === "loeschen" || art === "zuruecksetzen";
+      if (art === "loeschen" && id != null) {
+        const alteListe = leseAlt("profile-liste");
+        if (s.getItem("profile-liste") !== null) {
+          if (!Array.isArray(alteListe)) return false;
+          const verbleibend = alteListe.filter(p => p?.id !== id);
+          if (verbleibend.length === 0) {
+            if (!entferneSchluessel(s, "profile-liste")) ok = false;
+          } else {
+            const neu = JSON.stringify(verbleibend);
+            s.setItem("profile-liste", neu);
+            if (s.getItem("profile-liste") !== neu) ok = false;
+          }
+        }
+        if (s.getItem("profil-aktiv") === id && !entferneSchluessel(s, "profil-aktiv")) ok = false;
+      }
       for (const k of schluessel) {
         if (!k) continue;
         const alterProfilwert = id != null && komplett && k.endsWith("::" + id) &&
@@ -486,6 +504,7 @@
   function bildCodeEntfernen(id, alterCode) {
     return aendern(d => {
       const p = finde(d, id);
+      if (!zugriff(d, id)) return { erg: { ok: false, grund: "nichtBerechtigt" } };
       if (!p || !Array.isArray(p.code) || !gleich(p.code, alterCode)) {
         return { erg: { ok: false, grund: "zielGeaendert" } };
       }
@@ -666,6 +685,14 @@
     if (!weg || Object.hasOwn(Object.prototype, weg) || !lernstandLesen(id)?.enabled) return null;
     return kopie(lerndaten(daten, id)?.handy[weg]) || null;
   }
+  function handyAppLetzter(id) {
+    if (!lernstandLesen(id)?.enabled) return null;
+    let letzter = null;
+    for (const [weg, eintrag] of Object.entries(lerndaten(daten, id)?.handy || {})) {
+      if (weg.startsWith("app:") && eintrag?.cursor && eintrag.zeit > (letzter?.zeit || 0)) letzter = eintrag;
+    }
+    return kopie(letzter);
+  }
   function handySchreiben(id, weg, eintrag, abschluss) {
     beobachten();
     const e = lerndaten(daten, id);
@@ -674,7 +701,7 @@
     const geraet = daten.geraet;
     const sitzung = bindung()?.sitzung;
     const basis = kopie(e.handy[weg]);
-    const vorgang = kopie(eintrag);
+    const vorgang = eintrag == null ? undefined : kopie(eintrag);
     const key = JSON.stringify([id, weg]);
     const vorherigerVorgang = enden.get(key);
     const operation = { vorgang, generation, sitzung };
@@ -688,7 +715,8 @@
       const eigeneFolge = vorherigerVorgang?.generation === generation && vorherigerVorgang.sitzung === sitzung &&
         gleich(vorherigerVorgang.vorgang, vorher);
       if (!eigeneFolge && !gleich(basis, vorher) && !gleich(vorgang, vorher)) return { erg: { ok: false, grund: "konflikt" } };
-      cur.handy[weg] = vorgang;
+      if (vorgang === undefined) delete cur.handy[weg];
+      else cur.handy[weg] = vorgang;
       if (abschluss) {
         const p = cur.fortschritt;
         p.handyWege ||= {};
@@ -706,21 +734,86 @@
   function verbergen() {
     if (bindung()?.z === "sichtbar") bindungSetzen({ z: "verborgen", seit: Date.now() });
   }
+  const ERLAUBTE_UEBUNGEN = ["ds1", "fb2", "wa_ruhe", "es_handy", "be_sp1", "tildas_samstag", "begleiten_ueben"];
+  const ERLAUBTE_KREIS_PARAMETER = ["ex", "folge", "mode", "env", "theme", "lang"];
+  const ERLAUBTE_APP_HASHES = /^(#(?:start|themen|lernweg(?::(?:geuebt|nachweise|speicherung))?|hilfe|einstellungen|gemeinsam|gruppenworkshops|gemeinsam-ueben|handyhilfe|hilfe-bekommen|anderen-helfen|digitalpraxis(?::[a-z0-9_-]+)?|digitalrolle|begleiten|begleit-kompetenzen|anleitungen|situationen(?::[a-z0-9_-]+)?|anderen-helfen:situationen(?::[a-z0-9_-]+)?|start:intro|uebersicht|materialien|digital-begleiter(?::was-ist)?|unterstuetzersystem|selbstlern-app|postfach-angebote|lern-treffs-vorbereiten|alltagssituationen|nachschlagen(?::(?:merkkarten|plaene(?::[a-z0-9_-]+)?))?|merk-alle|kompetenz:[a-z0-9_-]+(?::(?:gemeinsam|begleiten))?(?::plan:[0-5])?|workshop-weiter:[a-z0-9_-]+|profilwahl(?::(?:anderen-helfen|hilfe-bekommen|gemeinsam|gruppenworkshops|gemeinsam-ueben|digitalpraxis|lernweg|themen))?)|#thema-[a-z0-9_-]+(?::[a-z0-9_-]+)?|#postfach:schreiben:(?:termin|einladung|service)|#hilfe:meinung|#(?:handy|postfach):[a-z0-9_-]+)$/;
+  /* V205-S (V204S-03): Von „Mein Lernprofil“ in die App nur zum Lernweg und zu
+     den Zielen, die dort als eigene Aktivitäten verlinkt sind. */
+  const ERLAUBTE_PROFIL_ZIELE = /^#(?:lernweg|thema-[a-z0-9_-]+|(?:handy|postfach):[a-z0-9_-]+)$/;
+  function erlaubterLernUebergang(quelle, ziel) {
+    if (!(quelle instanceof URL) || !(ziel instanceof URL)) return false;
+    if (quelle.origin !== ziel.origin || ziel.origin !== global.location.origin) return false;
+    if (quelle.username || quelle.password || ziel.username || ziel.password) return false;
+    const basis = quelle.pathname.endsWith("/lernkreis/index.html")
+      ? new URL("../", quelle)
+      : new URL("./", quelle);
+    const appRootPfad = basis.pathname;
+    const appIndexPfad = new URL("index.html", basis).pathname;
+    const profilPfad = new URL("mein-lernweg.html", basis).pathname;
+    const alltagsfallPfad = new URL("mein-alltagsfall.html", basis).pathname;
+    const kreisPfad = new URL("lernkreis/index.html", basis).pathname;
+    const typ = url => {
+      if (url.pathname === appRootPfad || url.pathname === appIndexPfad) return "app";
+      if (url.pathname === profilPfad) return "profil";
+      if (url.pathname === alltagsfallPfad) return "druckkarte";
+      if (url.pathname === kreisPfad) return "kreis";
+      return "";
+    };
+    const von = typ(quelle);
+    const nach = typ(ziel);
+    if (!von || !nach || von === nach) return false;
+    if (von === "app" && nach === "druckkarte") return !ziel.search && !ziel.hash;
+    if (von === "druckkarte" && nach === "app") {
+      return !ziel.search && ["#hilfe:meinung", "#begleiten"].includes(ziel.hash);
+    }
+    if (von === "app" && nach === "profil") return !ziel.search && !ziel.hash;
+    if (von === "profil" && nach === "app") return !ziel.search && ERLAUBTE_PROFIL_ZIELE.test(ziel.hash);
+    if (nach === "kreis") {
+      if (ziel.hash || !ziel.search) return false;
+      const rohTeile = ziel.search.slice(1).split("&");
+      if (rohTeile.some(teil => !teil || !teil.includes("="))) return false;
+      const q = ziel.searchParams;
+      const ex = q.get("ex");
+      if (!ERLAUBTE_UEBUNGEN.includes(ex)) return false;
+      const keys = [...q.keys()];
+      if (!keys.every(k => ERLAUBTE_KREIS_PARAMETER.includes(k))) return false;
+      if (new Set(keys).size !== keys.length) return false;
+      if (q.has("folge") && !(ex === "tildas_samstag" && /^[1-4]$/.test(q.get("folge")))) return false;
+      if (q.has("mode") && !["allein", "gemeinsam", "unterstuetzung"].includes(q.get("mode"))) return false;
+      if (q.has("env") && !["gefuehrt", "unterstuetzt", "frei"].includes(q.get("env"))) return false;
+      if (q.has("theme") && !["light", "dark"].includes(q.get("theme"))) return false;
+      if (q.has("lang") && !["leicht", "einfach", "alltag"].includes(q.get("lang"))) return false;
+      return true;
+    }
+    if (von === "kreis" && nach === "profil") return !ziel.search && !ziel.hash;
+    if (von === "kreis" && nach === "app") {
+      return !ziel.search && (!ziel.hash || ERLAUBTE_APP_HASHES.test(ziel.hash));
+    }
+    return false;
+  }
+  function istErlaubterUebergang(ziel) {
+    try {
+      return erlaubterLernUebergang(new URL(global.location.href), new URL(ziel, global.location.href));
+    } catch (e) { return false; }
+  }
   async function navigationVorbereiten(ziel) {
+    let url;
+    let hier;
+    try {
+      hier = new URL(global.location.href);
+      url = new URL(ziel, hier.href);
+    } catch (e) { return false; }
+    if (!erlaubterLernUebergang(hier, url)) return false;
     const p = bindung();
     if (!p || !daten?.geteilt) return true;
     beobachten();
-    const url = new URL(ziel, global.location.href);
-    const aktuellerPfad = global.location.pathname;
-    const hin = url.pathname.endsWith("/mein-lernweg.html") && (aktuellerPfad.endsWith("/index.html") || aktuellerPfad.endsWith("/"));
-    const zurueck = url.pathname.endsWith("/index.html") && url.hash === "#lernweg" && aktuellerPfad.endsWith("/mein-lernweg.html");
-    if (url.origin !== global.location.origin || (!hin && !zurueck)) return false;
+    const aktuellerPfad = hier.pathname;
     const token = zufall();
     const r = await aendern(d => {
       if (!zugriff(d, p.id) || bindung()?.sitzung !== p.sitzung) return { erg: { ok: false } };
       const jetzt = Date.now();
-      Object.entries(d.uebergaben).forEach(([k, v]) => { if (v.bis <= jetzt || v.sitzung === p.sitzung) delete d.uebergaben[k]; });
-      d.uebergaben[token] = { id: p.id, geraet: p.geraet, sitzung: p.sitzung, ziel: url.pathname, quelle: aktuellerPfad, bis: jetzt + 10000 };
+      Object.entries(d.uebergaben).forEach(([k, v]) => { if (!v || !(v.bis > jetzt) || v.sitzung === p.sitzung) delete d.uebergaben[k]; });
+      d.uebergaben[token] = { id: p.id, geraet: p.geraet, sitzung: p.sitzung, ziel: url.pathname, suche: url.search, zielHash: url.hash, quelle: aktuellerPfad, bis: jetzt + 10000 };
       return { schreiben: true, erg: { ok: true } };
     });
     if (!r?.ok) return false;
@@ -730,6 +823,8 @@
 
   async function starten() {
     try {
+      const startUrl = new URL(global.location.href);
+      const startReferrer = global.document?.referrer || "";
       db = await dbOeffnen();
       db.onversionchange = () => { db.close(); db = null; speicherFehler(); };
       let token = null;
@@ -746,33 +841,62 @@
           const { d: neu, bereinigen } = importiere();
           return { d: neu, schreiben: true, bereinigen };
         }
-        if (!token || !Object.hasOwn(d.uebergaben, token)) return {};
+        const jetzt = Date.now();
+        let abgelaufen = false;
+        if (d.uebergaben && typeof d.uebergaben === "object") {
+          Object.entries(d.uebergaben).forEach(([k, w]) => {
+            if (!w || !(w.bis > jetzt)) { delete d.uebergaben[k]; abgelaufen = true; }
+          });
+        }
+        if (!token || typeof token !== "string" || !Object.hasOwn(d.uebergaben, token)) {
+          return abgelaufen ? { schreiben: true } : {};
+        }
         const v = d.uebergaben[token];
-        const quelle = global.document.referrer ? new URL(global.document.referrer) : null;
-        const ankunft = quelle?.origin === global.location.origin && quelle.pathname === v.quelle &&
-          v.ziel === global.location.pathname && p?.sitzung === v.sitzung &&
-          p?.id === v.id && d.geraet === v.geraet && d.aktiv === v.id &&
-          Date.now() <= v.bis && p?.z !== "gesperrt" && (p?.z !== "verborgen" || Date.now() - p.seit < LIMIT_MS);
+        let quelle = null;
+        try { quelle = startReferrer ? new URL(startReferrer) : null; } catch (e) { quelle = null; }
+        const ankunft = !!quelle && quelle.origin === startUrl.origin && quelle.pathname === v.quelle &&
+          v.ziel === startUrl.pathname && (v.suche || "") === startUrl.search && (v.zielHash || "") === startUrl.hash &&
+          erlaubterLernUebergang(quelle, startUrl) &&
+          p?.sitzung === v.sitzung && p?.id === v.id && d.geraet === v.geraet && d.aktiv === v.id &&
+          jetzt <= v.bis && p?.z !== "gesperrt" && (p?.z !== "verborgen" || jetzt - p.seit < LIMIT_MS);
         delete d.uebergaben[token];
         return { schreiben: true, ankunft };
       });
-      const art = global.performance.getEntriesByType("navigation")[0]?.type;
-      const alter = Date.now() - seitenende?.seit;
+      const art = global.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+      const seitenMarke = global.history?.state?.atPs1Seite;
+      const gleicherVerlaufseintrag = typeof seitenMarke === "string" && seitenMarke === seitenende?.seite;
+      const neuLadenNachgewiesen = art === "reload" || (!art && gleicherVerlaufseintrag);
+      const uhrJetzt = global.performance?.timeOrigin + global.performance?.now();
+      const seitAbgang = Number.isFinite(uhrJetzt) && Number.isFinite(seitenende?.uhr)
+        ? uhrJetzt - seitenende.uhr : Date.now() - seitenende?.seit;
+      const alter = Math.max(Date.now() - seitenende?.seit, seitAbgang);
       const gleicheSitzung = p?.sitzung && p.sitzung === seitenende?.sitzung && p.z !== "gesperrt" &&
         alter >= 0 && alter < LIMIT_MS && p.geraet === r.d.geraet && p.id === r.d.aktiv;
-      const vorher = seitenende?.adresse ? new URL(seitenende.adresse, global.location.href) : null;
-      const istLernprofil = url => url.pathname.endsWith("/mein-lernweg.html");
-      const istLernweg = url => (url.pathname.endsWith("/index.html") || url.pathname.endsWith("/")) && url.hash === "#lernweg";
-      const hier = new URL(global.location.href);
-      const fortsetzung = gleicheSitzung && (
-        (art === "reload" && seitenende.adresse === hier.href) ||
+      let vorher = null;
+      try { vorher = seitenende?.adresse ? new URL(seitenende.adresse) : null; } catch (e) { vorher = null; }
+      const hier = startUrl;
+      const hierErlaubt = (() => {
+        if (hier.pathname.endsWith("/lernkreis/index.html")) {
+          return erlaubterLernUebergang(new URL("../index.html", hier), hier);
+        }
+        if (hier.pathname.endsWith("/mein-lernweg.html") || hier.pathname.endsWith("/mein-alltagsfall.html")) {
+          return !hier.search && !hier.hash;
+        }
+        return (hier.pathname.endsWith("/index.html") || hier.pathname.endsWith("/")) &&
+          !hier.search && (!hier.hash || ERLAUBTE_APP_HASHES.test(hier.hash));
+      })();
+      const fortsetzung = gleicheSitzung && hierErlaubt && (
+        (neuLadenNachgewiesen && seitenende.adresse === hier.href) ||
         (art === "back_forward" && vorher?.origin === hier.origin &&
-          ((istLernprofil(vorher) && istLernweg(hier)) || (istLernweg(vorher) && istLernprofil(hier))))
+          (erlaubterLernUebergang(vorher, hier) || erlaubterLernUebergang(hier, vorher)))
       );
       if (p && r.d.geteilt && r.d.profile.length && !r.ankunft && !fortsetzung) {
         bindungSetzen({ z: "gesperrt", grund: "unklarerStart", seit: undefined });
       }
       if (r.ankunft || fortsetzung) bindungSetzen({ z: "sichtbar", seit: undefined });
+      try {
+        if (global.history) global.history.replaceState({ ...global.history.state, atPs1Seite: zufall() }, "");
+      } catch (e) { /* Ohne Verlaufseintrag bleibt nur der normale Navigationstyp. */ }
       uebernehmen(r.d);
       if (r.bereinigen) alteKopienEntfernen(r.bereinigen);
       verwaisteHandyAltdatenBereinigen(r.d);
@@ -784,7 +908,10 @@
   }
   const bereit = starten();
 
-  const rueckkehr = () => {
+  const rueckkehr = (revision) => {
+    if (Number.isSafeInteger(revision) && revision > (daten?.rev ?? 0)) {
+      erwarteteRevision = Math.max(erwarteteRevision, revision);
+    }
     beobachten();
     bereit.then(aktualisieren).then(() => {
       halteAlteTabsGesperrt(daten);
@@ -800,7 +927,7 @@
       const p = bindung();
       if (p?.sitzung && p.z !== "gesperrt") {
         try {
-          global.sessionStorage.setItem(SEITENENDE, JSON.stringify({ adresse: global.location.href, sitzung: p.sitzung, seit: p.z === "verborgen" ? p.seit : Date.now() }));
+          global.sessionStorage.setItem(SEITENENDE, JSON.stringify({ adresse: global.location.href, sitzung: p.sitzung, seite: global.history?.state?.atPs1Seite, uhr: global.performance?.timeOrigin + global.performance?.now(), seit: p.z === "verborgen" ? p.seit : Date.now() }));
         } catch (e) { /* Beim nächsten Start wird das Zeichen erneut gewählt. */ }
       }
       verbergen();
@@ -818,10 +945,10 @@
       if (e.key === "profil-loeschung" || e.key === "profile-liste" || (e.key && e.key.startsWith("lernstand-sperre::"))) {
         bereit.then(() => altWiderrufPruefen());
       }
-      if (e.key === SIGNAL || e.key === null) rueckkehr();
+      if (e.key === SIGNAL || e.key === null) rueckkehr(Number(e.newValue));
     });
   }
-  if (kanal) kanal.onmessage = rueckkehr;
+  if (kanal) kanal.onmessage = e => rueckkehr(e.data);
 
   function meldung(erg) {
     if (erg?.grund === "speicher") return TEXTE.widerrufFehler;
@@ -839,8 +966,9 @@
   }
 
   global.PK = {
+    tabLesen, tabSchreiben,
     VERSION, LIMIT_MS, TEXTE, bereit, aktualisieren, pruefe: beobachten, zustand: () => ({ ...zustand }),
-    anmelden, geraetSetzen, bildCodeEntfernen, navigationVorbereiten, imAusdruckFreigegeben,
+    anmelden, geraetSetzen, bildCodeEntfernen, navigationVorbereiten, istErlaubterUebergang, imAusdruckFreigegeben,
     bindungAufheben: () => { tabSchreiben({ pk: undefined }); return beobachten(); },
     gebundeneId: () => finde(daten, bindung()?.id)?.id || null,
     profilId: () => zustand.status === "ok" ? zustand.id : null,
@@ -849,9 +977,9 @@
     geraetGewaehlt: () => !!(daten?.geraetGewaehlt || daten?.geteilt),
     beiAenderung: fn => { hoerer.add(fn); return () => hoerer.delete(fn); },
     lernstandMoeglich: () => !!db && !gast && !lernstandVerborgen(), lernstandVerborgen,
-    ticket, ticketPruefen, listeAendern, lernstandLesen, lernstandSchreiben, handyLesen, handySchreiben,
+    ticket, ticketPruefen, listeAendern, lernstandLesen, lernstandSchreiben, handyLesen, handyAppLetzter, handySchreiben,
     hatHandyWiedereinstieg: id => zugriff(daten, id) && lokalVerbergen !== idWert(id) &&
-      Object.values(lerndaten(daten, id)?.handy || {}).some(e => !e.abgeschlossen && e.i > 0),
+      Object.values(lerndaten(daten, id)?.handy || {}).some(e => e?.cursor || (e && !e.abgeschlossen && e.i > 0)),
     lernstandWiderrufen: t => loeschen(t, "lernstand"),
     wiedereinstiegLoeschen: t => loeschen(t, "wiedereinstieg"),
     profilZuruecksetzen: t => loeschen(t, "zuruecksetzen"),

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de" data-mineral-context="4">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="designsystem.css">
+  <link rel="stylesheet" href="orientierung.css">
+  <title>Mein Alltagsfall – Alex und Tilda</title>
+  <style>
+    main { max-width: 52rem; margin: auto; padding: 16px; }
+    .druck-wege { display: flex; gap: 12px; flex-wrap: wrap; }
+    .druck-wege a, .druck-wege button {
+      min-block-size: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    @media screen {
+      body { margin: 0; background: var(--at-bg); color: var(--at-ink); font: 1.15rem/1.5 var(--at-font); }
+      h1 { margin: 8px 0; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.1; }
+      .druck-wege { gap: 2px 18px; align-items: center; }
+      .druck-wege button {
+        min-block-size: 58px; margin-block: 8px; padding: 10px 22px;
+        border: 0; border-radius: 14px;
+        background: var(--at-accent); color: var(--at-accent-ink);
+        font: inherit; font-weight: 700; cursor: pointer;
+      }
+      :is(a, button):focus-visible { outline: 3px solid var(--at-focus); outline-offset: 3px; }
+      .druckfeld { background: var(--at-surface); }
+    }
+    .druckfeld {
+      min-block-size: 24rem;
+      border: 2px solid var(--at-ink);
+      border-radius: 8px;
+    }
+    @page { size: A4; margin: 15mm; }
+    @media print {
+      body { color: #000; background: #fff; }
+      main { max-width: none; padding: 0; }
+      .druck-wege, .druckhinweis { display: none; }
+      .druckfeld { min-block-size: 228mm; border-color: #000; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="druck-wege" aria-label="Rückwege und Druck">
+      <a class="seitenkopf-rueckweg" href="index.html#hilfe:meinung"><span aria-hidden="true">←</span> Zu Eigene Ideen einbringen</a>
+      <a class="seitenkopf-rueckweg" href="index.html#begleiten"><span aria-hidden="true">←</span> Zu Lernen begleiten</a>
+      <button type="button" onclick="window.print()">Drucken</button>
+    </nav>
+    <h1>Mein Alltagsfall</h1>
+    <p class="druckhinweis">Auf dem Papier kannst du schreiben oder malen.</p>
+    <div class="druckfeld" aria-hidden="true"></div>
+  </main>
+  <script src="profil-kern.js"></script>
+  <script src="alltagsfall-rueckweg.js"></script>
+</body>
+</html>

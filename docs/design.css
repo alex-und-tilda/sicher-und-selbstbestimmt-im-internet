@@ -193,8 +193,6 @@ body {
   padding: 4px 0 4px 14px;
 }
 
-/* Testphase-Hinweis in der Fußzeile: Text, kein Knopf-ähnlicher Rahmen */
-.small-footer-notice .test-hinweis { border: 0; background: none; padding: 0; }
 
 /* Piktogramm über der Frage: im hellen Modus ohne eigene Fläche.
    Im Dunkelmodus bleibt die helle Unterlage, sonst verschwinden die
@@ -227,10 +225,9 @@ body {
 
 /* Übung in der Lektion: kein Rahmen um Frage und Antworten (Kasten im Kasten) */
 .practice-box { background: none; border: 0; padding: 0; }
-/* Die Frage bleibt auf schmalen Schirmen oben stehen und braucht dafür eine
-   Fläche – jetzt neutral statt getönt, damit sie nicht wie ein Knopf wirkt. */
+/* Die Frage steht im Textfluss und braucht deshalb keine Fläche (§10a). */
 @media (max-width: 600px) {
-  .practice-box .frage-text { background: var(--surface); }
+  .practice-box .frage-text { background: none; }
 }
 
 /* ============================================================
@@ -1215,7 +1212,7 @@ body.lesson-view #content > .quiz-result-card:has([data-leiste="haupt"]) > .cert
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-html:has(body.lesson-view #content > :is(.completion-page, .completion-card--einfach, .quiz-result-card) [data-leiste="haupt"]) {
+html:has(body.lesson-view #content > :is(.completion-page, .completion-card--einfach, .quiz-result-card):not(.completion-page--alltag) [data-leiste="haupt"]) {
   scroll-padding-bottom: calc(var(--lern-nav-hoehe, 10rem) + 1.6rem + env(safe-area-inset-bottom, 0px));
 }
 /* Eine flache Unterlage verdeckt durchlaufenden Text hinter und zwischen
@@ -1227,6 +1224,22 @@ body.lesson-view .app:has(#content > :is(.completion-page, .completion-card--ein
   inset: -0.5rem 0 calc(-0.6rem - env(safe-area-inset-bottom, 0px));
   background: var(--bg-grad-2);
   z-index: -1;
+}
+@media (min-width: 1000px) {
+  /* Die aufklappbaren Abschlussangebote bleiben vor der Aktionsleiste vollständig erreichbar. */
+  body.lesson-view .app:has(.completion-page .later-details) .nav.leiste-aktiv {
+    position: relative;
+    bottom: auto;
+  }
+}
+/* Die zweite Themenabschlussseite enthält die vollständige Einwilligung.
+   Ihre Schritt-Navigation steht bei jeder Breite nach dem Inhalt. */
+body.lesson-view .app:has(#content > .completion-page--alltag) .nav.leiste-aktiv {
+  position: relative;
+  bottom: auto;
+}
+body.lesson-view .app:has(#content > .completion-page--alltag [data-leiste="haupt"]) .nav.leiste-aktiv::before {
+  content: none;
 }
 /* 09.10.2026: Dieselbe Unterlage auf jeder Lernseite. Ohne sie lief auf
    langen Seiten (Rückmeldung, Beispiele) Text sichtbar hinter und neben
@@ -1682,20 +1695,8 @@ body.lesson-view label.answer-option:has(.answer-pikto) { align-items: center; }
 /* Das Zeichen im Kopf ist jetzt ein Knopf: Antippen öffnet die Erklärung
    aus der Wörter-Hilfe (§10a.1: Fläche heißt antippbar). Aussehen wie das
    frühere Zeichen „Testphase“. */
-.app-header .test-badge { letter-spacing: inherit; min-height: 24px; cursor: pointer; }
-.app-header .test-badge:hover { text-decoration: underline; text-underline-offset: 2px; }
-/* „Beta-Version“ in der Fußzeile sieht aus wie ein erklärtes Wort im Text. */
-.glossar-knopf {
-  font: inherit;
-  color: var(--accent);
-  background: none;
-  border: 0;
-  border-bottom: 2px dotted var(--accent);
-  border-radius: 2px;
-  padding: 0;
-  cursor: pointer;
-}
-.glossar-knopf:hover { background: var(--accent-soft); }
+.app-header .test-badge { font-family: inherit; letter-spacing: inherit; min-height: 24px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.app-header .test-badge:hover { text-decoration-style: solid; }
 /* „Was ist eine Version?“ unter einer Erklärung */
 .glossar-siehe { display: block; margin-top: 12px; font-size: var(--fs-text); color: var(--accent); }
 .glossar-siehe[hidden] { display: none; }
@@ -1927,12 +1928,7 @@ body .main-tabbar .tab-label { max-width: 100%; }
 
 /* ---------- Teaser-Banner für das interaktive Übungs-Handy (34 Lernwege) ---------- */
 .handy-portal-banner {
-  background: linear-gradient(135deg, var(--surface, #ffffff) 0%, var(--accent-soft, #e6f0f8) 100%);
-  border: 2px solid var(--accent, #00528f);
-  border-radius: var(--radius-m, 16px);
-  padding: 20px 24px;
-  margin: 16px 0 24px;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 8%, transparent);
+  margin: 28px 0 8px;
 }
 .handy-portal-banner-badge {
   display: inline-block;
@@ -1958,45 +1954,6 @@ body .main-tabbar .tab-label { max-width: 100%; }
   font-size: 1rem;
   line-height: 1.45;
 }
-.handy-portal-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-.handy-portal-banner-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--accent, #00528f);
-  color: var(--on-accent, #ffffff);
-  border: 2px solid var(--accent, #00528f);
-  padding: 12px 20px;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  min-height: 48px;
-}
-.handy-portal-banner-link--secondary {
-  background: var(--surface, #ffffff);
-  color: var(--accent, #00528f);
-}
-.handy-portal-banner-link:hover, .handy-portal-banner-link:focus-visible {
-  background: var(--accent-dark, #003a66);
-  border-color: var(--accent-dark, #003a66);
-  color: var(--on-accent, #ffffff);
-  outline: 3px solid var(--focus, #00528f);
-  outline-offset: 2px;
-}
-.handy-hub-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
 .handy-hub-gruppe {
   margin-top: 24px;
 }
@@ -2008,11 +1965,7 @@ body .main-tabbar .tab-label { max-width: 100%; }
   font-size: var(--fs-gross);
 }
 .handy-hub-status {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: var(--fs-mini);
   font-weight: 700;
-  color: var(--accent);
 }
 .handy-hub-kopfzeile {
   display: flex;
@@ -2030,9 +1983,6 @@ body .main-tabbar .tab-label { max-width: 100%; }
 @media (max-width: 420px) {
   .handy-portal-banner {
     padding: 16px;
-  }
-  .handy-hub-grid {
-    grid-template-columns: 1fr;
   }
 }
 

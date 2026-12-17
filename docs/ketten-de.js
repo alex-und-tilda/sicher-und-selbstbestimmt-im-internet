@@ -460,7 +460,7 @@ const KETTEN = {
      --------------------------------------------------------- */
 
   whatsapp: {
-    titel: "Dein Plan für WhatsApp",
+    titel: "Dein Plan für Nachrichten und Chats",
     lektion: "Was kann ich tun?",
     merksatz: "Ich mache Stopp. Dann prüfe ich.",
 
@@ -540,20 +540,20 @@ const KETTEN = {
      dein Kopf ruhig … (Datenschutz), Stopp machen (WhatsApp). */
 
   facebook: {
-    titel: "Dein Plan für Facebook",
+    titel: "Dein Plan für soziale Netzwerke",
     lektion: "Was kann ich tun?",
     merksatz: "Gemeinheit ist nicht meine Schuld. Ich hole Hilfe.",
 
     einstieg: {
-      leicht:   "Etwas auf Facebook tut dir nicht gut. Zum Beispiel ist eine Person gemein zu dir. Dann hilft dir dein Plan. Wir gehen ihn zusammen durch. Schritt für Schritt.",
-      einfach:  "Wenn dich auf Facebook etwas stört oder jemand gemein zu dir ist, hilft dir ein fester Plan. Wir gehen ihn jetzt zusammen durch, Schritt für Schritt.",
-      standard: "Wenn dich auf Facebook etwas belastet oder jemand verletzend ist, hilft ein klarer Ablauf. Gehen wir ihn Schritt für Schritt durch."
+      leicht:   "Etwas im sozialen Netzwerk tut dir nicht gut. Zum Beispiel ist eine Person gemein zu dir. Dann hilft dir dein Plan. Wir gehen ihn zusammen durch. Schritt für Schritt.",
+      einfach:  "Wenn dich im sozialen Netzwerk etwas stört oder jemand gemein zu dir ist, hilft dir ein fester Plan. Wir gehen ihn jetzt zusammen durch, Schritt für Schritt.",
+      standard: "Wenn dich im sozialen Netzwerk etwas belastet oder jemand verletzend ist, hilft ein klarer Ablauf. Gehen wir ihn Schritt für Schritt durch."
     },
 
     abschluss: {
       leicht:   "Das ist dein Plan. Du musst Gemeinheiten nicht aushalten. Es ist nicht deine Schuld.",
       einfach:  "Das ist dein Plan. Du musst Gemeinheiten nicht alleine aushalten – und was passiert ist, ist nicht deine Schuld.",
-      standard: "Das ist dein Ablauf, wenn dich jemand auf Facebook verletzt. Du musst das nicht allein tragen, und es ist nicht deine Schuld."
+      standard: "Das ist dein Ablauf, wenn dich jemand im sozialen Netzwerk verletzt. Du musst das nicht allein tragen, und es ist nicht deine Schuld."
     },
 
     liste: [
@@ -589,9 +589,9 @@ const KETTEN = {
         tun: "Du kannst den Beitrag melden.",
         pictogram: "pikto-warning",
         warum: {
-          leicht:   "Dann schaut Facebook sich den Beitrag an. Gemeinheiten sind dort nicht erlaubt.",
-          einfach:  "Wenn du einen Beitrag meldest, schaut Facebook ihn sich an. Beleidigungen und Gemeinheiten sind dort nicht erlaubt.",
-          standard: "Gemeldete Beiträge werden von Facebook geprüft. Beleidigungen und Anfeindungen verstoßen gegen die Regeln der Plattform."
+          leicht:   "Dann schaut das soziale Netzwerk sich den Beitrag an. Gemeinheiten sind dort nicht erlaubt.",
+          einfach:  "Wenn du einen Beitrag meldest, schaut das soziale Netzwerk ihn sich an. Beleidigungen und Gemeinheiten sind dort nicht erlaubt.",
+          standard: "Gemeldete Beiträge werden vom Netzwerk geprüft. Beleidigungen und Anfeindungen verstoßen gegen die Regeln der Plattform."
         },
         hilfe: {
           leicht:   "Such beim Beitrag das Wort: Melden. Lass dir dabei helfen.",
@@ -622,16 +622,16 @@ const KETTEN = {
           standard: "Sich Unterstützung zu holen ist der richtige Schritt – und was dir widerfahren ist, ist nicht deine Schuld."
         },
         hilfe: {
-          leicht:   "In der App gibt es das Thema: Hilfe bei Problemen. Dort steht mehr.",
-          einfach:  "In der App gibt es das Thema Hilfe bei Problemen. Dort erfährst du, wer dir helfen kann.",
-          standard: "Im Thema Hilfe bei Problemen findest du, wer dich unterstützen kann."
+          leicht:   "In der App gibt es das Thema: Probleme lösen und Hilfe finden. Dort steht mehr.",
+          einfach:  "In der App gibt es das Thema „Probleme lösen und Hilfe finden“. Dort erfährst du, wer dir helfen kann.",
+          standard: "Im Thema „Probleme lösen und Hilfe finden“ findest du, wer dich unterstützen kann."
         }
       }
     ]
   },
 
   instagram: {
-    titel: "Dein Plan für Instagram",
+    titel: "Dein Plan vor dem Teilen",
     lektion: "Was kann ich tun?",
     merksatz: "Ich mache Stopp. Ich antworte nicht sofort.",
 
@@ -699,16 +699,16 @@ const KETTEN = {
           standard: "Sich Unterstützung zu holen ist der richtige Schritt – und was dir widerfahren ist, ist nicht deine Schuld."
         },
         hilfe: {
-          leicht:   "In der App gibt es das Thema: Hilfe bei Problemen. Dort steht mehr.",
-          einfach:  "In der App gibt es das Thema Hilfe bei Problemen. Dort erfährst du, wer dir helfen kann.",
-          standard: "Im Thema Hilfe bei Problemen findest du, wer dich unterstützen kann."
+          leicht:   "In der App gibt es das Thema: Probleme lösen und Hilfe finden. Dort steht mehr.",
+          einfach:  "In der App gibt es das Thema „Probleme lösen und Hilfe finden“. Dort erfährst du, wer dir helfen kann.",
+          standard: "Im Thema „Probleme lösen und Hilfe finden“ findest du, wer dich unterstützen kann."
         }
       }
     ]
   },
 
   youtube: {
-    titel: "Dein Plan für YouTube",
+    titel: "Dein Plan beim Videoschauen",
     lektion: "Was kann ich tun?",
     merksatz: "Bei Angst stoppe ich das Video. Ich hole Hilfe.",
 
@@ -785,7 +785,7 @@ const KETTEN = {
   },
 
   snapchat: {
-    titel: "Dein Plan für Snapchat",
+    titel: "Dein Plan für private Bilder",
     lektion: "Was kann ich tun?",
     merksatz: "Kein Bild unter Stress. Ich sage Nein.",
 
@@ -821,7 +821,7 @@ const KETTEN = {
         pictogram: "pikto-photo",
         warum: {
           leicht:   "Du sendest ein Bild. Dann kannst du es nicht mehr zurückholen. Die andere Person kann es speichern.",
-          einfach:  "Ein gesendetes Bild kannst du nicht mehr zurückholen. Das gilt auch, wenn Snapchat es danach löscht.",
+          einfach:  "Ein gesendetes Bild kannst du nicht mehr zurückholen. Das gilt auch, wenn der Bild-Chat es danach löscht.",
           standard: "Ein einmal versendetes Bild lässt sich nicht mehr zurückholen, selbst wenn es scheinbar verschwindet. Es kann vorher gespeichert worden sein."
         },
         hilfe: {
@@ -853,16 +853,16 @@ const KETTEN = {
           standard: "Sich Unterstützung zu holen ist der richtige Schritt – und was dir widerfahren ist, ist nicht deine Schuld."
         },
         hilfe: {
-          leicht:   "In der App gibt es das Thema: Hilfe bei Problemen. Dort steht mehr.",
-          einfach:  "In der App gibt es das Thema Hilfe bei Problemen. Dort erfährst du, wer dir helfen kann.",
-          standard: "Im Thema Hilfe bei Problemen findest du, wer dich unterstützen kann."
+          leicht:   "In der App gibt es das Thema: Probleme lösen und Hilfe finden. Dort steht mehr.",
+          einfach:  "In der App gibt es das Thema „Probleme lösen und Hilfe finden“. Dort erfährst du, wer dir helfen kann.",
+          standard: "Im Thema „Probleme lösen und Hilfe finden“ findest du, wer dich unterstützen kann."
         }
       }
     ]
   },
 
   tiktok: {
-    titel: "Dein Plan für TikTok",
+    titel: "Dein Plan für kurze Videos",
     lektion: "Was kann ich tun?",
     merksatz: "Ich mache Pause. Ich hole Unterstützung.",
 
@@ -875,7 +875,7 @@ const KETTEN = {
     abschluss: {
       leicht:   "Das ist dein Plan. Pause machen und nicht nachmachen schützt dich.",
       einfach:  "Das ist dein Plan. Wenn du eine Pause machst und nichts Gefährliches nachmachst, schützt du dich.",
-      standard: "Das ist dein Ablauf für TikTok. Innehalten und riskante Trends nicht nachmachen ist der zuverlässigste Schutz."
+      standard: "Das ist dein Ablauf bei kurzen Videos. Innehalten und riskante Trends nicht nachmachen ist der zuverlässigste Schutz."
     },
 
     liste: [

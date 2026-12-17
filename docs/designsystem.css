@@ -29,29 +29,66 @@
   --at-radius-sm: 12px;
   --at-radius-md: 18px;
   --at-radius-lg: 24px;
-  --at-shadow-sm: 0 2px 10px rgba(38, 52, 45, 0.06);
-  --at-shadow-md: 0 10px 28px rgba(38, 52, 45, 0.10);
+  --at-shadow-sm: 0 2px 10px rgba(24, 38, 39, 0.06);
+  --at-shadow-md: 0 10px 28px rgba(24, 38, 39, 0.10);
 
-  --at-bg: #F8F6F0;
-  --at-surface: #FFFFFF;
-  --at-surface-soft: #EEF3EB;
-  --at-surface-hover: #DFE9D9;
-  --at-ink: #26342D;
-  --at-ink-soft: #43544B;
-  --at-salbei: #8FA590;
-  --at-line: #B8C7B9;
-  --at-accent: #365B46;
-  --at-accent-dark: #26342D;
-  --at-accent-soft: #DFE9D9;
+  /* Alex & Tilda Mineral mit Hibiskus – einschichtige semantische Farbrollen (FG-1) */
+  --mineral-brand: #0D4855;
+  --mineral-sand: #E8DFD0;
+  --mineral-turquoise: #4A9B9B;
+  --at-control-border: #537D80;
+
+  --at-bg: #F6F3ED;
+  --at-surface: var(--at-bg);
+  --at-simulation-surface: #FFFFFF;
+  --at-surface-soft: #E7EEEB;
+  --at-surface-hover: #D6EEEE;
+  --at-ink: #182627;
+  --at-ink-soft: #2C4345;
+  --at-salbei: #537D80;
+  --at-line: #B5C7C9;
+  --at-accent: #195B5D;
+  --at-accent-dark: #0D4855;
+  --at-accent-soft: #D6EEEE;
   --at-accent-ink: #FFFFFF;
-  --at-warm: #805315;
-  --at-warm-soft: #FBF4E7;
-  --at-bad: #9C3E34;
-  --at-bad-soft: #FAEEEC;
-  --at-ok: #365B46;
-  --at-ok-soft: #DFE9D9;
-  --at-focus: #805315;
+  --at-warm: #594B31;
+  --at-warm-soft: #F5EDDC;
+  --at-bad: #8B302B;
+  --at-bad-soft: #F3DEDB;
+  --at-ok: #294C34;
+  --at-ok-soft: #DFEBDD;
+  --at-feedback: #303C3C;
+  --at-feedback-soft: #E9EBE8;
+  --at-focus: #182627;
 
+  /* Bedienfarbe Schieferblau (ausschließlich für reine Bedienfunktionen) */
+  --at-bedien-flaeche: #E0E7EF;
+  --at-bedien-hover: #D0DCE9;
+  --at-bedien-text: #344C63;
+  --at-bedien-rand: #5B7691;
+  --at-bedien-aktiv-flaeche: #344C63;
+  --at-bedien-aktiv-text: #FFFFFF;
+  --at-bedien-focus: #182627;
+
+  /* Vier Bereichsfamilien: Eukalyptus (1), Salbei (2), Hibiskus (3), Flieder (4) */
+  --area-1-edge: #285E5B;
+  --area-1-accent: #78A6A1;
+  --area-1-fill: #C0D7D4;
+  --area-1-wash: #E7F0EE;
+  --area-2-edge: #50643B;
+  --area-2-accent: #9DAE80;
+  --area-2-fill: #D0DCBD;
+  --area-2-wash: #EEF2E6;
+  --area-3-edge: #824355;
+  --area-3-accent: #B77383;
+  --area-3-fill: #EBCDD4;
+  --area-3-wash: #F7EBEE;
+  --area-4-edge: #604B78;
+  --area-4-accent: #A18AB8;
+  --area-4-fill: #DED2EB;
+  --area-4-wash: #F1EBF6;
+
+  /* FG-1: Keine Farb-Codierung von Lernumgebungen */
   --at-env-accent: var(--at-accent);
   --at-env-soft: var(--at-surface-soft);
 
@@ -85,50 +122,93 @@
 }
 
 html[data-theme="dark"] {
-  --at-bg: #131B17;
-  --at-surface: #1B2620;
-  --at-surface-soft: #23312A;
-  --at-surface-hover: #2C3D34;
-  --at-ink: #F8F6F0;
-  --at-ink-soft: #DFE9D9;
-  --at-salbei: #8FA590;
-  --at-line: #394E43;
-  --at-accent: #A8C9B3;
-  --at-accent-dark: #DFE9D9;
-  --at-accent-soft: #24382D;
-  --at-accent-ink: #131B17;
-  --at-warm: #F2B84B;
-  --at-warm-soft: #2D2516;
-  --at-bad: #F29B92;
-  --at-bad-soft: #351E1C;
-  --at-ok: #8FD1A6;
-  --at-ok-soft: #1B3325;
-  --at-focus: #F2B84B;
+  --mineral-brand: #D6EEEE;
+  --mineral-sand: #1E3236;
+  --at-control-border: #A3BDBC;
+  --at-bg: #0E1D21;
+  --at-surface: #182627;
+  --at-simulation-surface: var(--at-surface);
+  --at-surface-soft: #203438;
+  --at-surface-hover: #233E42;
+  --at-ink: #F4F1E8;
+  --at-ink-soft: #D6EEEE;
+  --at-salbei: #A3BDBC;
+  --at-line: #35565E;
+  --at-accent: #C0D7D4;
+  --at-accent-dark: #D6EEEE;
+  --at-accent-soft: #233E42;
+  --at-accent-ink: #182627;
+  --at-warm: #F2DFB6;
+  --at-warm-soft: #312818;
+  --at-bad: #F7B4AE;
+  --at-bad-soft: #3A1E1C;
+  --at-ok: #BCE0C1;
+  --at-ok-soft: #1A3123;
+  --at-feedback: #E4EAE9;
+  --at-feedback-soft: #243133;
+  --at-focus: #FFFFFF;
+  --at-bedien-flaeche: #243546;
+  --at-bedien-hover: #2E445A;
+  --at-bedien-text: #DCE7F3;
+  --at-bedien-rand: #8AA6C2;
+  --at-bedien-aktiv-flaeche: #C6D8EC;
+  --at-bedien-aktiv-text: #0E1D21;
+  --at-bedien-focus: #F4F1E8;
+  --area-1-edge: #C0D7D4;
+  --area-1-fill: #263E3E;
+  --area-1-wash: #1E3131;
+  --area-2-edge: #D0DCBD;
+  --area-2-fill: #343E2E;
+  --area-2-wash: #262F22;
+  --area-3-edge: #EBCDD4;
+  --area-3-fill: #4A3037;
+  --area-3-wash: #352228;
+  --area-4-edge: #DED2EB;
+  --area-4-fill: #3E344F;
+  --area-4-wash: #2C2538;
   --at-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
   --at-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.40);
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
-    --at-bg: #131B17;
-    --at-surface: #1B2620;
-    --at-surface-soft: #23312A;
-    --at-surface-hover: #2C3D34;
-    --at-ink: #F8F6F0;
-    --at-ink-soft: #DFE9D9;
-    --at-salbei: #8FA590;
-    --at-line: #394E43;
-    --at-accent: #A8C9B3;
-    --at-accent-dark: #DFE9D9;
-    --at-accent-soft: #24382D;
-    --at-accent-ink: #131B17;
-    --at-warm: #F2B84B;
-    --at-warm-soft: #2D2516;
-    --at-bad: #F29B92;
-    --at-bad-soft: #351E1C;
-    --at-ok: #8FD1A6;
-    --at-ok-soft: #1B3325;
-    --at-focus: #F2B84B;
+    --mineral-brand: #D6EEEE;
+    --mineral-sand: #1E3236;
+    --at-control-border: #A3BDBC;
+    --at-bg: #0E1D21;
+    --at-surface: #182627;
+    --at-simulation-surface: var(--at-surface);
+    --at-surface-soft: #203438;
+    --at-surface-hover: #233E42;
+    --at-ink: #F4F1E8;
+    --at-ink-soft: #D6EEEE;
+    --at-salbei: #A3BDBC;
+    --at-line: #35565E;
+    --at-accent: #C0D7D4;
+    --at-accent-dark: #D6EEEE;
+    --at-accent-soft: #233E42;
+    --at-accent-ink: #182627;
+    --at-warm: #F2DFB6;
+    --at-warm-soft: #312818;
+    --at-bad: #F7B4AE;
+    --at-bad-soft: #3A1E1C;
+    --at-ok: #BCE0C1;
+    --at-ok-soft: #1A3123;
+    --at-feedback: #E4EAE9;
+    --at-feedback-soft: #243133;
+    --at-focus: #FFFFFF;
+    --area-1-edge: #C0D7D4;
+    --area-1-fill: #263E3E;
+    --area-1-wash: #1E3131;
+    --area-2-edge: #D0DCBD;
+    --area-2-fill: #343E2E;
+    --area-2-wash: #262F22;
+    --area-3-edge: #EBCDD4;
+    --area-3-fill: #4A3037;
+    --area-3-wash: #352228;
+    --area-4-edge: #DED2EB;
+    --area-4-fill: #3E344F;
+    --area-4-wash: #2C2538;
     --at-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
     --at-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.40);
   }
@@ -158,34 +238,43 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Drei visuell und funktional unterscheidbare Lernumgebungen (E65) */
-html[data-learn-env="gefuehrt"] {
-  --at-env-accent: var(--at-ok);
-  --at-env-soft: var(--at-ok-soft);
-}
-
-html[data-learn-env="unterstuetzt"] {
-  --at-env-accent: var(--at-warm);
-  --at-env-soft: var(--at-warm-soft);
-}
-
+/* Drei strukturell unterscheidbare Lernumgebungen ohne Farb-Codierung (FG-1 / E65) */
+html[data-learn-env="gefuehrt"],
+html[data-learn-env="unterstuetzt"],
 html[data-learn-env="frei"] {
   --at-env-accent: var(--at-accent);
-  --at-env-soft: var(--at-accent-soft);
+  --at-env-soft: var(--at-surface-soft);
 }
 
-/* Ruhige Umgebungs-Markierung im Lernbereich (ohne Kachelflut) */
 html[data-learn-env="gefuehrt"] .panel-card,
 html[data-learn-env="gefuehrt"] .lk-card {
-  border-left: 5px solid var(--at-ok);
+  border-left: 5px solid var(--at-accent);
 }
 
 html[data-learn-env="unterstuetzt"] .speech-row,
 html[data-learn-env="unterstuetzt"] .lk-speech {
-  background: var(--at-warm-soft);
-  border-left: 4px solid var(--at-warm);
+  background: var(--at-surface-soft);
+  border-left: 4px solid var(--at-accent);
   border-radius: var(--at-radius-md);
   padding: 12px 14px;
+}
+
+@media print {
+  :root,
+  html[data-theme="dark"] {
+    --at-bg: #FFFFFF !important;
+    --at-surface: #FFFFFF !important;
+    --at-surface-soft: #FFFFFF !important;
+    --at-ink: #182627 !important;
+    --at-ink-soft: #182627 !important;
+    --at-accent: #182627 !important;
+    --at-accent-dark: #182627 !important;
+    --at-line: #537D80 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #182627 !important;
+  }
 }
 
 html[data-learn-env="frei"] .panel-card,
@@ -208,18 +297,49 @@ html[data-motion="ruhig"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* Harmonische Anpassung der SVG-Piktogramme an Waldgrün (#365B46) / Helles Salbei (#DFE9D9).
+/* Harmonische Anpassung der SVG-Piktogramme an Tiefpetrol (#104954) / Hell-Petrol (#D6EEEE).
    Figuren, Szenenbilder (figures/), Warnsymbole (no/stop/block/report/check/warn) und App-Farben bleiben unverändert. */
 img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-  filter: hue-rotate(-58deg) saturate(0.55) brightness(0.86);
+  filter: hue-rotate(-14deg) saturate(0.72) brightness(0.72);
 }
 
 html[data-theme="dark"] img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-  filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
+  filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(1.1);
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-    filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
+    filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(1.1);
   }
+}
+.zeigekarten {
+  margin-block: 12px;
+}
+
+.zeigekarten summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding: 9px 8px;
+  cursor: pointer;
+}
+
+.zeigekarte {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 16px;
+  border: 2px solid var(--at-accent);
+  border-radius: var(--at-radius-md, 12px);
+  background: var(--at-surface);
+  color: var(--at-ink);
+  font-size: 1.35em;
+}
+
+.zeigekarte img {
+  flex: none;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fff;
 }

@@ -3,19 +3,7 @@
 RUECKMELDUNG.nochNichtTitel='Diese Antwort passt noch nicht.';
 RUECKMELDUNG.passtTitel='Diese Antwort passt.';
 const entwurfBilder={datenschutz:'datenschutz-private-daten',whatsapp:'whatsapp-fremde-nummer',facebook:'facebook-profil',instagram:'instagram-story',youtube:'youtube-werbung',snapchat:'snapchat-bilder',tiktok:'tiktok-trends',hilfe:'hilfe-unterstuetzung',ki:'ki-chatbot',fakes:'fakes-pruefen',betrug:'betrug-gewinn',einkaufen:'einkaufen-shop'};
-const entwurfOriginalIntro=renderIntro;
-renderIntro=function(){
- entwurfOriginalIntro();
- const area=content.querySelector('.intro-page');if(!area)return;
- area.className='entwurf-startseite';
- const resume=buildResumeLessonButton();
- // v73 (Auftrag 20.11.2026, §19, Bericht 49): Die Startaktionen tragen wieder ihre freigegebenen Piktogramme über
- // pictoHtml (start, themen, lernweg, help, einstellungen). Design A bleibt; das Leerzeichen trennt Titel und Erklärung im Text.
- area.innerHTML=`<section class="entwurf-home"><p class="entwurf-kicker">Dein Internet. Deine Entscheidung.</p><h1>In Ruhe lernen.<br> Selbst handeln.</h1><p>Alex und Tilda begleiten dich. Du wählst dein Thema und dein Tempo.</p>${resume||'<button type="button" class="bedien-pikto intro-start-button" onclick="renderEinstiegAuswahl()">'+pictoHtml('start')+'<span>Lernen starten</span></button>'}<img src="assets/figures/alex-tilda-winken.webp" alt="Alex und Tilda winken dir zu." onerror="this.src='assets/figures/alex-tilda-winken.webp'"></section><section class="entwurf-choices" aria-label="Deine Möglichkeiten"><button class="entwurf-choice" onclick="renderMenu()">${pictoHtml('themen')}<span><strong>Alle 12 Themen</strong> <small>Von Datenschutz bis Einkaufen</small></span></button><button class="entwurf-choice" onclick="renderMyPath()">${pictoHtml('lernweg')}<span><strong>Mein Lernweg</strong> <small>Weiterlernen und wiederholen</small></span></button><button class="entwurf-choice" onclick="renderHelpPage()">${pictoHtml('help')}<span><strong>Ich möchte Hilfe</strong> <small>Was du bei Problemen tun kannst</small></span></button></section><p class="entwurf-note" style="margin-top:14px;"><a href="zugang.html">← Zur Startseite (alle 4 Bildungsbereiche)</a></p><details class="einstieg-extra"><summary>Für Kursleitungen</summary><p>Workshops stehen direkt bei den Themen. Die vorhandenen Materialien findest du direkt beim passenden Thema.</p><a href="zugang.html#kursleitungen">Workshops für Kursleitungen öffnen</a></details><details class="einstieg-extra"><summary>Sprache und Einrichtung</summary><p>Du liest gerade: ${escapeHtml(LANGUAGE_LABEL[languageLevel])}.</p><button class="utility-button" onclick="openLanguageFromTools()">Sprache ändern</button><button type="button" class="bedien-pikto utility-button" onclick="introStart()">${pictoHtml('einstellungen')}<span>App einrichten</span></button></details>${buildDailyQuestionCard()?'<details><summary>Deine Frage für heute</summary>'+buildDailyQuestionCard()+'</details>':''}`;
- const daily=area.querySelector('.daily-question h3');if(daily)daily.remove();
- focusContent();stelleMerken(renderIntro);
-};
-// Sichtbare Sprachwahl auf jeder Lernansicht, Rückkehr über bestehende Logik.
+// Die Sprachwahl auf Orientierungsseiten verwendet die bestehende Rückkehrlogik.
 const entwurfOriginalFocus=focusContent;
 let entwurfVorlesenTimer=null;
 function entwurfVorlesenPlanen(){
@@ -24,7 +12,7 @@ function entwurfVorlesenPlanen(){
  const generation=_readGen;
  entwurfVorlesenTimer=setTimeout(()=>{if(autoRead&&generation===_readGen)readStart()},100);
 }
-focusContent=function(){entwurfOriginalFocus();entwurfDekorieren();entwurfVorlesenPlanen();};
+focusContent=function(optionen){entwurfOriginalFocus(optionen);entwurfDekorieren();if(optionen?.fokus!==false)entwurfVorlesenPlanen();};
 // Textprüfung 02.11.2026: Beim Wechsel der Ansicht wird laufendes Vorlesen angehalten. Lief nichts, bleibt die
 // Ansage leer – vorher stand nach jedem Wechsel „Vorlesen gestoppt.“ im Ansagebereich, auch ohne Vorlesen.
 function entwurfVorlesenAnhalten(){
@@ -35,11 +23,24 @@ function entwurfVorlesenAnhalten(){
 function entwurfDekorieren(){
  document.body.classList.toggle('entwurf-start',!!content.querySelector('.entwurf-startseite'));
  const toolbar=content.querySelector('.lern-leiste') ? null : (content.querySelector('.tool-row')||content.querySelector('.start-tools'));
- if(toolbar&&!toolbar.querySelector('.entwurf-lang')){
-  const b=document.createElement('button');b.className='entwurf-lang';b.type='button';b.textContent='Sprache';b.setAttribute('aria-label','Sprache ändern. Gerade: '+LANGUAGE_LABEL[languageLevel]);b.onclick=openLanguageFromTools;toolbar.append(b);
+ if (toolbar && !toolbar.querySelector('.entwurf-lang, .language-switch-button')) {
+  const orientierung = !!content.querySelector('.start-portal-view, .start-bereich, .start-page--themen, .start-page--lernweg, .start-page--einstellungen, .start-page--hilfe, .topic-choice, .memory-page, .all-memory-page');
+  const gemeinsam = orientierung || !!content.querySelector('.kompetenz-selbstlern, .handy-hub');
+  const sitzungGueltig = !istProfilwahlErforderlich();
+  const stufe = orientierung ? orientierungSprachstufe(sitzungGueltig) : languageLevel;
+  toolbar.classList.add('at-werkzeuge');
+  toolbar.classList.toggle('at-werkzeuge--mineral', gemeinsam);
+  if (orientierung) {
+    toolbar.insertAdjacentHTML('beforeend', `<button type="button" class="entwurf-lang at-werkzeug" data-orientierung-sprache onclick="openLanguageFromTools()">
+      <span class="at-bedien-kreis" aria-hidden="true">${pictoHtml("lesen")}</span><span>Sprache<small>${escapeHtml(LANGUAGE_LABEL[stufe])}</small></span>
+    </button>`);
+  }
+  toolbar.insertAdjacentHTML('beforeend', `<button type="button" class="entwurf-lang at-werkzeug at-werkzeug--sli" ${content.querySelector('.start-page--einstellungen') ? 'id="sli-einstellungen-einstieg"' : ''} aria-haspopup="dialog" onclick="${sitzungGueltig ? 'oeffneSoLerneIchDialog(this)' : 'openLanguageFromTools()'}">
+    <span class="at-bedien-kreis" aria-hidden="true">${pictoHtml("einstellungen")}</span><span>So lerne ich${orientierung ? "" : `<small>${escapeHtml(LANGUAGE_LABEL[stufe])}</small>`}</span>
+  </button>`);
  }
  content.querySelectorAll('.topic-card').forEach(card=>{
-  if(card.querySelector('.entwurf-topic-image'))return;
+  if(card.querySelector('.entwurf-topic-image,.themenkachel-bild'))return;
   const id=topics.find(t=>card.classList.contains('topic-'+t.id))?.id;if(!id)return;
   const img=document.createElement('img');img.className='entwurf-topic-image';img.src='assets/scenes/'+entwurfBilder[id]+'.webp';img.alt='';img.loading='lazy';card.prepend(img);
  });

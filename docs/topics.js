@@ -1,7 +1,7 @@
 const topics = [
   {
     "id": "datenschutz",
-    "title": "Datenschutz",
+    "title": "Meine Daten schützen",
     "icon": "lock",
     "desc": "Private Daten schützen",
     "transfer": "Schau heute bei einer App nach: Was darf sie sehen? Braucht sie das? Du musst nichts ändern. Du entscheidest selbst.",
@@ -1298,12 +1298,12 @@ const topics = [
   },
   {
     "id": "whatsapp",
-    "title": "WhatsApp",
-    "icon": "whatsapp",
+    "title": "Nachrichten und Chats",
+    "icon": "message",
     "desc": "Nachrichten, Links, Gruppen und Codes sicher nutzen",
-    "transfer": "Schau heute in deine WhatsApp-Chats. Kennst du alle Personen wirklich?",
+    "transfer": "Schau heute in deine Chats. Kennst du alle Personen wirklich?",
     "selfAssessment": {
-      "question": "Wie sicher fühlst du dich bei WhatsApp?",
+      "question": "Wie sicher fühlst du dich beim Schreiben im Chat?",
       "pictogram": "pikto-message",
       "options": [
         "Noch nicht so sicher",
@@ -1336,12 +1336,12 @@ const topics = [
         "pictogram": "pikto-message"
       },
       {
-        "title": "WhatsApp nutzen",
+        "title": "Im Chat schreiben",
         "module": "Grundwissen",
         "icon": "message",
         "text": [
           {
-            "text": "Mit WhatsApp kannst du Nachrichten schreiben.",
+            "text": "In einem Chat kannst du Nachrichten schreiben.",
             "pictogram": "pikto-message"
           },
           {
@@ -1384,7 +1384,7 @@ const topics = [
           "pictogram": "pikto-stranger",
           "answers": [
             "Ich schicke meinen Namen und meine Adresse. Ich will den Gewinn.",
-            "Ich melde die Nummer bei WhatsApp. Dann blockiere ich sie.",
+            "Ich melde die Nachricht in der App. Dann blockiere ich die Nummer.",
             "Ich antworte nicht."
           ],
           "correctIndex": 2,
@@ -1398,7 +1398,7 @@ const topics = [
           ],
           "feedbackAuch": [
             null,
-            "Dann kann WhatsApp die Nummer prüfen. Und die Nummer kann dir nicht mehr schreiben.",
+            "Beim Melden kann der Dienst die Nachricht prüfen. Beim Blockieren kommen keine direkten Nachrichten von der Nummer mehr an.",
             null
           ],
           "feedbackCorrect": "Du kennst die Nummer nicht. Sie will deine privaten Daten. Darum antwortest du nicht.",
@@ -1499,12 +1499,12 @@ const topics = [
             "Besser gar nicht tippen. Die falsche Seite sieht oft echt aus. Schon angetippt? Dann gib keine Daten ein."
           ],
           "feedbackCorrect": "Beim Paket-Dienst siehst du selbst: Wo ist mein Paket? Der Link bleibt zu.",
-          "remember": "Ich öffne unbekannte Links nicht sofort."
+          "remember": "Ich öffne fremde Links nicht. Ich prüfe die Nachricht ohne den Link."
         },
         "pictogram": "pikto-link"
       },
       {
-        "title": "WhatsApp-Code",
+        "title": "Code zum Anmelden",
         "warning": "Der Code aus der SMS ist geheim. Gib den Code niemandem. Auch nicht Freunden.",
         "module": "Code",
         "icon": "lock",
@@ -1514,7 +1514,7 @@ const topics = [
             "pictogram": "pikto-lock"
           },
           {
-            "text": "Der Code schützt dein WhatsApp.",
+            "text": "Du brauchst den Code zum Anmelden in der Chat-App.",
             "pictogram": "pikto-screen"
           },
           {
@@ -1523,22 +1523,23 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Eine Nachricht kommt: Hier ist WhatsApp. Wir sperren dein Konto. Schick uns den Code aus der SMS. Was machst du?",
+          "id": "whatsapp/lang/WhatsApp-Code",
+          "question": "Eine Nachricht kommt: Hier ist der Hilfe-Dienst für deine Chat-App. Wir sperren dein Konto. Schick uns den Code aus der SMS. Was machst du?",
           "schluessel": "Jemand fragt nach deinem WhatsApp-Code. Was ist besser?",
           "pictogram": "pikto-code",
           "answers": [
             "Ich schicke den Code. Ich will mein Konto behalten.",
-            "Ich frage zurück: Bist du wirklich von WhatsApp?",
+            "Ich frage zurück: Bist du wirklich vom Hilfe-Dienst?",
             "Ich schicke den Code nicht."
           ],
           "correctIndex": 2,
           "feedbackWrong": [
-            "Die Nachricht macht Angst. Das ist Absicht. Mit dem Code kann jemand dein WhatsApp übernehmen.",
+            "Die Nachricht macht Angst. Das ist Absicht. Mit dem Code kann jemand dein Chat-Konto übernehmen.",
             "Betrüger sagen einfach: Ja. Die Frage schützt dich nicht. Der Code bleibt bei dir.",
             null
           ],
           "feedbackCorrect": "Der Code ist nur für dich. Jemand fragt nach dem Code? Dann will die Person dein Konto.",
-          "remember": "Mein WhatsApp-Code bleibt geheim."
+          "remember": "Mein Anmelde-Code bleibt geheim."
         },
         "pictogram": "pikto-lock"
       },
@@ -1673,16 +1674,16 @@ const topics = [
         "pictogram": "pikto-feel"
       },
       {
-        "title": "Die KI in WhatsApp",
+        "title": "KI im Chat",
         "module": "KI",
         "icon": "understand",
         "text": [
           {
-            "text": "In WhatsApp gibt es jetzt eine KI. Sie heißt Meta AI.",
+            "text": "In manchen Chat-Apps gibt es einen Chat mit KI.",
             "pictogram": "pikto-ki"
           },
           {
-            "text": "Du erkennst sie an einem blauen Kreis.",
+            "text": "Am Namen erkennst du den KI-Chat. Da steht zum Beispiel: KI-Assistent.",
             "pictogram": "pikto-ki"
           },
           {
@@ -1690,7 +1691,7 @@ const topics = [
             "pictogram": "pikto-ki"
           },
           {
-            "text": "KI ist ein schlaues Computer-Programm.",
+            "text": "KI heißt: Künstliche Intelligenz.",
             "pictogram": "pikto-ki"
           },
           {
@@ -1712,7 +1713,7 @@ const topics = [
             "pictogram": "pikto-message"
           }
         ],
-        "remember": "Die KI in WhatsApp ist kein Mensch.",
+        "remember": "Hinter dem KI-Chat steckt ein Programm.",
         "pictogram": "pikto-ki"
       },
       {
@@ -1844,11 +1845,11 @@ const topics = [
         ],
         "correctIndex": 1,
         "feedbackWrong": [
-          "Mit dem Code kann der Anrufer dein WhatsApp übernehmen. Der Code ist nur für dich. Sag ihn niemandem.",
+          "Mit dem Code kann der Anrufer dein Chat-Konto übernehmen. Der Code ist nur für dich. Sag ihn niemandem.",
           null,
-          "Der ganze Code ist geheim. Auch ein Teil davon. Wer danach fragt, will dein WhatsApp. Du kannst einfach auflegen."
+          "Der ganze Code ist geheim. Auch ein Teil davon. Wer danach fragt, will dein Chat-Konto. Du kannst einfach auflegen."
         ],
-        "feedbackCorrect": "Der Code ist nur für dich. Wer am Telefon nach dem Code fragt, will dein WhatsApp übernehmen. Darum legst du auf.",
+        "feedbackCorrect": "Der Code ist nur für dich. Wer am Telefon nach dem Code fragt, will dein Chat-Konto übernehmen. Darum legst du auf.",
         "schluessel": "Eine Freundin schreibt: Ich habe dir aus Versehen einen Code geschickt. Schick ihn zurück. Was machst du?",
         "id": "whatsapp/quiz/code-anruf"
       },
@@ -2024,12 +2025,12 @@ const topics = [
     "helpQuestions": [
       "Kenne ich diese Nummer?",
       "Macht die Nachricht Stress?",
-      "Ist der Link sicher?",
+      "Wie prüfe ich die Nachricht ohne den Link?",
       "Fragt jemand nach Geld oder Code?"
     ],
     "memoryRules": [
-      "Ich öffne unbekannte Links nicht sofort.",
-      "Ich gebe keinen WhatsApp-Code weiter.",
+      "Ich öffne fremde Links nicht. Ich prüfe die Nachricht ohne den Link. Bei einer Paket-Nachricht öffne ich die Paket-App selbst.",
+      "Ich gebe keinen Anmelde-Code weiter.",
       "Ich prüfe fremde Nummern.",
       "Ich schicke kein Geld an fremde Nummern.",
       "Ich prüfe Fotos vor dem Senden.",
@@ -2086,18 +2087,18 @@ const topics = [
         ]
       },
       {
-        "title": "Dein WhatsApp-Code",
+        "title": "Dein Anmelde-Code",
         "module": "Einfach",
         "pictogram": "pikto-lock",
         "icon": "warning",
         "text": [
-          "WhatsApp schickt dir manchmal einen Code.",
-          "Der Code kommt als SMS.",
+          "Zum Anmelden in der Chat-App brauchst du manchmal einen Code.",
+          "Der Code kann als SMS kommen.",
           "Den Code gibst du niemandem.",
           "Auch nicht an Freunde.",
           "Mit dem Code kann jemand dein Konto stehlen."
         ],
-        "remember": "Deinen WhatsApp-Code niemals weitergeben.",
+        "remember": "Deinen Anmelde-Code niemals weitergeben.",
         "vorbildWer": "Tilda",
         "vorbild": [
           "Tilda bekommt eine SMS mit einem Code.",
@@ -2125,12 +2126,13 @@ const topics = [
   },
   {
     "id": "facebook",
-    "title": "Facebook",
-    "icon": "facebook",
+    "title": "Soziale Netzwerke",
+    "icon": "people",
     "desc": "Beiträge, Profile und Kontakte prüfen",
     "transfer": "Prüfe heute bei einem Beitrag: Wer kann ihn sehen?",
     "selfAssessment": {
-      "question": "Wie sicher fühlst du dich auf Facebook?",
+      "schluessel": "Wie sicher fühlst du dich auf Facebook?",
+      "question": "Wie sicher fühlst du dich im sozialen Netzwerk?",
       "pictogram": "pikto-people",
       "options": [
         "Noch nicht so sicher",
@@ -2150,7 +2152,7 @@ const topics = [
         "icon": "message",
         "text": [
           {
-            "text": "Stell dir vor: Eine fremde Person will bei Facebook dein Freund sein.",
+            "text": "Stell dir vor: Eine fremde Person will im sozialen Netzwerk dein Freund sein.",
             "pictogram": "pikto-message"
           },
           {
@@ -2302,7 +2304,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Eine Anfrage kommt von deinem Kollegen Tom. Aber ihr seid schon lange Freunde bei Facebook. Was machst du?",
+          "question": "Eine Anfrage kommt von deinem Kollegen Tom. Aber ihr seid schon lange Freunde im sozialen Netzwerk. Was machst du?",
           "schluessel": "Eine unbekannte Person sendet eine Anfrage. Was ist besser?",
           "pictogram": "pikto-stranger",
           "answers": [
@@ -2484,7 +2486,7 @@ const topics = [
         "icon": "help",
         "text": [
           {
-            "text": "Etwas auf Facebook tut dir nicht gut.",
+            "text": "Etwas im sozialen Netzwerk tut dir nicht gut.",
             "pictogram": "pikto-feel"
           },
           {
@@ -2537,7 +2539,7 @@ const topics = [
           "feedbackAuch": [
             null,
             null,
-            "Auch das ist gut. Das Bildschirm-Foto ist dein Beweis. Facebook prüft dann die Nachrichten."
+            "Auch das ist gut. Das Bildschirm-Foto ist dein Beweis. Der Dienst prüft dann die Nachrichten."
           ],
           "feedbackCorrect": "Das Bildschirm-Foto ist dein Beweis. Blockieren stoppt die Nachrichten.",
           "remember": "Ich blockiere. Ich melde. Ich hole Hilfe."
@@ -2675,13 +2677,13 @@ const topics = [
         "answers": [
           "Alle im Internet können ihn sehen.",
           "Nur meine Freunde können ihn sehen.",
-          "Nur Facebook selbst kann ihn sehen."
+          "Nur das soziale Netzwerk selbst kann ihn sehen."
         ],
         "correctIndex": 0,
         "feedbackWrong": [
           null,
           "Öffentlich gilt für alle, nicht nur für Freunde.",
-          "Nicht nur Facebook. Öffentlich heißt: alle im Internet."
+          "Nicht nur das soziale Netzwerk. Öffentlich heißt: alle im Internet."
         ],
         "feedbackCorrect": "Öffentlich heißt: Alle können den Beitrag sehen. Auch fremde Menschen."
       },
@@ -2711,13 +2713,13 @@ const topics = [
         "pictogram": "pikto-people",
         "answers": [
           "Ich mache nichts. Der Beitrag ist von allein weg.",
-          "Ich warte. Facebook löscht alte Beiträge.",
+          "Ich warte. Das soziale Netzwerk löscht alte Beiträge.",
           "Ich suche den Beitrag und lösche ihn."
         ],
         "correctIndex": 2,
         "feedbackWrong": [
           "Beiträge sind nicht von allein weg. Sie bleiben sichtbar. Du kannst sie selbst löschen.",
-          "Facebook löscht alte Beiträge nicht. Sie bleiben sichtbar. Du kannst sie selbst löschen.",
+          "Das soziale Netzwerk löscht alte Beiträge nicht. Sie bleiben sichtbar. Du kannst sie selbst löschen.",
           null
         ],
         "feedbackCorrect": "Alte Beiträge bleiben sichtbar. Andere können sie heute noch sehen. Darum löschst du den Beitrag selbst.",
@@ -2744,7 +2746,8 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Ein Beitrag ist schnell draußen und schwer zurückzuholen.",
-        "question": "Was ist eine gute Regel für Facebook?",
+        "schluessel": "Was ist eine gute Regel für Facebook?",
+        "question": "Was ist eine gute Regel für das soziale Netzwerk?",
         "pictogram": "pikto-people",
         "answers": [
           "Immer alles sofort teilen.",
@@ -2764,7 +2767,8 @@ const topics = [
         "id": "facebook/quiz/kern-profil-sichtbarkeit",
         "correctIndex": 1,
         "pictogram": "pikto-data",
-        "question": "In deinem Facebook-Profil steht dein Geburts-Tag. Die Einstellung ist: Öffentlich. Nur deine Facebook-Freunde sollen den Tag sehen. Welche Einstellung wählst du?",
+        "schluessel": "In deinem Facebook-Profil steht dein Geburts-Tag. Die Einstellung ist: Öffentlich. Nur deine Facebook-Freunde sollen den Tag sehen. Welche Einstellung wählst du?",
+        "question": "In deinem Profil im sozialen Netzwerk steht dein Geburts-Tag. Die Einstellung ist: Öffentlich. Nur deine bestätigten Kontakte sollen den Tag sehen. Welche Einstellung wählst du?",
         "answers": [
           "Ich lasse Öffentlich stehen. Ich ändere mein Profil-Bild.",
           "Ich stelle für den Geburts-Tag Freunde ein.",
@@ -2784,7 +2788,8 @@ const topics = [
         "id": "facebook/quiz/kern-unbekannte-anfrage",
         "correctIndex": 2,
         "pictogram": "pikto-stranger",
-        "question": "Bei Facebook kommt eine Freundschafts-Anfrage. Das Profil hat ein Foto. Du kennst die Person nicht. Was machst du?",
+        "schluessel": "Bei Facebook kommt eine Freundschafts-Anfrage. Das Profil hat ein Foto. Du kennst die Person nicht. Was machst du?",
+        "question": "Im sozialen Netzwerk kommt eine Freundschafts-Anfrage. Das Profil hat ein Foto. Du kennst die Person nicht. Was machst du?",
         "answers": [
           "Ich nehme sie an. Das Foto sieht freundlich aus.",
           "Ich nehme sie erst mal an. Später entscheide ich.",
@@ -2793,7 +2798,7 @@ const topics = [
         "feedbackCorrect": "Du kennst die Person nicht. Ein Foto sagt nicht genug über die Person. Du musst die Anfrage nicht annehmen.",
         "feedbackWrong": [
           "Ein freundliches Foto sagt nicht genug über die Person. Du kennst sie nicht. Nimm die Anfrage nicht an.",
-          "Nach dem Annehmen ist die Person schon dein Facebook-Freund. Lehne die unbekannte Anfrage ab.",
+          "Nach dem Annehmen ist die Person schon dein Freund im sozialen Netzwerk. Lehne die unbekannte Anfrage ab.",
           null
         ],
         "hinweis": "Überlege: Kennst du diese Person?",
@@ -2804,7 +2809,8 @@ const topics = [
         "id": "facebook/quiz/kern-geld-link",
         "correctIndex": 0,
         "pictogram": "pikto-link",
-        "question": "Bei Facebook schreibt dir ein fremdes Profil. Du kennst die Person nicht. Die Nachricht sagt: Kannst du mir 20 Euro leihen? Über diesen Link geht es. Was machst du?",
+        "schluessel": "Bei Facebook schreibt dir ein fremdes Profil. Du kennst die Person nicht. Die Nachricht sagt: Kannst du mir 20 Euro leihen? Über diesen Link geht es. Was machst du?",
+        "question": "Im sozialen Netzwerk schreibt dir ein fremdes Profil. Du kennst die Person nicht. Die Nachricht sagt: Kannst du mir 20 Euro leihen? Über diesen Link geht es. Was machst du?",
         "answers": [
           "Ich öffne den Link nicht. Ich sende auch kein Geld.",
           "Ich öffne den Link. Ich sende aber noch kein Geld.",
@@ -2839,11 +2845,12 @@ const topics = [
     "einfachLessons": [
       {
         "title": "Dein Facebook-Profil",
+        "anzeigeTitel": "Wer sieht dein Profil?",
         "module": "Einfach",
         "pictogram": "pikto-data",
         "icon": "message",
         "text": [
-          "Du hast ein Profil auf Facebook.",
+          "Du hast ein Profil im sozialen Netzwerk.",
           "Andere sehen dein Profil.",
           "Dein Name und dein Profil-Bild sind öffentlich.",
           "Auch dein Titel-Bild ist öffentlich.",
@@ -2855,7 +2862,7 @@ const topics = [
         "remember": "Ich prüfe, wer meinen Beitrag sehen kann.",
         "vorbildWer": "Alex",
         "vorbild": [
-          "Alex öffnet die Einstellungen bei Facebook.",
+          "Alex öffnet die Einstellungen im sozialen Netzwerk.",
           "Er wählt für seine neuen Beiträge: Freunde.",
           "Jetzt sehen nur seine Freunde die neuen Beiträge."
         ]
@@ -2902,7 +2909,7 @@ const topics = [
           "Tipp hier.",
           "Alex tippt nicht auf den Link.",
           "Er schickt kein Geld.",
-          "Er meldet die Nachricht bei Facebook."
+          "Er meldet die Nachricht im sozialen Netzwerk."
         ]
       }
     ],
@@ -2924,12 +2931,13 @@ const topics = [
   },
   {
     "id": "instagram",
-    "title": "Instagram",
-    "icon": "instagram",
+    "title": "Fotos und Beiträge teilen",
+    "icon": "photo",
     "desc": "Fotos, Standort und Nachrichten prüfen",
     "transfer": "Schau heute in deine Einstellungen. Ist dein Konto privat?",
     "selfAssessment": {
-      "question": "Wie sicher fühlst du dich auf Instagram?",
+      "schluessel": "Wie sicher fühlst du dich auf Instagram?",
+      "question": "Wie sicher fühlst du dich in der Foto-App?",
       "pictogram": "pikto-photo",
       "options": [
         "Noch nicht so sicher",
@@ -2949,7 +2957,7 @@ const topics = [
         "icon": "photo",
         "text": [
           {
-            "text": "Stell dir vor: Du willst ein Foto bei Instagram posten.",
+            "text": "Stell dir vor: Du willst ein Foto in der Foto-App posten.",
             "pictogram": "pikto-photo"
           },
           {
@@ -3111,7 +3119,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Du bist im Urlaub am Meer. Du postest ein Foto. Instagram fragt: Ort hinzufügen? Was machst du?",
+          "question": "Du bist im Urlaub am Meer. Du postest ein Foto. Die Foto-App fragt: Ort hinzufügen? Was machst du?",
           "schluessel": "Warum ist der Standort wichtig?",
           "pictogram": "pikto-location",
           "answers": [
@@ -3133,7 +3141,7 @@ const topics = [
             null,
             "Dann weiß im Urlaub niemand: Du bist gerade weit weg."
           ],
-          "feedbackCorrect": "Ohne Ort zeigt Instagram nicht an, wo du bist. Aber: Auch auf dem Foto kann man den Ort erkennen.",
+          "feedbackCorrect": "Ohne Ort zeigt die Foto-App nicht an, wo du bist. Aber: Auch auf dem Foto kann man den Ort erkennen.",
           "remember": "Ich teile meinen Standort nicht einfach."
         },
         "pictogram": "pikto-location"
@@ -3179,7 +3187,7 @@ const topics = [
           "feedbackAuch": [
             null,
             null,
-            "Das Foto bleibt bei dir. Und Instagram kann das Profil prüfen."
+            "Das Foto bleibt bei dir. Und die App kann das Profil prüfen."
           ],
           "feedbackCorrect": "Du kennst die Person nur vom Schreiben. Ein Foto kannst du nicht zurückholen. Darum bleibt es bei dir.",
           "remember": "Ich schicke fremden Personen keine privaten Fotos."
@@ -3257,7 +3265,7 @@ const topics = [
         "icon": "check",
         "text": [
           {
-            "text": "Auf Instagram sieht vieles perfekt aus.",
+            "text": "In der Foto-App sieht vieles perfekt aus.",
             "pictogram": "pikto-fake"
           },
           {
@@ -3275,7 +3283,7 @@ const topics = [
           "pictogram": "pikto-photo",
           "answers": [
             "Ich denke daran: Viele Fotos sind bearbeitet.",
-            "Ich mache eine Pause von Instagram.",
+            "Ich mache eine Pause von der Foto-App.",
             "Ich schaue mir noch mehr Fotos von ihr an."
           ],
           "correctIndex": 0,
@@ -3421,7 +3429,7 @@ const topics = [
         "pictogram": "pikto-location",
         "answers": [
           "Nur ich. Sonst niemand.",
-          "Nur meine Freunde bei Instagram.",
+          "Nur meine Freunde in der Foto-App.",
           "Alle Zuschauer von der Story."
         ],
         "correctIndex": 2,
@@ -3515,7 +3523,8 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Ein geteiltes Bild kommt nicht mehr zurück.",
-        "question": "Was ist eine gute Regel für Instagram?",
+        "schluessel": "Was ist eine gute Regel für Instagram?",
+        "question": "Was ist eine gute Regel für die Foto-App?",
         "pictogram": "pikto-photo",
         "answers": [
           "Immer sofort posten.",
@@ -3568,8 +3577,9 @@ const topics = [
       },
       {
         "nachFehler": true,
-        "hinweis": "Überlege: Woher weiß Instagram, wo du bist?",
-        "question": "Wie schützt du bei Instagram deinen Standort?",
+        "hinweis": "Überlege: Woher weiß die Foto-App, wo du bist?",
+        "schluessel": "Wie schützt du bei Instagram deinen Standort?",
+        "question": "Wie schützt du in der Foto-App deinen Standort?",
         "pictogram": "pikto-location",
         "answers": [
           "Ich markiere immer den Ort.",
@@ -3582,14 +3592,15 @@ const topics = [
           "Das ist unnötig. Schalte den Standort einfach aus.",
           null
         ],
-        "feedbackCorrect": "Dann zeigt Instagram deinen Ort nicht an. Aber: Auch auf dem Foto kann man den Ort erkennen."
+        "feedbackCorrect": "Dann zeigt die Foto-App deinen Ort nicht an. Aber: Auch auf dem Foto kann man den Ort erkennen."
       },
       {
         "nachFehler": true,
         "id": "instagram/quiz/kern-privatkonto",
         "correctIndex": 0,
         "pictogram": "pikto-data",
-        "question": "Du hast ein neues Instagram-Konto. Noch folgt dir niemand. Das Konto ist öffentlich. Du willst selbst auswählen: Wer darf deine Fotos sehen? Was stellst du vor dem ersten Foto ein?",
+        "schluessel": "Du hast ein neues Instagram-Konto. Noch folgt dir niemand. Das Konto ist öffentlich. Du willst selbst auswählen: Wer darf deine Fotos sehen? Was stellst du vor dem ersten Foto ein?",
+        "question": "Du hast ein neues Konto in der Foto-App. Noch folgt dir niemand. Das Konto ist öffentlich. Du willst selbst auswählen: Wer darf deine Fotos sehen? Was stellst du vor dem ersten Foto ein?",
         "answers": [
           "Ich stelle mein Konto auf privat.",
           "Ich ändere nur mein Profil-Bild.",
@@ -3609,10 +3620,11 @@ const topics = [
         "id": "instagram/quiz/kern-foto-zustimmung",
         "correctIndex": 1,
         "pictogram": "pikto-photo",
-        "question": "Du machst beim Ausflug ein Foto von deiner Freundin. Sie sagt: Das Foto gefällt mir. Du willst es auf Instagram posten. Über das Posten habt ihr noch nicht gesprochen. Was machst du zuerst?",
+        "schluessel": "Du machst beim Ausflug ein Foto von deiner Freundin. Sie sagt: Das Foto gefällt mir. Du willst es auf Instagram posten. Über das Posten habt ihr noch nicht gesprochen. Was machst du zuerst?",
+        "question": "Du machst beim Ausflug ein Foto von deiner Freundin. Sie sagt: Das Foto gefällt mir. Du willst es in der Foto-App posten. Über das Posten habt ihr noch nicht gesprochen. Was machst du zuerst?",
         "answers": [
           "Ich poste das Foto ohne ihren Namen.",
-          "Ich frage: Darf ich das Foto auf Instagram posten?",
+          "Ich frage: Darf ich das Foto in der Foto-App posten?",
           "Ich poste das Foto nur in meinem privaten Konto."
         ],
         "feedbackCorrect": "Deine Freundin entscheidet mit. Sie sagt Ja? Dann kannst du das Foto posten. Sonst postest du es nicht.",
@@ -3621,7 +3633,7 @@ const topics = [
           null,
           "Auch im privaten Konto sehen andere das Foto. Frage deine Freundin vor dem Posten."
         ],
-        "hinweis": "Das Foto gefällt ihr. Weißt du auch: Darfst du es auf Instagram posten?",
+        "hinweis": "Das Foto gefällt ihr. Weißt du auch: Darfst du es in der Foto-App posten?",
         "remember": "Fotos von anderen: erst fragen."
       }
     ],
@@ -3644,11 +3656,12 @@ const topics = [
     "einfachLessons": [
       {
         "title": "Deine Fotos auf Instagram",
+        "anzeigeTitel": "Deine Fotos im Netzwerk",
         "module": "Einfach",
         "pictogram": "pikto-photo",
         "icon": "photo",
         "text": [
-          "Du postest Fotos auf Instagram.",
+          "Du postest Fotos in der Foto-App.",
           "Andere sehen deine Fotos.",
           "Du kannst einstellen: Wer sieht deine Fotos?",
           "Am besten ist dein Konto privat.",
@@ -3724,12 +3737,13 @@ const topics = [
   },
   {
     "id": "youtube",
-    "title": "YouTube",
-    "icon": "youtube",
+    "title": "Videos suchen und ansehen",
+    "icon": "video",
     "desc": "Videos, Werbung und Pausen prüfen",
     "transfer": "Achte heute bei einem Video darauf: Ist das Werbung?",
     "selfAssessment": {
-      "question": "Wie sicher fühlst du dich beim Schauen auf YouTube?",
+      "schluessel": "Wie sicher fühlst du dich beim Schauen auf YouTube?",
+      "question": "Wie sicher fühlst du dich beim Schauen in der Video-App?",
       "pictogram": "pikto-video",
       "options": [
         "Noch nicht so sicher",
@@ -3739,7 +3753,7 @@ const topics = [
     },
     "learningGoals": [
       "Woran du erkennst, ob ein Video stimmt",
-      "Was Werbung bei YouTube ist",
+      "Woran du Werbung in Videos erkennst",
       "Wie du Pausen machst und gesund bleibst"
     ],
     "lessons": [
@@ -3749,7 +3763,7 @@ const topics = [
         "icon": "help",
         "text": [
           {
-            "text": "Stell dir vor: Ein Video bei YouTube erzählt etwas sehr Überraschendes.",
+            "text": "Stell dir vor: Ein Video in einer Video-App erzählt etwas sehr Überraschendes.",
             "pictogram": "pikto-help"
           },
           {
@@ -3825,7 +3839,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Ein YouTuber zeigt in seinem Video einen Mixer. Er sagt: Den Link findest du unter dem Video. Mit meinem Code sparst du 10 Euro. Was machst du?",
+          "question": "Eine Person zeigt in ihrem Video einen Mixer. Sie sagt: Den Link findest du unter dem Video. Mit meinem Code sparst du 10 Euro. Was machst du?",
           "schluessel": "Woran erkennst du Werbung in Videos?",
           "pictogram": "pikto-video",
           "answers": [
@@ -3839,7 +3853,7 @@ const topics = [
           ],
           "feedbackWrong": [
             null,
-            "Das ist Werbung. Der YouTuber bekommt oft Geld dafür. Werbung kann wie ein normales Video aussehen. Kauf nicht sofort.",
+            "Das ist Werbung. Der Video-Macher bekommt oft Geld dafür. Werbung kann wie ein normales Video aussehen. Kauf nicht sofort.",
             null
           ],
           "feedbackAuch": [
@@ -3847,7 +3861,7 @@ const topics = [
             null,
             "Dann siehst du: Ist der Preis wirklich gut? Du entscheidest in Ruhe."
           ],
-          "feedbackCorrect": "Das ist Werbung. Der YouTuber bekommt oft Geld dafür. Du entscheidest in Ruhe.",
+          "feedbackCorrect": "Das ist Werbung. Der Video-Macher bekommt oft Geld dafür. Du entscheidest in Ruhe.",
           "remember": "Ich kaufe nichts sofort aus einem Video."
         },
         "pictogram": "pikto-no"
@@ -3858,7 +3872,7 @@ const topics = [
         "icon": "stop",
         "text": [
           {
-            "text": "YouTube spielt oft automatisch das nächste Video ab.",
+            "text": "Die Video-App spielt oft automatisch das nächste Video ab.",
             "pictogram": "pikto-photo"
           },
           {
@@ -3871,8 +3885,8 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Du willst vor dem Schlafen nur noch 1 Video sehen. Aber YouTube startet danach immer das nächste Video. Was machst du?",
-          "schluessel": "Autoplay startet immer neue Videos. Was ist wichtig?",
+          "question": "Du willst vor dem Schlafen nur noch 1 Video sehen. Wenn Autoplay an ist, startet danach oft gleich das nächste Video. Was machst du?",
+          "schluessel": "Autoplay startet oft neue Videos. Was ist wichtig?",
           "pictogram": "pikto-video",
           "answers": [
             "Ich schaue weiter. Bis ich müde bin.",
@@ -3884,7 +3898,7 @@ const topics = [
             1
           ],
           "feedbackWrong": [
-            "Dann bestimmt YouTube deinen Abend. Du darfst das Video stoppen. Du musst nicht weiter schauen.",
+            "Dann läuft ein Video nach dem anderen. Du darfst das Video stoppen. Du musst nicht weiter schauen.",
             null,
             null
           ],
@@ -4035,7 +4049,7 @@ const topics = [
             "pictogram": "pikto-fake"
           },
           {
-            "text": "Mehr dazu lernst du im Thema: Fake News und KI-Fakes.",
+            "text": "Mehr dazu lernst du im Thema: Informationen und Bilder prüfen.",
             "pictogram": "pikto-fake"
           }
         ],
@@ -4087,7 +4101,7 @@ const topics = [
           "answers": [
             "Ich stoppe das Video. Ich mache es nicht nach.",
             "Viele machen mit. Also probiere ich es auch aus.",
-            "Ich mache nicht mit. Ich melde das Video bei YouTube."
+            "Ich mache nicht mit. Ich melde das Video in der Video-App."
           ],
           "correctIndex": 0,
           "auchMoeglich": [
@@ -4101,7 +4115,7 @@ const topics = [
           "feedbackAuch": [
             null,
             null,
-            "Du machst nicht mit. Und YouTube prüft dann das Video."
+            "Du machst nicht mit. Und der Dienst kann das Video prüfen."
           ],
           "feedbackCorrect": "Viele Aufrufe heißen nicht: Das ist sicher. Du musst nicht mitmachen.",
           "remember": "Ich mache gefährliche Videos nicht nach."
@@ -4168,7 +4182,7 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Am Video steht: Anzeige. Was heißt das?",
-        "question": "Eine YouTuberin lobt ein Produkt. Am Video steht: Anzeige. Darunter steht ein Link zum Kaufen. Was ist das?",
+        "question": "Eine Person im Video lobt ein Produkt. Am Video steht: Anzeige. Darunter steht ein Link zum Kaufen. Was ist das?",
         "pictogram": "pikto-video",
         "answers": [
           "Werbung.",
@@ -4179,7 +4193,7 @@ const topics = [
         "feedbackWrong": [
           null,
           "Am Video steht: Anzeige. Das zeigt dir: Das ist Werbung.",
-          "Die YouTuberin macht hier Werbung für ein Produkt. Das ist keine Nachrichten-Sendung."
+          "Die Person im Video macht Werbung für ein Produkt. Das ist keine Nachrichten-Sendung."
         ],
         "feedbackCorrect": "Das Wort Anzeige zeigt dir: Das ist Werbung.",
         "schluessel": "Eine YouTuberin lobt ein Produkt. Darunter steht ein Link zum Kaufen. Was ist das?"
@@ -4214,11 +4228,11 @@ const topics = [
         ],
         "correctIndex": 2,
         "feedbackWrong": [
-          "Das ist viel Zeit. Mach lieber eine Pause.",
-          "Dann wird es noch mehr Zeit. Mach lieber eine Pause.",
+          "Das nächste Video startet oft von allein. Die Pause musst du selbst machen.",
+          "Dann schaust du noch länger. Du kannst jederzeit Pause machen.",
           null
         ],
-        "feedbackCorrect": "Das nächste Video startet oft von allein. So vergeht schnell viel Zeit. Eine Pause tut dir gut."
+        "feedbackCorrect": "Das nächste Video startet oft von allein. So vergeht schnell viel Zeit. Du bestimmst, wann Schluss ist."
       },
       {
         "nachFehler": true,
@@ -4313,7 +4327,8 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Denk an die Regel aus diesem Thema. Wer bestimmt das Ende?",
-        "question": "Was ist eine gute YouTube-Regel?",
+        "schluessel": "Was ist eine gute YouTube-Regel?",
+        "question": "Welche Regel hilft dir beim Videoschauen?",
         "pictogram": "pikto-video",
         "answers": [
           "Weiter schauen ist Pflicht.",
@@ -4352,7 +4367,7 @@ const topics = [
         "pictogram": "pikto-screen",
         "icon": "understand",
         "text": [
-          "Du schaust Videos auf YouTube.",
+          "Du schaust Videos in der Video-App.",
           "Manche Videos stimmen nicht.",
           "Du fragst dich: Stimmt das wirklich?",
           "Du schaust auf einen anderen Kanal.",
@@ -4392,18 +4407,21 @@ const topics = [
         "pictogram": "pikto-pause",
         "icon": "stop",
         "text": [
-          "Du schaust lange Videos.",
-          "Das ist anstrengend.",
-          "Du machst nach einer Stunde Pause.",
-          "Du gehst raus oder bewegst dich.",
-          "Das ist gut für dich."
+          "Du schaust Videos in der Video-App.",
+          "Autoplay heißt: Videos laufen automatisch weiter.",
+          "Wenn Autoplay an ist, startet oft gleich das nächste Video.",
+          "Du kannst Autoplay ausschalten.",
+          "Du entscheidest selbst: Wann machst du Pause?",
+          "Vielleicht bist du müde. Vielleicht hast du etwas anderes vor.",
+          "Ein Timer kann dir dabei helfen. Du musst ihn nicht benutzen."
         ],
-        "remember": "Nach einer Stunde Pause machen.",
+        "remember": "Ich entscheide, wann ich Pause mache. Ein Timer kann mir helfen.",
         "vorbildWer": "Alex",
         "vorbild": [
-          "Alex schaut schon eine Stunde Videos.",
-          "Er macht Pause.",
-          "Er geht kurz raus."
+          "Alex schaut Videos in der Video-App.",
+          "Er merkt: Er ist müde.",
+          "Er schaltet Autoplay aus. Dann startet kein nächstes Video von allein.",
+          "Dann macht er Pause."
         ]
       }
     ],
@@ -4425,12 +4443,13 @@ const topics = [
   },
   {
     "id": "snapchat",
-    "title": "Snapchat",
-    "icon": "snapchat",
-    "desc": "Bilder, Standort und Stress erkennen",
-    "transfer": "Prüfe heute in Snapchat: Wer kann deinen Standort sehen?",
+    "title": "Private Bilder und Nachrichten",
+    "icon": "message",
+    "desc": "Wer sieht dein Foto oder deinen Standort? Was tust du bei Druck?",
+    "transfer": "Prüfe heute im Bild-Chat: Wer kann deinen Standort sehen?",
     "selfAssessment": {
-      "question": "Was weißt du schon über Snapchat?",
+      "schluessel": "Was weißt du schon über Snapchat?",
+      "question": "Was weißt du schon über den Bild-Chat?",
       "pictogram": "pikto-photo",
       "options": [
         "Noch nicht so viel",
@@ -4439,7 +4458,7 @@ const topics = [
       ]
     },
     "learningGoals": [
-      "Was mit Snaps passiert, nachdem du sie sendest",
+      "Was mit kurzen Foto-Nachrichten passiert, nachdem du sie sendest",
       "Warum du deinen Standort schützt",
       "Was du tust, wenn jemand Stress macht"
     ],
@@ -4450,7 +4469,7 @@ const topics = [
         "icon": "photo",
         "text": [
           {
-            "text": "Stell dir vor: Jemand bei Snapchat will ein Foto von dir.",
+            "text": "Stell dir vor: Jemand im Bild-Chat will ein Foto von dir.",
             "pictogram": "pikto-message"
           },
           {
@@ -4483,12 +4502,12 @@ const topics = [
         ],
         "warning": "Jemand kann dein Bild speichern. Auch bei kurzer Zeit. Sende nur Bilder für alle Augen.",
         "practice": {
-          "question": "Du hast ein Foto von deinem Ausweis. Ein Freund schreibt: Schick es mir kurz als Snap. Ich will dein altes Foto sehen. Was machst du?",
+          "question": "Du hast ein Foto von deinem Ausweis. Ein Freund schreibt: Schick es mir kurz als Foto im Chat. Ich will dein altes Foto sehen. Was machst du?",
           "schluessel": "Du schickst ein Bild über Snapchat. Was ist wichtig?",
           "pictogram": "pikto-photo",
           "answers": [
             "Ich schicke es nicht.",
-            "Ich schicke es. Der Snap ist ja gleich wieder weg.",
+            "Ich schicke es. Das Foto im Chat ist ja gleich wieder weg.",
             "Ich zeige ihm den Ausweis beim nächsten Treffen."
           ],
           "correctIndex": 0,
@@ -4505,7 +4524,7 @@ const topics = [
             null,
             "Dann sieht er das Foto. Aber er hat kein Bild davon."
           ],
-          "feedbackCorrect": "Auch ein Snap kann gespeichert werden. Ein Ausweis-Foto gehört nicht in einen Chat.",
+          "feedbackCorrect": "Auch ein Foto im Chat kann gespeichert werden. Ein Ausweis-Foto gehört nicht in einen Chat.",
           "remember": "Ich sende nur Bilder, die sicher sind."
         },
         "pictogram": "pikto-photo"
@@ -4584,7 +4603,7 @@ const topics = [
         "icon": "data",
         "text": [
           {
-            "text": "Snapchat kann zeigen, wo du bist.",
+            "text": "Eine Standort-Karte kann zeigen, wo du bist.",
             "pictogram": "pikto-message"
           },
           {
@@ -4643,12 +4662,12 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Snapchat schlägt dir eine Person vor: Lina. Ihr habt 3 gemeinsame Freunde. Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
+          "question": "Der Bild-Chat schlägt dir eine Person vor: Lina. Ihr habt 3 gemeinsame Freunde. Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
           "schluessel": "Eine neue Person will dich adden. Du kennst sie nicht. Was ist besser?",
           "pictogram": "pikto-photo",
           "answers": [
             "Ich nehme die Anfrage nicht an.",
-            "Ich nehme an. Snapchat schlägt sie ja vor.",
+            "Ich nehme an. Der Bild-Chat schlägt sie ja vor.",
             "Ich frage erst einen gemeinsamen Freund nach Lina."
           ],
           "correctIndex": 0,
@@ -4657,7 +4676,7 @@ const topics = [
           ],
           "feedbackWrong": [
             null,
-            "Snapchat schlägt viele Menschen vor. Das heißt nicht: Du kennst sie. Du weißt nicht, wer Lina ist.",
+            "Der Bild-Chat schlägt viele Menschen vor. Das heißt nicht: Du kennst sie. Du weißt nicht, wer Lina ist.",
             null
           ],
           "feedbackAuch": [
@@ -4665,7 +4684,7 @@ const topics = [
             null,
             "Dann weißt du mehr über Lina. Die Anfrage kann so lange warten."
           ],
-          "feedbackCorrect": "Du kennst Lina nicht. Ein Vorschlag von Snapchat sagt wenig. Du musst niemanden annehmen.",
+          "feedbackCorrect": "Du kennst Lina nicht. Ein Vorschlag vom Bild-Chat sagt wenig. Du musst niemanden annehmen.",
           "remember": "Ich prüfe, wer mir schreibt."
         },
         "pictogram": "pikto-message"
@@ -4818,21 +4837,21 @@ const topics = [
     "quizQuestions": [
       {
         "nachFehler": true,
-        "hinweis": "Andere sehen den Snap 10 Sekunden lang. Was können sie in der Zeit tun?",
-        "question": "Du hast ein Foto als Snap geschickt. Nach 10 Sekunden siehst du es nicht mehr. Ist das Foto dann überall weg?",
+        "hinweis": "Andere sehen das Foto 10 Sekunden lang. Was können sie in der Zeit tun?",
+        "question": "Du hast ein Foto geschickt. Nach 10 Sekunden siehst du es nicht mehr. Ist das Foto dann überall weg?",
         "pictogram": "pikto-photo",
         "answers": [
-          "Ja. Er ist dann überall gelöscht.",
-          "Ja. Nach einer Woche ist er weg.",
-          "Nein. Er kann gespeichert sein."
+          "Ja. Es ist dann überall gelöscht.",
+          "Ja. Nach einer Woche ist es weg.",
+          "Nein. Es kann gespeichert sein."
         ],
         "correctIndex": 2,
         "feedbackWrong": [
-          "Andere können ihn vorher speichern.",
-          "Es geht nicht um die Zeit. Andere können ihn speichern.",
+          "Andere können es vorher speichern.",
+          "Es geht nicht um die Zeit. Andere können es speichern.",
           null
         ],
-        "feedbackCorrect": "Ein Snap kann gespeichert sein.",
+        "feedbackCorrect": "Ein Foto im Chat kann gespeichert sein.",
         "schluessel": "Dein Snap ist nach 10 Sekunden weg. Ist er aus der Welt?"
       },
       {
@@ -4876,12 +4895,13 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Du kennst die Person nicht. Was darfst du dann tun?",
-        "question": "Eine Person schickt dir viele Snaps. Du kennst sie nicht. Was machst du?",
+        "schluessel": "Eine Person schickt dir viele Snaps. Du kennst sie nicht. Was machst du?",
+        "question": "Eine Person schickt dir viele kurze Foto-Nachrichten. Du kennst sie nicht. Was machst du?",
         "pictogram": "pikto-person",
         "answers": [
           "Ich schicke zurück.",
           "Ich blockiere die Person.",
-          "Ich schaue mir alle Snaps an."
+          "Ich schaue mir alle kurzen Foto-Nachrichten an."
         ],
         "correctIndex": 1,
         "feedbackWrong": [
@@ -4889,7 +4909,7 @@ const topics = [
           null,
           "Anschauen bringt dir nichts. Blockiere lieber."
         ],
-        "feedbackCorrect": "Du weißt nicht, wer die Person ist. Nach dem Blockieren kann sie dir keine Snaps mehr schicken."
+        "feedbackCorrect": "Du weißt nicht, wer die Person ist. Nach dem Blockieren kann sie dir keine kurzen Foto-Nachrichten mehr schicken."
       },
       {
         "nachFehler": true,
@@ -4912,7 +4932,8 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Frag dich: Woher weiß die Karte, wo du bist?",
-        "question": "Snapchat zeigt deinen Ort auf einer Karte. Was ist sicherer?",
+        "schluessel": "Snapchat zeigt deinen Ort auf einer Karte. Was ist sicherer?",
+        "question": "Die Karte im Bild-Chat zeigt deinen Ort. Was ist sicherer?",
         "pictogram": "pikto-location",
         "answers": [
           "Die Karte für alle anlassen.",
@@ -4961,7 +4982,7 @@ const topics = [
           "Nichts wird gelöscht. Du hast ein Foto gemacht.",
           null
         ],
-        "feedbackCorrect": "Du hast ein Foto vom Bildschirm. So kann man auch Snaps speichern."
+        "feedbackCorrect": "Du hast ein Foto vom Bildschirm. So kann man auch kurze Foto-Nachrichten speichern."
       },
       {
         "nachFehler": true,
@@ -4984,7 +5005,8 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Was gesendet ist, kannst du nicht zurückholen.",
-        "question": "Was ist eine gute Snapchat-Regel?",
+        "schluessel": "Was ist eine gute Snapchat-Regel?",
+        "question": "Welche Regel hilft bei privaten Bildern?",
         "pictogram": "pikto-photo",
         "answers": [
           "Erst denken. Dann senden.",
@@ -4997,7 +5019,7 @@ const topics = [
           "Schnell schicken kann Probleme machen.",
           "Löschen kommt zu spät. Denk lieber vorher nach."
         ],
-        "feedbackCorrect": "Andere können einen Snap speichern. Darum denkst du zuerst nach. Dann sendest du."
+        "feedbackCorrect": "Andere können ein Foto speichern. Darum denkst du zuerst nach. Dann sendest du."
       }
     ],
     "helpQuestions": [
@@ -5023,7 +5045,7 @@ const topics = [
         "pictogram": "pikto-photo",
         "icon": "photo",
         "text": [
-          "Du sendest ein Bild auf Snapchat.",
+          "Du sendest ein Bild im Bild-Chat.",
           "Das Bild verschwindet nach kurzer Zeit.",
           "Aber andere können es speichern.",
           "Sie machen ein Bildschirm-Foto.",
@@ -5045,7 +5067,7 @@ const topics = [
         "pictogram": "pikto-location",
         "icon": "warning",
         "text": [
-          "Snapchat kann deinen Standort zeigen.",
+          "Die App kann deinen Standort zeigen.",
           "Andere sehen dann, wo du bist.",
           "Das ist gefährlich.",
           "Du schaltest den Standort aus.",
@@ -5054,7 +5076,7 @@ const topics = [
         "remember": "Standort ausschalten.",
         "vorbildWer": "Alex",
         "vorbild": [
-          "Snapchat zeigt den Ort von Alex auf einer Karte.",
+          "Die Karte zeigt, wo Alex gerade ist.",
           "Alex schaltet den Standort aus.",
           "Jetzt sieht niemand mehr seinen Ort."
         ]
@@ -5085,14 +5107,14 @@ const topics = [
       }
     ],
     "miniQuestion": {
-      "question": "Sind Snaps immer sicher weg?",
+      "question": "Sind kurze Foto-Nachrichten immer sicher weg?",
       "answers": [
         "Nein, sie können gespeichert werden.",
         "Ja, immer.",
         "Nur bei Freunden."
       ],
       "correct": 0,
-      "explanation": "Snaps können gespeichert werden, zum Beispiel durch Screenshots."
+      "explanation": "Kurze Foto-Nachrichten können gespeichert werden, zum Beispiel durch Screenshots."
     },
     "einfachQuiz": [
       0,
@@ -5102,12 +5124,13 @@ const topics = [
   },
   {
     "id": "tiktok",
-    "title": "TikTok",
-    "icon": "tiktok",
+    "title": "Kurze Videos und Empfehlungen",
+    "icon": "video",
     "desc": "Trends, Videos, Nachrichten und Pausen",
     "transfer": "Achte heute auf die Zeit. Wie lange schaust du Videos? Mach dann eine Pause.",
     "selfAssessment": {
-      "question": "Wie sicher fühlst du dich bei TikTok?",
+      "schluessel": "Wie sicher fühlst du dich bei TikTok?",
+      "question": "Wie sicher fühlst du dich in der Video-App?",
       "pictogram": "pikto-video",
       "options": [
         "Noch nicht so sicher",
@@ -5116,9 +5139,9 @@ const topics = [
       ]
     },
     "learningGoals": [
-      "Wie TikTok entscheidet, was du siehst",
+      "Warum dir eine App Videos vorschlägt",
       "Was du bei Nachrichten und Kontakten beachtest",
-      "Wie du gesund mit TikTok umgehst"
+      "Wie du beim Anschauen Pausen machst"
     ],
     "lessons": [
       {
@@ -5127,7 +5150,7 @@ const topics = [
         "icon": "help",
         "text": [
           {
-            "text": "Stell dir vor: Bei TikTok machen viele einen gefährlichen Trend nach.",
+            "text": "Stell dir vor: In der App für kurze Videos machen viele einen gefährlichen Trend nach.",
             "pictogram": "pikto-help"
           },
           {
@@ -5155,7 +5178,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Bei TikTok tanzen gerade viele zu einem Lied. Du hast Lust mitzumachen. Was überlegst du?",
+          "question": "In der App für kurze Videos tanzen gerade viele zu einem Lied. Du hast Lust mitzumachen. Was überlegst du?",
           "schluessel": "Ein Trend wirkt gefährlich. Was ist besser?",
           "pictogram": "pikto-video",
           "answers": [
@@ -5203,11 +5226,11 @@ const topics = [
         "icon": "data",
         "text": [
           {
-            "text": "TikTok merkt, was du anschaust.",
+            "text": "Viele Video-Apps merken, was du anschaust.",
             "pictogram": "pikto-screen"
           },
           {
-            "text": "Dann zeigt TikTok ähnliche Videos.",
+            "text": "Dann kann die App dir ähnliche Videos vorschlagen.",
             "pictogram": "pikto-photo"
           },
           {
@@ -5216,12 +5239,12 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Du hast ein paar traurige Videos angeschaut. Jetzt zeigt TikTok dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
+          "question": "Du hast ein paar traurige Videos angeschaut. Jetzt zeigt die Video-App dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
           "schluessel": "Du schaust schon sehr lange TikTok. Was ist wichtig?",
           "pictogram": "pikto-clock",
           "answers": [
-            "Ich mache eine Pause von TikTok.",
-            "Ich schaue weiter. TikTok zeigt eben, was zu mir passt.",
+            "Ich mache eine Pause von den kurzen Videos.",
+            "Ich schaue weiter. Die Video-App zeigt eben, was zu mir passt.",
             "Ich suche selbst nach anderen Videos."
           ],
           "correctIndex": 0,
@@ -5230,15 +5253,15 @@ const topics = [
           ],
           "feedbackWrong": [
             null,
-            "TikTok merkt nur: Das schaust du lange an. Gut für dich ist das nicht immer.",
+            "Langes Zuschauen kann die Vorschläge beeinflussen. Gut für dich ist das nicht immer.",
             null
           ],
           "feedbackAuch": [
             null,
             null,
-            "Auch so bestimmst du selbst. Du suchst aus, nicht TikTok."
+            "Auch so bestimmst du selbst. Du suchst aus, nicht die Video-App."
           ],
-          "feedbackCorrect": "Die Videos tun dir nicht gut. Dann darfst du Pause machen. TikTok merkt nur: Das schaust du lange an.",
+          "feedbackCorrect": "Die Videos tun dir nicht gut. Dann darfst du Pause machen. Langes Zuschauen kann die Vorschläge beeinflussen.",
           "remember": "Etwas tut mir nicht gut? Dann mache ich Pause."
         },
         "pictogram": "pikto-screen"
@@ -5269,7 +5292,7 @@ const topics = [
           "pictogram": "pikto-house",
           "answers": [
             "Ich schicke nur meine Telefon-Nummer. Den Namen nicht.",
-            "Ich schicke nichts. Ich melde das Profil bei TikTok.",
+            "Ich schicke nichts. Ich melde das Profil in der Video-App.",
             "Ich schicke nichts."
           ],
           "correctIndex": 2,
@@ -5283,7 +5306,7 @@ const topics = [
           ],
           "feedbackAuch": [
             null,
-            "Deine Daten bleiben bei dir. Und TikTok kann das Profil prüfen.",
+            "Deine Daten bleiben bei dir. Und der Dienst kann das Profil prüfen.",
             null
           ],
           "feedbackCorrect": "Du kennst die Person nicht. Dein Name und deine Telefon-Nummer sind privat.",
@@ -5361,7 +5384,7 @@ const topics = [
           "pictogram": "pikto-video",
           "answers": [
             "Ich halte das aus. Ich sage nichts.",
-            "Ich melde die Kommentare bei TikTok.",
+            "Ich melde die Kommentare in der Video-App.",
             "Ich hole mir Unterstützung. Ich rede mit jemandem."
           ],
           "correctIndex": 1,
@@ -5378,7 +5401,7 @@ const topics = [
             null,
             "Das ist Unterstützung. Reden tut gut. Danach entscheidest du in Ruhe."
           ],
-          "feedbackCorrect": "TikTok kann verletzende Kommentare prüfen. Dein Video darf bleiben. Du hast nichts falsch gemacht.",
+          "feedbackCorrect": "Der Dienst kann gemeldete Kommentare prüfen. Dein Video darf bleiben. Du hast nichts falsch gemacht.",
           "remember": "Ich hole Unterstützung bei verletzenden Kommentaren."
         },
         "pictogram": "pikto-message"
@@ -5393,7 +5416,7 @@ const topics = [
             "pictogram": "pikto-photo"
           },
           {
-            "text": "Du darfst TikTok schließen.",
+            "text": "Du darfst die Video-App schließen.",
             "pictogram": "pikto-feel"
           },
           {
@@ -5401,7 +5424,7 @@ const topics = [
             "pictogram": "pikto-feel"
           }
         ],
-        "remember": "Ich darf TikTok weglegen.",
+        "remember": "Ich darf die Video-App schließen.",
         "pictogram": "pikto-feel"
       },
       {
@@ -5410,7 +5433,7 @@ const topics = [
         "icon": "warning",
         "text": [
           {
-            "text": "Viele Videos auf TikTok sind mit KI gemacht.",
+            "text": "Manche Videos sind mit KI gemacht.",
             "pictogram": "pikto-photo"
           },
           {
@@ -5426,7 +5449,7 @@ const topics = [
             "pictogram": "pikto-fake"
           },
           {
-            "text": "Mehr dazu lernst du im Thema: Fake News und KI-Fakes.",
+            "text": "Mehr dazu lernst du im Thema: Informationen und Bilder prüfen.",
             "pictogram": "pikto-fake"
           }
         ],
@@ -5492,7 +5515,7 @@ const topics = [
           "feedbackAuch": [
             null,
             null,
-            "Deine Daten bleiben bei dir. Und TikTok kann den Kommentar prüfen."
+            "Deine Daten bleiben bei dir. Und der Dienst kann den Kommentar prüfen."
           ],
           "feedbackCorrect": "Die Eile ist Absicht. Private Daten sendest du nicht unter Stress.",
           "remember": "Private Daten sende ich nie unter Stress."
@@ -5608,7 +5631,7 @@ const topics = [
       },
       {
         "nachFehler": true,
-        "hinweis": "Du musst Gemeines nicht stehen lassen. Was bietet TikTok dafür an?",
+        "hinweis": "Du musst Gemeines nicht stehen lassen. Was kannst du in der App tun?",
         "question": "Unter deinem Video macht sich jemand über dich lustig. Was tust du?",
         "pictogram": "pikto-video",
         "answers": [
@@ -5622,12 +5645,13 @@ const topics = [
           "Dann wird der Streit größer. Melde den Kommentar.",
           null
         ],
-        "feedbackCorrect": "Melden ist erlaubt. Dann prüft TikTok den Kommentar."
+        "feedbackCorrect": "Melden ist erlaubt. Der Dienst kann den Kommentar dann prüfen."
       },
       {
         "nachFehler": true,
-        "hinweis": "Überlege: Warum zeigt TikTok dir immer ähnliche Videos?",
-        "question": "Was macht TikTok mit ähnlichen Videos?",
+        "hinweis": "Überlege: Warum zeigt die Video-App dir immer ähnliche Videos?",
+        "schluessel": "Was macht TikTok mit ähnlichen Videos?",
+        "question": "Warum siehst du ähnliche Videos?",
         "pictogram": "pikto-video",
         "answers": [
           "Es zeigt oft mehr davon.",
@@ -5637,10 +5661,10 @@ const topics = [
         "correctIndex": 0,
         "feedbackWrong": [
           null,
-          "TikTok stoppt nicht von allein.",
+          "Die Video-App stoppt nicht von allein.",
           "Meist kommt mehr vom Gleichen."
         ],
-        "feedbackCorrect": "TikTok merkt sich deine Videos. Darum zeigt es dir oft mehr davon."
+        "feedbackCorrect": "Die App kann merken, welche Videos du anschaust. Darum schlägt sie dir oft ähnliche Videos vor."
       },
       {
         "nachFehler": true,
@@ -5681,10 +5705,11 @@ const topics = [
       {
         "nachFehler": true,
         "hinweis": "Du bestimmst, wann Schluss ist. Was kannst du dafür tun?",
-        "question": "Was darfst du bei TikTok machen?",
+        "schluessel": "Was darfst du bei TikTok machen?",
+        "question": "Was darfst du beim Videoschauen machen?",
         "pictogram": "pikto-video",
         "answers": [
-          "TikTok schließen.",
+          "Die Video-App schließen.",
           "Nie Pause machen.",
           "Warten, bis die Videos aufhören."
         ],
@@ -5694,12 +5719,13 @@ const topics = [
           "Pausen sind erlaubt.",
           "Die Videos hören nicht von allein auf."
         ],
-        "feedbackCorrect": "Du bestimmst selbst: Jetzt ist Schluss. Die Videos hören nicht von allein auf. Darum schließt du TikTok selbst."
+        "feedbackCorrect": "Du bestimmst selbst: Jetzt ist Schluss. Die Videos hören nicht von allein auf. Darum schließt du die Video-App selbst."
       },
       {
         "nachFehler": true,
         "hinweis": "Ein Video im Netz erreicht sofort viele Menschen.",
-        "question": "Was ist eine gute TikTok-Regel?",
+        "schluessel": "Was ist eine gute TikTok-Regel?",
+        "question": "Welche Regel hilft dir bei kurzen Videos?",
         "pictogram": "pikto-video",
         "answers": [
           "Sofort posten.",
@@ -5735,22 +5761,23 @@ const topics = [
     "einfachLessons": [
       {
         "title": "Was du bei TikTok siehst",
+        "anzeigeTitel": "Warum du diese Videos siehst",
         "module": "Einfach",
         "pictogram": "pikto-screen",
         "icon": "understand",
         "text": [
-          "TikTok zeigt dir viele Videos.",
-          "TikTok merkt sich: Das gefällt dir.",
-          "Es zeigt dir immer mehr davon.",
+          "Die Video-App zeigt dir viele Videos.",
+          "Die App kann zum Beispiel merken: Das schaust du oft an.",
+          "Die App zeigt dir immer mehr davon.",
           "Dann siehst du oft das Gleiche.",
           "Schau auch andere Kanäle an.",
           "Manche Videos zeigen gefährliche Trends.",
           "Du musst nicht mitmachen."
         ],
-        "remember": "TikTok zeigt dir nur bestimmte Videos.",
+        "remember": "Die App zeigt dir eine Auswahl.",
         "vorbildWer": "Alex",
         "vorbild": [
-          "Bei TikTok springen viele von einer Mauer.",
+          "In der App für kurze Videos springen viele von einer Mauer.",
           "Das ist gefährlich.",
           "Alex macht das nicht nach.",
           "Er schaut ein anderes Video."
@@ -5758,6 +5785,7 @@ const topics = [
       },
       {
         "title": "Nachrichten auf TikTok",
+        "anzeigeTitel": "Nachrichten in der Video-App",
         "module": "Einfach",
         "pictogram": "pikto-message",
         "icon": "warning",
@@ -5784,16 +5812,16 @@ const topics = [
         "pictogram": "pikto-pause",
         "icon": "stop",
         "text": [
-          "TikTok will: Du sollst lange schauen.",
-          "Das ist anstrengend.",
-          "Du machst nach einer Stunde Pause.",
-          "Du stellst einen Timer.",
-          "Das hilft dir."
+          "In der App für kurze Videos kommen viele kurze Videos direkt nacheinander. Die App hört nicht von allein auf. So vergeht die Zeit oft sehr schnell.",
+          "Du entscheidest selbst, wann du aufhörst.",
+          "Du kannst dir ein Ziel setzen. Zum Beispiel: Ich schaue 30 Minuten.",
+          "Ein Timer kann dir helfen. Du musst ihn nicht benutzen."
         ],
-        "remember": "Timer stellen. Pause machen.",
+        "remember": "Ich entscheide, wann ich aufhöre. Ein Timer kann mir helfen.",
         "vorbildWer": "Alex",
         "vorbild": [
-          "Alex stellt einen Timer auf eine Stunde.",
+          "Alex will heute Abend ungefähr 30 Minuten schauen.",
+          "Er stellt sich einen Timer.",
           "Der Timer klingelt.",
           "Alex legt das Handy weg."
         ]
@@ -5817,9 +5845,9 @@ const topics = [
   },
   {
     "id": "hilfe",
-    "title": "Hilfe bei Problemen",
+    "title": "Probleme lösen und Hilfe finden",
     "icon": "help",
-    "desc": "Selbst lösen, erst stoppen, passende Unterstützung holen",
+    "desc": "Erst stoppen. Dann selbst nachsehen oder Hilfe holen.",
     "transfer": "Überlege heute: Wer hilft dir bei einem Handy-Problem? Und wer hilft dir bei Angst oder Druck? Das kann auch dieselbe Person sein. Du kannst die Nummern im Handy speichern.",
     "selfAssessment": {
       "question": "Etwas passiert im Internet. Hast du einen Plan?",
@@ -6059,7 +6087,7 @@ const topics = [
             "pictogram": "pikto-warning"
           },
           {
-            "text": "Bei WhatsApp, Instagram oder TikTok geht das jeweils anders. Das lernst du in diesen Themen.",
+            "text": "Die Schritte unterscheiden sich je nach App. In den Themen kannst du üben, worauf es ankommt.",
             "pictogram": "pikto-phone"
           }
         ],
@@ -6718,7 +6746,7 @@ const topics = [
   },
   {
     "id": "ki",
-    "title": "KI und Chatbots",
+    "title": "Künstliche Intelligenz nutzen",
     "icon": "ki",
     "desc": "Künstliche Intelligenz verstehen und sicher nutzen",
     "transfer": "Nutzt du heute eine KI? Prüfe eine Antwort nach.",
@@ -6830,15 +6858,15 @@ const topics = [
         ],
         "bullets": [
           {
-            "text": "Chatbots, zum Beispiel ChatGPT",
+            "text": "Programme, mit denen du schreiben kannst",
             "pictogram": "pikto-message"
           },
           {
-            "text": "Sprach-Hilfen, zum Beispiel Alexa oder Siri",
+            "text": "Programme, die auf gesprochene Fragen antworten",
             "pictogram": "pikto-help"
           },
           {
-            "text": "KI in WhatsApp und Instagram, zum Beispiel Meta AI",
+            "text": "KI-Funktionen in Chat- und Foto-Apps",
             "pictogram": "pikto-ki"
           },
           {
@@ -7152,7 +7180,7 @@ const topics = [
             "pictogram": "pikto-help"
           },
           {
-            "text": "Mehr dazu lernst du im Thema: Fake News und KI-Fakes.",
+            "text": "Mehr dazu lernst du im Thema: Informationen und Bilder prüfen.",
             "pictogram": "pikto-fake"
           }
         ],
@@ -7579,9 +7607,9 @@ const topics = [
   },
   {
     "id": "fakes",
-    "title": "Fake News und KI-Fakes",
+    "title": "Informationen und Bilder prüfen",
     "icon": "fake",
-    "desc": "Falsche Nachrichten, Bilder und Stimmen erkennen",
+    "desc": "Prüfe Nachrichten, Bilder und Stimmen.",
     "transfer": "Siehst du heute eine überraschende Nachricht? Erst prüfen. Dann teilen.",
     "selfAssessment": {
       "question": "Weißt du, wie du eine Fake-Nachricht erkennst?",
@@ -7979,10 +8007,6 @@ const topics = [
         "text": [
           {
             "text": "Leite gefälschte Nachrichten nicht weiter. Sonst glauben immer mehr Menschen die Lüge.",
-            "pictogram": "pikto-fake"
-          },
-          {
-            "text": "Dann glauben noch mehr Menschen die Lüge.",
             "pictogram": "pikto-fake"
           },
           {
@@ -8410,7 +8434,7 @@ const topics = [
   },
   {
     "id": "betrug",
-    "title": "Online-Betrug und Abzocke",
+    "title": "Betrug erkennen und vermeiden",
     "icon": "betrug",
     "desc": "Betrug erkennen: Phishing, falsche Gewinne und Tricks",
     "transfer": "Erzähle heute einer Person von einem Trick aus diesem Thema. So schützt ihr euch beide.",
@@ -8613,7 +8637,7 @@ const topics = [
         "icon": "message",
         "text": [
           {
-            "text": "Eine WhatsApp-Nachricht sagt: Hallo Mama, hallo Papa.",
+            "text": "In einer Chat-Nachricht steht: Hallo Mama, hallo Papa.",
             "pictogram": "pikto-message"
           },
           {
@@ -8630,7 +8654,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Eine fremde Nummer schreibt bei WhatsApp: Hallo, ich bin es, dein Bruder. Mein Handy ist kaputt. Das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
+          "question": "Eine fremde Nummer schreibt im Chat: Hallo, ich bin es, dein Bruder. Mein Handy ist kaputt. Das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
           "schluessel": "Eine fremde Nummer schreibt: Ich bin dein Kind, brauche Geld. Was ist besser?",
           "pictogram": "pikto-money",
           "answers": [
@@ -8866,7 +8890,7 @@ const topics = [
             "pictogram": "pikto-fraud"
           },
           {
-            "text": "Frag erst eine Person. Bestelle erst danach.",
+            "text": "Prüf erst Preis und Laufzeit. Dann entscheidest du.",
             "pictogram": "pikto-fraud"
           }
         ],
@@ -8888,7 +8912,7 @@ const topics = [
             "pictogram": "pikto-lock"
           },
           {
-            "text": "Zum Beispiel von der Bank oder von WhatsApp.",
+            "text": "Zum Beispiel von der Bank oder zum Anmelden in einer Chat-App.",
             "pictogram": "pikto-screen"
           },
           {
@@ -9504,9 +9528,9 @@ const topics = [
   },
   {
     "id": "einkaufen",
-    "title": "Online-Einkaufen und Bezahlen",
+    "title": "Sicher einkaufen und bezahlen",
     "icon": "einkaufen",
-    "desc": "Sicher einkaufen und bezahlen im Internet",
+    "desc": "Du prüfst den Shop. Du wählst, wie du bezahlst.",
     "transfer": "Willst du heute etwas kaufen? Prüfe zuerst den Shop.",
     "selfAssessment": {
       "question": "Wie sicher fühlst du dich beim Online-Einkaufen?",
@@ -9724,7 +9748,7 @@ const topics = [
             "pictogram": "pikto-shop"
           },
           {
-            "text": "PayPal und ähnliche Dienste haben einen Käufer-Schutz.",
+            "text": "Manche Bezahl-Dienste bieten Käufer-Schutz. Lies vor dem Bezahlen, wann er gilt.",
             "pictogram": "pikto-shop"
           },
           {
@@ -9745,7 +9769,7 @@ const topics = [
           }
         ],
         "practice": {
-          "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld mit PayPal. Wähle dabei: Geld an Freunde senden. Dann bringe ich dir das Rad. Was machst du?",
+          "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld über den Bezahl-Dienst. Wähle: Geld an Freunde senden. Dann bringe ich dir das Rad. Was machst du?",
           "schluessel": "Welche Bezahl-Art ist sicherer?",
           "pictogram": "pikto-money",
           "answers": [
@@ -10316,14 +10340,14 @@ const topics = [
         "pictogram": "pikto-shop",
         "icon": "einkaufen",
         "text": [
-          "Du bezahlst mit PayPal.",
+          "Du bezahlst mit Käufer-Schutz über den Bezahl-Dienst.",
           "Oder du bezahlst auf Rechnung.",
           "Das ist sicherer.",
           "Du gibst deine Kreditkarte nicht überall ein.",
           "Es gibt ein Problem? Dann schreibst du zuerst dem Shop.",
           "Du willst dabei Hilfe von jemandem? Das geht auch."
         ],
-        "remember": "PayPal oder Rechnung ist sicherer.",
+        "remember": "Ich prüfe die Bezahl-Art vor dem Kauf.",
         "vorbildWer": "Tilda",
         "vorbild": [
           "Tilda kauft zum ersten Mal in einem Shop.",
@@ -10365,7 +10389,7 @@ const TRAINING_INBOX = [
     "explanation": "Das ist der Paket-Trick. Echte Paket-Dienste fordern kein Geld per SMS. Der Link ist komisch."
   },
   {
-    "channel": "WhatsApp",
+    "channel": "Chat",
     "from": "Unbekannte Nummer",
     "text": "Hallo Mama. Mein Handy ist kaputt. Das ist meine neue Nummer. Kannst du mir schnell 300 Euro schicken?",
     "isTrick": true,
@@ -10386,7 +10410,7 @@ const TRAINING_INBOX = [
     "explanation": "Das ist Phishing. Deine echte Bank fragt nie per E-Mail nach deinen Daten. Stress und Drohung sind Warnzeichen."
   },
   {
-    "channel": "WhatsApp",
+    "channel": "Chat",
     "from": "Anna",
     "text": "Hallo! Kommst du am Samstag zum Kaffee? Ich freue mich. Liebe Grüße, Anna",
     "isTrick": false,
@@ -10421,7 +10445,7 @@ const TRAINING_INBOX = [
     "explanation": "Das ist Phishing. Der Link ist komisch. Und die Nachricht macht dir Stress. Öffne die echte App. Dort siehst du, ob etwas fehlt."
   },
   {
-    "channel": "WhatsApp",
+    "channel": "Chat",
     "from": "Wohn-Gruppe",
     "text": "Erinnerung an alle: Morgen um 15 Uhr ist unser Treffen im Gemeinschafts-Raum.",
     "isTrick": false,

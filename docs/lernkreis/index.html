@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light" data-learn-mode="allein">
+<html lang="de" data-theme="light" data-learn-mode="allein" data-mineral-context="1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,17 +9,25 @@
   <link rel="stylesheet" href="../lernhandy/so-lerne-ich.css">
   <link rel="stylesheet" href="./lernkreis.css">
   <link rel="stylesheet" href="../plattform-nav.css">
+  <link rel="stylesheet" href="../orientierung.css">
+  <link rel="stylesheet" href="../bildmedien.css">
+  <script src="../bildherkunft.js"></script>
+  <script src="../bildmedien.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Direkt zum Inhalt</a>
   <div id="a11y-live" class="sr-only" aria-live="polite"></div>
   <div id="at-plattform-nav"></div>
 
-  <section class="lab-subbar" aria-label="Lernleiste">
+  <section class="lab-subbar" aria-label="Lernleiste" hidden>
     <div class="lab-subbar-inner">
-      <a class="ctrl-btn lab-exit-btn" href="../index.html#themen">← Beenden</a>
+      <a class="ctrl-btn lab-exit-btn" id="lk-exit-link" href="../index.html#themen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Beenden</span></a>
 
-      <span id="lab-step-title" class="lab-step-title"></span>
+      <div class="lern-ort">
+        <span id="lab-step-title" class="lab-step-title lern-ort-titel"></span>
+        <span id="lab-step-progress" class="lern-ort-schritt" hidden></span>
+        <span id="lab-step-bar" class="lern-ort-balken" aria-hidden="true" hidden><i></i></span>
+      </div>
 
       <div class="lab-subbar-actions">
         <button type="button" class="ctrl-btn" data-action="toggle-read" aria-pressed="false">
@@ -35,7 +43,18 @@
     </div>
   </section>
 
-  <main id="main-content" class="lab-main">
+  <section id="lk-profil-sperre" class="lk-profil-sperre" aria-labelledby="lk-sperre-titel" hidden>
+    <div class="panel-card">
+      <h1 id="lk-sperre-titel" tabindex="-1">Wähle dein Zeichen.</h1>
+      <p class="panel-text">Auf diesem gemeinsam genutzten Gerät ist dein persönlicher Lernweg geschützt. Wähle zuerst dein Zeichen oder nutze die Übung ohne persönliches Zeichen.</p>
+      <div class="action-row">
+        <a id="lk-sperre-auswahl" class="primary-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="../index.html#lernweg">Zur Zeichen-Auswahl</a>
+        <button type="button" id="lk-sperre-kontofrei" class="secondary-btn" data-action="kontofrei-ueben">Ohne Zeichen üben</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="lab-main" hidden>
     <div id="startfrage-slot"></div>
     <div class="exercise-tabs" role="tablist" aria-label="Übungen zum Ausprobieren" hidden>
       <button type="button" class="ex-tab" role="tab" data-ex-tab="ds1" aria-selected="true">
@@ -47,7 +66,7 @@
         <span class="ex-tab-title">Tilda fragt dich</span>
       </button>
       <button type="button" class="ex-tab" role="tab" data-ex-tab="wa_ruhe" aria-selected="false">
-        <span class="ex-tab-kicker">WhatsApp · Ausprobieren</span>
+        <span class="ex-tab-kicker">Chats · Ausprobieren</span>
         <span class="ex-tab-title">Ruhe in der Gruppe</span>
       </button>
       <button type="button" class="ex-tab" role="tab" data-ex-tab="es_handy" aria-selected="false">
@@ -83,8 +102,8 @@
     <section class="bridge-section" id="bridge-section" aria-labelledby="bridge-heading" hidden>
       <h2 id="bridge-heading">Wie möchtest du weitermachen?</h2>
       <div class="bridge-links">
-        <a class="bridge-link" href="../index.html#themen">Weitere Themen &amp; Übungen</a>
-        <a class="bridge-link" href="../mein-lernweg.html">Zu „Mein Lernweg“</a>
+        <a class="auswahlzeile auswahlzeile--ohne-symbol" id="bridge-weiter-link" href="../index.html#themen"><span class="auswahlzeile-titel">Weitere Themen &amp; Übungen</span><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a>
+        <a class="auswahlzeile auswahlzeile--ohne-symbol" id="bridge-lernweg-link" href="../mein-lernweg.html"><span class="auswahlzeile-titel">Zu „Mein Lernweg“</span><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a>
       </div>
     </section>
   </main>
@@ -93,6 +112,7 @@
     <div class="modal-panel">
       <h2 id="lab-modal-title"></h2>
       <p id="lab-modal-text"></p>
+      <div id="lab-zeigekarten"></div>
       <div class="modal-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
         <button type="button" class="primary-btn" data-action="open-sli-from-help">Einstellungen (So lerne ich)</button>
         <button type="button" class="modal-close">Schließen</button>
@@ -100,11 +120,20 @@
     </div>
   </div>
 
-  <script src="../profil-kern.js"></script><script src="../lernhandy/so-lerne-ich.js"></script>
+  <script src="../rueckweg.js" data-at-root="../" data-standard="themen"></script>
+<script src="../profil-kern.js"></script><script src="../lernhandy/so-lerne-ich.js"></script>
   <script src="../begleitung-de.js"></script>
   <script src="../plattform-nav.js" data-at-root="../"></script>
   <script src="../lernhandy/bild-slots.js"></script>
   <script src="../regeln-de.js"></script>
+  <script src="../zeigekarten.js"></script>
+  <script>
+    const hilfeDialog = document.getElementById("lab-modal");
+    document.getElementById("lab-zeigekarten").innerHTML = Zeigekarten.html("../assets/pictograms/");
+    new MutationObserver(() => {
+      if (hilfeDialog.hidden) Zeigekarten.schliessen(hilfeDialog);
+    }).observe(hilfeDialog, { attributes: true, attributeFilter: ["hidden"] });
+  </script>
   <script src="./uebungen-daten.js"></script>
   <script src="./lernkreis.js"></script>
 </body>

@@ -81,5 +81,5 @@ function be1Lernweg(B) {
         return { ...basis, art: b.art };
     }
   });
-  return { format: "lernhandy-1", id: B.id || "be1", titel: B.titel, szene: "betrug-schockanruf", regel: B.regel, quelle: "pilot/lerneinheit-be1-de.js", schritte };
+  return { format: "lernhandy-1", id: B.id || "be1", titel: B.titel, regel: B.regel, quelle: "pilot/lerneinheit-be1-de.js", schritte };
 }

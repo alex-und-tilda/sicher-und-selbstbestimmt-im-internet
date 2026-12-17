@@ -1,7 +1,4 @@
-/* Gezielte Fortführung von Design A: lesbare Bedienung, keine neuen Inhalte. */
-:root,html[data-theme="light"]{--a-control-border:#6E8D7B;--a-muted:#43544B}
-html[data-theme="dark"]{--a-control-border:#6E8D7B;--a-muted:#DFE9D9}
-@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--a-control-border:#6E8D7B;--a-muted:#DFE9D9}}
+/* KP-2: Einheitliches Mineral-Design mit Hibiskus: lesbare Bedienung, keine neuen Inhalte. */
 body.entwurf.ws{font-size:max(20px,1rem)}
 body.entwurf :is(.test-badge,.orientierung-rolle,.orientierung-beschriftung,.topic-start-badge){font-size:max(18px,.95rem)}
 body.entwurf :is(.ws-knopf,.ws-wahl select,.ws-bereichwahl select,.entwurf-lang,.card-read-button){border-color:var(--a-control-border)}
@@ -73,12 +70,12 @@ body:not(.entwurf) :is(.orientierung-rolle,.rubrik,header>span){font-size:max(18
 html[data-theme="dark"] body.entwurf .lern-ort-balken,
 html[data-theme="dark"] body.ws .orientierung-fortschritt,
 html[data-theme="dark"] body.ws .orientierung-fortschritt::-webkit-progress-bar {
-  background-color: #526961;
+  background-color: var(--a-line);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body.entwurf .lern-ort-balken,
   html:not([data-theme="light"]) body.ws .orientierung-fortschritt,
   html:not([data-theme="light"]) body.ws .orientierung-fortschritt::-webkit-progress-bar {
-    background-color: #526961;
+    background-color: var(--a-line);
   }
 }

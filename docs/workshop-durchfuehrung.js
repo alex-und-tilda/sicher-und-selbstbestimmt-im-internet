@@ -17,12 +17,11 @@ window.WorkshopDurchfuehrung = {
     const material=(f.material_verweise||[]).map(m=>{
       const original=m.datei&&d.arbeitsmaterial.find(a=>a.datei===m.datei);
       const link=`<a href="${m.datei?`#${id}/material/${esc(m.datei)}`:esc(m.href)}" ${m.datei?'':'target="_blank" rel="noopener"'}>${esc(m.titel)}</a>`;
-      return `<li>${original?`<details class="ws-direkt-material"><summary>${esc(m.titel)} hier ansehen</summary><p class="ws-zu-hinweisen-zeile"><button type="button" class="ws-link ws-zu-hinweisen">Zu den Moderationshinweisen</button></p>${materialVorschau(d,original)}<p>${link} · Alle Dateiformate und Materialübersicht</p></details>`:link}
-        <details class="ws-zuordnung"><summary>Zuordnung ansehen</summary><p>${esc(m.beleg)} · ${esc(m.status)}</p></details></li>`;
+      return `<li>${original?`<details class="ws-direkt-material"><summary>${esc(m.titel)} hier ansehen</summary><p class="ws-zu-hinweisen-zeile"><button type="button" class="ws-link ws-zu-hinweisen">Zu den Moderationshinweisen</button></p>${materialVorschau(d,original)}<p>${link} · Alle Dateiformate und Materialübersicht</p></details>`:link}</li>`;
     }).join('');
-    const extras=f.weitere.length?`<details class="ws-aufklapp"><summary>Weitere Originalhinweise</summary>${f.weitere.map(w=>`<h3>${esc(w.titel||'Hinweis')}</h3><p>${verlinkt(w.text)}</p>`).join('')}</details>`:'';
+    const extras=f.weitere.length?`<details class="ws-aufklapp"><summary>Weitere Hinweise</summary>${f.weitere.map(w=>`<h3>${esc(w.titel||'Hinweis')}</h3><p>${verlinkt(w.text)}</p>`).join('')}</details>`:'';
     return `<section class="ws-durchfuehrung" aria-labelledby="wsSchrittTitel">
-      <p class="ws-klein"><strong class="ws-position">Durchführungsschritt ${n} von ${d.folien.length}</strong><span class="ws-position-meta">Originalfolie ${n}${f.notizen.Zeit?' · '+esc(f.notizen.Zeit):''}</span></p>
+      <p class="ws-klein"><strong class="ws-position">Durchführungsschritt ${n} von ${d.folien.length}</strong><span class="ws-position-meta">Folie ${n}${f.notizen.Zeit?' · '+esc(f.notizen.Zeit):''}</span></p>
       <progress class="orientierung-fortschritt" value="${n}" max="${d.folien.length}" aria-label="Workshop-Schritt" aria-valuetext="Schritt ${n} von ${d.folien.length}"></progress>
       <h2 id="wsSchrittTitel">${esc(f.titel)}</h2>
       <div class="ws-folien-leiste">
@@ -40,7 +39,7 @@ window.WorkshopDurchfuehrung = {
         <section class="ws-durch-notizen" id="wsHinweise" tabindex="-1" aria-label="Moderationshinweise zu diesem Schritt">
           ${notiz('Methode')}${notiz('Hinweis')}${notiz('Sozialform')}${notiz('Material')}
           <details class="ws-aufklapp"><summary>Lernziel und weitere Hinweise</summary>${notiz('Lernziel')}${notiz('Zeit')}${notiz('Bildvorschlag')}${notiz('Lernplattform')}</details>
-          ${extras}${quelle('Unveränderte Sprechernotizen zu Originalfolie '+n)}
+          ${extras}
         </section>
       </div>
     </section>`;

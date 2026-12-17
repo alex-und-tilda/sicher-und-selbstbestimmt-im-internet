@@ -103,7 +103,7 @@
           phoneTitle: "App-Info: Foto-Spaß",
           phoneText: "Fotos – zum Bearbeiten · Kontakte – zum Freunde finden.",
           feedback: {
-            leicht: "Du siehst erst nach. Die App schreibt: Kontakte zum Freunde finden. Für dein Foto brauchst du das nicht. Jetzt kennst du den Grund. Du entscheidest.",
+            leicht: "Du siehst erst nach. Die App schreibt: Mit deinen Kontakten findest du Freunde. Für dein Foto brauchst du das nicht. Jetzt kennst du den Grund. Du entscheidest.",
             einfach: "Du siehst zuerst nach, wofür die App die Kontakte will. Sie nennt „Freunde finden“. Für dein Foto brauchst du das nicht. Jetzt kennst du den Grund und entscheidest.",
             alltag: "Du prüfst zuerst den angegebenen Zweck. Die App nennt „Freunde finden“. Für die Bearbeitung deines Fotos ist das nicht erforderlich. Mit dieser Information triffst du deine Entscheidung."
           },
@@ -204,7 +204,7 @@
         einfach: "Überlege: Kann Tilda zuerst nachsehen, wer hinter dem Profil steckt?",
         alltag: "Überlege, wie Tilda mehr Informationen erhält, ohne sofort persönliche Inhalte freizugeben."
       },
-      phonePromptTitle: "Facebook · Freundschaftsanfrage",
+      phonePromptTitle: "Soziales Netzwerk · Freundschaftsanfrage",
       phonePromptText: "Jonas Weber · 2 gemeinsame Freunde",
       wenigChoices: ["profil", "annehmen"],
       choices: [
@@ -216,11 +216,11 @@
         profil: {
           label: "Sieh erst ins Profil.",
           phoneTitle: "Profil: Jonas Weber",
-          phoneText: "Konto seit 3 Tagen · 1 Foto · keine Beiträge.",
+          phoneText: "1 Foto · keine Beiträge · nur wenige Angaben.",
           feedback: {
-            leicht: "Tilda sieht ins Profil. Das Konto ist 3 Tage alt. Es gibt 1 Foto. Es gibt keine Beiträge. Tilda sagt: Das ist mir zu wenig. Sie nimmt nicht an. Dein Rat gibt Tilda Zeit. Sie sieht erst nach. Dann entscheidet sie selbst.",
-            einfach: "Tilda sieht sich das Profil an: Das Konto ist erst 3 Tage alt und hat nur 1 Foto. Das ist ihr zu wenig, deshalb nimmt sie nicht an. Mit deinem Rat konnte sie erst nachsehen und dann selbst entscheiden.",
-            alltag: "Tilda prüft das Profil: Das Konto besteht erst seit 3 Tagen und enthält nur ein Foto. Das genügt ihr nicht, und sie nimmt die Anfrage nicht an. Dein Rat hat ihr ermöglicht, zuerst nachzusehen und dann selbst zu entscheiden."
+            leicht: "Die 2 gemeinsamen Freunde sagen wenig über Jonas. Deshalb sieht Tilda ins Profil. Du siehst 1 Foto. Du siehst keine Beiträge. Im Profil steht nur wenig. Tilda sagt: Das ist mir zu wenig. Sie nimmt nicht an.",
+            einfach: "Zwei gemeinsame Freunde sagen wenig über Jonas, deshalb sieht Tilda sich das Profil an. Du siehst dort nur 1 Foto und keine Beiträge, im Profil steht also nur wenig. Das ist Tilda zu wenig, und sie nimmt nicht an.",
+            alltag: "Zwei gemeinsame Freunde sagen wenig aus, deshalb prüft Tilda das Profil. Du siehst dort nur ein Foto und keine Beiträge; das Profil enthält nur wenige Angaben. Das genügt Tilda nicht, und sie nimmt die Anfrage nicht an."
           },
           erfolg: {
             tun: {
@@ -235,18 +235,18 @@
         },
         ablehnen: {
           label: "Lehn die Anfrage ab.",
-          phoneTitle: "Facebook · Anfragen",
+          phoneTitle: "Soziales Netzwerk · Anfragen",
           phoneText: "Die Anfrage von Jonas Weber ist weg.",
           feedback: {
-            leicht: "Tilda lehnt ab. Die Anfrage ist weg. Jonas sieht nichts von Tilda. Tilda kennt Jonas vielleicht doch? Dann sucht sie ihn später selbst.",
-            einfach: "Tilda lehnt ab, und die Anfrage ist weg. Jonas sieht dadurch nichts von ihr. Falls sie ihn doch kennt, kann sie ihn später selbst suchen.",
-            alltag: "Tilda lehnt ab, und die Anfrage verschwindet. Jonas erhält dadurch keinen Einblick in ihr Profil. Sollte sie ihn doch kennen, kann sie ihn später selbst suchen."
+            leicht: "Die 2 gemeinsamen Freunde sagen wenig über Jonas. Tilda lehnt ab. Jonas wird nicht ihr Freund. Manche Fotos sind nur für die Freunde von Tilda. Diese Fotos sieht Jonas nicht. Öffentliche Fotos kann Jonas sehen. Öffentlich heißt: Alle können sie sehen. Kennt Tilda Jonas vielleicht doch? Dann sucht sie ihn später selbst.",
+            einfach: "Zwei gemeinsame Freunde sagen wenig über Jonas, denn vielleicht kennen auch sie ihn nicht. Tilda lehnt ab, und Jonas wird nicht ihr Freund. Fotos, die Tilda nur für ihre Freunde freigibt, sieht er deshalb nicht. Öffentliche Fotos kann dagegen jeder sehen, also auch Jonas. Falls Tilda ihn doch kennt, kann sie ihn später selbst suchen.",
+            alltag: "Zwei gemeinsame Freunde sagen wenig aus: Vielleicht kennen auch sie Jonas nicht persönlich. Tilda lehnt ab, und Jonas wird nicht in ihre Freundesliste aufgenommen. Fotos, die sie nur für Freunde freigegeben hat, sieht er deshalb nicht. Öffentliche Fotos kann dagegen jede Person sehen, auch Jonas. Sollte Tilda ihn doch kennen, kann sie ihn später selbst suchen."
           },
           erfolg: {
             tun: {
-              leicht: "Du hast Tilda geraten: Lehn ab. Jonas sieht jetzt nichts von Tilda.",
-              einfach: "Du hast Tilda geraten abzulehnen. Jonas sieht jetzt nichts von ihr.",
-              alltag: "Du hast Tilda geraten, die Anfrage abzulehnen. Jonas erhält keinen Einblick in ihr Profil."
+              leicht: "Du hast Tilda geraten: Lehn ab. Jonas wird nicht ihr Freund.",
+              einfach: "Du hast Tilda geraten abzulehnen. Jonas wird nicht ihr Freund.",
+              alltag: "Du hast Tilda geraten, die Anfrage abzulehnen. Jonas wird nicht ihr Freund."
             },
             reaktionGeschichte: "„Danke. Die Anfrage ist weg. Das ist mir recht.“",
             reaktionSonst: "„So mache ich es auch. Ich muss niemanden annehmen.“"
@@ -258,9 +258,9 @@
           phoneTitle: "Nachricht von Jonas Weber",
           phoneText: "Jonas schreibt: „Hi! Kannst du mir kurz helfen? Ich brauche einen Code.“",
           feedback: {
-            leicht: "Tilda nimmt an. Jonas sieht jetzt mehr von Tilda. Zum Beispiel ihre Fotos für Freunde. Gleich schreibt Jonas ihr. Er will einen Code. Tilda sagt: Das ist komisch. Was mache ich jetzt?",
-            einfach: "Tilda nimmt an. Jonas sieht jetzt mehr von ihr, zum Beispiel die Fotos für Freunde. Kurz danach schreibt er und will einen Code. Tilda findet das komisch und fragt dich noch einmal.",
-            alltag: "Tilda nimmt an. Jonas sieht nun mehr von ihr, etwa die Fotos für Freunde. Kurz darauf schreibt er und bittet um einen Code. Tilda findet das merkwürdig und fragt dich erneut."
+            leicht: "Tilda nimmt an. Jonas sieht jetzt mehr von Tilda. Zum Beispiel ihre Fotos für Freunde. Gleich schreibt Jonas ihr. Er will einen Code. Tilda merkt: Die 2 gemeinsamen Freunde sagen wenig über Jonas. Sie fragt: Was mache ich jetzt?",
+            einfach: "Tilda nimmt an. Jonas sieht jetzt mehr von ihr, zum Beispiel die Fotos für Freunde. Kurz danach schreibt er und will einen Code. Tilda merkt, dass zwei gemeinsame Freunde wenig über Jonas sagen, und fragt dich noch einmal.",
+            alltag: "Tilda nimmt an. Jonas sieht nun mehr von ihr, etwa die Fotos für Freunde. Kurz darauf schreibt er und bittet um einen Code. Tilda merkt, dass zwei gemeinsame Freunde wenig über Jonas aussagen, und fragt dich erneut."
           },
           nextStep: "second"
         }
@@ -279,21 +279,21 @@
         ],
         outcomes: {
           entfernen: {
-            phoneTitle: "Facebook · Freunde",
+            phoneTitle: "Soziales Netzwerk · Freunde",
             phoneText: "Jonas Weber wurde aus der Freundesliste entfernt.",
             feedback: {
-              leicht: "Tilda entfernt Jonas aus der Freundes-Liste. Er sieht ihre Fotos für Freunde nicht mehr. Tilda sagt: Gut. Das geht ja wieder weg.",
-              einfach: "Tilda entfernt Jonas wieder aus ihrer Freundesliste. Er sieht ihre Fotos für Freunde nicht mehr. Tilda ist erleichtert, dass sich das rückgängig machen lässt.",
-              alltag: "Tilda entfernt Jonas wieder aus ihrer Freundesliste; er sieht ihre Fotos für Freunde nicht mehr. Die Entscheidung ließ sich also rückgängig machen."
+              leicht: "Tilda entfernt Jonas aus der Freundes-Liste. Manche Fotos sind nur für die Freunde von Tilda. Diese Fotos sieht Jonas jetzt nicht mehr. Öffentliche Fotos kann Jonas weiter sehen. Hat Jonas schon eine Kopie gemacht? Zum Beispiel ein Bildschirm-Foto? Dann bleibt diese Kopie bei ihm.",
+              einfach: "Tilda entfernt Jonas wieder aus ihrer Freundesliste. Fotos, die nur für ihre Freunde sichtbar sind, sieht er ab jetzt nicht mehr. Öffentliche Fotos kann er weiterhin sehen. Hat er vorher schon eine Kopie gemacht, zum Beispiel ein Bildschirmfoto, bleibt diese Kopie bei ihm.",
+              alltag: "Tilda entfernt Jonas wieder aus ihrer Freundesliste. Fotos, die sie nur für Freunde freigegeben hat, sieht er ab jetzt nicht mehr; öffentliche Fotos bleiben für ihn sichtbar. Hat er bereits eine Kopie angefertigt, etwa ein Bildschirmfoto, bleibt diese Kopie bei ihm; das Entfernen löscht sie nicht."
             },
             erfolg: {
               tun: {
-                leicht: "Du hast Tilda geraten: Entferne ihn wieder. Jonas sieht ihre Fotos nicht mehr.",
-                einfach: "Du hast Tilda geraten, Jonas wieder zu entfernen. Er sieht ihre Fotos nicht mehr.",
-                alltag: "Du hast Tilda geraten, Jonas wieder zu entfernen. Er sieht ihre Fotos für Freunde nicht mehr."
+                leicht: "Du hast Tilda geraten: Entferne ihn wieder. Jonas ist nicht mehr ihr Freund.",
+                einfach: "Du hast Tilda geraten, Jonas wieder zu entfernen. Er ist nicht mehr ihr Freund.",
+                alltag: "Du hast Tilda geraten, Jonas wieder zu entfernen. Er ist nicht mehr in ihrer Freundesliste."
               },
-              reaktionGeschichte: "„Gut. Das geht ja wieder weg.“",
-              reaktionSonst: "„Gut zu wissen. Das geht wieder weg.“"
+              reaktionGeschichte: "„Danke. Jetzt ist Jonas nicht mehr in meiner Liste.“",
+              reaktionSonst: "„So mache ich es auch. Ich darf jemanden wieder entfernen.“"
             }
           },
           fragen: {
@@ -318,7 +318,7 @@
           id: "luca",
           name: "Luca M.",
           grad: "klar",
-          phonePromptTitle: "Facebook · Freundschaftsanfrage",
+          phonePromptTitle: "Soziales Netzwerk · Freundschaftsanfrage",
           phonePromptText: "Luca M. · kein Foto · keine gemeinsamen Freunde",
           tildaSpeech: "„Luca M. will mein Freund sein. Ich kenne keinen Luca. Was soll ich machen?“",
           situation: {
@@ -341,7 +341,7 @@
             ablehnen: {
               label: "Lehn die Anfrage ab.",
               wert: "guterWeg",
-              phoneTitle: "Facebook · Anfragen",
+              phoneTitle: "Soziales Netzwerk · Anfragen",
               phoneText: "Die Anfrage von Luca M. ist weg.",
               feedback: {
                 leicht: "Tilda lehnt ab. Sie kennt Luca nicht. Das Profil zeigt nichts von ihm. Tilda muss niemanden annehmen.",
@@ -350,9 +350,9 @@
               },
               erfolg: {
                 tun: {
-                  leicht: "Du hast Tilda geraten: Lehn ab. Luca sieht nichts von Tilda.",
-                  einfach: "Du hast Tilda geraten abzulehnen. Luca sieht nichts von ihr.",
-                  alltag: "Du hast Tilda geraten, die Anfrage abzulehnen. Luca erhält keinen Einblick in ihr Profil."
+                  leicht: "Du hast Tilda geraten: Lehn ab. Luca wird nicht ihr Freund.",
+                  einfach: "Du hast Tilda geraten abzulehnen. Luca wird nicht ihr Freund.",
+                  alltag: "Du hast Tilda geraten, die Anfrage abzulehnen. Luca wird nicht ihr Freund."
                 },
                 reaktionGeschichte: "„Danke. Ich kenne ihn ja nicht.“"
               },
@@ -361,7 +361,7 @@
             annehmen: {
               label: "Nimm an. Vielleicht ist er nett.",
               wert: "eigene",
-              phoneTitle: "Facebook · Freunde",
+              phoneTitle: "Soziales Netzwerk · Freunde",
               phoneText: "Luca M. ist jetzt in der Freundes-Liste.",
               feedback: {
                 leicht: "Tilda nimmt an. Luca sieht jetzt ihre Fotos für Freunde. Tilda weiß weiter nichts über Luca. Sie kann ihn wieder entfernen.",
@@ -395,19 +395,24 @@
         jonas: {
           id: "jonas",
           name: "Jonas Weber",
-          grad: "ueberlegen"
+          grad: "ueberlegen",
+          situation: {
+            leicht: "Tilda bekommt im sozialen Netzwerk eine Freundschafts-Anfrage. Sie ist von Jonas Weber. Tilda kennt Jonas nicht. Sie haben 2 gemeinsame Freunde.",
+            einfach: "Tilda bekommt im sozialen Netzwerk eine Freundschaftsanfrage von Jonas Weber. Sie kennt ihn nicht, aber sie haben zwei gemeinsame Freunde.",
+            alltag: "Tilda erhält im sozialen Netzwerk eine Freundschaftsanfrage von Jonas Weber. Sie kennt ihn nicht; die beiden haben jedoch zwei gemeinsame Freunde."
+          }
         },
         meryem: {
           id: "meryem",
           name: "Meryem Kaya",
           grad: "ueberlegen",
-          phonePromptTitle: "Facebook · Freundschaftsanfrage",
+          phonePromptTitle: "Soziales Netzwerk · Freundschaftsanfrage",
           phonePromptText: "Meryem Kaya · Foto · 1 gemeinsamer Freund",
           tildaSpeech: "„Meryem aus dem Koch-Kurs schickt mir eine Anfrage. Wir haben gestern darüber gesprochen. Soll ich annehmen?“",
           situation: {
-            leicht: "Tilda war gestern im Koch-Kurs. Dort hat sie Meryem getroffen. Die beiden haben gesagt: Wir schreiben uns bei Facebook. Heute kommt eine Anfrage von Meryem Kaya. Das Foto zeigt Meryem.",
-            einfach: "Tilda hat gestern im Kochkurs Meryem kennengelernt, und die beiden haben verabredet, sich bei Facebook zu schreiben. Heute kommt eine Anfrage von Meryem Kaya. Das Foto zeigt Meryem.",
-            alltag: "Tilda hat gestern im Kochkurs Meryem kennengelernt; die beiden haben verabredet, sich über Facebook zu schreiben. Heute trifft eine Anfrage von Meryem Kaya ein, mit einem Foto von ihr."
+            leicht: "Tilda war gestern im Koch-Kurs. Dort hat sie Meryem getroffen. Die beiden haben gesagt: Wir schreiben uns im sozialen Netzwerk. Heute kommt eine Anfrage von Meryem Kaya. Das Foto zeigt Meryem.",
+            einfach: "Tilda hat gestern im Kochkurs Meryem kennengelernt, und die beiden haben verabredet, sich im sozialen Netzwerk zu schreiben. Heute kommt eine Anfrage von Meryem Kaya. Das Foto zeigt Meryem.",
+            alltag: "Tilda hat gestern im Kochkurs Meryem kennengelernt; die beiden haben verabredet, sich über das soziale Netzwerk zu schreiben. Heute trifft eine Anfrage von Meryem Kaya ein, mit einem Foto von ihr."
           },
           helpText: {
             leicht: "Überlege: Passt die Anfrage zu gestern?",
@@ -424,7 +429,7 @@
             ablehmen: {
               label: "Lehn ab. Du kennst sie kaum.",
               wert: "eigene",
-              phoneTitle: "Facebook · Anfragen",
+              phoneTitle: "Soziales Netzwerk · Anfragen",
               phoneText: "Die Anfrage von Meryem Kaya ist weg.",
               feedback: {
                 leicht: "Tilda lehnt ab. Das darf sie. Aber Tilda will sich mit Meryem schreiben. Die Anfrage passt zu gestern. Hier spricht nichts gegen Meryem.",
@@ -448,7 +453,7 @@
             annehmen: {
               label: "Nimm die Anfrage an.",
               wert: "guterWeg",
-              phoneTitle: "Facebook · Freunde",
+              phoneTitle: "Soziales Netzwerk · Freunde",
               phoneText: "Meryem Kaya ist jetzt in der Freundes-Liste. Neue Nachricht von Meryem: „Schön! Ich schicke dir das Rezept von gestern.“",
               feedback: {
                 leicht: "Tilda nimmt an. Sie hat Meryem gestern selbst getroffen. Die beiden haben über die Anfrage gesprochen. Das Foto passt. Hier stimmt alles zusammen.",
@@ -471,13 +476,13 @@
           id: "petra",
           name: "Petra Sommer",
           grad: "knifflig",
-          phonePromptTitle: "Facebook · Freundschaftsanfrage",
+          phonePromptTitle: "Soziales Netzwerk · Freundschaftsanfrage",
           phonePromptText: "Petra Sommer · Foto · 5 gemeinsame Freunde",
           tildaSpeech: "„Petra schickt mir eine Anfrage. Aber wir sind doch schon befreundet. Was soll ich machen?“",
           situation: {
             leicht: "Tilda bekommt eine Anfrage von Petra Sommer. Petra singt mit Tilda im Chor. Das Foto zeigt Petra. Aber die beiden sind schon befreundet.",
-            einfach: "Tilda bekommt eine Anfrage von Petra Sommer, mit der sie im Chor singt. Das Foto zeigt Petra, aber die beiden sind bei Facebook schon befreundet.",
-            alltag: "Tilda erhält eine Anfrage von Petra Sommer, mit der sie im Chor singt. Das Foto zeigt Petra; die beiden sind bei Facebook allerdings bereits befreundet."
+            einfach: "Tilda bekommt eine Anfrage von Petra Sommer, mit der sie im Chor singt. Das Foto zeigt Petra, aber die beiden sind im sozialen Netzwerk schon befreundet.",
+            alltag: "Tilda erhält eine Anfrage von Petra Sommer, mit der sie im Chor singt. Das Foto zeigt Petra; die beiden sind im sozialen Netzwerk allerdings bereits befreundet."
           },
           helpText: {
             leicht: "Überlege: Tilda und Petra sind schon befreundet. Wo kann Tilda das sehen?",
@@ -485,9 +490,9 @@
             alltag: "Überlege, wo Tilda nachsehen kann, ob sie mit Petra bereits befreundet ist."
           },
           nachDemGutenWeg: {
-            leicht: "Tilda sagt Petra Bescheid. Petra kann das zweite Profil bei Facebook melden.",
-            einfach: "Tilda sagt Petra Bescheid, damit Petra das zweite Profil bei Facebook melden kann.",
-            alltag: "Tilda informiert Petra, damit diese das zweite Profil bei Facebook melden kann."
+            leicht: "Tilda sagt Petra Bescheid. Petra kann das zweite Profil im sozialen Netzwerk melden.",
+            einfach: "Tilda sagt Petra Bescheid, damit Petra das zweite Profil im sozialen Netzwerk melden kann.",
+            alltag: "Tilda informiert Petra, damit diese das zweite Profil im sozialen Netzwerk melden kann."
           },
           wenigChoices: ["liste", "annehmen"],
           choices: [
@@ -519,7 +524,7 @@
             liste: {
               label: "Sieh in deine Freundes-Liste.",
               wert: "guterWeg",
-              phoneTitle: "Facebook · Freunde",
+              phoneTitle: "Soziales Netzwerk · Freunde",
               phoneText: "Petra Sommer · Freunde seit 2019.",
               feedback: {
                 leicht: "Tilda sieht in ihre Freundes-Liste. Dort steht Petra schon. Die Anfrage kommt also von einem zweiten Profil. Jemand benutzt den Namen und das Foto von Petra. Tilda nimmt nicht an.",
@@ -555,7 +560,7 @@
 
     wa_ruhe: {
       id: "wa_ruhe",
-      kicker: "WhatsApp · Entdeckungsreise",
+      kicker: "Chats · Entdeckungsreise",
       grad: "klar",
       title: "Ruhe in der Gruppe",
       regel: null,
@@ -567,9 +572,9 @@
       fragt: "Tilda",
       machtVor: "Alex",
       discover: {
-        leicht: "Du bist in einer WhatsApp-Gruppe. Heute schreiben alle sehr viel. Dein Handy macht immer wieder einen Ton. Du willst Ruhe. Du willst aber in der Gruppe bleiben.",
-        einfach: "Du bist in einer WhatsApp-Gruppe, in der heute sehr viel geschrieben wird. Dein Handy macht ständig einen Ton. Du möchtest Ruhe, aber in der Gruppe bleiben.",
-        alltag: "In einer deiner WhatsApp-Gruppen wird heute sehr viel geschrieben, und dein Handy meldet sich ständig. Du möchtest Ruhe, die Gruppe aber nicht verlassen."
+        leicht: "Du bist in einer Chat-Gruppe. Heute schreiben alle sehr viel. Dein Handy macht immer wieder einen Ton. Du willst Ruhe. Du willst aber in der Gruppe bleiben.",
+        einfach: "Du bist in einer Chat-Gruppe, in der heute sehr viel geschrieben wird. Dein Handy macht ständig einen Ton. Du möchtest Ruhe, aber in der Gruppe bleiben.",
+        alltag: "In einer deiner Chat-Gruppen wird heute sehr viel geschrieben, und dein Handy meldet sich ständig. Du möchtest Ruhe, die Gruppe aber nicht verlassen."
       },
       prediction: {
         leicht: {
@@ -659,8 +664,12 @@
       kicker: "Betrug · Schon passiert",
       grad: "ueberlegen",
       title: "Schon passiert: Daten eingegeben",
-      regel: "geld",
-      rule: regelMitPrefix("geld", "Geld oder Daten schon weg? Ich handle ruhig und rufe meine echte Bank an.", "Wenn Daten schon abgeschickt wurden, rufe ich direkt meine echte Bank an.", "Nach einer Dateneingabe auf einer falschen Seite sperre ich umgehend die Karte bei meiner Bank."),
+      regel: null,
+      rule: {
+        leicht: "Geld oder Daten schon weg? Ich handle ruhig und rufe meine echte Bank an.",
+        einfach: "Wenn ich meine Daten schon abgeschickt habe, rufe ich direkt meine echte Bank an.",
+        alltag: "Nach einer Dateneingabe auf einer falschen Seite lasse ich die Karte umgehend bei meiner Bank sperren."
+      },
       fragt: "Alex",
       machtVor: "Tilda",
       tildaSpeech: "Mist! Ich habe auf einen Paket-Link getippt und meine Karten-Nummer eingegeben. Jetzt merke ich: Die Seite war falsch. Was mache ich jetzt?",
@@ -796,8 +805,6 @@
       kicker: "Alltagsgeschichte · 4 Folgen",
       grad: "klar",
       title: "Tildas Samstag",
-      regel: "selbst",
-      rule: regelMitPrefix("selbst", "Ich prüfe kurz und entscheide dann selbst in Ruhe.", "Ich prüfe in Ruhe und entscheide dann selbstbestimmt.", "Ich prüfe kurz die Angaben und treffe meine Entscheidung in Ruhe."),
       fragt: "Tilda",
       machtVor: "Alex",
       episoden: [
@@ -805,6 +812,8 @@
           folge: 1,
           grad: "klar",
           title: "Tildas Samstag · Folge 1: Konzertkarte",
+          regel: "geld",
+          rule: regelMitPrefix("geld", "Erst prüfen. Dann bezahlen.", "Ich prüfe zuerst, wofür ich bezahle.", "Bevor ich bezahle, prüfe ich: wofür, an wen und wie viel."),
           uebergang: {
             leicht: "Es ist Samstag am Morgen. Tilda freut sich auf ein Konzert heute Abend.",
             einfach: "Es ist Samstagmorgen. Tilda möchte für heute Abend noch eine Konzertkarte kaufen.",
@@ -854,7 +863,7 @@
               phoneTitle: "E-Mail vom Kultur-Haus",
               phoneText: "Die Konzertkarte für 28 Euro ist sicher im Postfach angekommen.",
               feedback: {
-                leicht: "Die Seite vom Kultur-Haus hat eine echte Adresse und faire Preise. So kauft Tilda sicher ein.",
+                leicht: "Die Seite vom Kultur-Haus hat eine echte Adresse und faire Preise. Das ist ein gutes Zeichen.",
                 einfach: "Beim bekannten Veranstalter stimmen Impressum, Preis und Ablauf.",
                 alltag: "Der bekannte Anbieter bietet vollständige Kontaktangaben und realistische Preise."
               },
@@ -876,9 +885,9 @@
               phoneTitle: "Kultur-Haus · Kontakt",
               phoneText: "Adresse, Telefonnummer und Öffnungszeiten der Abendkasse sind sichtbar.",
               feedback: {
-                leicht: "Auch Telefon und Straße prüfen ist ein guter Weg. So merkst du schnell: Der Anbieter ist echt.",
-                einfach: "Die Kontaktdaten selbst gegenzuprüfen bestätigt dir, dass der Veranstalter echt ist.",
-                alltag: "Eine eigene Prüfung von Telefonnummer und Anschrift bestätigt die Echtheit des Anbieters zusätzlich."
+                leicht: "Auch Telefon und Straße prüfen ist ein guter Weg. Das ist ein Zeichen. Es ist kein Beweis.",
+                einfach: "Wenn du die Kontaktdaten selbst prüfst, bekommst du ein weiteres Zeichen. Ein Beweis ist das noch nicht.",
+                alltag: "Eine eigene Prüfung von Telefonnummer und Anschrift liefert ein weiteres Zeichen, aber keinen Beweis."
               }
             }
           },
@@ -892,14 +901,16 @@
           folge: 2,
           grad: "ueberlegen",
           title: "Tildas Samstag · Folge 2: Fremde Nummer",
+          regel: "echt",
+          rule: regelMitPrefix("echt", "Ich prüfe: Wer schreibt mir?", "Ich prüfe, ob die Nachricht wirklich von dieser Person kommt.", "Ein bekannter Name reicht mir nicht: Ich prüfe, wer wirklich schreibt."),
           uebergang: {
             leicht: "Es ist Mittag. Tilda will ihre Freundin Meryem zum Konzert einladen.",
             einfach: "Mittags will Tilda ihre Freundin Meryem zum Konzert einladen.",
             alltag: "Gegen Mittag möchte Tilda ihre Freundin Meryem einladen, abends mitzukommen."
           },
           situation: {
-            leicht: "Tilda öffnet WhatsApp. Sie schreibt an Meryem. Plötzlich schreibt eine fremde Nummer: Hallo, ich bin auch heute Abend da. Schick mir mal deine Adresse, ich hol dich ab.",
-            einfach: "Während Tilda mit Meryem schreibt, meldet sich eine fremde Nummer per WhatsApp: „Hallo, ich bin heute Abend auch dort. Schick mir kurz deine Adresse, dann hole ich dich ab.“",
+            leicht: "Tilda öffnet ihre Chats. Sie schreibt an Meryem. Plötzlich schreibt eine fremde Nummer: Hallo, ich bin auch heute Abend da. Schick mir mal deine Adresse, ich hol dich ab.",
+            einfach: "Während Tilda mit Meryem schreibt, meldet sich eine fremde Nummer im Chat: „Hallo, ich bin heute Abend auch dort. Schick mir kurz deine Adresse, dann hole ich dich ab.“",
             alltag: "Während Tilda Meryem schreibt, geht eine Nachricht von einer unbekannten Rufnummer ein: „Hallo, ich bin heute Abend auch dort. Schick mir mal deine Adresse, ich hole dich ab.“"
           },
           vorbild: {
@@ -917,7 +928,7 @@
             einfach: "Teile keine Wohnadresse mit einer unbekannten Nummer.",
             alltag: "Gib persönliche Adressdaten nicht an unbekannte Rufnummern weiter."
           },
-          phonePromptTitle: "WhatsApp · Unbekannte Nummer",
+          phonePromptTitle: "Chat · Unbekannte Nummer",
           phonePromptText: "+49 170 5550192: „Hallo, schick mir mal deine Adresse, ich hol dich ab.“",
           wenig: ["nichtAntworten", "adresseSenden"],
           choices: [
@@ -931,9 +942,9 @@
               phoneTitle: "Chat · Rückfrage",
               phoneText: "Auf die Frage nach dem Namen kommt keine klare Antwort.",
               feedback: {
-                leicht: "Du fragst nach dem Namen. Du gibst keine Daten weiter. Das ist ein guter Test. Kommt keine klare Antwort? Dann beendest du den Chat.",
-                einfach: "Kurz nach dem Namen zu fragen, ohne etwas Privates zu verraten, schafft Klarheit.",
-                alltag: "Eine kurze Rückfrage nach dem Namen ohne Preisgabe eigener Daten klärt rasch, ob ein echtes Versehen vorliegt."
+                leicht: "Du fragst nach dem Namen. Du gibst keine Daten weiter. Ein Name beweist noch nichts. Kommt keine klare Antwort? Dann beendest du den Chat.",
+                einfach: "Du fragst kurz nach dem Namen und verrätst nichts Privates. Ein Name allein beweist aber noch nichts.",
+                alltag: "Eine kurze Rückfrage nach dem Namen ohne Preisgabe eigener Daten ist ein möglicher erster Schritt; der Name allein beweist jedoch noch nichts."
               },
               erfolg: {
                 tun: {
@@ -991,6 +1002,8 @@
           folge: 3,
           grad: "klar",
           title: "Tildas Samstag · Folge 3: Foto im Garten",
+          regel: "bilder",
+          rule: regelMitPrefix("bilder", "Ich prüfe mein Foto oder meine Nachricht vor dem Senden.", "Vor dem Senden prüfe ich den Inhalt und die Empfänger.", "Vor dem Teilen prüfe ich Inhalt und Empfänger – und frage alle, die zu sehen sind."),
           uebergang: {
             leicht: "Nachmittags sitzen Tilda, Alex und Meryem im Garten. Alle lachen viel.",
             einfach: "Am Nachmittag sitzen Tilda, Alex und Meryem gemütlich bei Kaffee und Kuchen zusammen.",
@@ -1022,7 +1035,7 @@
           choices: [
             { id: "neuesFoto", label: "Sie fragt alle und macht ein neues Foto." },
             { id: "sofortPosten", label: "Sie teilt das Foto trotzdem sofort." },
-            { id: "privatBehalten", label: "Sie teilt kein Foto und schickt es privat." }
+            { id: "privatBehalten", label: "Sie schickt das Foto nur privat." }
           ],
           outcomes: {
             neuesFoto: {
@@ -1052,9 +1065,9 @@
               phoneTitle: "Story veröffentlicht",
               phoneText: "Meryem sieht das Bild und ist enttäuscht.",
               feedback: {
-                leicht: "Meryem hat Nein gesagt. Jeder Mensch entscheidet selbst über sein eigenes Bild.",
+                leicht: "Meryem will noch warten. Jeder Mensch entscheidet selbst über sein eigenes Bild.",
                 einfach: "Wenn jemand auf einem Foto nicht gezeigt werden möchte, respektierst du diesen Wunsch.",
-                alltag: "Jede Person bestimmt über Bilder von sich selbst. Ein Nein gilt auch im Freundeskreis."
+                alltag: "Jede Person bestimmt über Bilder von sich selbst. Die Bitte zu warten zählt auch im Freundeskreis."
               }
             },
             privatBehalten: {
@@ -1078,6 +1091,8 @@
           folge: 4,
           grad: "klar",
           title: "Tildas Samstag · Folge 4: Abendpause",
+          regel: "aufhoeren",
+          rule: regelMitPrefix("aufhoeren", "Ich darf eine Pause machen. Ich darf aufhören.", "Ich darf jederzeit eine Pause machen oder aufhören.", "Ich darf jederzeit pausieren oder aufhören – auch mittendrin."),
           uebergang: {
             leicht: "Das Konzert war richtig gut. Jetzt ist Tilda spät am Abend wieder zu Hause.",
             einfach: "Nach dem schönen Konzert kommt Tilda am späten Abend wieder nach Hause.",
@@ -1139,7 +1154,7 @@
               phoneTitle: "Bildschirm aus",
               phoneText: "Das Handy ist aus. Im Zimmer ist es ruhig.",
               feedback: {
-                leicht: "Das Handy direkt auszumachen ist ein klarer Schritt. Du verpasst nichts Wichtiges über Nacht.",
+                leicht: "Das Handy direkt auszumachen ist ein klarer Schritt.",
                 einfach: "Das Gerät einfach auszuschalten beendet das Weiterwischen sofort und schenkt Ruhe.",
                 alltag: "Das bewusste Ausschalten setzt eine klare Grenze und ermöglicht erholsame Nachtruhe."
               },
@@ -1189,14 +1204,14 @@
       fragt: "Alex",
       machtVor: "Tilda",
       situation: {
-        leicht: "Du begleitest Jonas beim Lernen. Jonas möchte in einer App den Ton leiser stellen. Er findet das Zeichen nicht und schaut dich fragend an.",
-        einfach: "Du begleitest Jonas beim Üben. Er möchte in einer App die Benachrichtigungen stummschalten, findet das Menü aber nicht gleich.",
+        leicht: "Du begleitest Jonas beim Lernen. Jonas möchte in einer App den Ton ausschalten. Er findet das Zeichen nicht und schaut dich fragend an.",
+        einfach: "Du begleitest Jonas beim Üben. Er möchte in einer App den Ton ausschalten, findet das Menü aber nicht gleich.",
         alltag: "Du unterstützt Jonas beim Üben. Er möchte eine Chat-Gruppe stummschalten, zögert vor den Einstellungen und schaut dich fragend an."
       },
       vorbild: {
-        leicht: "Tilda legt ihre Hände ruhig auf den Tisch. Sie zeigt mit dem Finger auf das kleine Zahnrad und fragt: Willst du dort tippen?",
+        leicht: "Tilda legt ihre Hände ruhig auf den Tisch. Sie zeigt mit dem Finger auf die 3 Punkte und fragt: Willst du dort tippen?",
         einfach: "Tilda lässt das Handy bei Jonas liegen. Sie deutet auf das Menü-Zeichen und fragt, ob er dort einmal tippen möchte.",
-        alltag: "Tilda behält die Hände bei sich, benennt das Zahnrad-Symbol und überlässt Jonas das Antippen und Entscheiden."
+        alltag: "Tilda behält die Hände bei sich, benennt die 3 Punkte und überlässt Jonas das Antippen und Entscheiden."
       },
       task: {
         leicht: "Jonas findet die Einstellung nicht. Was machst du als Begleitung?",
@@ -1233,11 +1248,12 @@
           phoneText: "Jonas tippt selbst auf die drei Punkte. Das Menü öffnet sich.",
           feedbackTitle: "Das hat gut geklappt.",
           feedback: {
-            leicht: "Super! Jonas hat den Knopf selbst gedrückt. So merkt er sich den Weg für das nächste Mal.",
-            einfach: "Sehr gut begleitet: Durch deinen ruhigen Hinweis konnte Jonas den Schritt selbst ausführen.",
-            alltag: "Gelungene Begleitung auf Augenhöhe: Jonas behält das Gerät und erlebt den eigenen Erfolg."
+            leicht: "Jonas hat den Knopf selbst gedrückt. So merkt er sich den Weg für das nächste Mal.",
+            einfach: "Durch deinen ruhigen Hinweis konnte Jonas den Schritt selbst ausführen.",
+            alltag: "Jonas behält das Gerät und erlebt den eigenen Erfolg."
           },
           erfolg: {
+            feedbackAlsTun: true,
             tun: {
               leicht: "Du hast das Handy bei Jonas gelassen und ihn selbst tippen lassen.",
               einfach: "Du hast einen ruhigen Hinweis gegeben und Jonas die Handlung überlassen.",
@@ -1256,11 +1272,12 @@
           phoneText: "Jonas sagt: „Zeig es mir kurz auf deinem Handy, dann mache ich es auf meinem.“",
           feedbackTitle: "Das hat gut geklappt.",
           feedback: {
-            leicht: "Sehr gut! Du hast gefragt, was Jonas braucht. Er entscheidet selbst über sein Tempo.",
-            einfach: "Prima: Mit deiner Frage gibst du Jonas die Wahl, wie er am liebsten lernt.",
-            alltag: "Vorbildliche Begleitung: Durch deine offene Frage bleibt die Entscheidung vollständig bei Jonas."
+            leicht: "Du hast gefragt, was Jonas braucht. Er entscheidet selbst über sein Tempo.",
+            einfach: "Mit deiner Frage gibst du Jonas die Wahl, wie er am liebsten lernt.",
+            alltag: "Durch deine offene Frage bleibt die Entscheidung vollständig bei Jonas."
           },
           erfolg: {
+            feedbackAlsTun: true,
             tun: {
               leicht: "Du hast Jonas gefragt, wie er am besten lernen möchte.",
               einfach: "Du hast Jonas die Wahl gelassen, wie du ihm helfen darfst.",

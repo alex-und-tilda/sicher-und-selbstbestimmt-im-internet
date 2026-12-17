@@ -132,7 +132,7 @@ const ALLTAG_SCENES = {
       },
       transferHint: {
         title: ['Immer erlauben ist mehr als nötig', 'Dauerhafter Zugriff ist hier nicht nötig', 'Die zeitliche Freigabe ist weiter als der Zweck'],
-        text: ['Für das Wetter am aktuellen Ort reicht der Standort beim Benutzen der App.', 'Die App muss Tildas Standort nicht ständig sehen. Beim Verwenden reicht für dieses Ziel.', 'Ein dauerhafter Hintergrundzugriff geht über Tildas Ziel hinaus. Eine zeitlich begrenzte Freigabe genügt.'],
+        text: ['Für das Wetter am aktuellen Ort reicht der Standort beim Benutzen der App.', 'Die App muss Tildas Standort nicht ständig sehen. Der Zugriff beim Verwenden reicht für dieses Ziel.', 'Ein dauerhafter Hintergrundzugriff geht über Tildas Ziel hinaus. Eine zeitlich begrenzte Freigabe genügt.'],
         actions: [['Noch einmal entscheiden', 'transfer']], transfer: true, back: 'transfer'
       },
       transferOk: {
@@ -640,7 +640,7 @@ const PRIVACY_COPY = {
   task: ['Eine kleine Aufgabe für heute', 'Eine kleine Aufgabe für deinen Alltag', 'Eine kleine Aufgabe für den Alltag'],
   taskText: ['Wähle eine App auf deinem Handy. Suche ihre Berechtigungen in den Einstellungen. Schau nach: Welche Daten darf sie sehen? Du musst nichts ändern. Du kannst dir Hilfe holen.', 'Suche in den Einstellungen deines Handys die Berechtigungen einer App. Prüfe, welche Daten sie sehen darf. Du musst nichts ändern und kannst dir Hilfe holen.', 'Öffne die App-Berechtigungen in den Einstellungen deines Geräts. Prüfe bei einer App, ob die Freigaben zu deiner Nutzung passen. Änderungen sind freiwillig; Unterstützung ist jederzeit möglich.'],
   next: ['Danach: Fotos teilen', 'Danach: Fotos bewusst teilen', 'Als Nächstes: Fotos bewusst teilen'],
-  reason: ['Bei Instagram kannst du üben: Wer darf ein Foto sehen?', 'Im Thema Instagram kannst du üben, mit wem du ein Foto teilst.', 'Im Thema Instagram überträgst du Datenschutz auf die Auswahl der Personen, mit denen du Fotos teilst.'],
+  reason: ['Übe hier: Wer darf ein Foto sehen?', 'Übe im Thema, mit wem du ein Foto teilst.', 'Übertrage die Entscheidung über Sichtbarkeit und Einwilligung auf einen Foto-Beitrag.'],
   path: ['Datenschutz: Dein Übungsweg', 'Dein Übungsweg zum Datenschutz', 'Dein Übungsweg zum Datenschutz'],
   new: ['Noch nicht geöffnet', 'Noch nicht geöffnet', 'Noch nicht geöffnet'],
   viewed: ['Zuletzt geöffnet', 'Zuletzt geöffnet', 'Zuletzt geöffnet'],
@@ -667,7 +667,7 @@ function privacyClosing() {
     <p id="privacy-reflection" role="status" aria-live="polite"></p>
     <h3>${escapeHtml(privacyText('task'))}</h3><p>${escapeHtml(privacyText('taskText'))}</p>
     <details class="alltag-help"><summary>${escapeHtml(privacyText('next'))}</summary><p>${escapeHtml(privacyText('reason'))}</p>
-    <button type="button" class="nav-button secondary" onclick="renderTopicChoice('instagram')">Instagram</button></details>
+    <button type="button" class="nav-button secondary" onclick="renderTopicChoice('instagram')">Fotos und Beiträge teilen</button></details>
   </section>`;
 }
 function privacyPath() {

@@ -1,16 +1,16 @@
-/* Entwurf A auf dem vorhandenen Pilot. Keine Änderung von Lerninhalten oder Speicher. */
-:root,html[data-theme="light"]{--a-bg:#F8F6F0;--a-surface:#FFFFFF;--a-surface-soft:#EEF3EB;--a-ink:#26342D;--a-muted:#43544B;--a-line:#B8C7B9;--a-accent:#365B46;--a-accent-dark:#26342D;--a-on:#FFFFFF;--a-soft:#DFE9D9;--a-focus:#805315}
-html[data-theme="dark"]{--a-bg:#131B17;--a-surface:#1B2620;--a-surface-soft:#23312A;--a-ink:#F8F6F0;--a-muted:#DFE9D9;--a-line:#394E43;--a-accent:#A8C9B3;--a-accent-dark:#DFE9D9;--a-on:#131B17;--a-soft:#24382D;--a-focus:#F2B84B}
-@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--a-bg:#131B17;--a-surface:#1B2620;--a-surface-soft:#23312A;--a-ink:#F8F6F0;--a-muted:#DFE9D9;--a-line:#394E43;--a-accent:#A8C9B3;--a-accent-dark:#DFE9D9;--a-on:#131B17;--a-soft:#24382D;--a-focus:#F2B84B}}
+/* KP-2: Einheitliches Mineral-Design mit Hibiskus + 4 Bereichsakzente + Dunkelmodus & Druck (WCAG 2.2 AA). Keine Änderung von Lerninhalten oder Speicher. */
+:root,html[data-theme="light"]{--a-bg:#F6F3ED;--a-surface:var(--a-bg);--a-surface-soft:#E7EEEB;--a-ink:#182627;--a-muted:#2C4345;--a-line:#B5C7C9;--a-control-border:#537D80;--a-accent:#195B5D;--a-accent-dark:#0D4855;--a-on:#FFFFFF;--a-soft:#D6EEEE;--a-focus:#182627;--a-welcome:#E8DFD0;--at-bedien-flaeche:#E0E7EF;--at-bedien-hover:#D0DCE9;--at-bedien-text:#344C63;--at-bedien-rand:#5B7691;--at-bedien-aktiv-flaeche:#344C63;--at-bedien-aktiv-text:#FFFFFF;--at-bedien-focus:#182627;--area-1:#285E5B;--area-1-soft:#C0D7D4;--area-1-hover:#B0CCC8;--area-1-wash:#E7F0EE;--area-2:#50643B;--area-2-soft:#D0DCBD;--area-2-hover:#C1D1A9;--area-2-wash:#EEF2E6;--area-3:#824355;--area-3-soft:#EBCDD4;--area-3-hover:#E2BAC4;--area-3-wash:#F7EBEE;--area-4:#604B78;--area-4-soft:#DED2EB;--area-4-hover:#D1C1E3;--area-4-wash:#F1EBF6}
+html[data-theme="dark"]{--a-bg:#0E1D21;--a-surface:#182627;--a-surface-soft:#223438;--a-ink:#F4F1E8;--a-muted:#D6E2E0;--a-line:#3B5458;--a-control-border:#A3BDBC;--a-accent:#C0D7D4;--a-accent-dark:#E7F0EE;--a-on:#182627;--a-soft:#233E42;--a-focus:#F4F1E8;--a-welcome:#243437;--at-bedien-flaeche:#243546;--at-bedien-hover:#2E445A;--at-bedien-text:#DCE7F3;--at-bedien-rand:#8AA6C2;--at-bedien-aktiv-flaeche:#C6D8EC;--at-bedien-aktiv-text:#0E1D21;--at-bedien-focus:#F4F1E8;--area-1:#C0D7D4;--area-1-soft:#263E3E;--area-1-hover:#314F4F;--area-1-wash:#1E3131;--area-2:#D0DCBD;--area-2-soft:#343E2E;--area-2-hover:#414E39;--area-2-wash:#262F22;--area-3:#EBCDD4;--area-3-soft:#4A3037;--area-3-hover:#5B3B44;--area-3-wash:#352228;--area-4:#DED2EB;--area-4-soft:#3E344F;--area-4-hover:#4D4162;--area-4-wash:#2C2538}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--a-bg:#0E1D21;--a-surface:#182627;--a-surface-soft:#223438;--a-ink:#F4F1E8;--a-muted:#D6E2E0;--a-line:#3B5458;--a-control-border:#A3BDBC;--a-accent:#C0D7D4;--a-accent-dark:#E7F0EE;--a-on:#182627;--a-soft:#233E42;--a-focus:#F4F1E8;--a-welcome:#243437;--at-bedien-flaeche:#243546;--at-bedien-hover:#2E445A;--at-bedien-text:#DCE7F3;--at-bedien-rand:#8AA6C2;--at-bedien-aktiv-flaeche:#C6D8EC;--at-bedien-aktiv-text:#0E1D21;--at-bedien-focus:#F4F1E8;--area-1:#C0D7D4;--area-1-soft:#263E3E;--area-1-hover:#314F4F;--area-1-wash:#1E3131;--area-2:#D0DCBD;--area-2-soft:#343E2E;--area-2-hover:#414E39;--area-2-wash:#262F22;--area-3:#EBCDD4;--area-3-soft:#4A3037;--area-3-hover:#5B3B44;--area-3-wash:#352228;--area-4:#DED2EB;--area-4-soft:#3E344F;--area-4-hover:#4D4162;--area-4-wash:#2C2538}}
 html[data-theme="light"] body.entwurf{color-scheme:light}
 html[data-theme="dark"] body.entwurf{color-scheme:dark}
-body.entwurf{--pilot-c0:var(--a-bg);--pilot-c1:var(--a-bg);--pilot-c2:var(--a-surface);--pilot-c3:var(--a-surface-soft);--pilot-c4:var(--a-ink);--pilot-c5:var(--a-muted);--pilot-c6:var(--a-line);--pilot-c7:var(--a-accent);--pilot-c8:var(--a-accent-dark);--pilot-c9:var(--a-soft);--pilot-c10:var(--a-on);--pilot-c17:var(--a-focus);--pilot-c18:var(--a-ink);--pilot-c29:var(--a-soft);--pilot-c30:var(--a-line);--bg:var(--a-bg);--bg-grad-1:var(--a-bg);--bg-grad-2:var(--a-bg);--surface:var(--a-surface);--surface-soft:var(--a-surface-soft);--ink:var(--a-ink);--ink-soft:var(--a-muted);--line:var(--a-line);--accent:var(--a-accent);--accent-dark:var(--a-accent-dark);--accent-soft:var(--a-soft);--on-accent:var(--a-on);--tab-active-bg:var(--a-soft);--focus:var(--a-focus);font-size:max(20px,1rem);line-height:1.55;--fs-text:max(20px,1rem);--fs-klein:max(18px,.95rem)}
+body.entwurf{--pilot-c0:var(--a-bg);--pilot-c1:var(--a-bg);--pilot-c2:var(--a-surface);--pilot-c3:var(--a-surface-soft);--pilot-c4:var(--a-ink);--pilot-c5:var(--a-muted);--pilot-c6:var(--a-line);--pilot-c7:var(--a-accent);--pilot-c8:var(--a-accent-dark);--pilot-c9:var(--a-soft);--pilot-c10:var(--a-on);--pilot-c17:var(--a-focus);--pilot-c18:var(--a-ink);--pilot-c29:var(--a-welcome);--pilot-c30:var(--a-line);--bg:var(--a-bg);--bg-grad-1:var(--a-bg);--bg-grad-2:var(--a-bg);--surface:var(--a-surface);--surface-soft:var(--a-surface-soft);--ink:var(--a-ink);--ink-soft:var(--a-muted);--line:var(--a-line);--accent:var(--a-accent);--accent-dark:var(--a-accent-dark);--accent-soft:var(--a-soft);--on-accent:var(--a-on);--tab-active-bg:var(--a-soft);--focus:var(--a-focus);font-size:max(20px,1rem);line-height:1.55;--fs-text:max(20px,1rem);--fs-klein:max(18px,.95rem)}
 body.entwurf .app{max-width:1120px}
-body.entwurf .app-header{padding:16px 8px;border-bottom:1px solid var(--line);gap:14px}
-body.entwurf .brand-name{font-size:max(20px,1.1rem)}
+body.entwurf .app-header{padding:8px 0 4px;border-bottom:0}
+body.entwurf .brand-name{font-size:max(17px,.95rem);letter-spacing:normal}
 body.entwurf .brand-name a{color:inherit;text-decoration:none}
-body.entwurf .test-badge{font-size:max(16px,.9rem);font-weight:400;border:0;border-radius:4px;letter-spacing:normal}
-body.entwurf .orient-line{font-size:max(18px,.95rem);margin:12px 8px}
+body.entwurf .test-badge{font-size:max(15px,.85rem);max-width:100%;white-space:normal;font-weight:400;border:0;border-radius:4px;padding:0;background:transparent;color:var(--ink-soft);letter-spacing:normal}
+body.entwurf .orient-line{font-size:max(18px,.95rem)}
 body.entwurf .content{padding-top:16px}
 body.entwurf .content,body.entwurf .content.view-enter-fade,body.entwurf .content.view-enter,body.entwurf .page-flip{animation:none!important;opacity:1!important;transform:none!important}
 body.entwurf .card,body.entwurf .topic-praxis-panel,body.entwurf .koennen-heft-link-block,body.entwurf .hilfe-unterstuetzung,body.entwurf .handy-portal-banner{border-radius:18px;box-shadow:none}
@@ -42,19 +42,28 @@ body.entwurf .topic-group-link{background:transparent;border:0;border-bottom:2px
 body.entwurf .topic-group{margin-top:24px}
 body.entwurf .topic-grid-title{font-size:max(24px,1.3rem)}
 body.entwurf .topic-grid-hint{font-size:max(18px,.95rem);margin:6px 0 14px}
-body.entwurf .app-footer{border-top:1px solid var(--line);margin-top:32px;font-size:max(18px,.95rem)}
+body.entwurf .app-footer{border-top:1px solid var(--line);margin-top:32px;font-size:max(18px,.95rem);padding-top:4px}
 body.entwurf .main-tabbar{box-shadow:none}
-body.entwurf .main-tabbar .tab-item{border-radius:6px;font-size:max(16px,.9rem)}
-body.entwurf .main-tabbar .tab-item.is-active{background:var(--a-soft);color:var(--ink)}
+body.entwurf .main-tabbar .tab-item{border-radius:999px;font-size:max(16px,.9rem);color:var(--at-bedien-text)}
+body.entwurf .main-tabbar .tab-item .tab-icon{display:inline-grid;place-items:center;inline-size:36px;block-size:36px;border-radius:50%;background:var(--at-bedien-flaeche);border:1.5px solid var(--at-bedien-rand);flex:none}
+body.entwurf .main-tabbar .tab-item.is-active,
+body.entwurf .main-tabbar .tab-item[aria-current="page"]{background:var(--at-bedien-aktiv-flaeche);color:var(--at-bedien-aktiv-text)}
+body.entwurf .main-tabbar .tab-item.is-active .tab-icon,
+body.entwurf .main-tabbar .tab-item[aria-current="page"] .tab-icon{background:transparent;border-color:transparent}
+html:not([data-theme="dark"]) body.entwurf .main-tabbar .tab-item:is(.is-active,[aria-current="page"]) .tab-icon img.app-pictogram{filter:brightness(0) invert(1)!important}
+html[data-theme="dark"] body.entwurf .main-tabbar .tab-item:is(.is-active,[aria-current="page"]) .tab-icon img.app-pictogram{filter:brightness(0)!important}
 body.entwurf.lesson-view .app{max-width:850px}
 body.entwurf .lesson-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:24px 8px}
 body.entwurf :is(.ls-text-block p,.ls-bullet-list,.vorbild-text p){font-size:max(22px,1.1rem);line-height:1.6}
 body.entwurf .lesson-heading h2{font-size:max(28px,1.6rem);line-height:1.25}
 body.entwurf .lern-leiste{padding:12px 0;gap:12px}
 body.entwurf .lern-leiste :is(.lern-knopf,.lern-ort,.lern-ort-titel,.reading-button,.rb-caption){font-size:max(18px,1rem)}
+body.entwurf .lern-leiste .lern-knopf{border-radius:999px;background:var(--at-bedien-flaeche);color:var(--at-bedien-text);border:1.5px solid var(--at-bedien-rand)}
 body.entwurf .nav{max-width:850px;gap:20px}
-body.entwurf .nav-button{min-height:56px;font-size:max(20px,1.06rem)}
+body.entwurf .nav-button{min-height:56px;font-size:max(20px,1.06rem);border-radius:999px}
+body.entwurf .nav-button.secondary{background:var(--at-bedien-flaeche);color:var(--at-bedien-text);border-color:var(--at-bedien-rand)}
 body.entwurf .nav-button.primary{flex:0 1 360px}
+body.entwurf:not(.lesson-view) .nav-button.primary{background:var(--at-bedien-aktiv-flaeche);color:var(--at-bedien-aktiv-text);border-color:var(--at-bedien-aktiv-flaeche)}
 @media(min-width:1050px){body.entwurf .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}}
 @media(max-width:650px){
  body.entwurf .app{padding-left:16px;padding-right:16px}
@@ -120,22 +129,22 @@ body.entwurf .nav-button.primary{flex:0 1 360px}
     min-height: 44px;
     flex-direction: row;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 6px 14px 6px 6px;
     border-radius: 999px;
     font-size: max(16px, 0.95rem);
     font-weight: 600;
-    color: var(--ink);
+    color: var(--at-bedien-text);
     box-shadow: none;
     text-decoration: none;
   }
   body.entwurf .main-tabbar .tab-item:hover {
-    background: var(--surface-soft);
-    color: var(--ink);
+    background: var(--at-bedien-flaeche);
+    color: var(--at-bedien-text);
   }
   body.entwurf .main-tabbar .tab-item.is-active,
   body.entwurf .main-tabbar .tab-item[aria-current="page"] {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--at-bedien-aktiv-flaeche);
+    color: var(--at-bedien-aktiv-text);
     font-weight: 700;
     box-shadow: none;
     text-decoration: underline;
@@ -143,8 +152,7 @@ body.entwurf .nav-button.primary{flex:0 1 360px}
     text-underline-offset: 4px;
   }
   body.entwurf:not(.lesson-view) .app-header {
-    padding: 10px 8px 12px;
-    align-items: baseline;
+    padding: 6px 0;
   }
   body.entwurf:not(.lesson-view) .app-header .header-avatar {
     display: none;
@@ -183,62 +191,88 @@ body.entwurf .nav-button.primary{flex:0 1 360px}
   }
   body.entwurf .main-tabbar .tab-item .tab-icon .app-pictogram,
   body.entwurf .main-tabbar .tab-item .tab-icon img {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
   }
 }
 
-/* Einheitliche Pillen-Optik für Vorlesen & Sprache (analog .at-nav-ctrl im Portal) */
-body.entwurf .tool-row {
+/* Kompakte Bedienung außerhalb der gemeinsamen Werkzeugleiste. */
+body.entwurf:not(.lesson-view) .tool-row:not(.at-werkzeuge) {
+  justify-content: flex-start;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 10px;
 }
-body.entwurf .tool-row .reading-button,
-body.entwurf .tool-row .entwurf-lang {
+body.entwurf:not(.lesson-view) .tool-row:not(.at-werkzeuge) :is(.reading-button:not(.is-active), .utility-chip, .entwurf-lang) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
+  gap: 7px;
+  min-height: 46px;
+  padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--a-control-border, var(--line));
   background: var(--surface);
   color: var(--ink);
   font-size: max(16px, 0.92rem);
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: none;
 }
-body.entwurf .tool-row .reading-button:hover,
-body.entwurf .tool-row .entwurf-lang:hover {
+body.entwurf:not(.lesson-view) .tool-row:not(.at-werkzeuge) :is(.reading-button:not(.is-active), .utility-chip, .entwurf-lang):hover {
   background: var(--surface-soft);
   border-color: var(--accent);
+  color: var(--ink);
 }
-body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) .tool-row .reading-button .rb-coin,
-body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) .tool-row .reading-button.is-active .rb-coin {
+@media (min-width: 768px) {
+  body.entwurf:not(.lesson-view) .tool-row .seiten-hilfe {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  body.entwurf:not(.lesson-view) .tool-row:not(.at-werkzeuge) {
+    gap: 6px;
+  }
+  body.entwurf:not(.lesson-view) .tool-row:not(.at-werkzeuge) :is(.reading-button:not(.is-active), .utility-chip, .entwurf-lang) {
+    padding: 6px 10px;
+    font-size: max(15px, 0.86rem);
+    gap: 5px;
+  }
+}
+body.entwurf :is(.start-portal-view, .start-page, .topic-choice) .tool-row:not(.at-werkzeuge) .reading-button .rb-coin,
+body.entwurf :is(.start-portal-view, .start-page, .topic-choice) .tool-row:not(.at-werkzeuge) .reading-button.is-active .rb-coin {
   width: 22px;
   height: 22px;
   padding: 0;
   background: transparent;
   border-radius: 0;
 }
-body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) .tool-row .reading-button .rb-ico-stop {
+body.entwurf :is(.start-portal-view, .start-page, .topic-choice) .tool-row .reading-button .rb-ico-stop {
   background: transparent;
 }
-body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) .tool-row .reading-button.is-active {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+body.entwurf :is(.start-portal-view, .start-page, .topic-choice) .tool-row:not(.at-werkzeuge) .reading-button.is-active {
+  background: var(--at-bedien-aktiv-flaeche);
+  color: var(--at-bedien-aktiv-text);
+  border-color: var(--at-bedien-aktiv-flaeche);
 }
-body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) .tool-row .reading-button.is-active .rb-coin {
-  color: var(--on-accent);
+body.entwurf :is(.start-portal-view, .start-page, .topic-choice) .tool-row .reading-button.is-active .rb-coin {
+  color: var(--at-bedien-aktiv-text);
 }
+body.entwurf .lern-leiste .reading-button:not(.is-active) .rb-coin { background: transparent; }
+/* Aktiv: Zeichen in Originalfarben auf heller Fläche, hell wie dunkel */
+body.entwurf :is(.tool-row, .lern-leiste) .reading-button.is-active .rb-coin.rb-coin {
+  background: var(--pictogram-backdrop);
+  border-radius: 50%;
+}
+body.entwurf :is(.tool-row, .lern-leiste) .reading-button.is-active .rb-coin img.app-pictogram { filter: none !important; }
 
 @media (max-width: 767px) {
   body.entwurf:not(.lesson-view) .main-tabbar {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 2px;
     min-height: 0;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
     background: var(--surface);
     border-top: 1px solid var(--line);
     box-shadow: none;
@@ -248,13 +282,13 @@ body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, 
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
+    /* Breite und Umbruch: gleich breit, nie schmaler als die längste Silbe (design.css, §10a) */
     min-height: 58px;
-    min-width: 0;
     max-width: none;
-    padding: 4px 2px;
+    padding: 4px 3px;
     border-radius: 12px;
-    font-size: clamp(11px, 3vw, 13.5px);
+    font-size: max(clamp(12px, 3.5vw, 14px), 0.75rem);
     line-height: 1.15;
     text-align: center;
     white-space: normal;
@@ -265,45 +299,144 @@ body.entwurf :is(.start-page--themen, .start-page--lernweg, .start-page--hilfe, 
     color: var(--ink);
   }
   body.entwurf .main-tabbar .tab-item .tab-icon .app-pictogram {
-    width: 20px;
-    height: 20px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
   }
   body.entwurf .main-tabbar .tab-item.is-active,
   body.entwurf .main-tabbar .tab-item[aria-current="page"] {
     background: var(--accent-soft);
     color: var(--accent);
     font-weight: 700;
-    box-shadow: none;
+    box-shadow: inset 0 -4px 0 var(--accent);
   }
+  /* Zweizeilige Wörter: eine Linie am Rand statt einer Unterstreichung je Zeile */
+  body.entwurf .main-tabbar .tab-item.is-active .tab-label { text-decoration: none; }
 }
 
-/* Harmonische Waldgrün-/Salbei-Angleichung der Navigations- & Werkzeug-Piktogramme (analog designsystem.css) */
-body.entwurf :is(.main-tabbar, .tool-row, .lern-leiste, .start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-  filter: hue-rotate(-58deg) saturate(0.55) brightness(0.86);
+/* Piktogramme in Menü, Werkzeugen und Übersichten: derselbe Filter wie auf den Kacheln (--pikto-filter in orientierung.css) */
+body.entwurf :is(.main-tabbar, .tool-row, .lern-leiste, .start-portal-view, .start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
+  filter: var(--pikto-filter);
   background: transparent;
-}
-html[data-theme="dark"] body.entwurf :is(.main-tabbar, .tool-row, .lern-leiste, .start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-  filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
-  background: transparent;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body.entwurf :is(.main-tabbar, .tool-row, .lern-leiste, .start-page--themen, .start-page--lernweg, .start-page--hilfe, .start-page--einstellungen) img[src*="pictograms/"]:not([src*="no.svg"]):not([src*="stop.svg"]):not([src*="block.svg"]):not([src*="report.svg"]):not([src*="check.svg"]):not([src*="warn"]) {
-    filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
-    background: transparent;
-  }
 }
 
-/* Paket 1D: Themenübersicht vereinfachen – Waldgrün-/Alabaster-Designsystem, Themen zuerst */
-body.entwurf:has(.start-page--themen) .app-header {
-  padding: 8px 4px 10px;
+/* Paket 1: Integrierte Startansicht (#start) in der gemeinsamen App-Hülle */
+body.entwurf .start-portal-view {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
 }
-body.entwurf:has(.start-page--themen) .orient-line {
-  margin: 8px 4px 0;
+body.entwurf .start-portal-view .start-top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+}
+body.entwurf .start-portal-view .start-top-strip .tool-row { margin: 0; }
+body.entwurf .start-portal-view .start-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
   padding: 0;
 }
-body.entwurf:has(.start-page--themen) .content {
-  padding-top: 12px;
+body.entwurf .start-portal-view .start-welcome-copy {
+  min-width: 0;
+  text-align: left;
 }
+body.entwurf .start-portal-view .start-welcome h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+body.entwurf .start-portal-view .start-welcome h1:focus {
+  outline: none;
+}
+body.entwurf .start-portal-view .start-guide {
+  max-width: 52ch;
+  margin: 4px 0 12px;
+  color: var(--ink);
+  font-size: max(18px, 0.96rem);
+  line-height: 1.45;
+}
+body.entwurf .start-portal-view .start-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--a-control-border, var(--line));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: max(16px, 0.9rem);
+  font-weight: 700;
+  cursor: pointer;
+}
+body.entwurf .start-portal-view .start-intro-btn:hover {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+}
+body.entwurf .start-portal-view .start-guide-bereich {
+  margin-block-start: 1rem;
+}
+.path-details > .path-details-summary::after {
+  content: "";
+  flex: 0 0 0.52em;
+  inline-size: 0.52em;
+  block-size: 0.52em;
+  margin-inline-start: auto;
+  margin-inline-end: 0.25em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.path-details[open] > .path-details-summary::after {
+  transform: rotate(225deg);
+}
+.handy-hub-gruppe[data-handy-thema] {
+  margin-block-start: 8px;
+}
+body.entwurf .start-portal-view .start-resume-wrap {
+  margin: 10px 0 0;
+}
+body.entwurf .start-portal-view .start-resume-wrap .intro-resume-button {
+  min-height: 76px;
+}
+
+.start-portal-tile {
+  --kachel-text: var(--ink);
+  --kachel-focus: var(--focus);
+}
+.start-portal-tile--area-1 { --kachel-rand: var(--area-1); --kachel-farbe: var(--area-1-soft); --kachel-hell: var(--area-1-wash); }
+.start-portal-tile--area-2 { --kachel-rand: var(--area-2); --kachel-farbe: var(--area-2-soft); --kachel-hell: var(--area-2-wash); }
+.start-portal-tile--area-3 { --kachel-rand: var(--area-3); --kachel-farbe: var(--area-3-soft); --kachel-hell: var(--area-3-wash); }
+.start-portal-tile--area-4 { --kachel-rand: var(--area-4); --kachel-farbe: var(--area-4-soft); --kachel-hell: var(--area-4-wash); }
+@media (max-width: 719px) {
+  body.entwurf .start-portal-view .start-top-strip {
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+  body.entwurf .start-portal-view .start-welcome {
+    gap: 10px;
+  }
+  body.entwurf .start-portal-view .start-welcome h1 {
+    font-size: clamp(1.32rem, 6.2vw, 1.68rem);
+  }
+
+}
+@media (max-width: 359px) {
+
+}
+
+/* Paket 1D: Themenübersicht vereinfachen – Tiefpetrol-/Creme-Designsystem, Themen zuerst */
 body.entwurf .start-page--themen .start-top-strip {
   display: flex;
   flex-wrap: wrap;
@@ -498,11 +631,11 @@ body.entwurf .start-page--themen .card-read-pair--topic .card-read-button:focus-
   }
 }
 body.entwurf .start-page--themen .handy-portal-banner--kompakt {
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  background: none;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
-  padding: 16px 18px;
+  padding: 0;
   margin: 28px 0 8px;
 }
 body.entwurf .start-page--themen .handy-portal-banner-badge {
@@ -530,82 +663,16 @@ body.entwurf .start-page--themen .handy-portal-banner-desc {
   color: var(--ink-soft);
   line-height: 1.4;
 }
-body.entwurf .start-page--themen .handy-portal-banner-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  align-items: stretch;
-}
-@media (min-width: 720px) {
-  body.entwurf .start-page--themen .handy-portal-banner-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-body.entwurf .start-page--themen .handy-portal-banner-link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 54px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  border: 1.5px solid var(--line);
-  border-left: 5px solid var(--accent);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: max(17px, 0.94rem);
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: left;
-}
-body.entwurf .start-page--themen .handy-portal-banner-link:hover,
-body.entwurf .start-page--themen .handy-portal-banner-link:focus-visible {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--ink);
-}
-@media (max-width: 480px) {
-  body.entwurf .start-page--themen .handy-portal-banner-actions {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Paket 2A: Mein Lernweg & Einstellungen im einheitlichen Waldgrün-/Alabaster-System */
-body.entwurf .start-page--lernweg .lernweg-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 18px;
-}
-body.entwurf .start-page--lernweg .lernweg-switch-item {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: max(16px, 0.94rem);
-  font-weight: 600;
-  text-decoration: none;
-}
-body.entwurf .start-page--lernweg .lernweg-switch-item:hover {
-  background: var(--surface-soft);
-  border-color: var(--accent);
-}
-body.entwurf .start-page--lernweg .lernweg-switch-item.is-active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-dark);
-  font-weight: 700;
-}
 body.entwurf .start-page--lernweg :is(.path-details, .koennen-heft-link-block, .progress-consent, .karte-block),
 body.entwurf .start-page--einstellungen .settings-page-section {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: none;
+}
+body.entwurf .start-page--einstellungen .settings-page-section {
+  padding: 18px 20px;
 }
 body.entwurf .start-page--einstellungen .setting-big-button[aria-pressed="true"] {
   background: var(--accent-soft);
@@ -670,3 +737,333 @@ body.ws.ws-nur-folie .ws-app{max-width:100%}
  body.ws .ws-zuordnung summary{min-height:44px}
 }
 @media print{body.ws .ws-durch-spalten{display:block}body.ws .ws-durch-werkzeuge{border:0;padding:0}.ws-weitere-bereiche{display:none}}
+
+/* KP-1A: Bereichseinstiege und Begleit-Übersicht im gemeinsamen App-Rahmen (FG-2 / D7).
+   Breite Auswahlzeilen für vergleichbare Angebote, ausschließlich bestehende CSS-Variablen. */
+.start-bereich-hinweis {
+  margin: 0 0 1rem;
+  max-inline-size: 42rem;
+  color: var(--ink-soft, var(--ink));
+  font-size: max(18px, 1rem);
+  line-height: 1.5;
+}
+
+.start-bereich-zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-block-size: 44px;
+  padding: .25rem 0;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.start-bereich a:focus-visible,
+.start-bereich button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.begleit-themen-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0 0 1.25rem;
+}
+
+.begleit-thema-chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: .5rem .875rem;
+  border: 2px solid var(--a-control-border, var(--line));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, .95rem);
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.begleit-thema-chip:hover {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+}
+
+.begleit-thema-chip[aria-pressed="true"] {
+  background: var(--accent-soft, var(--surface-soft));
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.begleit-situationen-inhalt {
+  max-inline-size: none;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.125rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.begleit-situationen-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  margin: 1rem 0 0;
+}
+
+@media (forced-colors: active) {
+  .begleit-thema-chip,
+  .begleit-situationen-inhalt {
+    border: 2px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+
+  .begleit-thema-chip[aria-pressed="true"] {
+    border-width: 3px;
+  }
+}
+
+/* KP-2: Bereichsakzente für Eukalyptus / Salbei / Hibiskus / Flieder auf den Bereichseinstiegen,
+   eindeutige aktive Sprach-/Einstellungswahl sowie konsistente Hell-/Dunkel-/Druck-Regeln. */
+.start-bereich[data-mineral-area="1"] {
+  --bereich-edge: var(--area-1);
+  --bereich-wash: var(--area-1-wash);
+}
+.start-bereich[data-mineral-area="2"] {
+  --bereich-edge: var(--area-2);
+  --bereich-wash: var(--area-2-wash);
+}
+.start-bereich[data-mineral-area="3"] {
+  --bereich-edge: var(--area-3);
+  --bereich-wash: var(--area-3-wash);
+}
+.start-bereich[data-mineral-area="4"] {
+  --bereich-edge: var(--area-4);
+  --bereich-wash: var(--area-4-wash);
+}
+.begleit-situationen[data-mineral-area] .begleit-situationen-inhalt,
+.start-bereich[data-mineral-area] .kompetenz-ziel-box {
+  border-left: 6px solid var(--bereich-edge, var(--area-4));
+}
+
+.kompetenz-ziel-box {
+  max-inline-size: none;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+.kompetenz-ziel-box p,
+.kompetenz-details > p {
+  max-inline-size: 62ch;
+}
+
+.kompetenz-details {
+  margin-top: 1.25rem;
+  max-inline-size: none;
+}
+
+body.entwurf .start-page--themen .kompetenz-details {
+  max-inline-size: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+
+body.entwurf .start-page--themen .kompetenz-details > summary {
+  font-weight: 700;
+  color: var(--accent-dark);
+  min-height: 44px;
+}
+
+body.entwurf .language-card[aria-pressed="true"],
+body.entwurf .start-page--einstellungen .setting-big-button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+body.entwurf .language-card[aria-pressed="true"] .language-name,
+body.entwurf .start-page--einstellungen .setting-big-button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+body.entwurf :is(button, a, input, select, textarea, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+@media (prefers-contrast: more) {
+  html:root { --a-line: var(--a-control-border); }
+  body.entwurf :is(.card, .topic-card, .start-portal-tile, .begleit-thema-chip, .setting-big-button, .language-card) {
+    border-color: var(--ink);
+  }
+}
+
+@media print {
+  html,
+  body,
+  body.entwurf {
+    background: #FFFFFF !important;
+    color: #182627 !important;
+    color-scheme: light !important;
+  }
+  body.entwurf :is(.card, .topic-card, .start-portal-tile, .begleit-situationen-inhalt, .hilfe-notfall) {
+    background: #FFFFFF !important;
+    color: #182627 !important;
+    border-color: #537D80 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* REST-3: konkrete Übungen als breite Auswahlzeilen (D7). Karte und
+   Vorlesen-Knopf bleiben zwei eigene Knöpfe, jetzt nebeneinander. */
+body.entwurf .action-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 52rem; }
+body.entwurf .action-grid .card-read-pair--action { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+body.entwurf .action-grid .action-card { align-items: center; min-height: 64px; height: auto; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: none; transform: none; }
+body.entwurf .action-grid .action-card:is(:hover, :focus-visible) { background: var(--accent-soft); border-color: var(--accent); }
+body.entwurf .action-grid .action-title { font-size: max(19px, 1.1rem); overflow-wrap: anywhere; }
+body.entwurf .action-grid :is(.action-desc, .alltag-length) { font-size: max(17px, 0.95rem); overflow-wrap: anywhere; }
+body.entwurf .action-grid .card-read-button { position: static; min-height: 58px; padding: 8px 14px; border-radius: 14px; font-size: max(16px, 0.9rem); }
+@media (max-width: 30em) {
+  body.entwurf .action-grid .card-read-pair--action { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  body.entwurf .action-grid .card-read-button { justify-self: start; }
+}
+/* Aufklappbare Blöcke mit Rahmen: Text stößt nicht an die Kante. */
+body.entwurf .start-page--lernweg .path-details { padding: 2px 18px; }
+body.entwurf .start-page--lernweg .path-details[open] { padding-bottom: 18px; }
+body.entwurf .start-page--lernweg .progress-consent { padding: 16px 18px; }
+body.entwurf .start-page--lernweg a.nav-button { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 24px; text-align: center; text-decoration: none; }
+
+/* Sprünge bleiben als Navigation erkennbar. Einzelne Angebote verwenden
+   dieselbe Auswahlzeile wie in den Themen und im persönlichen Lernweg. */
+body.entwurf .start-page--themen .topic-group-link {
+  border: 0;
+  border-block-end: 2px solid var(--line);
+  padding-inline: 4px;
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body.entwurf .start-page--themen .themen-direktangebote {
+  margin-block: 0.75rem 1.15rem;
+}
+body.entwurf .start-page--themen .themen-direktangebote h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+body.entwurf .start-page--themen .themen-direktangebote .auswahlliste {
+  margin-block-start: 0.35rem;
+}
+
+/* V166: Datenschutz nutzt dasselbe einheitliche .topic-praxis-panel wie alle übrigen 11 Themen und 8 Alltagssituationen. */
+body.entwurf .topic-choice[data-topic="datenschutz"] .ds1-einschaetzung {
+  margin-block-start: 0.75rem;
+}
+body.entwurf .thema-handlungsziel {
+  margin: 0 0 0.65rem;
+}
+body.entwurf .topic-choice .thema-lernumgebung {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.35em;
+  max-width: 100%;
+  min-block-size: 44px;
+  margin-block: 0 0.65rem;
+  text-align: start;
+  white-space: normal;
+}
+
+body.entwurf.lesson-view .lern-leiste--ds1 {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  padding: 6px 0;
+  margin-block-end: 8px;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 .lern-ort {
+  order: -1;
+  flex: 1 0 100%;
+  gap: 2px;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 .lern-ort-umgebung {
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+body.entwurf.lesson-view .lern-leiste--ds1 :is(.lern-ort-balken, .orientierung-rolle) {
+  display: none;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 > :is(.lern-knopf, .reading-toolbar) {
+  flex: 1 1 4.1rem;
+  min-inline-size: min(100%, 4.1rem);
+  margin: 0;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 > .reading-toolbar {
+  display: block;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 :is(.lern-knopf, .reading-button) {
+  min-block-size: 48px;
+  padding: 4px;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+body.entwurf.lesson-view .lern-leiste--ds1 .reading-button {
+  inline-size: 100%;
+}
+/* Rückmeldung und Abschluss stehen wie die Lernschritte frei. Nur die Erklärung behält ihre ruhige Fläche (D7). */
+html[data-theme] body.entwurf.lesson-view .einfach-done-praise {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body.entwurf.lesson-view .card.feedback-page,
+body.entwurf.lesson-view .completion-page > .card,
+body.entwurf.lesson-view .lesson-card.ds1-lernweg {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.entwurf.lesson-view:has(.ds1-lernweg) .content {
+  padding-block-start: 0;
+}
+body.entwurf.lesson-view:has(.ds1-lernweg) .nav {
+  position: static;
+  margin-block-start: 0.65rem;
+}
+body.entwurf.lesson-view:has(.ds1-lernweg) .nav::before {
+  content: none;
+}
+
+/* „So lerne ich“ nutzt die Farbnamen der eigenständigen Seiten. In der App
+   folgen sie hier den vorhandenen App-Farben, damit der Dialog auch dunkel stimmt. */
+body.entwurf .sli-dialog {
+  --at-surface: var(--surface);
+  --at-surface-soft: var(--surface-soft);
+  --at-ink: var(--ink);
+  --at-ink-soft: var(--ink-soft);
+  --at-line: var(--line);
+  --at-control-border: color-mix(in srgb, var(--ink-soft) 70%, var(--surface));
+  --at-accent: var(--accent);
+  --at-accent-soft: var(--accent-soft);
+  --at-accent-ink: var(--on-accent);
+  --at-focus: var(--focus);
+}

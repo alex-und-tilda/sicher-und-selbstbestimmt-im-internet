@@ -1,14 +1,14 @@
 .at-nav {
+  font-size: 16px;
   background: var(--at-bg);
-  border-bottom: 1px solid var(--at-line);
   color: var(--at-ink);
   font-family: var(--at-font, "Atkinson Hyperlegible", sans-serif);
 }
 
 .at-nav-inner {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 10px 18px;
+  padding: 6px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,15 +18,17 @@
 
 .at-nav-brand {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 0 10px;
   min-height: 44px;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 1.05rem;
+  padding: 4px 0;
   color: var(--at-ink);
-  text-decoration: none;
+}
+
+.at-nav-name {
+  font-weight: 700;
+  font-size: max(1rem, 16px);
 }
 
 .at-nav-avatar {
@@ -47,36 +49,66 @@
 .at-nav-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 12px;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px 6px 8px;
   border-radius: 999px;
-  border: 0;
+  border: 1.5px solid transparent;
   background: transparent;
-  color: var(--at-ink);
+  color: var(--at-bedien-text, var(--at-ink));
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
-.at-nav-ico {
-  display: none;
-  width: 20px;
-  height: 20px;
+.at-nav-link .at-bedien-kreis {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--at-bedien-flaeche, #E0E7EF);
+  border: 1.5px solid var(--at-bedien-rand, #5B7691);
+  flex: none;
+}
+
+.at-nav .at-nav-ico {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  display: block;
+  width: 22px;
+  height: 22px;
   flex: none;
 }
 
 .at-nav-link:hover {
-  background: var(--at-surface-soft);
+  background: var(--at-bedien-flaeche, #E0E7EF);
+  border-color: var(--at-bedien-rand, #5B7691);
 }
 
 .at-nav-link[aria-current="page"] {
-  background: var(--at-accent-soft);
-  color: var(--at-accent);
+  background: var(--at-bedien-aktiv-flaeche, #344C63);
+  border-color: var(--at-bedien-aktiv-flaeche, #344C63);
+  color: var(--at-bedien-aktiv-text, #FFFFFF);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+.at-nav-link[aria-current="page"] .at-bedien-kreis {
+  background: transparent;
+  border-color: transparent;
+}
+
+html:not([data-theme="dark"]) .at-nav-link[aria-current="page"] .at-nav-ico {
+  filter: brightness(0) invert(1) !important;
+}
+
+html[data-theme="dark"] .at-nav-link[aria-current="page"] .at-nav-ico {
+  filter: brightness(0) !important;
 }
 
 .at-nav-actions {
@@ -88,13 +120,15 @@
 
 .at-nav-ctrl {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid var(--at-line);
+  border: 1.5px solid var(--at-control-border, var(--at-line));
   background: var(--at-surface);
   color: var(--at-ink);
   font: inherit;
@@ -115,13 +149,9 @@
 
 .at-nav-lang-badge {
   display: inline-block;
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--at-surface-soft);
-  color: var(--at-ink-soft);
-  font-size: 0.78em;
-  font-weight: 700;
+  color: var(--at-ink);
+  font-size: 0.9em;
+  font-weight: 400;
 }
 
 .at-nav-sli {
@@ -143,9 +173,19 @@
 
 .at-nav-sli img,
 .at-nav-ctrl img {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
   flex: none;
+}
+
+/* Beim Vorlesen: Stopp-Zeichen in seinen Farben auf heller Unterlage */
+.at-nav-ctrl[aria-pressed="true"] img {
+  border-radius: 6px;
+  background: var(--pictogram-backdrop, var(--at-surface));
+  filter: none !important;
 }
 
 .at-nav-sli-env {
@@ -176,8 +216,11 @@
     padding-bottom: 0;
   }
   .at-nav-inner {
-    padding: 8px 12px;
-    gap: 8px;
+    padding: 4px 16px 0;
+    gap: 4px 8px;
+  }
+  .at-nav-brand {
+    flex: 1 1 100%;
   }
   .at-nav-links {
     position: fixed;
@@ -185,45 +228,66 @@
     left: 0;
     right: 0;
     z-index: 120;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 2px;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
     background: var(--at-surface);
     border-top: 1px solid var(--at-line);
     box-shadow: none;
   }
-  .at-nav-ico {
-    display: block;
+  .at-nav .at-nav-ico {
+    width: 32px;
+    height: 32px;
   }
   .at-nav-link {
     flex-direction: column;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
+    /* Wie in der App (design.css, §10a): gleich breit, nie schmaler als die längste Silbe */
+    flex: 1 1 0;
     min-height: 58px;
-    min-width: 0;
-    padding: 4px 2px;
+    min-width: min-content;
+    padding: 4px 3px;
     border-radius: 12px;
-    font-size: clamp(10.5px, 2.9vw, 13px);
+    font-size: max(clamp(12px, 3.5vw, 14px), 0.75rem);
     line-height: 1.15;
     text-align: center;
     white-space: normal;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    hyphens: manual;
   }
   .at-nav-ctrl,
   .at-nav-sli {
-    min-height: 44px;
-    padding: 6px 12px;
-    font-size: 0.85rem;
+    min-height: 48px;
+    padding: 6px 8px;
+    font-size: max(0.85rem, 14px);
   }
-  .at-nav-lang-badge {
-    display: none;
+  .at-nav-actions { gap: 6px; }
+  .at-nav-ctrl img {
+    width: 20px;
+    height: 20px;
+  }
+  /* Name und Sprachangabe untereinander: Beide Werkzeuge passen in eine Zeile. */
+  #at-nav-sli-btn .at-nav-ctrl-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+    min-inline-size: 0;
+  }
+  #at-nav-sli-btn { flex-wrap: nowrap; text-align: start; }
+}
+
+@media (max-width: 767px) {
+  .at-nav-link[aria-current="page"] {
+    text-decoration: none;
+    box-shadow: inset 0 -4px 0 var(--at-accent);
   }
 }
 
 @media print {
-  .at-nav {
+  .at-nav, .at-nav-actions {
     display: none !important;
   }
 }
@@ -253,5 +317,208 @@
   .at-nav-ctrl {
     padding: 8px 10px;
     font-size: 0.85rem;
+  }
+}
+
+
+/* Kreisförmige Bedienelemente in Schieferblau (Kreis = Ich bediene die Plattform). */
+:is(.at-werkzeug, .at-werkzeuge .reading-button),
+body.entwurf:not(.lesson-view) .tool-row.at-werkzeuge :is(.reading-button, .entwurf-lang, .at-werkzeug) {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  min-block-size: 48px;
+  inline-size: auto;
+  min-inline-size: 72px;
+  max-inline-size: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--at-bedien-text, #344C63);
+  font: inherit;
+  font-size: max(15px, .87rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: none;
+  transition: none;
+}
+body :is(.at-werkzeug, .at-werkzeuge .reading-button):is(:hover, :focus-visible) :is(.at-bedien-kreis, .rb-coin) {
+  background: var(--at-bedien-hover, #D0DCE9);
+  border-color: var(--at-bedien-text, #344C63);
+}
+body :is(.at-werkzeug, .at-werkzeuge .reading-button):active :is(.at-bedien-kreis, .rb-coin),
+body :is(.at-werkzeug, .at-werkzeuge .reading-button)[aria-pressed="true"] :is(.at-bedien-kreis, .rb-coin),
+body :is(.at-werkzeug, .at-werkzeuge .reading-button).is-active :is(.at-bedien-kreis, .rb-coin) {
+  background: var(--at-bedien-aktiv-flaeche, #344C63);
+  border-color: var(--at-bedien-aktiv-flaeche, #344C63);
+  color: var(--at-bedien-aktiv-text, #FFFFFF);
+}
+:is(.at-werkzeug, .at-werkzeuge .reading-button):focus-visible {
+  outline: 3px solid var(--at-bedien-focus, var(--at-focus, var(--focus)));
+  outline-offset: 2px;
+}
+body .at-werkzeuge :is(.at-bedien-kreis, .reading-button .rb-coin) {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--at-bedien-flaeche, #E0E7EF);
+  border: 2px solid var(--at-bedien-rand, #5B7691);
+  color: var(--at-bedien-text, #344C63);
+}
+.at-werkzeuge :is(.at-werkzeug > img, .at-bedien-kreis img, .rb-coin img) {
+  flex: 0 0 24px;
+  inline-size: 24px;
+  block-size: 24px;
+  object-fit: contain;
+}
+body.entwurf .at-werkzeuge :is(.at-werkzeug > img, .at-bedien-kreis .app-pictogram, .rb-coin .app-pictogram) {
+  padding: 0;
+  inline-size: 24px;
+  block-size: 24px;
+}
+.at-werkzeuge .at-werkzeug small {
+  display: block;
+  font-size: max(13px, .76rem);
+  font-weight: 500;
+  color: var(--at-bedien-text, #344C63);
+}
+.at-werkzeuge .at-werkzeug > span:not(.at-bedien-kreis) { min-inline-size: 0; overflow-wrap: anywhere; }
+.at-werkzeuge .reading-toolbar { width: auto; margin: 0; }
+.at-werkzeuge .reading-status:empty { display: none; }
+@media (forced-colors: active) {
+  :is(.at-werkzeug, .at-werkzeuge .reading-button) :is(.at-bedien-kreis, .rb-coin) { border-color: ButtonText; }
+}
+
+body.entwurf:not(.lesson-view) .tool-row.at-werkzeuge,
+body.entwurf .start-portal-view .start-top-strip .tool-row.at-werkzeuge,
+.at-nav-actions.at-werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  inline-size: auto;
+  max-inline-size: 100%;
+  align-items: flex-start;
+  gap: 8px 14px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.at-nav-inner > .at-werkzeuge { flex: 1 1 20rem; }
+.at-werkzeuge .reading-toolbar { display: flex; flex-direction: column; }
+.at-werkzeuge .reading-button { flex: 1; }
+.at-werkzeuge #at-nav-sli-btn { text-align: center; }
+
+/* Aktiver Vorlesezustand im Schieferblau-Kreis: Schallwellen im Kreis + klarer Statustext */
+body .at-werkzeuge .reading-button.is-active,
+body.entwurf .at-werkzeuge .reading-button.is-active,
+body .at-werkzeuge #at-nav-read-btn.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--at-bedien-text, #344C63);
+}
+body .at-werkzeuge .reading-button.is-active .rb-coin.rb-coin,
+body.entwurf .at-werkzeuge .reading-button.is-active .rb-coin.rb-coin,
+body .at-werkzeuge #at-nav-read-btn.is-active .at-bedien-kreis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--at-bedien-aktiv-flaeche, #344C63);
+  border-color: var(--at-bedien-aktiv-flaeche, #344C63);
+  color: var(--at-bedien-aktiv-text, #FFFFFF);
+}
+body .at-werkzeuge .reading-button .rb-eq,
+body .at-werkzeuge #at-nav-read-btn .rb-eq {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 24px;
+  height: 22px;
+}
+body .at-werkzeuge .reading-button .rb-eq i,
+body .at-werkzeuge #at-nav-read-btn .rb-eq i {
+  display: block;
+  width: 3.5px;
+  border-radius: 2px;
+  background: currentColor;
+  height: 8px;
+}
+body .at-werkzeuge .reading-button .rb-eq i:nth-child(2),
+body .at-werkzeuge #at-nav-read-btn .rb-eq i:nth-child(2) { height: 15px; }
+body .at-werkzeuge .reading-button .rb-eq i:nth-child(3),
+body .at-werkzeuge #at-nav-read-btn .rb-eq i:nth-child(3) { height: 10px; }
+body .at-werkzeuge .reading-button .rb-eq i:nth-child(4),
+body .at-werkzeuge #at-nav-read-btn .rb-eq i:nth-child(4) { height: 18px; }
+body .at-werkzeuge .reading-button.is-active .rb-coin .rb-ico-speak,
+body .at-werkzeuge .reading-button.is-active .rb-coin .rb-ico-stop,
+body .at-werkzeuge #at-nav-read-btn.is-active .at-bedien-kreis > img {
+  display: none;
+}
+body .at-werkzeuge .reading-button.is-active .rb-coin .rb-eq,
+body .at-werkzeuge #at-nav-read-btn.is-active .at-bedien-kreis .rb-eq {
+  display: inline-flex;
+}
+body .at-werkzeuge .reading-button.is-active .rb-eq i,
+body .at-werkzeuge #at-nav-read-btn.is-active .rb-eq i {
+  animation: rb-eqbar 1.4s ease-in-out infinite;
+}
+body .at-werkzeuge .reading-button.is-active .rb-eq i:nth-child(2),
+body .at-werkzeuge #at-nav-read-btn.is-active .rb-eq i:nth-child(2) { animation-delay: .18s; }
+body .at-werkzeuge .reading-button.is-active .rb-eq i:nth-child(3),
+body .at-werkzeuge #at-nav-read-btn.is-active .rb-eq i:nth-child(3) { animation-delay: .36s; }
+body .at-werkzeuge .reading-button.is-active .rb-eq i:nth-child(4),
+body .at-werkzeuge #at-nav-read-btn.is-active .rb-eq i:nth-child(4) { animation-delay: .1s; }
+.at-werkzeuge .rb-caption,
+.at-werkzeuge .at-nav-read-caption,
+.lern-leiste .rb-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.lern-leiste .rb-caption {
+  align-items: flex-start;
+  text-align: start;
+}
+.at-werkzeuge .rb-state,
+.lern-leiste .rb-state {
+  display: none;
+  font-size: max(12px, .75rem);
+  font-weight: 600;
+  color: var(--at-bedien-text, #344C63);
+}
+.at-werkzeuge .reading-button.is-active .rb-state,
+.at-werkzeuge #at-nav-read-btn.is-active .rb-state,
+.lern-leiste .reading-button.is-active .rb-state {
+  display: block;
+}
+.lern-leiste .reading-button.is-active .rb-state {
+  color: var(--at-bedien-aktiv-text, #FFFFFF);
+}
+html.no-motion .at-werkzeuge :is(.reading-button, #at-nav-read-btn).is-active .rb-eq i,
+html[data-motion="ruhig"] .at-werkzeuge :is(.reading-button, #at-nav-read-btn).is-active .rb-eq i {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-werkzeuge :is(.reading-button, #at-nav-read-btn).is-active .rb-eq i {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 720px) {
+  :is(.at-werkzeug, .at-werkzeuge .reading-button),
+  body.entwurf:not(.lesson-view) .tool-row.at-werkzeuge :is(.reading-button, .entwurf-lang, .at-werkzeug) {
+    min-block-size: 84px;
+    padding-block: 4px;
   }
 }

@@ -110,10 +110,10 @@ const COMPANION = {
       ]
     },
     lernziele: [
-      "Die Teilnehmenden nutzen WhatsApp für Nachrichten, Fotos und Gruppen und entscheiden selbst, wem sie antworten.",
+      "Die Teilnehmenden nutzen Chats für Nachrichten, Fotos und Gruppen und entscheiden selbst, wem sie antworten.",
       "Sie erkennen Betrugsmaschen wie den „Hallo-Mama-Trick“ und reagieren nicht vorschnell.",
       "Sie geben Bestätigungs-Codes und Geld nicht an fremde Nummern weiter.",
-      "Sie wissen, dass die KI Meta AI kein Mensch ist."
+      "Sie erkennen an der Bezeichnung einen KI-Chat und wissen, dass ein Programm antwortet."
     ],
     methodik: [
       "An zwei erfundenen Beispiel-Chats üben. Keine privaten Nachrichten öffnen oder zeigen lassen.",
@@ -341,13 +341,13 @@ const COMPANION = {
       "Die Merk-Karte gemeinsam ansehen. Bei Bedarf kann eine zweite lernende Person mitüben."
     ],
     gespraechsanlaesse: [
-      "Glaubst du, ein Snap ist wirklich für immer weg?",
+      "Glaubst du, ein Foto im Chat ist wirklich für immer weg?",
       "Was machst du, wenn jemand ein Bild will und sagt: erzähl es niemandem?",
       "Wer soll sehen, wo du gerade bist?"
     ],
     begleithinweise: [
       "Sensibles Thema (Druck zu intimen Bildern, Sextortion): ernst nehmen, nicht beschämen, Schutz organisieren.",
-      "Snap Map und Standort gemeinsam prüfen.",
+      "Karte für den Standort und Standort gemeinsam prüfen.",
       "Bei Druck oder Erpressung: nicht zahlen, sichern, Hilfe und gegebenenfalls Polizei."
     ],
     rechtsbezuege: [
@@ -534,7 +534,7 @@ const COMPANION = {
     transfer: [
       "Eine KI-Antwort gemeinsam an einer zweiten Quelle prüfen.",
       "Ein Plakat erstellen: „Das sage ich der KI nicht“.",
-      "Meta AI in WhatsApp gemeinsam am blauen Kreis erkennen."
+      "Die Bezeichnung eines KI-Chats gemeinsam prüfen."
     ]
   },
 
@@ -744,20 +744,20 @@ const COMPANION_LEKTIONEN = {
       "Start": { lernen: ["methodik", 0], uebung: ["begleithinweise", 0] },
       "Unbekannte Nachrichten": { lernen: ["gespraechsanlaesse", 0], uebung: ["begleithinweise", 0] },
       "Links in Nachrichten": { lernen: ["methodik", 2], uebung: ["methodik", 2] },
-      "Dein WhatsApp-Code": { lernen: ["lernziele", 2], uebung: ["begleithinweise", 1] },
+      "Dein Anmelde-Code": { lernen: ["lernziele", 2], uebung: ["begleithinweise", 1] },
       "Das merke ich mir": { lernen: ["methodik", 4], uebung: ["methodik", 4] }
     },
     full: {
       "Start": { lernen: ["methodik", 0], uebung: ["begleithinweise", 0] },
-      "WhatsApp nutzen": { lernen: ["methodik", 0], uebung: ["methodik", 0] },
+      "Im Chat schreiben": { lernen: ["methodik", 0], uebung: ["methodik", 0] },
       "Fremde Nummer": { lernen: ["gespraechsanlaesse", 0], uebung: ["begleithinweise", 0] },
       "Geld und Betrug": { lernen: ["gespraechsanlaesse", 1], uebung: ["begleithinweise", 1] },
       "Links in Nachrichten": { lernen: ["methodik", 2], uebung: ["methodik", 2] },
-      "WhatsApp-Code": { lernen: ["lernziele", 2], uebung: ["begleithinweise", 1] },
+      "Code zum Anmelden": { lernen: ["lernziele", 2], uebung: ["begleithinweise", 1] },
       "Gruppen": { lernen: ["gespraechsanlaesse", 2], uebung: ["methodik", 0] },
       "Fotos senden": { lernen: ["gespraechsanlaesse", 2], uebung: ["methodik", 0] },
       "Stress und Eile": { lernen: ["begleithinweise", 0], uebung: ["begleithinweise", 0] },
-      "Die KI in WhatsApp": { lernen: ["lernziele", 3], uebung: ["methodik", 0] },
+      "KI im Chat": { lernen: ["lernziele", 3], uebung: ["methodik", 0] },
       "Was kann ich tun?": { lernen: ["gespraechsanlaesse", 1], uebung: ["begleithinweise", 2] },
       "Das merke ich mir": { lernen: ["methodik", 4], uebung: ["methodik", 4] }
     }

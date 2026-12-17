@@ -190,9 +190,9 @@ const REGELN = [
 const REGEL_SAETZE = {
   codes: [
     "Mein Passwort bleibt geheim.", // datenschutz
-    "Ich gebe keinen WhatsApp-Code weiter.", // whatsapp
-    "Mein WhatsApp-Code bleibt geheim.", // whatsapp
-    "Deinen WhatsApp-Code niemals weitergeben.", // whatsapp
+    "Ich gebe keinen Anmelde-Code weiter.", // whatsapp
+    "Mein Anmelde-Code bleibt geheim.", // whatsapp
+    "Deinen Anmelde-Code niemals weitergeben.", // whatsapp
     "Meinen Code gebe ich nie weiter.", // whatsapp, betrug (Bericht 84)
     "Ich gebe nie Codes oder Bank-Daten weiter.", // betrug
     "Meine Bank fragt nie per E-Mail nach meinen Daten.", // betrug
@@ -203,7 +203,8 @@ const REGEL_SAETZE = {
     "Meine Codes sage ich niemandem. Auch nicht am Telefon." // betrug
   ],
   links: [
-    "Ich öffne unbekannte Links nicht sofort.", // whatsapp
+    "Ich öffne fremde Links nicht. Ich prüfe die Nachricht ohne den Link.", // whatsapp
+    "Ich öffne fremde Links nicht. Ich prüfe die Nachricht ohne den Link. Bei einer Paket-Nachricht öffne ich die Paket-App selbst.", // whatsapp
     "Fremde Links nicht antippen.", // whatsapp
     "Fremde Links tippe ich nicht an.", // whatsapp
     "Komische Nachrichten tippe ich nicht an.", // facebook
@@ -247,7 +248,7 @@ const REGEL_SAETZE = {
     "Auch kleine Käufe kosten echtes Geld.", // einkaufen
     "Nur bei sicheren Shops einkaufen.", // einkaufen
     "Ich kaufe bei sicheren Shops.", // einkaufen
-    "PayPal oder Rechnung ist sicherer.", // einkaufen
+    "Ich prüfe die Bezahl-Art vor dem Kauf.", // einkaufen
     "Ich frage mich: Habe ich das wirklich bestellt?", // betrug, einkaufen
     "Sehr billig und kein Impressum: Warnzeichen." // einkaufen
   ],
@@ -335,14 +336,14 @@ const REGEL_SAETZE = {
     "Fremde Nummer? Ich prüfe erst. Dann entscheide ich." // whatsapp (Bericht 62)
   ],
   wahr: [
-    "Die KI in WhatsApp ist kein Mensch.", // whatsapp
+    "Hinter dem KI-Chat steckt ein Programm.", // whatsapp
     "Ich glaube nicht alles sofort.", // youtube
     "Auch Videos können gefälscht sein.", // youtube, tiktok, fakes
     "Prüfe das Video: Stimmt es?", // youtube
     "Ich prüfe: Stimmt das Video?", // youtube
     "Nicht jedes Video ist echt.", // tiktok
     "Auch Videos und Stimmen können gefälscht sein.", // tiktok
-    "TikTok zeigt dir nur bestimmte Videos.", // tiktok
+    "Die App zeigt dir eine Auswahl.", // tiktok
     "KI ist ein Programm. Kein Mensch.", // ki
     "KI kann Fehler machen.", // ki
     "Ich prüfe wichtige Antworten.", // ki
@@ -393,14 +394,14 @@ const REGEL_SAETZE = {
   ],
   aufhoeren: [
     "Ich darf Videos stoppen.", // youtube
-    "Nach einer Stunde Pause machen.", // youtube
-    "Nach einer Stunde mache ich Pause.", // youtube
+    "Ich entscheide, wann ich Pause mache. Ein Timer kann mir helfen.", // youtube
+    "Ich entscheide: Jetzt ist Pause.", // youtube
     "Ich mache Pausen.", // tiktok
     "Etwas tut mir nicht gut? Dann mache ich Pause.", // tiktok
-    "Ich darf TikTok weglegen.", // tiktok
+    "Ich darf die Video-App schließen.", // tiktok
     "Ich mache Pause. Ich hole Unterstützung.", // tiktok
-    "Timer stellen. Pause machen.", // tiktok
-    "Ich stelle einen Timer.", // tiktok
+    "Ich entscheide, wann ich aufhöre. Ein Timer kann mir helfen.", // tiktok
+    "Ein Timer kann mir helfen. Ich entscheide, wann ich aufhöre.", // tiktok
     "Ich darf jederzeit aufhören.", // whatsapp
     "Ich darf jeden Kauf abbrechen." // einkaufen
   ],

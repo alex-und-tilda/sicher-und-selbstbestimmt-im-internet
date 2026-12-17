@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="designsystem.css">
 <link rel="stylesheet" href="lernhandy/so-lerne-ich.css">
 <link rel="stylesheet" href="plattform-nav.css">
+<link rel="stylesheet" href="orientierung.css">
 <style>
   :root{
     --bg1:var(--at-bg); --bg2:var(--at-bg); --surface:var(--at-surface); --ink:var(--at-ink); --ink-soft:var(--at-ink-soft);
@@ -87,19 +88,26 @@
 <body>
 <div id="at-plattform-nav"></div>
 <div class="wrap">
-  <header class="top">
-    <div>
-      <h1>Fortschritt der Lernplattform</h1>
-      <p class="sub">Live-Stand der drei Sprachstufen &amp; letzte Änderungen</p>
-      <p class="updated" id="updated">Lädt …</p>
+  <header class="seitenkopf seitenkopf--statisch">
+    <nav class="seiten-rueckwege" aria-label="Rückweg">
+      <a class="seitenkopf-rueckweg" href="index.html#start"><span aria-hidden="true">←</span> <span>Zur Startseite</span></a>
+    </nav>
+    <div class="seitenkopf-zeile">
+      <div>
+        <h1 class="seitenkopf-titel">Fortschritt der Lernplattform</h1>
+        <p class="seitenkopf-hinweis">Live-Stand der drei Sprachstufen &amp; letzte Änderungen</p>
+        <p class="updated" id="updated">Lädt …</p>
+      </div>
+      <button class="reload" onclick="location.reload()">↻ Aktualisieren</button>
     </div>
-    <button class="reload" onclick="location.reload()">↻ Aktualisieren</button>
   </header>
 
-  <nav style="display:flex;gap:14px;margin:16px 0 8px;flex-wrap:wrap;" aria-label="Navigation">
-    <a href="zugang.html" style="font-weight:700;text-decoration:none;">← Zum Bildungsportal</a>
-    <a href="index.html#themen" style="font-weight:700;text-decoration:none;">← Zur Lern-App</a>
-    <a href="index.html#handy" style="font-weight:700;text-decoration:none;">← Zum Lern-Handy</a>
+  <nav aria-label="Bereiche" style="margin:14px 0 18px;">
+    <ul class="kachel-raster kachel-raster--kurz">
+      <li><a class="angebotskachel" href="index.html#start"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/start.svg" alt=""></span><strong class="angebotskachel-titel">Zur Startseite</strong></a></li>
+      <li><a class="angebotskachel" href="index.html#themen"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/themen.svg" alt=""></span><strong class="angebotskachel-titel">Zur Lern-App</strong></a></li>
+      <li><a class="angebotskachel" href="index.html#handy"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/handy.svg" alt=""></span><strong class="angebotskachel-titel">Zum Lern-Handy</strong></a></li>
+    </ul>
   </nav>
 
   <main>
@@ -130,7 +138,7 @@
 
   <p class="foot">Quelle: die Projektdateien <code>topics.js</code> und <code>content-de.js</code> auf diesem Gerät. Aktualisiert sich bei jedem Öffnen. Es wird kein fremder Server aufgerufen.</p>
   <footer class="foot" style="margin-top:14px;">
-    <a href="zugang.html">← Zum Bildungsportal</a> ·
+    <a href="index.html#start">← Zur Startseite</a> ·
     <a href="index.html#themen">Zur Lern-App</a> ·
     <a href="impressum.html">Impressum</a> ·
     <a href="datenschutz.html">Datenschutz</a> ·

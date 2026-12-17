@@ -145,7 +145,7 @@ const SCENARIOS = {
           pictogram: "pikto-code",
           answers: ["Nein. Codes gebe ich nie weiter.", "Ja, das ist ja nur eine Zahl."],
           correctIndex: 0,
-          feedbackWrong: "Mit diesem Code kann jemand dein WhatsApp übernehmen. Der Code ist wie ein Schlüssel.",
+          feedbackWrong: "Mit diesem Code kann sich jemand in deinem Chat-Konto anmelden.",
           feedbackCorrect: "Ein Code ist wie ein Schlüssel zu deiner Wohnung.",
           remember: "Ich gebe keinen Code weiter."
         }
@@ -351,7 +351,7 @@ const SCENARIOS = {
   snapchat: {
     titel: "Ein Bild und eine Karte",
     typ: "chat",
-    kanal: "Snaps",
+    kanal: "Kurze Foto-Nachrichten",
     einstieg: [
       "Jemand schreibt dir.",
       "Es geht um ein Bild von dir."
@@ -986,7 +986,7 @@ const SCENARIOS = {
     {
       stufe: 3, schwer: true,
       inhalt: [{ typ: "liste", eintraege: [
-        { von: "WhatsApp · Unbekannte Nummer", vorschau: "Hallo, ich bin es. Mein Handy ist kaputt. Das ist meine neue Nummer. Kannst du mir kurz helfen?", zeit: "17:12" }
+        { von: "Chat · Unbekannte Nummer", vorschau: "Hallo, ich bin es. Mein Handy ist kaputt. Das ist meine neue Nummer. Kannst du mir kurz helfen?", zeit: "17:12" }
       ] }],
       frage: {
         question: "Was machst du?",
@@ -4284,7 +4284,7 @@ const UEBUNGSHANDY_FASSUNGEN = {
           "answers": [
             "Ich frage Ali. Wir schauen das Formular zusammen an.",
             "Ich rufe beim Kurs an. Ich frage: Geht die Anmeldung auch anders?",
-            "Ich frage in einer Facebook-Gruppe: Wer füllt das für mich aus?"
+            "Ich frage in einer Gruppe im sozialen Netzwerk: Wer füllt das für mich aus?"
           ],
           "feedbackCorrect": "Ali kennt sich aus. Du vertraust ihm. Ihr schaut die schweren Wörter zusammen an. Du entscheidest selbst: Welche Angaben zeige ich Ali?",
           "feedbackWrong": "Das Formular fragt nach deinen Bank-Daten. Die gibst du nicht an Fremde in einer Gruppe. Du kannst eine vertraute Person oder den Kurs fragen.",
@@ -4302,7 +4302,7 @@ const UEBUNGSHANDY_FASSUNGEN = {
               "answers": [
                 "Ich frage Ali. Wir schauen das Formular zusammen an.",
                 "Ich rufe beim Kurs an. Ich frage: Geht die Anmeldung auch anders?",
-                "Ich frage in einer Facebook-Gruppe: Wer füllt das für mich aus?"
+                "Ich frage in einer Gruppe im sozialen Netzwerk: Wer füllt das für mich aus?"
               ],
               "feedbackCorrect": "Ali kennt sich aus. Du vertraust ihm. Ihr schaut die schweren Wörter zusammen an. Du entscheidest selbst: Welche Angaben zeige ich Ali?",
               "feedbackWrong": "Das Formular fragt nach deinen Bank-Daten. Die gibst du nicht an Fremde in einer Gruppe. Du kannst eine vertraute Person oder den Kurs fragen.",
@@ -4315,7 +4315,7 @@ const UEBUNGSHANDY_FASSUNGEN = {
               "answers": [
                 "Ich frage Ali, ob wir das Formular zusammen anschauen.",
                 "Ich rufe beim Kurs an und frage, ob die Anmeldung auch anders geht.",
-                "Ich frage in einer Facebook-Gruppe, wer das für mich ausfüllt."
+                "Ich frage in einer Gruppe im sozialen Netzwerk, wer das für mich ausfüllt."
               ],
               "feedbackCorrect": "Ali kennt sich aus, und du vertraust ihm. Ihr schaut gemeinsam, welche Wörter du nicht verstehst. Du entscheidest selbst, welche Angaben du ihm zeigst.",
               "feedbackWrong": "Das Formular fragt nach deinen Bankdaten. Die gibst du nicht an Fremde aus einer Gruppe. Frag eine vertraute Person oder den Kursanbieter.",
@@ -4328,7 +4328,7 @@ const UEBUNGSHANDY_FASSUNGEN = {
               "answers": [
                 "Ich bitte Ali, das Formular mit mir gemeinsam anzusehen.",
                 "Ich rufe beim Kursanbieter an und frage nach einer anderen Anmeldung.",
-                "Ich frage in einer Facebook-Gruppe, wer das für mich übernimmt."
+                "Ich frage in einer Gruppe im sozialen Netzwerk, wer das für mich übernimmt."
               ],
               "feedbackCorrect": "Ali kennt sich aus und ist dir vertraut. Ihr könnt unklare Begriffe gemeinsam durchgehen. Welche persönlichen Angaben du ihm zeigst, entscheidest du selbst.",
               "feedbackWrong": "Das Formular fragt nach deinen Bankdaten. Gib sie keiner fremden Person aus einer Gruppe. Frag eine vertraute Person oder direkt beim Kursanbieter nach.",

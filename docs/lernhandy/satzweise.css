@@ -1,0 +1,164 @@
+/* Lernweg „Ein Satz pro Seite“ (satzweise.js). Ergänzt lernhandy.css und lernhandy-skin.css.
+   Aus dem geprüften Entwurf übernommen (Labor, 06.12.2026). Farben nur über Variablen (Dunkelmodus). Einspaltig: Lernbereich,
+   Bildkarte, Erklärung, dann das Handy – die Reihenfolge im Dokument ist dieselbe (WCAG 1.3.2). */
+.lh.satzweise .lr-status { margin: 0; min-height: 0; font-size: 0.9rem; }
+.lh.satzweise .lr-status:empty { display: none; }
+.lh.satzweise .lr-seite { margin: 0.4rem 0 0; text-align: center; color: var(--leise); font-size: 0.95rem; font-weight: 700; }
+.lh.satzweise .lr-seite:empty { display: none; }
+/* ---------- Eine Frage pro Lage: Eyebrow „Du übst: …“ ---------- */
+.lh .lr-ueben { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--tinte); }
+.lh .lr-ueben span { color: var(--akzent); white-space: nowrap; }
+.lh .lr-ueben::before { content: ""; flex: none; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--akzent); }
+
+/* ---------- Ein Gedanke pro Seite ---------- */
+.lh .lernbereich .lr-satz { margin: 0; font-size: 1.5rem; line-height: 1.45; padding-block: 0.4rem; }
+#lr-lern[hidden] { display: none; }
+.lh .display.ohne-anim .lr-pop, .lh .display.ohne-anim .lr-ende { animation: none; }
+.lh .lr-benachrichtigung { align-self: stretch; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.lh .lr-benachrichtigung .von { margin: 0; border: 0; padding: 0; }
+.lh .lr-leer { flex: 1 1 auto; display: grid; place-items: center; opacity: 0.3; }
+.lh .lr-leer .pikto { width: 4.5em; height: 4.5em; }
+
+/* ---------- Entscheidung im Handy ---------- */
+.lh .lr-wahl { display: grid; gap: 0.5em; }
+.lh .lr-wahl .chat-knopf { justify-content: space-between; text-align: left; padding: 0.6em 0.8em; min-height: 3em; line-height: 1.25; }
+.lh .lr-wahl .chat-knopf::after { content: "›"; flex: none; font-size: 1.4em; line-height: 1; color: var(--akzent); }
+
+/* ---------- Folge im Handy ---------- */
+.lh .chat.ich { align-self: flex-end; max-width: 88%; background: var(--akzent-hell); border-radius: 16px 4px 16px 16px; }
+.lh .chat.ich .von { text-align: right; }
+.lh .lr-system { align-self: center; margin: 0; max-width: 94%; text-align: center; font-size: 0.85em; font-weight: 700; padding: 0.4em 0.9em; border-radius: 999px; background: var(--flaeche); color: var(--tinte); border: 1px solid var(--linie); }
+/* „Ruhig“ = nicht beantwortet oder blockiert. Der Text bleibt in voller Tinte lesbar (WCAG 1.4.3); nur der Rahmen wird gestrichelt. */
+.lh .chat.ist-ruhig { background: var(--seite); border: 2px dashed var(--linie); box-shadow: none; }
+.lh .lr-stumm { font-weight: 700; font-size: 0.85em; }
+
+@keyframes lr-pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.lh .lr-pop { animation: lr-pop 0.4s ease both; }
+.lh .lr-spaet { animation-delay: 0.55s; }
+.lh .lr-ende { animation: lr-pop 0.45s ease both; animation-delay: var(--lr-d, 0.15s); }
+
+/* ---------- Erklärung (links): Farbstrich zeigt die Art der Rückmeldung, nie Farbe allein ---------- */
+.lh.satzweise #lr-lern { gap: 0.9rem; }
+.lh.satzweise #lr-lern[data-art="gut"] { box-shadow: inset 6px 0 0 var(--gut); }
+.lh.satzweise #lr-lern[data-art="problem"] { box-shadow: inset 6px 0 0 var(--problem); }
+.lh.satzweise #lr-lern[data-art="vorsicht"] { box-shadow: inset 6px 0 0 var(--vorsicht); }
+.lh.satzweise #lr-lern[data-art="info"] { box-shadow: inset 6px 0 0 var(--info); }
+.lh #lr-lern p { margin: 0; }
+.lh #lr-lern .deine { color: var(--tinte); }
+.lh #lr-lern .lh-erfolg-reaktion { margin: 0; }
+.lh .lr-uebung { display: flex; gap: 0.6em; align-items: flex-start; padding: 0.75em 0.9em; border-radius: 12px; background: var(--akzent-hell); color: var(--tinte); }
+.lh .lr-uebung::before { content: "↺"; flex: none; font-weight: 700; font-size: 1.35em; line-height: 1; color: var(--akzent); }
+.lh .lr-im-handy, .lh .display .lr-uebung { margin-top: 0.4em; padding: 0.5em 0.65em; font-size: 0.92em; }
+.lh .lr-nochmal { font-weight: 700; }
+.lh .lr-trost { font-weight: 700; }
+.lh .lr-bruecke { padding-top: 0.9rem; border-top: 1px solid var(--linie); font-size: 1.1rem; font-weight: 700; }
+.lh #lr-lern .haupt, .lh #lr-lern .zweit { width: auto; justify-self: start; min-width: 14rem; }
+
+/* ---------- „Das ist nur ein Blick“: Vorbild in der Hilfe ---------- */
+.lh .lr-vorbild { border-left: 3px solid var(--akzent); padding-left: 0.8rem; margin-top: 0.6rem; display: grid; gap: 0.4rem; }
+.lh .lr-vorbild p { margin: 0; }
+.lh dialog .zweit { margin-top: 0.5rem; }
+
+@media (max-width: 619px) {
+  .lh #lr-lern .haupt, .lh #lr-lern .zweit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh .lr-pop, .lh .lr-ende { animation: none; }
+}
+html[data-motion="ruhig"] .lh .lr-pop, html[data-motion="ruhig"] .lh .lr-ende { animation: none; }
+
+/* ---------- Aufklapper („Hilfe zur Aufgabe“, „Situation nochmal ansehen“) sehen antippbar aus ---------- */
+.lh .lernbereich details { border: 0; padding: 0; }
+.lh .lernbereich details > summary { display: inline-flex; align-items: center; gap: 0.5em; width: auto; padding: 0.4em 1em; min-height: 3em; border: 2px solid var(--linie); border-radius: 999px; background: var(--flaeche); color: var(--akzent); font-weight: 700; cursor: pointer; list-style: none; }
+.lh .lernbereich details > summary::-webkit-details-marker { display: none; }
+.lh .lernbereich details > summary::after { content: "▾"; font-size: 0.9em; transition: transform 0.2s ease; }
+.lh .lernbereich details[open] > summary::after { transform: rotate(180deg); }
+.lh .lernbereich details > summary:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.lh .lernbereich details[open] > summary { margin-bottom: 0.7rem; }
+
+/* ---------- Auswahlkreise groß genug zum Treffen ---------- */
+.lh .handy.lese .antwort { padding: 0.6em 0.7em; gap: 0.6em; }
+.lh .handy.lese .antwort input { width: 1.3em; height: 1.3em; margin-top: 0.05em; }
+
+/* ---------- Weiter bleibt sichtbar; wartet es auf eine Antwort, ist es erkennbar nicht bereit ---------- */
+
+/* ---------- Auf großen Bildschirmen trägt die linke Karte die Erzählung größer ---------- */
+
+/* ---------- Schmale Bildschirme: Lernleiste ruhig und niedrig. Das Thema steht weiter in der Überschrift für Vorleseprogramme. ---------- */
+
+/* Schmal: Karte, Bild, Erklärung, dann das Handy. Die Reihenfolge im Dokument ist dieselbe (WCAG 1.3.2, 2.4.3). */
+
+/* ---------- Bildkarten (lernraum-bilder.js): Begriffs-Piktogramme in ruhiger Reihe ---------- */
+#lr-bild[hidden] { display: none; }
+#lr-bild { min-width: 0; }
+.lh .lr-bild { margin: 0; padding: 1rem 0.9rem 0.8rem; border: 1px solid var(--linie); border-radius: 16px; background: var(--flaeche); display: grid; gap: 0.7rem; justify-items: center; }
+.lh .lr-reihe { display: flex; align-items: flex-start; justify-content: center; gap: 0.35rem; flex-wrap: wrap; }
+.lh .lr-kachel { display: grid; justify-items: center; align-content: start; gap: 0.3rem; width: 5.6rem; text-align: center; }
+.lh .lr-kachel .rund { position: relative; display: grid; place-items: center; width: 4.1rem; height: 4.1rem; border-radius: 50%; background: var(--pictogram-backdrop); border: 2px solid var(--linie); }
+.lh .lr-kachel .rund img { width: 2.3rem; height: 2.3rem; }
+.lh .lr-kachel .txt { font-size: 0.95rem; line-height: 1.2; font-weight: 700; color: var(--tinte); overflow-wrap: break-word; hyphens: manual; }
+.lh .lr-kachel.hell .rund { border-color: var(--akzent); box-shadow: 0 0 0 4px var(--akzent-hell); }
+.lh .lr-kachel.hell .txt { color: var(--akzent); }
+.lh .lr-badge { position: absolute; right: -0.35rem; top: -0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.95rem; font-weight: 800; line-height: 1; color: var(--akzent-tinte); background: var(--akzent); border: 2px solid var(--flaeche); }
+.lh .lr-badge.gut { background: var(--gut); }
+.lh .lr-badge.nein { background: var(--problem); }
+.lh .lr-pfeil, .lh .lr-oder { align-self: flex-start; margin-top: 1rem; color: var(--leise); font-weight: 800; }
+.lh .lr-pfeil { font-size: 2rem; line-height: 1.3rem; }
+.lh .lr-oder { font-size: 0.95rem; margin-top: 1.4rem; }
+.lh .lr-bild .lr-cap { margin: 0; font-weight: 700; text-align: center; color: var(--tinte); }
+.lh .lr-bild.lr-weg .lr-kachel { width: 4.6rem; }
+.lh .lr-bild.lr-weg .lr-kachel .rund { width: 3.4rem; height: 3.4rem; }
+.lh .lr-bild.lr-weg .lr-kachel .rund img { width: 1.9rem; height: 1.9rem; }
+.lh .lr-bild.lr-weg .lr-pfeil { margin-top: 0.7rem; }
+
+@media (max-width: 899px) {
+  .lh .lr-bild { padding: 0.6rem 0.5rem 0.5rem; gap: 0.4rem; }
+  .lh .lr-kachel { width: 4.6rem; }
+  .lh .lr-kachel .rund { width: 3.2rem; height: 3.2rem; }
+  .lh .lr-kachel .rund img { width: 1.8rem; height: 1.8rem; }
+  .lh .lr-kachel .txt { font-size: 0.85rem; }
+}
+
+
+/* ---------- Weiter und Zurück bleiben auf jeder Seite am selben Platz (WCAG 3.2.3 vorhersehbar): die Seite füllt die Fensterhöhe, die untere Leiste sitzt am unteren Rand ---------- */
+
+/* ---------- Anruf: Im Lesemodus des Handys bleibt der Anruf-Bildschirm dunkel (helle Schrift auf dunklem Grund wie in der App) ---------- */
+.lh.satzweise #lr-handy .display.typ-anruf { background: var(--lh-call-bg); color: var(--lh-call-text); }
+.lh.satzweise #lr-handy .display.typ-anruf .meinung { color: var(--lh-call-text); }
+
+/* ---------- Fester Rahmen (06.12.2026): Text-Kasten und Handy bleiben auf jeder Seite gleich groß und am selben Platz ---------- */
+.lh.satzweise { --lr-hh: clamp(12rem, calc(100svh - 33rem), 38rem); }
+.lh.satzweise #lr-lern { min-height: 10.3rem; }
+.lh.satzweise #lr-lern p { font-size: 1.35rem; line-height: 1.45; }
+.lh.satzweise #lr-lern .lr-ueben { font-size: 1rem; }
+.lh.satzweise #lr-lern .lr-satz { font-size: 1.4rem; }
+/* lernhandy-skin.css setzt die Höhe mit !important auf „auto“; hier gilt für diesen Lernweg bewusst eine feste Höhe */
+/* Schmal (Handy-Breite, wie die Skin des Übungs-Handys): flach ohne Gehäuse. Der Bühnen-Block hat eine feste Gesamthöhe.
+   Wird der Text länger (Einfache Sprache, Alltagssprache), schrumpft das Handy und scrollt innen; die Seite scrollt nicht,
+   und „Zurück/Weiter“ bleiben an ihrem Platz. */
+@media (max-width: 619px) {
+  .lh.satzweise .buehne { display: flex; flex-direction: column; gap: 8px; height: calc(var(--lr-hh) + 11rem); min-height: 0; }
+  .lh.satzweise #lr-lern { flex: 0 0 auto; }
+  .lh.satzweise #lr-handy.lese { height: auto !important; flex: 1 1 0; min-height: 7rem !important; }
+  .lh.satzweise #lr-handy.lese .display { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+}
+/* Breit (ab 620 px): ein richtiges Smartphone wie im Übungs-Handy – Gehäuse, Statusleiste, Kamera-Insel – in fester Größe, hochkant.
+   Die Höhe richtet sich nach dem Fenster, damit die Seite nicht scrollt. */
+@media (min-width: 620px) {
+  .lh.satzweise { --lr-ph: clamp(380px, calc(100svh - 520px), 560px); }
+  .lh.satzweise .buehne { display: grid; grid-template-columns: minmax(0, 34rem); justify-content: center; align-items: stretch; gap: 20px; height: auto; padding: 10px; }
+  .lh.satzweise #lr-handy.lese { width: 392px !important; max-width: 100% !important; height: var(--lr-ph) !important; min-height: var(--lr-ph) !important; justify-self: center; align-self: start; }
+  .lh.satzweise #lr-handy.lese .display { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+}
+/* Ab 680 px stehen Text und Handy nebeneinander (wie im Übungs-Handy). Ab 900 px ist die Kopfzeile niedriger, das Handy darf größer sein. */
+@media (min-width: 680px) {
+  .lh.satzweise { --lr-ph: clamp(440px, calc(100svh - 430px), 560px); }
+  .lh.satzweise .buehne { grid-template-columns: minmax(14rem, 1fr) 392px; justify-content: stretch; align-items: start; gap: 24px; }
+  .lh.satzweise #lr-lern { min-height: var(--lr-ph); align-content: start; }
+  .lh.satzweise #lr-handy.lese { justify-self: end; }
+}
+
+/* ---------- Vorwahl und „Das nehme ich“ (wie die Auswahl in der App) ---------- */
+.lh .lr-wahl .chat-knopf[aria-pressed="true"] { background: var(--akzent-hell); box-shadow: inset 0 0 0 3px var(--akzent); font-weight: 700; }
+.lh .lr-wahl .chat-knopf[aria-pressed="true"]::before { content: "✓"; flex: none; margin-right: 0.5em; font-weight: 800; color: var(--akzent); }
+@media (min-width: 900px) { .lh.satzweise { --lr-ph: clamp(440px, calc(100svh - 370px), 560px); } }

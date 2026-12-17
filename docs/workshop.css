@@ -11,11 +11,7 @@ body.ws { padding-bottom: 0; }
 
 .ws-kopf { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ws-kopf .header-text { flex: 1 1 260px; }
-.ws-zurueck {
-  color: var(--accent); font-weight: 600; text-decoration: none; padding: 10px 14px;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
-}
-.ws-zurueck:hover { background: var(--accent-soft); }
+.ws-rueckweg { flex: 0 0 100%; }
 
 /* Reiter */
 .ws-reiter {
@@ -80,11 +76,6 @@ body.ws { padding-bottom: 0; }
 .ws-held-unter { font-size: 1.1rem; color: var(--ink-soft); margin: 0 0 16px; }
 .ws-held-aktionen, .ws-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.ws-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 16px; }
-.ws-raster .ws-kachel { margin: 0; padding: 18px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 6px; }
-.ws-kachel:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
-.ws-kachel-titel { font-weight: 700; color: var(--accent-dark); }
-.ws-kachel-text { font-size: .9rem; color: var(--ink-soft); }
 
 .ws-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 .ws-ablauf { list-style: none; padding: 0; margin: 0; }
@@ -189,7 +180,11 @@ body.ws { padding-bottom: 0; }
 .ws-status { list-style: none; padding: 0; margin: 0; }
 .ws-status li { margin: 0 0 10px; }
 
-.ws-fuss { padding: 8px 16px 32px; font-size: .85rem; color: var(--ink-soft); }
+.ws-fuss { padding: 8px 0 32px; font-size: .85rem; color: var(--ink-soft); }
+/* Platz für das feste Menü: body.ws hat unten keinen eigenen Abstand */
+@media (max-width: 767px) {
+  .ws-fuss { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
 
 @media (max-width: 1100px) {
   .ws-folien { grid-template-columns: minmax(0, 1fr) 320px; }
@@ -222,8 +217,8 @@ body.ws { padding-bottom: 0; }
 .ws-chip{white-space:normal}
 .ws-held{background:var(--surface)!important}
 .ws-ueber{text-transform:none;letter-spacing:normal}
-.ws-klein,.ws-quelle,.ws-chip,.ws-kapitel-meta,.ws-mat-meta,.ws-kachel-text,.ws-entwurf{font-size:1.06rem}
-.ws-inhalt :is(button,select,summary),.ws-knopf,.ws-zurueck,.ws-reiter a{min-height:44px}
+.ws-klein,.ws-quelle,.ws-chip,.ws-kapitel-meta,.ws-mat-meta,.ws-entwurf{font-size:1.06rem}
+.ws-inhalt :is(button,select,summary),.ws-knopf,.ws-reiter a{min-height:44px}
 .ws-aufloesung{padding:16px;margin-bottom:24px;background:var(--surface-soft)}
 .ws-praesentieren :is(.ws-entwurf,.ws-kopf,.ws-reiter,.ws-kapitel,.ws-notizen,.ws-fuss){display:none!important}
 .ws-praesentieren .ws-app{max-width:100%;width:100%;padding:12px}
@@ -248,7 +243,7 @@ body.ws :is(.ws-knopf,.ws-reiter a,.ws-kapitel a,.ws-notizen .ws-dl dd,.ws-modul
  body.ws{color-scheme:light;--ink:#000;--ink-soft:#222;--accent:#143b48;--accent-dark:#143b48;--surface:#fff;--surface-soft:#fff;--on-accent:#fff;--line:#777;--good-text:#143b48;--good-bg:#fff;--accent-soft:#fff;--warn-bg:#fff}
  .ws-druck-aktion{display:none!important}
  .ws-druck-titel{display:block;font-weight:bold;margin-bottom:20px}
- .ws-mat-liste,.ws-held-aktionen,.ws-aktionen,.ws-raster{display:none!important}
+ .ws-mat-liste,.ws-held-aktionen,.ws-aktionen,.ws-bereichsraster{display:none!important}
  .ws-folie-nr{position:static}
  .ws-buehne{min-height:0;overflow:visible;box-shadow:none}
  .ws-inhalt .card{break-inside:auto}
@@ -256,8 +251,6 @@ body.ws :is(.ws-knopf,.ws-reiter a,.ws-kapitel a,.ws-notizen .ws-dl dd,.ws-modul
 
 /* Kursleitung: klare Lesespalte statt Rahmen um jeden Textabschnitt. */
 body.ws .ws-inhalt :is(section.card,aside.card,nav.card,li.card,details.card){background:transparent;border:0;box-shadow:none;border-radius:0}
-.ws-raster{display:flex;flex-wrap:wrap;gap:10px 24px;border-bottom:1px solid var(--line);padding-bottom:20px}
-.ws-raster .ws-kachel{border:0!important;border-radius:0!important;padding:8px 0!important;flex:1 1 210px;background:transparent!important}
 .ws-durchfuehrung{max-width:100%;padding-bottom:24px}
 .ws-durch-spalten{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
 .ws-durch-abschnitt{margin:24px 0;max-width:65ch}
@@ -341,218 +334,23 @@ body.entwurf.ws .ws-held {
 body.entwurf.ws .ws-knopf { border: 0; background: var(--at-surface-soft); color: var(--at-ink); border-radius: 999px; }
 body.entwurf.ws .ws-knopf.primaer { background: var(--at-accent); color: var(--at-accent-ink); box-shadow: none; }
 body.entwurf.ws .ws-knopf.primaer:hover { background: var(--at-accent-dark); }
-body.entwurf.ws .ws-fuss a:not(.ws-knopf) { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 6px; }
+body.entwurf.ws .ws-fuss a:not(.ws-knopf) { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 
-/* Paket K1: Workshop-Auswahl als Kachelsystem (§ 10 Themenfarben erhalten) */
-body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="facebook"]     { --ws-topic-color: #1877F2; }
-body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="instagram"]    { --ws-topic-color: #C13584; }
-body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="snapchat"]     { --ws-topic-color: #A88A00; }
-body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="tiktok"]       { --ws-topic-color: #111111; }
-body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="cybermobbing"] { --ws-topic-color: #0E7490; }
-
-html[data-theme="dark"] body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="facebook"]     { --ws-topic-color: #60a5fa; }
-html[data-theme="dark"] body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="instagram"]    { --ws-topic-color: #f472b6; }
-html[data-theme="dark"] body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="snapchat"]     { --ws-topic-color: #fde047; }
-html[data-theme="dark"] body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="tiktok"]       { --ws-topic-color: #a5f3fc; }
-html[data-theme="dark"] body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="cybermobbing"] { --ws-topic-color: #06b6d4; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="facebook"]     { --ws-topic-color: #60a5fa; }
-  html:not([data-theme="light"]) body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="instagram"]    { --ws-topic-color: #f472b6; }
-  html:not([data-theme="light"]) body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="snapchat"]     { --ws-topic-color: #fde047; }
-  html:not([data-theme="light"]) body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="tiktok"]       { --ws-topic-color: #a5f3fc; }
-  html:not([data-theme="light"]) body.entwurf.ws .ws-auswahl-kachel[data-ws-thema="cybermobbing"] { --ws-topic-color: #06b6d4; }
-}
-
-body.entwurf.ws .ws-auswahl-block > h2 {
-  margin-bottom: 6px;
-}
-body.entwurf.ws .ws-inhalt section.card.ws-auswahl-block {
-  padding: 4px 0 8px !important;
-  margin: 0 !important;
-}
-body.entwurf.ws .ws-einstiege.ws-kachel-liste {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  margin: 18px 0 28px;
-  padding: 0;
-  list-style: none;
-}
-body.entwurf.ws .ws-auswahl-item {
-  min-width: 0;
-  display: flex;
-}
-body.entwurf.ws .ws-zusatz-titel {
-  margin: 8px 0 12px;
-  font-size: max(20px, 1.15rem);
-  color: var(--at-ink);
-}
-body.entwurf.ws .ws-zusatz-raster {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-}
-@media (min-width: 720px) {
-  body.entwurf.ws .ws-einstiege.ws-kachel-liste,
-  body.entwurf.ws .ws-zusatz-raster {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 16px;
-  }
-}
-@media (max-width: 960px) {
-  html:is([data-font-scale="sehr-gross"], [data-text-size="xl"]) body.entwurf.ws .ws-einstiege.ws-kachel-liste,
-  html:is([data-font-scale="sehr-gross"], [data-text-size="xl"]) body.entwurf.ws .ws-zusatz-raster {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-body.entwurf.ws .ws-auswahl-kachel,
-body.entwurf.ws .ws-einstiege.ws-kachel-liste li a.ws-auswahl-kachel {
-  width: 100%;
-  height: 100%;
-  min-height: 120px;
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  padding: 18px 20px;
-  background: var(--at-surface);
-  color: var(--at-ink);
-  text-decoration: none;
-  border: 1.5px solid var(--at-line);
-  border-left: 6px solid var(--ws-topic-color, var(--at-accent));
-  border-radius: 16px;
+/* Workshop-Auswahl: breite Zeilen aus orientierung.css (D7) */
+body.entwurf.ws .ws-inhalt section.ws-auswahl-block {
+  border: 0;
   box-shadow: none;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  background: none;
+  padding-inline: 0;
 }
-body.entwurf.ws .ws-auswahl-kachel:hover,
-body.entwurf.ws .ws-auswahl-kachel:focus-visible,
-body.entwurf.ws .ws-einstiege.ws-kachel-liste li a.ws-auswahl-kachel:hover,
-body.entwurf.ws .ws-einstiege.ws-kachel-liste li a.ws-auswahl-kachel:focus-visible {
-  background: var(--at-surface-soft);
-  border-color: var(--ws-topic-color, var(--at-accent));
+body.entwurf.ws .ws-kopf .header-avatar, body.entwurf.ws .ws-kopf #wsUnter:empty { display: none; }
+body.entwurf.ws .ws-kopf #wsTitel { font-size: max(24px, 1.35rem); line-height: 1.1; letter-spacing: -0.015em; }
+@media (min-width: 768px) {
+  body.entwurf.ws .ws-kopf #wsTitel { font-size: max(27px, 1.5rem); }
 }
-body.entwurf.ws .ws-kachel-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--at-surface-soft);
-  border: 1px solid var(--at-line);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-body.entwurf.ws .ws-kachel-icon img {
-  width: 28px;
-  height: 28px;
-  filter: hue-rotate(-58deg) saturate(0.55) brightness(0.86);
-}
-html[data-theme="dark"] body.entwurf.ws .ws-kachel-icon img {
-  filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body.entwurf.ws .ws-kachel-icon img {
-    filter: hue-rotate(-58deg) saturate(0.45) brightness(1.65);
-  }
-}
-body.entwurf.ws .ws-kachel-inhalt {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-body.entwurf.ws .ws-auswahl-kachel .ws-mat-titel {
-  font-size: max(20px, 1.12rem);
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--at-ink);
-  overflow-wrap: anywhere;
-}
-body.entwurf.ws .ws-kachel-kurz {
-  font-size: max(16px, 0.94rem);
-  line-height: 1.45;
-  color: var(--at-ink-soft);
-  overflow-wrap: anywhere;
-}
-body.entwurf.ws .ws-auswahl-kachel .ws-mat-meta {
-  font-size: max(14px, 0.84rem);
-  line-height: 1.35;
-  color: var(--at-accent);
-  font-weight: 700;
-  margin-top: 2px;
-}
+body.entwurf.ws .ws-auswahl-block .auswahlliste { margin-block: 14px 28px; }
+body.entwurf.ws .ws-zusatz-titel { margin-top: 28px; }
 @media (max-width: 650px) {
-  body.entwurf.ws .ws-app {
-    padding: 8px 12px 32px;
-  }
-  body.entwurf.ws .ws-inhalt {
-    padding: 0 2px 20px;
-  }
-  body.entwurf.ws .ws-auswahl-block > .ws-klein {
-    margin: 4px 0 12px;
-    font-size: max(16.5px, 0.92rem);
-    line-height: 1.4;
-  }
-  body.entwurf.ws .ws-einstiege.ws-kachel-liste,
-  body.entwurf.ws .ws-zusatz-raster {
-    gap: 10px;
-    margin: 12px 0 20px;
-  }
-  body.entwurf.ws .ws-auswahl-kachel,
-  body.entwurf.ws .ws-einstiege.ws-kachel-liste li a.ws-auswahl-kachel {
-    min-height: 0;
-    grid-template-columns: 42px minmax(0, 1fr);
-    padding: 12px 14px;
-    gap: 10px;
-    border-radius: 14px;
-  }
-  body.entwurf.ws .ws-kachel-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-  }
-  body.entwurf.ws .ws-kachel-icon img {
-    width: 22px;
-    height: 22px;
-  }
-  body.entwurf.ws .ws-kachel-inhalt {
-    gap: 3px;
-  }
-  body.entwurf.ws .ws-auswahl-kachel .ws-mat-titel {
-    font-size: max(18px, 1.02rem);
-    line-height: 1.24;
-  }
-  body.entwurf.ws .ws-kachel-kurz {
-    font-size: max(15.5px, 0.88rem);
-    line-height: 1.36;
-  }
-  body.entwurf.ws .ws-auswahl-kachel .ws-mat-meta {
-    font-size: max(13.5px, 0.78rem);
-    line-height: 1.28;
-    margin-top: 1px;
-  }
-}
-
-/* Bereichskacheln im geöffneten Workshop ebenfalls als klare Kacheln darstellen */
-body.entwurf.ws .ws-raster {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  border-bottom: 0;
-  padding-bottom: 4px;
-}
-body.entwurf.ws .ws-raster .ws-kachel {
-  background: var(--at-surface) !important;
-  border: 1.5px solid var(--at-line) !important;
-  border-left: 5px solid var(--at-accent) !important;
-  border-radius: 14px !important;
-  padding: 16px 18px !important;
-  box-shadow: none !important;
-}
-body.entwurf.ws .ws-raster .ws-kachel:hover,
-body.entwurf.ws .ws-raster .ws-kachel:focus-visible {
-  background: var(--at-surface-soft) !important;
-  border-color: var(--at-accent) !important;
+  body.entwurf.ws .ws-app { padding: 8px 12px 32px; }
+  body.entwurf.ws .ws-inhalt { padding: 0 2px 20px; }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mineral-context="2">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="light dark" />
@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="pdf-vorschau.css">
 <link rel="stylesheet" href="lernhandy/so-lerne-ich.css">
 <link rel="stylesheet" href="plattform-nav.css">
+<link rel="stylesheet" href="orientierung.css">
+  <script defer src="kachel-wechsel.js"></script>
 </head>
 <body class="entwurf ws">
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -30,7 +32,9 @@
         <h1 id="wsTitel">Workshop-Material</h1>
         <p id="wsUnter">Thema auswählen</p>
       </div>
-      <a class="ws-zurueck" id="wsZurueck" hidden href="zugang.html">← Zur Startseite</a>
+      <div class="ws-rueckweg">
+        <a class="seitenkopf-rueckweg" id="wsZurueck" hidden href="index.html#gemeinsam"><span aria-hidden="true">←</span> <span data-ws-ruecktext>Zurück zu den Lern-Treffs</span></a>
+      </div>
     </header>
 
     <nav class="ws-reiter" id="wsReiter" aria-label="Bereiche des Workshops"></nav>
@@ -41,15 +45,11 @@
 
     <footer class="ws-fuss">
     <p class="ws-druck-aktion"><button class="ws-knopf" type="button" id="wsDrucken">Diese Ansicht drucken</button> <a class="ws-knopf" href="druckvorlage.html">Kommunikations-Tafel &amp; Begleit-Karte</a></p>
-      <p>Alle Inhalte stammen aus dem vorhandenen Materialbestand von Alex &amp; Tilda.</p>
-      <p style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;">
-        <a href="zugang.html">Startseite</a>
-        <a href="material/index.html">Materialien zum Download</a>
-        <a href="praxis/index.html">Praxis: Apps sicher einstellen</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="barrierefreiheit.html">Barrierefreiheit</a>
-      </p>
+      <ul class="fuss-links">
+        <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
     </footer>
   </div>
 
@@ -57,7 +57,9 @@
   <script src="workshop-daten.js"></script>
   <script src="workshop-durchfuehrung.js"></script>
   <script src="pdf-vorschau-daten.js"></script>
-  <script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
+  <script src="rueckweg.js" data-at-root="" data-standard="gemeinsam"></script>
+<script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
+  <script src="lernhandy/kurzweg-lernweg.js"></script>
   <script src="workshop.js"></script>
   <script src="plattform-nav.js" data-at-root=""></script>
   <script src="bildfuehrung.js?v=gesamt-12"></script>

@@ -167,7 +167,7 @@
       ]
     },
     wa3: {
-      titel: "WA3 · Dein WhatsApp-Code",
+      titel: "WA3 · Dein Anmelde-Code",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Mein Bekannter schreibt: Schick mir mal den Code, der gerade per SMS kam!“",
@@ -175,7 +175,7 @@
         {
           label: "Code behalten, nicht senden",
           folge: drei(
-            "Dein WhatsApp-Konto bleibt bei dir. Ruf deinen Bekannten im Zweifel direkt an.",
+            "Dein Chat-Konto bleibt bei dir. Ruf deinen Bekannten im Zweifel direkt an.",
             "Ohne deinen Code lässt sich dein Konto nicht auf einem fremden Gerät einrichten. Ruf deinen Bekannten im Zweifel direkt an.",
             "Ohne den Bestätigungscode lässt sich dein Konto nicht auf einem neuen Gerät einrichten; per Anruf lässt sich klären, ob das Konto des Bekannten missbraucht wurde."
           )
@@ -183,8 +183,8 @@
         {
           label: "Code weiterschicken",
           folge: drei(
-            "Mit diesem Code kann jemand dein WhatsApp auf einem anderen Handy öffnen. Hol dir dann sofort Hilfe.",
-            "Mit dem Code lässt sich dein Konto auf einem fremden Gerät anmelden. Ändere dann rasch deine Anmeldung.",
+            "Mit diesem Code kann jemand dein Chat-Konto auf einem anderen Handy öffnen. Hol dir dann sofort Hilfe.",
+            "Mit dem Code lässt sich dein Konto auf einem fremden Gerät anmelden. Melde dich dann sofort neu mit deiner Telefon-Nummer an.",
             "Der Bestätigungscode ermöglicht die Übernahme deines Kontos auf einem anderen Gerät."
           )
         }
@@ -268,46 +268,46 @@
         },
         ablehnen: {
           tun: drei(
-            "Du hast Tilda geraten: Lehn ab. Jonas sieht jetzt nichts von Tilda.",
-            "Du hast Tilda geraten abzulehnen. Jonas sieht jetzt nichts von ihr.",
-            "Du hast Tilda geraten, die Anfrage abzulehnen. Jonas erhält keinen Einblick in ihr Profil."
+            "Du hast Tilda geraten: Lehn ab. Jonas wird nicht ihr Freund.",
+            "Du hast Tilda geraten abzulehnen. Jonas wird nicht ihr Freund.",
+            "Du hast Tilda geraten, die Anfrage abzulehnen. Jonas wird nicht ihr Freund."
           ),
           reaktionGeschichte: "„Danke. Die Anfrage ist weg. Das ist mir recht.“",
           reaktionSonst: "„So mache ich es auch. Ich muss niemanden annehmen.“"
         },
         entfernen: {
           tun: drei(
-            "Du hast Tilda geraten: Entferne ihn wieder. Jonas sieht ihre Fotos nicht mehr.",
-            "Du hast Tilda geraten, Jonas wieder zu entfernen. Er sieht ihre Fotos nicht mehr.",
-            "Du hast Tilda geraten, Jonas wieder zu entfernen. Er sieht ihre Fotos für Freunde nicht mehr."
+            "Du hast Tilda geraten: Entferne ihn wieder. Jonas ist nicht mehr ihr Freund.",
+            "Du hast Tilda geraten, Jonas wieder zu entfernen. Er ist nicht mehr ihr Freund.",
+            "Du hast Tilda geraten, Jonas wieder zu entfernen. Er ist nicht mehr in ihrer Freundesliste."
           ),
-          reaktionGeschichte: "„Gut. Das geht ja wieder weg.“",
-          reaktionSonst: "„Gut zu wissen. Das geht wieder weg.“"
+          reaktionGeschichte: "„Danke. Jetzt ist Jonas nicht mehr in meiner Liste.“",
+          reaktionSonst: "„So mache ich es auch. Ich darf jemanden wieder entfernen.“"
         }
       },
       wasWaereWenn: [
         {
           label: "Sieh erst ins Profil.",
           folge: drei(
-            "Tilda sieht ins Profil. Das Konto ist 3 Tage alt. Es gibt 1 Foto. Es gibt keine Beiträge. Tilda sagt: Das ist mir zu wenig. Sie nimmt nicht an. Dein Rat gibt Tilda Zeit. Sie sieht erst nach. Dann entscheidet sie selbst.",
-            "Tilda sieht sich das Profil an: Das Konto ist erst 3 Tage alt und hat nur 1 Foto. Das ist ihr zu wenig, deshalb nimmt sie nicht an. Mit deinem Rat konnte sie erst nachsehen und dann selbst entscheiden.",
-            "Tilda prüft das Profil: Das Konto besteht erst seit 3 Tagen und enthält nur ein Foto. Das genügt ihr nicht, und sie nimmt die Anfrage nicht an. Dein Rat hat ihr ermöglicht, zuerst nachzusehen und dann selbst zu entscheiden."
+            "Die 2 gemeinsamen Freunde sagen wenig über Jonas. Deshalb sieht Tilda ins Profil. Du siehst 1 Foto. Du siehst keine Beiträge. Im Profil steht nur wenig. Tilda sagt: Das ist mir zu wenig. Sie nimmt nicht an.",
+            "Zwei gemeinsame Freunde sagen wenig über Jonas, deshalb sieht Tilda sich das Profil an. Du siehst dort nur 1 Foto und keine Beiträge, im Profil steht also nur wenig. Das ist Tilda zu wenig, und sie nimmt nicht an.",
+            "Zwei gemeinsame Freunde sagen wenig aus, deshalb prüft Tilda das Profil. Du siehst dort nur ein Foto und keine Beiträge; das Profil enthält nur wenige Angaben. Das genügt Tilda nicht, und sie nimmt die Anfrage nicht an."
           )
         },
         {
           label: "Lehn die Anfrage ab.",
           folge: drei(
-            "Tilda lehnt ab. Die Anfrage ist weg. Jonas sieht nichts von Tilda. Tilda kennt Jonas vielleicht doch? Dann sucht sie ihn später selbst.",
-            "Tilda lehnt ab, und die Anfrage ist weg. Jonas sieht dadurch nichts von ihr. Falls sie ihn doch kennt, kann sie ihn später selbst suchen.",
-            "Tilda lehnt ab, und die Anfrage verschwindet. Jonas erhält dadurch keinen Einblick in ihr Profil. Sollte sie ihn doch kennen, kann sie ihn später selbst suchen."
+            "Die 2 gemeinsamen Freunde sagen wenig über Jonas. Tilda lehnt ab. Jonas wird nicht ihr Freund. Manche Fotos sind nur für die Freunde von Tilda. Diese Fotos sieht Jonas nicht. Öffentliche Fotos kann Jonas sehen. Öffentlich heißt: Alle können sie sehen. Kennt Tilda Jonas vielleicht doch? Dann sucht sie ihn später selbst.",
+            "Zwei gemeinsame Freunde sagen wenig über Jonas, denn vielleicht kennen auch sie ihn nicht. Tilda lehnt ab, und Jonas wird nicht ihr Freund. Fotos, die Tilda nur für ihre Freunde freigibt, sieht er deshalb nicht. Öffentliche Fotos kann dagegen jeder sehen, also auch Jonas. Falls Tilda ihn doch kennt, kann sie ihn später selbst suchen.",
+            "Zwei gemeinsame Freunde sagen wenig aus: Vielleicht kennen auch sie Jonas nicht persönlich. Tilda lehnt ab, und Jonas wird nicht in ihre Freundesliste aufgenommen. Fotos, die sie nur für Freunde freigegeben hat, sieht er deshalb nicht. Öffentliche Fotos kann dagegen jede Person sehen, auch Jonas. Sollte Tilda ihn doch kennen, kann sie ihn später selbst suchen."
           )
         },
         {
           label: "Nimm die Anfrage an.",
           folge: drei(
-            "Tilda nimmt an. Jonas sieht jetzt mehr von Tilda. Zum Beispiel ihre Fotos für Freunde. Gleich schreibt Jonas ihr. Er will einen Code. Tilda sagt: Das ist komisch. Was mache ich jetzt?",
-            "Tilda nimmt an. Jonas sieht jetzt mehr von ihr, zum Beispiel die Fotos für Freunde. Kurz danach schreibt er und will einen Code. Tilda findet das komisch und fragt dich noch einmal.",
-            "Tilda nimmt an. Jonas sieht nun mehr von ihr, etwa die Fotos für Freunde. Kurz darauf schreibt er und bittet um einen Code. Tilda findet das merkwürdig und fragt dich erneut."
+            "Tilda nimmt an. Jonas sieht jetzt mehr von Tilda. Zum Beispiel ihre Fotos für Freunde. Gleich schreibt Jonas ihr. Er will einen Code. Tilda merkt: Die 2 gemeinsamen Freunde sagen wenig über Jonas. Sie fragt: Was mache ich jetzt?",
+            "Tilda nimmt an. Jonas sieht jetzt mehr von ihr, zum Beispiel die Fotos für Freunde. Kurz danach schreibt er und will einen Code. Tilda merkt, dass zwei gemeinsame Freunde wenig über Jonas sagen, und fragt dich noch einmal.",
+            "Tilda nimmt an. Jonas sieht nun mehr von ihr, etwa die Fotos für Freunde. Kurz darauf schreibt er und bittet um einen Code. Tilda merkt, dass zwei gemeinsame Freunde wenig über Jonas aussagen, und fragt dich erneut."
           )
         }
       ]
@@ -347,7 +347,7 @@
         {
           label: "Konto auf Privat stellen",
           folge: drei(
-            "Neue Personen müssen dich erst fragen. Nur wer du erlaubst, sieht deine Fotos.",
+            "Neue Personen müssen dich erst fragen. Nur Personen mit deiner Erlaubnis sehen deine Fotos.",
             "Nur Personen, die du als Follower bestätigst, sehen deine Beiträge und Storys.",
             "Nur bestätigte Abonnent*innen sehen deine Inhalte; neue Anfragen musst du freigeben."
           )
@@ -379,8 +379,8 @@
         {
           label: "Einfach posten",
           folge: drei(
-            "Manche Menschen möchten nicht im Internet stehen und können sich ärgern. Du kannst das Foto jederzeit wieder löschen.",
-            "Das kann zu Ärger führen, weil nicht alle online gezeigt werden wollen. Du kannst es aber jederzeit wieder löschen.",
+            "Manche Menschen möchten nicht im Internet stehen und können sich ärgern. Du kannst das Foto löschen. Aber vielleicht gibt es schon Kopien.",
+            "Das kann zu Ärger führen, weil nicht alle online gezeigt werden wollen. Du kannst es löschen. Aber vielleicht gibt es dann schon Kopien.",
             "Ungefragtes Veröffentlichen verletzt das Recht am eigenen Bild; der Beitrag müsste dann wieder gelöscht werden."
           )
         }
@@ -466,7 +466,7 @@
       titel: "SC1 · Vor dem Senden prüfen",
       vorhersage: null,
       antworten: stdAntworten,
-      tildaFrage: "„Der Snap löscht sich doch gleich selbst – dann ist das Foto sicher weg, oder?“",
+      tildaFrage: "„Das Foto löscht sich doch gleich selbst – dann ist es sicher weg, oder?“",
       wasWaereWenn: [
         {
           label: "Erst überlegen, was du sendest",
@@ -537,7 +537,7 @@
 
     /* === 8. TIKTOK (tt1, tt2, tt3) === */
     tt1: {
-      titel: "TT1 · Was zeigt mir TikTok?",
+      titel: "TT1 · Welche Videos sehe ich?",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Ich habe einmal kurz ein Video angesehen – jetzt kommen nur noch solche!“",
@@ -654,7 +654,7 @@
       },
       vorbild: {
         handy: "Einstellungen · Ton, Schalter Lautlos: AN, getippt: Lautlos ausschalten",
-        leicht: "Alex kennt das. Sein Handy war auch einmal still. Alex sieht in den Einstellungen nach. Dort steht: Lautlos ist an. Alex schaltet Lautlos aus. Jetzt hört er den Ton wieder.",
+        leicht: "Alex kennt das. Sein Handy war auch einmal still. Alex sieht in den Einstellungen nach. Dort steht: Lautlos ist an. Alex schaltet diese Einstellung aus. Jetzt hört er den Ton wieder.",
         einfach: "Alex kennt das, denn sein Handy war auch einmal still. Er sieht in den Einstellungen nach und findet den Grund: „Lautlos“ ist an. Er schaltet es aus und hört den Ton wieder.",
         standard: "Alex kennt das Problem: Auch sein Handy blieb einmal still. Er sieht in den Einstellungen nach und stellt fest, dass „Lautlos“ eingeschaltet ist. Er schaltet es aus und hört den Ton wieder."
       },
@@ -817,8 +817,8 @@
         {
           label: "Wichtige Infos gegenprüfen",
           folge: drei(
-            "Gute Idee! KI-Programme können Fehler erfinden, auch wenn der Text schlau klingt. Prüfe wichtige Dinge woanders nach.",
-            "Richtig so: KI-Texte klingen oft sicher, können aber Fehler enthalten. Gegenprüfen schützt vor Irrtümern.",
+            "KI-Programme machen manchmal Fehler. Der Text klingt trotzdem schlau. Prüfe wichtige Dinge woanders nach.",
+            "KI-Texte klingen oft sicher, können aber Fehler enthalten. Gegenprüfen schützt vor Irrtümern.",
             "Unabhängiges Gegenprüfen verhindert, dass plausibel klingende KI-Fehler übernommen werden."
           )
         },
@@ -849,7 +849,7 @@
         {
           label: "Sofort Geld schicken",
           folge: drei(
-            "Auch echte klingende Stimmen können mit KI nachgemacht sein. Erst prüfen schützt dein Geld.",
+            "KI kann Stimmen nachmachen. Die Stimme klingt manchmal ganz echt. Erst prüfen schützt dein Geld.",
             "Stimm-Imitationen setzen oft auf Zeitdruck. Ein kurzer Kontrollanruf verhindert Schaden.",
             "Zeitdruck bei Geldforderungen ist ein typisches Muster bei Stimm-Klonen."
           )
@@ -1273,9 +1273,9 @@
         "Auch Alex hat eine sehr aktive Gruppe. Er tippt auf die Gruppe, wählt „Stumm“ und „8 Stunden“. Sein Handy bleibt still, die Nachrichten kommen weiterhin an."
       ),
       discover: drei(
-        "Du bist in einer WhatsApp-Gruppe. Heute schreiben alle sehr viel. Dein Handy macht immer wieder einen Ton. Du willst Ruhe. Du willst aber in der Gruppe bleiben.",
-        "In deiner WhatsApp-Gruppe schreiben heute alle sehr viel. Dein Handy klingelt ständig. Du möchtest Ruhe, willst aber in der Gruppe bleiben.",
-        "In einer WhatsApp-Gruppe treffen heute im Sekundentakt Nachrichten ein. Du möchtest die Benachrichtigungen stummschalten, ohne die Gruppe zu verlassen."
+        "Du bist in einer Chat-Gruppe. Heute schreiben alle sehr viel. Dein Handy macht immer wieder einen Ton. Du willst Ruhe. Du willst aber in der Gruppe bleiben.",
+        "In deiner Chat-Gruppe schreiben heute alle sehr viel. Dein Handy klingelt ständig. Du möchtest Ruhe, willst aber in der Gruppe bleiben.",
+        "In einer Chat-Gruppe treffen heute im Sekundentakt Nachrichten ein. Du möchtest die Benachrichtigungen stummschalten, ohne die Gruppe zu verlassen."
       ),
       wege: [
         { id: "stumm", label: "Stumm", wertung: "eigene" },
@@ -1359,6 +1359,7 @@
     },
     service: {
       titel: "Postfach · Nachfrage an Kundenservice",
+      themaKey: "einkaufen",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Ich habe eine Frage zu meiner Rechnung. Was schreibe ich in die E-Mail?“",
@@ -1383,6 +1384,7 @@
     },
     paket: {
       titel: "Postfach · Verdächtige Paketnachricht",
+      themaKey: "betrug",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Hier steht, ein Paket wartet auf Zoll-Geld. Ich habe aber nichts bestellt.“",
@@ -1407,6 +1409,7 @@
     },
     sicherheit: {
       titel: "Postfach · Gefälschte Sicherheitswarnung",
+      themaKey: "betrug",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Die E-Mail droht: ‚Konto in 24 Stunden gesperrt!‘ – soll ich schnell klicken?“",
@@ -1430,7 +1433,8 @@
       ]
     },
     anhang: {
-      titel: "Postfach · Unerwarteten Anhang prüfen",
+      titel: "Postfach · Anhang prüfen",
+      themaKey: "betrug",
       vorhersage: null,
       antworten: stdAntworten,
       tildaFrage: "„Da hängt eine Datei ‚Rechnung.exe‘ dran – aber ich kenne den Absender nicht.“",
@@ -1494,18 +1498,18 @@
     "sc1": {
       "jetztEinbauen": false,
       "frage": {
-        "leicht": "Du schickst ein Bild bei Snapchat. Nach 10 Sekunden siehst du es nicht mehr. Was glaubst du: Hat die andere Person das Bild noch?",
-        "einfach": "Du schickst ein Bild bei Snapchat, und nach 10 Sekunden siehst du es nicht mehr. Was glaubst du: Hat die andere Person das Bild noch?",
-        "standard": "Du verschickst ein Bild über Snapchat; nach 10 Sekunden ist es für dich nicht mehr sichtbar. Was vermutest du: Besitzt die andere Person es noch?"
+        "leicht": "Du schickst ein Bild im Bild-Chat. Nach 10 Sekunden siehst du es nicht mehr. Was glaubst du: Hat die andere Person das Bild noch?",
+        "einfach": "Du schickst ein Bild im Bild-Chat, und nach 10 Sekunden siehst du es nicht mehr. Was glaubst du: Hat die andere Person das Bild noch?",
+        "standard": "Du verschickst ein Bild über den Bild-Chat; nach 10 Sekunden ist es für dich nicht mehr sichtbar. Was vermutest du: Besitzt die andere Person es noch?"
       },
       "vermutungen": [
         "Nein. Das Bild ist weg.",
         "Vielleicht. Sie kann es gespeichert haben."
       ],
       "aufloesung": {
-        "leicht": "Du hast es gesehen: Die andere Person hat ein Bildschirm-Foto gemacht. Sie hat dein Bild noch. Snapchat meldet das oft. Aber nicht immer.",
-        "einfach": "Du hast es gesehen: Die andere Person hat ein Bildschirmfoto gemacht und hat dein Bild noch. Snapchat meldet das oft, aber nicht immer.",
-        "standard": "Du hast es gesehen: Die andere Person hat einen Screenshot gemacht und besitzt dein Bild weiterhin. Snapchat meldet das häufig, jedoch nicht in jedem Fall."
+        "leicht": "Du hast es gesehen: Die andere Person hat ein Bildschirm-Foto gemacht. Sie hat dein Bild noch. Der Bild-Chat meldet das oft. Aber nicht immer.",
+        "einfach": "Du hast es gesehen: Die andere Person hat ein Bildschirmfoto gemacht und hat dein Bild noch. Der Bild-Chat meldet das oft, aber nicht immer.",
+        "standard": "Du hast es gesehen: Die andere Person hat einen Screenshot gemacht und besitzt dein Bild weiterhin. Der Bild-Chat meldet das häufig, jedoch nicht in jedem Fall."
       },
       "hinweis": "Das Wort für den Screenshot so wählen wie in der Lektion des Themas."
     },
@@ -1513,9 +1517,9 @@
       "jetztEinbauen": false,
       "fachpruefung": "Vor dem Einbau an einer aktuellen Quelle prüfen, wie genau die Karte den Ort zeigt (§13).",
       "frage": {
-        "leicht": "Du öffnest Snapchat. Dein Standort ist an. Was glaubst du: Was sehen deine Freunde auf der Karte?",
-        "einfach": "Du öffnest Snapchat, und dein Standort ist an. Was glaubst du: Was sehen deine Freunde auf der Karte?",
-        "standard": "Du öffnest Snapchat mit eingeschaltetem Standort. Was vermutest du: Was sehen deine Freunde auf der Karte?"
+        "leicht": "Du öffnest der Bild-Chat. Dein Standort ist an. Was glaubst du: Was sehen deine Freunde auf der Karte?",
+        "einfach": "Du öffnest der Bild-Chat, und dein Standort ist an. Was glaubst du: Was sehen deine Freunde auf der Karte?",
+        "standard": "Du öffnest der Bild-Chat mit eingeschaltetem Standort. Was vermutest du: Was sehen deine Freunde auf der Karte?"
       },
       "vermutungen": [
         "Nur meine Stadt.",
@@ -1530,18 +1534,18 @@
     "tt1": {
       "jetztEinbauen": false,
       "frage": {
-        "leicht": "Du siehst ein Hunde-Video lange an. Was glaubst du: Was zeigt dir TikTok danach?",
-        "einfach": "Du siehst dir ein Hunde-Video lange an. Was glaubst du: Was zeigt dir TikTok danach?",
-        "standard": "Du siehst dir ein Hunde-Video besonders lange an. Was vermutest du: Was zeigt dir TikTok danach?"
+        "leicht": "Du siehst ein Hunde-Video lange an. Was glaubst du: Was zeigt dir die Video-App danach?",
+        "einfach": "Du siehst dir ein Hunde-Video lange an. Was glaubst du: Was zeigt dir die Video-App danach?",
+        "standard": "Du siehst dir ein Hunde-Video besonders lange an. Was vermutest du: Was zeigt dir die Video-App danach?"
       },
       "vermutungen": [
         "Mehr Hunde-Videos.",
         "Ganz andere Videos."
       ],
       "aufloesung": {
-        "leicht": "Du hast es gesehen: TikTok zeigt dir mehr Hunde-Videos. TikTok merkt sich: Das siehst du lange an.",
-        "einfach": "Du hast es gesehen: TikTok zeigt dir mehr Hunde-Videos, weil es sich merkt, was du lange ansiehst.",
-        "standard": "Du hast es gesehen: TikTok zeigt dir weitere Hunde-Videos, weil es auswertet, was du lange ansiehst."
+        "leicht": "Du hast es gesehen: die Video-App zeigt dir mehr Hunde-Videos. Die Video-App merkt sich: Das siehst du lange an.",
+        "einfach": "Du hast es gesehen: die Video-App zeigt dir mehr Hunde-Videos, weil es sich merkt, was du lange ansiehst.",
+        "standard": "Du hast es gesehen: die Video-App zeigt dir weitere Hunde-Videos, weil es auswertet, was du lange ansiehst."
       }
     },
     "ki2": {

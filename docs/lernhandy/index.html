@@ -9,7 +9,7 @@
   try {
     var params = new URLSearchParams(location.search || "");
     if (params.get("intern") === "1" || params.get("katalog") === "1") return;
-    var prefix = "AT_SLI_V1:";
+    var tabspeicher = "at-ps1-tab";
     var rawStufe = params.get("lang") || params.get("stufe");
     var normStufe = rawStufe === "standard" ? "alltag" : rawStufe;
     var theme = params.get("theme");
@@ -21,8 +21,8 @@
         meinLernweg: { companion: "beide", goals: [], checked: {}, custom: [], ausprobiert: [] },
         nutzerFelder: {}
       };
-      if (typeof window.name === "string" && window.name.indexOf(prefix) === 0) {
-        try { cur = Object.assign(cur, JSON.parse(window.name.slice(prefix.length)) || {}); } catch (e) {}
+      {
+        try { cur = Object.assign(cur, JSON.parse(sessionStorage.getItem(tabspeicher)) || {}); } catch (e) {}
       }
       cur.nutzerFelder = Object.assign({}, cur.nutzerFelder || {});
       if (normStufe && ["leicht", "einfach", "alltag"].indexOf(normStufe) !== -1) {
@@ -33,7 +33,7 @@
         cur.thema = theme;
         cur.nutzerFelder.thema = true;
       }
-      window.name = prefix + JSON.stringify(cur);
+      try { sessionStorage.setItem(tabspeicher, JSON.stringify(cur)); } catch (e) {}
     }
     var t = params.get("thema");
     var w = params.get("weg");   /* Navigation 20.11.2026: alte Adressen mit Lernweg-Kürzel öffnen diesen Lernweg */
@@ -646,28 +646,28 @@
   }
 
   const THEMEN_NAMEN = {
-    datenschutz: "1. Datenschutz",
-    whatsapp: "2. WhatsApp",
-    facebook: "3. Facebook",
-    instagram: "4. Instagram",
-    youtube: "5. YouTube",
-    snapchat: "6. Snapchat",
-    tiktok: "7. TikTok",
-    hilfe: "8. Hilfe bei Problemen",
-    ki: "9. KI und Chatbots",
-    fakes: "10. Fake News & Fakes",
-    betrug: "11. Online-Betrug",
-    einkaufen: "12. Online-Einkaufen"
+    datenschutz: "1. Meine Daten schützen",
+    whatsapp: "2. Nachrichten und Chats",
+    facebook: "3. Soziale Netzwerke",
+    instagram: "4. Fotos und Beiträge teilen",
+    youtube: "5. Videos suchen und ansehen",
+    snapchat: "6. Private Bilder und Nachrichten",
+    tiktok: "7. Kurze Videos und Empfehlungen",
+    hilfe: "8. Probleme lösen und Hilfe finden",
+    ki: "9. Künstliche Intelligenz nutzen",
+    fakes: "10. Informationen und Bilder prüfen",
+    betrug: "11. Betrug erkennen und vermeiden",
+    einkaufen: "12. Sicher einkaufen und bezahlen"
   };
 
   const THEMA_PIKTO = {
     datenschutz: "lock",
-    whatsapp: "whatsapp",
-    facebook: "facebook",
-    instagram: "instagram",
-    youtube: "youtube",
-    snapchat: "snapchat",
-    tiktok: "tiktok",
+    whatsapp: "message",
+    facebook: "people",
+    instagram: "photo",
+    youtube: "video",
+    snapchat: "message",
+    tiktok: "video",
     hilfe: "help",
     ki: "ki",
     fakes: "fake",
@@ -690,7 +690,7 @@
     yt2: "Video (Werbung überspringen)",
     yt3: "Video & Schalter (Autoplay)",
     sc1: "Chat (Hintergrund prüfen)",
-    sc2: "Schalter (Geistermodus)",
+    sc2: "Schalter (Standort verbergen)",
     sc3: "Chat (Nein sagen & Schutz)",
     tt1: "Video (Algorithmus durchbrechen)",
     tt2: "Video (Trends ablehnen)",
@@ -724,7 +724,7 @@
       standard: "Privatsphäre-Einstellungen für Statusmeldungen und geteilte Medien konfigurieren."
     },
     ge1: {
-      leicht: "Fremde Nummern schreiben dir auf WhatsApp, Instagram und TikTok. Du lernst das Blockieren.",
+      leicht: "Eine fremde Nummer schreibt dir. Du prüfst die Nachricht. Du übst, wie du die Nummer blockierst.",
       einfach: "Unbekannte Nachrichten erkennen, differenziert bewerten und Kontakte sicher blockieren.",
       standard: "Umgang mit unbekannten Absendern über drei Plattformen hinweg mit Echtheitsprüfung."
     },
@@ -734,14 +734,14 @@
       standard: "Phishing- und Fake-Links in Messenger-Nachrichten verifizieren."
     },
     wa3: {
-      leicht: "Jemand will deinen WhatsApp-Code. Dein Code bleibt wie dein Haustürschlüssel bei dir.",
+      leicht: "Jemand will deinen Anmelde-Code. Du übst, wie du den Code für dich behältst.",
       einfach: "Bestätigungscodes niemals an andere Personen weitergeben, auch nicht an Freunde.",
       standard: "Schutz von Zwei-Faktor- und Bestätigungscodes vor Kontoübernahme."
     },
     fb1: {
-      leicht: "Stelle die Zielgruppe deiner Facebook-Beiträge auf deine echten Freunde.",
+      leicht: "Stelle die Zielgruppe deiner Beiträge im sozialen Netzwerk auf deine echten Freunde.",
       einfach: "Beiträge vor öffentlicher Einsicht schützen durch Zielgruppen-Einstellungen.",
-      standard: "Konfiguration der Beitragssichtbarkeit auf Facebook."
+      standard: "Konfiguration der Beitragssichtbarkeit im sozialen Netzwerk."
     },
     fb2: {
       leicht: "Eine fremde Person will dein Freund werden. Schau erst in das Profil.",
@@ -754,9 +754,9 @@
       standard: "Verdächtige Nachrichten aus dem Freundeskreis vor Interaktion verifizieren."
     },
     ig1: {
-      leicht: "Schalte dein Instagram-Konto auf privat, damit Fremde deine Fotos nicht sehen.",
+      leicht: "Schalte dein der Foto-App-Konto auf privat, damit Fremde deine Fotos nicht sehen.",
       einfach: "Ein privates Profil verlangt deine Bestätigung für jeden neuen Follower.",
-      standard: "Privatsphäreeinstellungen für Instagram-Profile."
+      standard: "Privatsphäreeinstellungen für Profil in der Foto-Appe."
     },
     ig2: {
       leicht: "Frage andere Personen immer vorher, bevor du ein Foto von ihnen postest.",
@@ -780,13 +780,13 @@
     },
     sc1: {
       leicht: "Achte auf vertrauliche Briefe oder Adressen im Hintergrund deiner Schnappschüsse.",
-      einfach: "Snaps können gespeichert werden: Vor dem Absenden Bildhintergrund prüfen.",
+      einfach: "kurze Foto-Nachrichten können gespeichert werden: Vor dem Absenden Bildhintergrund prüfen.",
       standard: "Schutz vor unbeabsichtigter Preisgabe persönlicher Daten im Bildhintergrund."
     },
     sc2: {
-      leicht: "Schalte den Geistermodus an, damit niemand auf der Karte deinen Standort sieht.",
-      einfach: "Den Geistermodus auf der Snap-Map aktivieren, um den Aufenthaltsort zu schützen.",
-      standard: "Standortdatenschutz durch Aktivierung des Geistermodus."
+      leicht: "Schalte den Standort verbergen an, damit niemand auf der Karte deinen Standort sieht.",
+      einfach: "Den Standort verbergen auf der Karte für den Standort aktivieren, um den Aufenthaltsort zu schützen.",
+      standard: "Standortdatenschutz durch Aktivierung des Standort verbergen."
     },
     sc3: {
       leicht: "Jemand drängt dich zu privaten Fotos. Du darfst immer Nein sagen und blockieren.",
@@ -879,9 +879,9 @@
       standard: "Risikobewusste Auswahl von Zahlungsmethoden im E-Commerce."
     },
     ek3: {
-      leicht: "Im Online-Shop bezahlen: Prüfe die Bezahlart vor dem Kaufen.",
-      einfach: "Bezahlarten im Online-Shop vergleichen und sichere Zahlungswege wählen.",
-      standard: "Zahlungsmethoden beim Online-Einkauf sicher auswählen."
+      leicht: "Dein Paket kommt nicht. Finde den Kontakt zum Shop.",
+      einfach: "Deine Bestellung kommt nicht an. Finde heraus, wie du den Shop erreichst.",
+      standard: "Finde die passende Kontaktstelle, wenn deine Bestellung nicht ankommt."
     },
     "ek-post1": {
       leicht: "Paket kommt nicht an? Schreibe dem Shop sachlich mit deiner Bestell-Nummer.",
@@ -903,8 +903,8 @@
         href: "../lernkreis/index.html?ex=wa_ruhe",
         knopf: "Jetzt ausprobieren",
         beschreibung: {
-          leicht: "Eine WhatsApp-Gruppe schreibt viel. Du stellst sie stumm und bleibst dabei.",
-          einfach: "Ausprobieren, wie eine WhatsApp-Gruppe in Ruhe stumm geschaltet wird.",
+          leicht: "Eine Chat-Gruppe schreibt viel. Du stellst sie stumm und bleibst dabei.",
+          einfach: "Ausprobieren, wie eine Chat-Gruppe in Ruhe stumm geschaltet wird.",
           standard: "Benachrichtigungen einer Chat-Gruppe stummschalten, ohne auszutreten."
         }
       }
@@ -925,25 +925,25 @@
       {
         id: "paket",
         baustein: "E-Mail-Postfach",
-        titel: "Paket-Link prüfen",
+        titel: "Paket-Nachricht prüfen",
         href: "postfach.html?sz=paket&lernkreis=1",
         knopf: "Im Postfach üben",
         beschreibung: {
-          leicht: "Eine Paket-E-Mail fordert Geld über einen Link. Prüfe sie in Ruhe.",
-          einfach: "Verdächtige Paketbenachrichtigungen im E-Mail-Postfach erkennen.",
-          standard: "Phishing-Nachrichten im Namen von Paketdiensten prüfen."
+          leicht: "Du bekommst eine E-Mail zu einem Paket.",
+          einfach: "Du bekommst eine E-Mail zu einer Paketlieferung.",
+          standard: "Du erhältst eine E-Mail zur Zustellung eines Pakets."
         }
       },
       {
         id: "sicherheit",
         baustein: "E-Mail-Postfach",
-        titel: "Bank-Anfrage prüfen",
+        titel: "Sicherheits-Warnung prüfen",
         href: "postfach.html?sz=sicherheit&lernkreis=1",
         knopf: "Im Postfach üben",
         beschreibung: {
-          leicht: "Eine E-Mail sagt: Konto gesperrt. Prüfe sie direkt, ohne zu zahlen.",
-          einfach: "Gefälschte Sicherheitswarnungen von Banken sicher abwehren.",
-          standard: "Umgang mit vorgeblichen Sicherheitswarnungen per E-Mail."
+          leicht: "In einer E-Mail steht: Dein Bank-Konto ist gesperrt.",
+          einfach: "In einer E-Mail steht, dass dein Bankkonto gesperrt ist.",
+          standard: "Eine E-Mail meldet, dass dein Zugang zum Bankkonto gesperrt ist."
         }
       },
       {
@@ -953,9 +953,9 @@
         href: "postfach.html?sz=anhang&lernkreis=1",
         knopf: "Im Postfach üben",
         beschreibung: {
-          leicht: "Eine fremde E-Mail hat eine Datei angehängt. Sieh genau hin.",
-          einfach: "Unerwartete E-Mail-Anhänge einschätzen und sicher löschen.",
-          standard: "Risiken unbekannter Dateianhänge erkennen und abwehren."
+          leicht: "In einer E-Mail ist eine Datei. In der E-Mail steht: Das ist eine Rechnung.",
+          einfach: "Du bekommst eine E-Mail mit einer Datei. In der E-Mail steht, dass die Datei eine Rechnung ist.",
+          standard: "Du bekommst eine E-Mail mit einem Dateianhang, der als Rechnung bezeichnet wird."
         }
       }
     ],
@@ -976,10 +976,6 @@
       ? window.SoLerneIch.getMeinLernweg()
       : { ausprobiert: [] };
     return new Set((ml.ausprobiert || []).map((a) => String(a.id)));
-  }
-
-  function klonTitelOhneKuerzel(raw) {
-    return String(raw || "").replace(/^[A-Z]{1,3}\d\s+/, "");
   }
 
   function themaKurzname(themaId) {
@@ -1029,7 +1025,7 @@
       for (const k of einheitenKeys) {
         const wegDef = KURZWEGE[k];
         const beschreibung = (BESCHREIBUNGEN[k] && (BESCHREIBUNGEN[k][gewaehlteStufe] || BESCHREIBUNGEN[k].leicht)) || "Lerne selbstbestimmt im Übungs-Handy.";
-        const titel = k === "ek3" ? (wegDef.lektion || "Sicher bezahlen") : klonTitelOhneKuerzel(wegDef.name || "");
+        const titel = wegDef.name;
         karten += karteHtml({
           domId: `titel-${k}`,
           bereich: themaKurzname(themaId),

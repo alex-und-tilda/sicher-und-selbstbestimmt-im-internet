@@ -1,0 +1,138 @@
+/* Pädagogische Szenen und freiwillige Bildvergrößerung. */
+.lernmedium {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  inline-size: min(100%, 24rem);
+  margin-block: .5rem;
+}
+.lernmedium-bild {
+  display: block;
+  inline-size: min(100%, 12rem);
+  block-size: auto;
+  border-radius: .75rem;
+  object-fit: contain;
+}
+.lernmedium--handy .lernmedium-bild { inline-size: min(100%, 136px); }
+.lernmedium--kompakt .lernmedium-bild { inline-size: min(100%, 72px); }
+.lernmedium--prueffoto { inline-size: 100%; }
+.lernmedium--prueffoto .lernmedium-bild { inline-size: 100%; }
+.lernmedium-bedienung { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+.bildzoom {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .25rem .55rem;
+  font: inherit;
+  color: inherit;
+  background: var(--flaeche, #f6f3ed);
+  border: 1px solid var(--linie, #537d80);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.bildzoom:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.bildquelle:focus-visible { outline: 3px solid var(--ai-grund); outline-offset: 3px; }
+[data-theme="dark"] .bildquelle:focus-visible { outline-color: #f4f1e8; }
+/* AI-Kennzeichen: immer Petrol mit weißer Schrift und weißem Rand – auch dunkel und auf kleinen Bildern lesbar. */
+.bildquelle, .bildquelle-zeichen {
+  --ai-grund: #0d4855;
+  --ai-schrift: #fff;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: var(--ai-schrift);
+  background: var(--ai-grund);
+  border: 2px solid var(--ai-schrift);
+  box-shadow: 0 0 0 1px var(--ai-grund);
+  font-weight: 700;
+  line-height: 1;
+}
+.bildquelle {
+  inline-size: max(44px, 2.4em);
+  block-size: max(44px, 2.4em);
+  min-block-size: 44px;
+  padding: 0;
+  font-family: inherit;
+  font-size: .95em;
+  cursor: pointer;
+}
+.bildquelle-zeichen {
+  inline-size: 2em;
+  block-size: 2em;
+  font-size: .85em;
+  vertical-align: middle;
+}
+.bilddialog {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1rem;
+  overflow: auto;
+  color: #182627;
+  background: #f6f3ed;
+  border: 1px solid #537d80;
+  border-radius: 1rem;
+}
+.bilddialog img { display: block; width: min(100%, 320px); height: auto; margin: auto; }
+.bilddialog h2, .bilddialog p { margin: 0 0 .75rem; }
+.bilddialog img + p { margin-top: .75rem; }
+.bilddialog form { margin-top: .5rem; }
+.bilddialog::backdrop { background: rgb(14 29 33 / .62); }
+.bildquelle-uebersicht { font-size: .9em; }
+[data-theme="dark"] .bilddialog { color: #f4f1e8; background: #0e1d21; }
+.bilddialog .bildzoom { color: inherit; background: transparent; }
+.lesson-heading:has(.lernmedium) { flex-wrap: wrap; }
+.lesson-heading > .lernmedium { flex: 0 0 100%; }
+body.entwurf .lesson-heading .lernmedium > img {
+  inline-size: min(100%, 12rem);
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: none;
+}
+.themenkachel-bild--foto { position: relative; }
+.themenkachel-bild--foto > .kachel-foto { inline-size: 100%; block-size: 100%; object-fit: contain; }
+.themenkachel-bild--foto .bildkachel-symbol {
+  position: absolute;
+  inset: auto .2rem .2rem auto;
+  display: grid;
+  place-items: center;
+  inline-size: 35px;
+  block-size: 35px;
+  border-radius: 50%;
+  background: var(--flaeche, #f6f3ed);
+}
+.themenkachel-bild--foto .bildkachel-symbol img { inline-size: 25px; block-size: 25px; object-fit: contain; }
+.angebotskachel--alltagsmotiv .themenkachel-bild {
+  display: block;
+  inline-size: min(100%, 154px);
+  aspect-ratio: 154 / 124;
+  margin-inline: auto;
+}
+.lernmedium-ausschnitt {
+  position: relative;
+  inline-size: min(100%, 136px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .75rem;
+}
+.lernmedium-ausschnitt img {
+  position: absolute;
+  inline-size: var(--bild-breite);
+  max-inline-size: none;
+  block-size: auto;
+  inset: var(--bild-oben) auto auto var(--bild-links);
+}
+.lernmedium--kompakt .lernmedium-ausschnitt { inline-size: min(100%, 72px); }
+.lernmedium img { cursor: zoom-in; }
+@media print {
+  .lernmedium-bedienung .bildzoom { display: none; }
+  .lernmedium-bedienung .bildquelle, .bildquelle-zeichen { min-block-size: 0; color: black; background: white; border-color: black; box-shadow: none; }
+}
+[data-theme="dark"] .bildzoom {
+  color: #f4f1e8;
+  background: #0e1d21;
+  border-color: #537d80;
+}

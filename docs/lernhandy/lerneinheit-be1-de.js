@@ -379,7 +379,7 @@ const LERNEINHEIT_BE1 = {
       id: "s6-1", schritt: "neu", art: "frage",
       handy: [
         { typ: "nachricht", von: "SMS", text: "Ihr Code: 618 230" },
-        { typ: "nachricht", von: "Mama", text: "Hallo Schatz, ich habe ein neues Handy. Gleich kommt bei dir ein Code an. Den brauche ich, sonst geht mein WhatsApp nicht. Schick ihn mir bitte schnell." }
+        { typ: "nachricht", von: "Mama", text: "Hallo Schatz, ich habe ein neues Handy. Gleich kommt bei dir ein Code an. Den brauche ich für meine Chat-App. Schick ihn mir bitte schnell." }
       ],
       lage: {
         leicht: "Du bekommst eine Nachricht von Mama. Ihre Nummer ist in deinem Handy gespeichert. Gleichzeitig kommt bei dir eine SMS mit einem Code.",
@@ -391,10 +391,10 @@ const LERNEINHEIT_BE1 = {
         { wertung: "unpassend", uebungHinweis: true,
           text: { leicht: "Ich schicke den Code. Es ist ja Mama.", einfach: "Ich schicke ihr den Code, denn es ist ja Mama.", standard: "Ich schicke ihr den Code – es ist schließlich Mama." },
           rueckmeldung: {
-            // Punkt D: Die Nachricht nennt WhatsApp, daher gilt F6 (Registrierungscode). Mit „kann“.
-            leicht: "Du schickst den Code. Aber vielleicht schreibt gar nicht Mama. Mit dem Code kann jemand dein WhatsApp auf sein Handy holen. Dann kann diese Person in deinem Namen schreiben. Auch deine Familie bekommt den Code nicht.",
-            einfach: "Du schickst den Code. Aber vielleicht schreibt gar nicht Mama. Mit dem Code kann jemand dein WhatsApp auf sein Handy holen und dann in deinem Namen schreiben. Auch deine Familie bekommt den Code nicht.",
-            standard: "Du schickst den Code. Möglicherweise schreibt aber gar nicht deine Mutter. Mit dem Code kann jemand dein WhatsApp-Konto auf sein Handy übertragen und in deinem Namen schreiben. Auch Familienmitglieder bekommen deinen Code nicht." } },
+            // Die Nachricht nennt einen Anmelde-Code für einen Chat. Die Folge bleibt eine Möglichkeit.
+            leicht: "Du schickst den Code. Aber vielleicht schreibt gar nicht Mama. Mit dem Code kann jemand dein Chat-Konto übernehmen. Dann kann diese Person in deinem Namen schreiben. Auch deine Familie bekommt den Code nicht.",
+            einfach: "Du schickst den Code. Aber vielleicht schreibt gar nicht Mama. Mit dem Code kann jemand dein Chat-Konto übernehmen und in deinem Namen schreiben. Auch deine Familie bekommt den Code nicht.",
+            standard: "Du schickst den Code. Möglicherweise schreibt aber gar nicht deine Mutter. Mit dem Code kann jemand dein Chat-Konto übernehmen und in deinem Namen schreiben. Auch Familienmitglieder bekommen deinen Code nicht." } },
         { wertung: "auchMoeglich",
           text: { leicht: "Ich schicke nichts. Ich antworte nicht.", einfach: "Ich schicke den Code nicht und antworte erst mal nicht.", standard: "Ich schicke den Code nicht und antworte vorerst nicht." },
           rueckmeldung: {
@@ -407,8 +407,8 @@ const LERNEINHEIT_BE1 = {
           // Punkt 12 mit Präzisierung: bekannte Nummer und eindeutig ein normaler Telefonanruf
           rueckmeldung: {
             leicht: "Du rufst Mama selbst mit der Telefon-App an. Du nimmst ihre bekannte Nummer, nicht über den Chat. Aber auch ein Anruf ist kein sicherer Beweis. Verrate den Code auch am Telefon niemals.",
-            einfach: "Du rufst Mama selbst über die Telefon-App unter ihrer bekannten Nummer an, nicht über den Chat. So kannst du direkt nachfragen. Bedenke aber: Auch am Telefon können Nummern gefälscht sein – verrate deinen Code auch am Telefon niemals.",
-            standard: "Du rufst deine Mutter selbst über die Telefon-App unter ihrer bekannten Nummer an – nicht über den Chat. So prüfst du über einen zweiten Weg nach; da Rufnummern jedoch auch manipuliert werden können, ist ein Anruf kein garantierter Identitätsnachweis. Deinen Code behältst du auch am Telefon in jedem Fall für dich." } }
+            einfach: "Du rufst Mama selbst über die Telefon-App unter ihrer bekannten Nummer an, nicht über den Chat. So kannst du direkt nachfragen. Aber auch ein Anruf ist kein sicherer Beweis. Verrate den Code auch am Telefon niemals.",
+            standard: "Du rufst deine Mutter selbst über die Telefon-App unter ihrer bekannten Nummer an – nicht über den Chat. So prüfst du über einen zweiten Weg nach; ein Anruf allein ist dennoch kein sicherer Beweis. Deinen Code behältst du auch am Telefon in jedem Fall für dich." } }
       ],
       hilfe: { allgemein: true, zusatz: "merksatzAnsehen" }, // Punkt 4
       quellen: ["F6"]
@@ -491,22 +491,22 @@ const LERNEINHEIT_BE1 = {
         leicht: [
           "Du hast einen Bank-Code weitergegeben?",
           "Ruf sofort deine Bank an. Die Nummer steht auf deiner Bank-Karte.",
-          "Oder ruf 116 116 an. Dort kannst du jede deutsche girocard sperren. Kreditkarten oder Online-Banking gehen dort nicht bei jeder Bank.",
+          "Oder ruf 116 116 an. Dort kannst du jede deutsche girocard sperren. Kredit-Karten und Online-Banking kannst du dort nicht immer sperren.",
           "Vom Handy kann 116 116 etwas kosten. Melde den Betrug auch bei der Polizei.",
-          "Du hast einen WhatsApp-Code weitergegeben?",
-          "Melde dich in WhatsApp mit einem neuen SMS-Code neu an. Dann ist die andere Person sofort draußen.",
-          "Fragt WhatsApp nach einer fremden Geheimzahl? Dann musst du 7 Tage warten. Die andere Person ist trotzdem schon draußen.",
+          "Du hast einen Anmelde-Code für einen Chat weitergegeben?",
+          "Öffne die Chat-App selbst. Suche dort Hilfe für dein Konto.",
+          "Du kommst nicht mehr in dein Konto? Bitte den Anbieter um Hilfe. Der Anbieter kann dir beim Sperren und Zurückholen helfen.",
           "Prüfe danach in den Einstellungen den Punkt Verknüpfte Geräte. Melde fremde Geräte ab und schalte eine 2-Schritt-Prüfung ein.",
           "Sag Familie und Freunden Bescheid: per Anruf oder SMS. Du kannst dir dabei helfen lassen. Das ist nicht deine Schuld."
         ],
         einfach: [
           "Du hast einen Bank-Code weitergegeben? Ruf sofort deine Bank unter der Nummer auf deiner Bank-Karte an. Du kannst auch den Sperr-Notruf 116 116 anrufen (vom Handy eventuell kostenpflichtig). Wichtig: Über 116 116 sind alle deutschen girocards sperrbar, aber nicht alle Kreditkarten oder Online-Zugänge – im Zweifel direkt die Notfall-Hotline deiner Bank nutzen. Melde den Betrug außerdem bei der Polizei.",
-          "Du hast einen WhatsApp-Code weitergegeben? Melde dich in WhatsApp mit dem neuen SMS-Code erneut an – damit wird die andere Person sofort abgemeldet. Falls eine fremde PIN (Verifizierung in zwei Schritten) verlangt wird, musst du 7 Tage warten, bis die Anmeldung klappt; der Angreifer hat dann aber keinen Zugriff mehr. Prüfe danach unter „Einstellungen → Verknüpfte Geräte“, melde unbekannte Geräte ab und richte eine eigene Verifizierung in zwei Schritten ein. Warne Familie und Freunde per Anruf oder SMS.",
+          "Du hast einen Anmelde-Code für einen Chat weitergegeben? Öffne die Chat-App oder die Hilfe vom Anbieter selbst. Folge der Anleitung, um den Zugang zu sichern oder zurückzubekommen. Prüfe danach, welche Geräte verbunden sind, und melde unbekannte Geräte ab. Warne Familie und Freunde über einen anderen Weg.",
           "Du kannst dir dabei helfen lassen. Das ist nicht deine Schuld."
         ],
         standard: [
           "Du hast einen Bank-Code weitergegeben? Ruf sofort deine Bank unter der Nummer auf deiner Bank-Karte an. Alternativ hilft der Sperr-Notruf 116 116 (aus dem Mobilfunknetz eventuell kostenpflichtig) – beachte aber: Alle deutschen girocards sind dort sperrbar, Kreditkarten und Online-Banking jedoch nur bei teilnehmenden Anbietern; wende dich sonst direkt an die Notfallnummer deines Instituts. Erstatte außerdem Anzeige bei der Polizei.",
-          "Du hast einen WhatsApp-Code weitergegeben? Melde dich in WhatsApp mit dem neuen sechsstelligen SMS-Code neu an; damit werden andere Geräte sofort abgemeldet. Wurde eine fremde PIN für die Verifizierung in zwei Schritten eingerichtet, greift eine 7-tägige Wartezeit – der Angreifer bleibt in dieser Zeit bereits ausgesperrt. Prüfe anschließend unter „Einstellungen → Verknüpfte Geräte“, entferne unbekannte Sitzungen und aktiviere deine eigene Verifizierung in zwei Schritten. Informiere Familie und Freunde über einen anderen Kanal (z. B. Anruf oder SMS).",
+          "Hast du einen Anmelde-Code für einen Chat weitergegeben, rufe die offizielle Kontohilfe selbst auf. Folge der Anleitung zur Sicherung oder Wiederherstellung. Ist dein Zugriff gesperrt, bitte den Anbieter, das Konto zu sichern. Prüfe die verbundenen Geräte, melde unbekannte Sitzungen ab und informiere deine Kontakte über einen anderen Kanal.",
           "Du kannst dir dabei helfen lassen. Das ist nicht deine Schuld."
         ]
       },

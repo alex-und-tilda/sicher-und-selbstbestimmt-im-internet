@@ -45,8 +45,211 @@
     schalterAn: "An", schalterAus: "Aus", erlauben: "Erlauben", nichtErlauben: "Nicht erlauben", melden: "Melden", blockierenUndMelden: "Blockieren und Melden",
     appOeffnen: "App selbst öffnen", linkPruefen: "Link prüfen", perspektiveEigen: "Meine Ansicht", perspektiveFremd: "Was Fremde sehen",
     auftrag: "Eine Sache für heute:", mailFakeBanner: "Übungs-Postfach · Nicht echt · Keine echten E-Mails",
-    dasMerkeIchMir: "Das merke ich mir", fuerHeuteAufhoeren: "Für heute aufhören", nochEineLage: "Noch eine Lage"
+    dasMerkeIchMir: "Das merke ich mir", fuerHeuteAufhoeren: "Für heute aufhören", nochEineLage: "Noch eine Lage",
+    nochEineLageAusprobieren: "Noch eine Lage ausprobieren",
+    /* F5 §3 und §5: Lernumgebungen und „Den anderen Weg ansehen“ (für die Prüfgruppe vorgemerkt, §13) */
+    zeigtEsDir: "{figur} zeigt es dir. Dann machst du es selbst.",
+    brauchtRat: "{figur} braucht deinen Rat.",
+    allein: "Jetzt machst du es allein.",
+    andererWeg: "Den anderen Weg ansehen",
+    andereWege: "Andere Wege ansehen",
+    duUebst: "Du übst:",
+    nurEinBlick: "Das ist nur ein Blick. Es zählt nicht.",
+    zurueckZurUebung: "Zurück zur Übung",
+    hilfeUndSchritte: "Hilfe und weitere Schritte",
+    hilfeBeiAufgabe: "Hilfe bei dieser Aufgabe",
+    zurueckZumSchritt: "Zurück zum Schritt",
+    tippZurAufgabe: "Tipp zur Aufgabe"
   };
+
+  /* E65-Schrittzuordnung für das Referenzthema WhatsApp (V170, 07.12.2026).
+     Eine gemeinsame Datenquelle für Standardansicht, „Ein Satz pro Seite.“ und Strukturprüfung.
+     Status der konkreten Schrittzuordnung je Lernweg: Arbeitsfassung bis zur persönlichen
+     Abnahme und Prüfgruppen-Erprobung (§13). Alle übrigen 31 Lernwege bleiben unberührt. */
+  const E65_KATEGORIE_TITEL = {
+    vorbild: "Vormachen",
+    erklaerung: "Erklärung und Regel",
+    wiederholung: "Wiederholung",
+    anwendung: "Weitere Anwendung",
+    alltag: "Für deinen Alltag"
+  };
+  const E65_WECHSEL_HINWEIS = {
+    leicht: "Du lernst jetzt auf eine andere Art. Es geht beim nächsten passenden Schritt weiter.",
+    einfach: "Deine Lern-Einstellung hat gewechselt. Es geht beim nächsten passenden Schritt weiter.",
+    standard: "Die Lernumgebung wurde gewechselt. Du machst beim nächsten passenden Schritt weiter."
+  };
+  const E65_LERNWEG_PLAENE = {
+    ge1: {
+      status: "Arbeitsfassung",
+      gefuehrt: {
+        pflicht: ["s0-einstieg", "s3-vormachen", "s1-erleben", "s4-ausprobieren", "s2-verstehen", "s5-anna", "s6-instagram"],
+        freiwillig: {
+          anwendung: ["s7-tiktok"],
+          wiederholung: ["s8-wiederholen"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: true,
+        hinweisEingeklappt: false
+      },
+      unterstuetzt: {
+        pflicht: ["s1-erleben", "s4-ausprobieren", "s2-verstehen", "s5-anna", "s6-instagram"],
+        freiwillig: {
+          vorbild: ["s3-vormachen"],
+          erklaerung: ["s0-einstieg"],
+          anwendung: ["s7-tiktok"],
+          wiederholung: ["s8-wiederholen"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: false
+      },
+      frei: {
+        pflicht: ["s4-ausprobieren", "s5-anna", "s6-instagram"],
+        freiwillig: {
+          vorbild: ["s3-vormachen"],
+          erklaerung: ["s0-einstieg", "s2-verstehen", "s1-erleben"],
+          anwendung: ["s7-tiktok"],
+          wiederholung: ["s8-wiederholen"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: true
+      }
+    },
+    wa2: {
+      status: "Arbeitsfassung",
+      sicherheitsHinweisSchritt: "s9-transfer",
+      sicherheitsZielSchritt: "s7-neu",
+      gefuehrt: {
+        pflicht: ["s2-verstehen", "s3-vorbild", "s1-erleben", "s4-merksatz", "s5-1", "s5-2", "s5-3", "s6-uebung", "s7-neu"],
+        freiwillig: {
+          wiederholung: ["s8-erinnern"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: true,
+        hinweisEingeklappt: false
+      },
+      unterstuetzt: {
+        pflicht: ["s1-erleben", "s5-1", "s5-2", "s5-3", "s6-uebung", "s4-merksatz", "s7-neu"],
+        freiwillig: {
+          vorbild: ["s3-vorbild"],
+          erklaerung: ["s2-verstehen"],
+          wiederholung: ["s8-erinnern"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: false
+      },
+      frei: {
+        pflicht: ["s6-uebung", "s5-2", "s5-3", "s7-neu"],
+        freiwillig: {
+          vorbild: ["s3-vorbild"],
+          erklaerung: ["s2-verstehen", "s4-merksatz", "s1-erleben"],
+          anwendung: ["s5-1"],
+          wiederholung: ["s8-erinnern"],
+          alltag: ["s9-transfer"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: true
+      }
+    },
+    wa3: {
+      status: "Arbeitsfassung",
+      gefuehrt: {
+        pflicht: ["s1", "s2", "s3b-mitmachen", "s4", "s3", "s5"],
+        freiwillig: {
+          alltag: ["auftrag"]
+        },
+        tippOffen: true,
+        hinweisEingeklappt: false
+      },
+      unterstuetzt: {
+        pflicht: ["s1", "s4", "s3", "s5"],
+        freiwillig: {
+          vorbild: ["s2"],
+          anwendung: ["s3b-mitmachen"],
+          alltag: ["auftrag"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: false
+      },
+      frei: {
+        pflicht: ["s4", "s5"],
+        freiwillig: {
+          vorbild: ["s2"],
+          erklaerung: ["s1", "s3"],
+          anwendung: ["s3b-mitmachen"],
+          alltag: ["auftrag"]
+        },
+        tippOffen: false,
+        hinweisEingeklappt: true
+      }
+    }
+  };
+
+  /* Die drei Referenzen behalten ihre redaktionell festgelegte Reihenfolge.
+     Die anderen regulären Wege verwenden dieselben Lernphasen und stabile Schritt-IDs. */
+  function e65PlanFuer(weg) {
+    if (Object.hasOwn(E65_LERNWEG_PLAENE, weg.id)) return E65_LERNWEG_PLAENE[weg.id];
+    if (!global.KURZWEGE || !Object.hasOwn(global.KURZWEGE, weg.id)) return null;
+    const nachArt = (...arten) => weg.schritte.filter(s => arten.includes(s.art)).map(s => s.id);
+    const lage = nachArt("situation");
+    const vorbild = nachArt("vorbild");
+    const regel = nachArt("merksatz");
+    const handlung = nachArt("uebung");
+    const alltag = nachArt("transfer");
+    const entscheidungen = nachArt("entscheidung");
+    const ersteUebung = weg.schritte.findIndex(s => s.art === "uebung");
+    const davor = weg.schritte.slice(0, ersteUebung).filter(s => s.art === "entscheidung").map(s => s.id);
+    const anwendung = entscheidungen.filter(id => !davor.includes(id));
+    const gruppen = { vorbild, erklaerung: [...lage, ...regel], wiederholung: nachArt("erinnern"), anwendung: entscheidungen, alltag };
+    const plan = (pflicht, tippOffen, hinweisEingeklappt) => ({
+      pflicht, tippOffen, hinweisEingeklappt,
+      freiwillig: Object.fromEntries(Object.entries(gruppen).map(([kat, ids]) => [kat, ids.filter(id => !pflicht.includes(id))]))
+    });
+    return {
+      gefuehrt: plan([...lage, ...vorbild, ...regel, ...davor, ...handlung, ...anwendung, ...alltag], true, false),
+      unterstuetzt: plan([...lage, ...handlung, ...regel, ...anwendung, ...alltag], false, false),
+      frei: plan([...handlung, ...anwendung, ...alltag], false, true)
+    };
+  }
+
+  function e65MerkstandUebernehmen(schritte, folge, zielId, erledigt) {
+    const pos = folge.findIndex(i => schritte[i]?.id === zielId);
+    for (const i of folge.slice(0, Math.max(0, pos))) {
+      const id = schritte[i].id;
+      if (id !== "anwendung" && id !== "s0-lage") erledigt.add(id);
+    }
+  }
+
+  function e65WechselSchritt(alleSchritte, folgeIndices, zielSchrittId, erledigtSet, vorherPflichtIds) {
+    if (!Array.isArray(folgeIndices) || !folgeIndices.length) return { index: 0, gewechselt: false };
+    if (!zielSchrittId) return { index: folgeIndices[0], gewechselt: false };
+    const direkter = folgeIndices.find((idx) => alleSchritte[idx] && alleSchritte[idx].id === zielSchrittId);
+    if (direkter !== undefined) return { index: direkter, gewechselt: false };
+
+    const erledigt = erledigtSet instanceof Set ? erledigtSet : new Set(Array.isArray(erledigtSet) ? erledigtSet : []);
+    const zielAllePos = alleSchritte.findIndex((s) => s && s.id === zielSchrittId);
+    const vorherListe = Array.isArray(vorherPflichtIds) ? vorherPflichtIds : [];
+    const zielVorherPos = vorherListe.indexOf(zielSchrittId);
+
+    if (zielVorherPos >= 0) {
+      for (let p = zielVorherPos + 1; p < vorherListe.length; p++) {
+        const kandidatId = vorherListe[p];
+        const kandidatIdx = folgeIndices.find((idx) => alleSchritte[idx] && alleSchritte[idx].id === kandidatId);
+        if (kandidatIdx !== undefined && !erledigt.has(kandidatId)) {
+          return { index: kandidatIdx, gewechselt: true };
+        }
+      }
+    }
+    if (zielAllePos >= 0) {
+      const nachher = folgeIndices.find((idx) => idx > zielAllePos && alleSchritte[idx] && !erledigt.has(alleSchritte[idx].id));
+      if (nachher !== undefined) return { index: nachher, gewechselt: true };
+    }
+    const ersterOffener = folgeIndices.find((idx) => alleSchritte[idx] && !erledigt.has(alleSchritte[idx].id));
+    if (ersterOffener !== undefined) return { index: ersterOffener, gewechselt: true };
+    return { index: folgeIndices[folgeIndices.length - 1], gewechselt: true };
+  }
   /* Überschriften zum Aufklappen im Lernbereich (Bedientext, Schlüssel im Datenformat) */
   const AUFKLAPPEN = { istPassiert: T.istPassiert };
   /* Anruf-Knöpfe: weiches Trennzeichen nur an der Silbengrenze; Name für Vorleseprogramme ohne Zeichen */
@@ -56,7 +259,39 @@
 
   /* Freigegebene Szenen aus dem Bibliothekskatalog; Entwürfe bleiben im privaten Bauordner. */
   const SCENE_ALT = {
-    "betrug-abo": "Tilda prüft ein Angebot auf ihrem Handy; eine Lupe steht daneben.",
+    "lernhandy-yt2-v216": "Alex schaut ein Video und überlegt. Groß daneben: das Video mit einer Werbung für Kopfhörer.",
+    "lernhandy-h2-v216": "Alex schaut verwundert auf sein Handy. Tilda schaut zu ihm. Groß daneben: drei neue Nachrichten.",
+    "lernhandy-fn2-v216": "Tilda liest eine Nachricht und überlegt. Groß daneben: die Nachricht.",
+    "lernhandy-sc3-v216": "Tilda liest eine Nachricht und überlegt. Groß daneben: ein Kontakt und eine Nachricht mit einer Kamera.",
+    "lernhandy-fb3-v216": "Tilda liest eine Nachricht und überlegt. Groß daneben: ein Euro-Zeichen und ein Link.",
+    "lernhandy-fn1-v216": "Tilda liest eine Nachricht und überlegt. Groß daneben: eine Nachricht mit Geld.",
+    "lernhandy-be1-v216": "Alex überlegt vor seinem Handy. Groß daneben: ein Anruf ohne Namen mit einem grünen und einem roten Hörer.",
+    "anruf-selbst-v201": "Tilda telefoniert ruhig. Alex sitzt neben ihr. Groß daneben ist ein Telefon-Hörer.",
+    "anruf-druck-v201": "Tilda telefoniert und schaut besorgt. Alex ist bei ihr. Groß daneben ist ein Anruf mit Ton-Wellen.",
+    "wer-darf-sehen-v201": "Alex stellt ein, wer sein Foto sehen darf. Groß daneben sind drei Möglichkeiten.",
+    "anmelde-code-v201": "Tilda hat einen Code auf ihrem Handy. Eine fremde Person schreibt ihr. Alex schaut mit.",
+    "nachricht-link-v201": "Alex liest eine Nachricht über ein Paket. Darin ist ein Link. Er überlegt.",
+    "unbekannte-nachricht-v201": "Tilda sieht eine Nachricht von einer unbekannten Person und überlegt. Alex schaut mit.",
+    "bezahlwege-v201": "Tilda sieht auf dem Handy drei Wege zum Bezahlen. Sie hält eine Karte. Alex schaut mit.",
+    "video-ansehen-v201": "Alex und Tilda sehen zusammen ein Video. Sie sehen genau hin.",
+    "trend-video-v201": "Alex zeigt Tilda ein Tanz-Video. Tilda überlegt.",
+    "chat-nachricht-v201": "Tilda zeigt Alex eine Nachricht aus einem Chat. Alex überlegt.",
+    "standort-frage-v201": "Tilda wird gefragt, ob sie ihren Standort teilt. Alex schaut mit.",
+    "foto-mit-brief-v201": "Tilda will ein Foto senden. Auf dem Foto liegt hinten ein Brief.",
+    "online-einkauf-lieferung-entwurf-v1": "Alex sieht auf dem Handy Schuhe und ein Paket.",
+    "alex-tilda-unbekannt-innehalten-entwurf-v2": "Tilda sieht eine Nachricht von einer unbekannten Person und überlegt. Alex schaut mit.",
+    "tt1-entwurf-v1": "Alex hält ein Handy mit drei Videos und überlegt.",
+    "be3-v2": "Tilda liest an einem Tisch mit Büchern eine Nachricht auf dem Handy.",
+    "ig1-v2": "Tilda ändert Einstellungen in ihrem Handy.",
+    "ds2-v2": "Alex tippt auf Einstellungen in seinem Handy.",
+    "facebook-anfragen-entwurf-v1": "Tilda sieht eine Freundschafts-Anfrage auf dem Handy und überlegt. Alex schaut mit.",
+    "lernhandy-be2-geldgewinn-v2": "Tilda liest auf dem Handy eine E-Mail. Die Lupenansicht zeigt einen Briefumschlag und Geldscheine.",
+    "lernhandy-h1-nachricht-haengt-v1": "Alex schaut auf sein Handy. Die Lupe zeigt eine Nachricht und eine Uhr.",
+    "lernhandy-ig2-vor-dem-teilen-fragen-v1": "Tilda hält Alex das Handy mit ihrem gemeinsamen Foto hin und fragt ihn etwas.",
+    "lernhandy-ek1-shop-ansehen-v1": "Tilda schaut auf ein Schuhangebot auf ihrem Handy.",
+    "lernhandy-be1-anruf-v3": "Alex betrachtet sein klingelndes Handy.",
+    "lernhandy-tt3-pause-v2": "Tildas Handy liegt auf dem Tisch. Daneben ist ein Pause-Zeichen zu sehen.",
+    "betrug-abo": "Tilda schaut auf ihr Handy. Daneben sind Puzzle-Teile und ein Achtung-Zeichen.",
     "betrug-gewinn": "Eine Nachricht verspricht Tilda einen Gewinn.",
     "betrug-grundwissen": "Tilda bekommt eine falsche E-Mail. Daneben ein Warnzeichen.",
     "betrug-hallo-mama": "Eine fremde Nummer bittet Tilda um Geld und sagt: Ich bin dein Kind.",
@@ -68,7 +303,7 @@
     "betrug-tricks": "Tilda soll Geld für ein Paket zahlen. Sie macht Stopp.",
     "datenschutz-daten-anfrage": "Eine Nachricht fragt nach Tildas privaten Daten.",
     "datenschutz-passwort": "Tilda schützt ihr Handy. Daneben ein Schloss.",
-    "datenschutz-private-daten": "Tilda soll Daten eintragen. Sie zögert.",
+    "datenschutz-private-daten": "Alex und Tilda sehen sich eine Karte mit persönlichen Daten an. Daneben ist ein Schloss.",
     "einkaufen-achtung": "Ein Angebot drängt: nur heute. Tilda bleibt ruhig.",
     "einkaufen-bezahlen": "Tilda bezahlt sicher. Daneben ein Schloss.",
     "einkaufen-hilfe": "Alex und Tilda schicken ein Paket zurück.",
@@ -79,10 +314,10 @@
     "facebook-profil": "Tilda schaut ihr eigenes Profil an.",
     "fakes-bilder": "Tilda prüft ein Bild mit der Lupe.",
     "fakes-pruefen": "Alex und Tilda prüfen eine Nachricht auf zwei Geräten.",
-    "fakes-stimmen": "Tilda bekommt einen Anruf. Sie ist misstrauisch.",
+    "fakes-stimmen": "Alex und Tilda halten ein Handy. Tilda schaut besorgt.",
     "hilfe-beweise": "Alex und Tilda machen ein Bild vom Bildschirm.",
-    "hilfe-handlungsplan": "Alex und Tilda melden eine gemeine Nachricht.",
-    "hilfe-stress": "Tilda bekommt gemeine Nachrichten. Sie ist traurig. Alex steht neben ihr.",
+    "hilfe-handlungsplan": "Alex und Tilda zeigen auf einen Plan mit drei Schritten.",
+    "hilfe-stress": "Tilda hält ihr Handy mit einem Pause-Zeichen und denkt nach. Alex steht ruhig neben ihr.",
     "hilfe-unterstuetzung": "Alex hört Tilda zu. Er hilft ihr.",
     "instagram-bearbeitet": "Tilda und Alex vergleichen zwei Fotos. Eines ist bearbeitet.",
     "instagram-story": "Tilda filmt eine kurze Story.",
@@ -91,21 +326,21 @@
     "ki-fehler": "Alex prüft eine Antwort vom Chatbot nach.",
     "snapchat-bilder": "Ein Bild soll verschwinden. Aber man kann ein Bildschirmfoto machen.",
     "snapchat-private-bilder": "Tilda sagt ruhig Nein zu einer Bild-Anfrage.",
-    "szene-fotos": "Tilda will ein Foto schicken. Alex sagt: Erst prüfen.",
+    "szene-fotos": "Tilda tippt auf ihr Handy. Daneben ist ein Foto mit einem Pfeil zum Senden.",
     "szene-gefuehle": "Tilda ist traurig. Alex hört zu. Er legt die Hand auf ihre Schulter.",
     "szene-grundwissen": "Alex erklärt Tilda etwas am Tablet.",
     "szene-handlungsplan": "Alex und Tilda sitzen am Tisch. Die Handys liegen weg. Sie machen einen Plan.",
     "szene-hilfe-holen": "Tilda zeigt Alex eine Nachricht. Sie fragt nach Hilfe.",
-    "szene-ki-echt": "Alex und Tilda prüfen ein Video mit der Lupe. Ist es echt?",
-    "szene-kommentare": "Tilda liest einen gemeinen Kommentar. Alex zeigt auf Melden.",
+    "szene-ki-echt": "Alex und Tilda halten ein Tablet. Daneben sind ein Video, ein Roboter und ein Frage-Zeichen.",
+    "szene-kommentare": "Tilda sieht auf ihr Handy. Alex zeigt darauf.",
     "szene-merken": "Alex und Tilda halten eine Karte mit einer Glühbirne hoch.",
     "szene-private-nachrichten": "Eine fremde Person schreibt Tilda. Alex hebt die Hand: Erst warten.",
     "szene-standort": "Tilda schaltet auf dem Handy den Standort aus.",
     "szene-stress": "Tilda bekommt eine Nachricht. Sie ist angespannt. Alex steht ruhig neben ihr.",
     "tiktok-aehnliche-videos": "Alex zeigt: Die App zeigt immer ähnliche Videos.",
-    "tiktok-trends": "Tilda sieht einen Tanz-Trend. Sie überlegt, ob sie mitmacht.",
-    "tiktok-video-posten": "Tilda prüft ein Video, bevor sie es bei TikTok teilt.",
-    "whatsapp-code": "Das Handy zeigt einen Code. Tilda gibt ihn nicht weiter.",
+    "tiktok-trends": "Alex hält ein Handy. Tilda überlegt. Daneben sind ein Video und ein Achtung-Zeichen.",
+    "tiktok-video-posten": "Tilda prüft ein Video, bevor sie es in der Video-App teilt.",
+    "whatsapp-code": "Alex hält ein Handy und hebt die Hand. Tilda zeigt auf das Handy. Daneben sind ein Zahlen-Feld und ein Schloss.",
     "whatsapp-fremde-nummer": "Eine fremde Nummer schreibt Tilda. Sie überlegt.",
     "whatsapp-gruppen": "Viele Nachrichten in einer Gruppe. Tilda verlässt die Gruppe.",
     "whatsapp-links": "In einer Nachricht ist ein Link. Alex hebt warnend die Hand.",
@@ -115,66 +350,100 @@
 };
 
   /* Die Ersatzszenen tragen keine zusätzlichen Bewertungszeichen. */
-  const SCENE_BADGE = {};
 
   /* Themen-Piktogramme und Namen für Orientierung und neutrale Platzhalter */
   const THEMA_PIKTO = {
-    datenschutz: "lock", whatsapp: "whatsapp", facebook: "facebook",
-    instagram: "instagram", youtube: "youtube", snapchat: "snapchat",
-    tiktok: "tiktok", hilfe: "help", ki: "ki",
+    datenschutz: "lock", whatsapp: "message", facebook: "people",
+    instagram: "photo", youtube: "video", snapchat: "message",
+    tiktok: "video", hilfe: "help", ki: "ki",
     fakes: "fake", betrug: "betrug", einkaufen: "einkaufen"
   };
 
   const THEMEN_NAMEN = {
-    datenschutz: "Datenschutz", whatsapp: "WhatsApp", facebook: "Facebook",
-    instagram: "Instagram", youtube: "YouTube", snapchat: "Snapchat",
-    tiktok: "TikTok", hilfe: "Hilfe bei Problemen", ki: "KI und Chatbots",
-    fakes: "Fake News & Fakes", betrug: "Online-Betrug", einkaufen: "Online-Einkaufen"
+    datenschutz: "Meine Daten schützen", whatsapp: "Nachrichten und Chats", facebook: "Soziale Netzwerke",
+    instagram: "Fotos und Beiträge teilen", youtube: "Videos suchen und ansehen", snapchat: "Private Bilder und Nachrichten",
+    tiktok: "Kurze Videos und Empfehlungen", hilfe: "Probleme lösen und Hilfe finden", ki: "Künstliche Intelligenz nutzen",
+    fakes: "Fake News & Fakes", betrug: "Betrug erkennen und vermeiden", einkaufen: "Sicher einkaufen und bezahlen"
   };
 
-  /* Zuordnung der 34 Einheiten zu passenden Szenenbildern nach PROJEKTREGELN §11.
-     19 Einheiten nutzen geprüfte Master-v4-Szenen (bzw. Entwürfe V2/V1).
-     9 Einheiten nutzen fachlich exakte 2D-Szenen.
-     6 Einheiten ohne passendes Motiv erhalten null und werden durch neutrale Platzhalter dargestellt. */
+  /* Zuordnung der Einstiegsszenen nach PROJEKTREGELN §11.
+     Einheiten ohne passendes Motiv zeigen einen neutralen Platzhalter. */
   const SZENEN_MAP = {
     ds1: "datenschutz-private-daten",
-    ds2: null, /* Platzhalter: Thema Datenschutz */
-    ge1: "whatsapp-fremde-nummer",
-    wa2: "whatsapp-links",
-    wa3: "whatsapp-code",
-    fb1: "facebook-einstellungen",
-    fb2: "facebook-anfragen",
-    fb3: null, /* Platzhalter: Thema Facebook */
-    ig1: null, /* Platzhalter: Thema Instagram */
-    ig2: "v4-ig2-foto-vor-senden",
-    yt1: "szene-ki-echt",
-    yt2: "youtube-werbung", /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    yt3: "youtube-pausen",  /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    sc1: "snapchat-bilder", /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    sc2: "szene-standort",
-    sc3: "snapchat-private-bilder", /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    tt1: "tiktok-trends",   /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    tt2: "tiktok-trends",
-    tt3: null, /* Platzhalter: Thema TikTok */
-    h1: null,  /* Platzhalter: Thema Hilfe */
-    h2: "hilfe-handlungsplan",
-    h3: "hilfe-unterstuetzung",
-    ki1: "ki-chatbot",
-    ki2: null,
-    ki3: "fakes-stimmen",
-    fn1: "fakes-bilder",    /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    fn2: "fakes-pruefen",
+    ds2: "wer-darf-sehen-v201",
+    ge1: "unbekannte-nachricht-v201",
+    wa2: "nachricht-link-v201",
+    wa3: "anmelde-code-v201",
+    fb1: "wer-darf-sehen-v201",
+    fb2: "facebook-anfragen-entwurf-v1",
+    fb3: "lernhandy-fb3-v216",
+    ig1: "ig1-v2",
+    ig2: "lernhandy-ig2-vor-dem-teilen-fragen-v1",
+    yt1: "video-ansehen-v201",
+    yt2: "lernhandy-yt2-v216",
+    yt3: "lernhandy-tt3-pause-v2",
+    sc1: "foto-mit-brief-v201",
+    sc2: "standort-frage-v201",
+    sc3: "lernhandy-sc3-v216",
+    tt1: "tt1-entwurf-v1",
+    tt2: "trend-video-v201",
+    tt3: "lernhandy-tt3-pause-v2",
+    h1: "lernhandy-h1-nachricht-haengt-v1",
+    h2: "lernhandy-h2-v216",
+    h3: "anruf-selbst-v201",
+    ki1: "chat-nachricht-v201",
+    ki2: "ki-chatbot",
+    ki3: "anruf-druck-v201",
+    fn1: "lernhandy-fn1-v216",
+    fn2: "lernhandy-fn2-v216",
     fn3: null, /* Platzhalter: Thema Fake News */
-    be1: null, /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    be2: null,
-    be3: "betrug-hilfe",    /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    ek1: "v4-ek1-einkaufen-shop",
-    ek2: "einkaufen-bezahlen",
-    ek3: "einkaufen-hilfe",  /* 2D Bestand aktiv (Master v4 in Vorbereitung) */
-    "ek-post1": "einkaufen-hilfe"
+    be1: "lernhandy-be1-v216",
+    be2: "lernhandy-be2-geldgewinn-v2",
+    be3: "be3-v2",
+    ek1: "lernhandy-ek1-shop-ansehen-v1",
+    ek2: "bezahlwege-v201",
+    ek3: "online-einkauf-lieferung-entwurf-v1",
+    "ek-post1": "online-einkauf-lieferung-entwurf-v1",
+  };
+
+  /* Bestätigte Einstiegsmotive. Ausschnitte beziehen sich auf das 1254-px-Original. */
+  const SZENEN_AUSSCHNITTE = {
+    "lernhandy-be2-geldgewinn-v2": [63, 48, 1158],
+    "lernhandy-h1-nachricht-haengt-v1": [245, 43, 800],
+    "lernhandy-ig2-vor-dem-teilen-fragen-v1": [250, 50, 750],
+    "lernhandy-ek1-shop-ansehen-v1": [235, 52, 800],
+    "lernhandy-tt3-pause-v2": [75, 136, 1110],
+    "lernhandy-be1-anruf-v3": [0, 0, 1254]
   };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function postfachOhneBild(weg) {
+    return weg.id !== "ek-post1" && weg.quelle === "docs/lernhandy/postfach-daten.js";
+  }
+
+  function szeneVon(weg, schritt) {
+    return schritt?.szene || weg.szene || (Object.hasOwn(SZENEN_MAP, weg.id) ? SZENEN_MAP[weg.id] : null);
+  }
+
+  function einstiegsbild(weg, basis, optionen = {}) {
+    if (postfachOhneBild(weg)) return "";
+    const szene = Object.hasOwn(optionen, "szene") ? optionen.szene : szeneVon(weg);
+    const alt = SCENE_ALT[szene];
+    if (!alt) return "";
+    const src = `${basis}scenes/${szene}.webp`;
+    if (!global.BildMedien) return `<img class="lh-szene-bild" src="${esc(src)}" alt="${esc(alt)}" width="104" height="104">`;
+    const art = optionen.kompakt ? "lernmedium--kompakt" : "lernmedium--handy";
+    const ausschnitt = weg.id === "ki2" && szene === SZENEN_MAP.ki2
+      ? [15, 5, 1215] : SZENEN_AUSSCHNITTE[szene];
+    const bildAlt = weg.id === "ki2" && szene === SZENEN_MAP.ki2
+      ? "Alex und Tilda schauen auf ein Handy. In der Lupenansicht erscheint ein Chatbot." : alt;
+    if (!ausschnitt) return global.BildMedien.bild({ src, alt: bildAlt, art });
+    const [x, y, seite] = ausschnitt;
+    const stil = `--bild-breite:${125400 / seite}%;--bild-links:${-100 * x / seite}%;--bild-oben:${-100 * y / seite}%`;
+    const inhalt = `<span class="lernmedium-ausschnitt" style="${stil}"><img src="${esc(src)}" alt="${esc(bildAlt)}"></span>`;
+    return global.BildMedien.bild({ src, alt: bildAlt, art, inhalt });
+  }
 
   /* ================= 1. Bausteine im Handy =================
      ctx = { stufe: "leicht"|"einfach"|"standard", piktogramme: "Pfad/zu/pictograms/" } */
@@ -183,8 +452,11 @@
     const tx = (x) => esc(t(x));
     const pikto = (k) => `<img class="pikto" src="${ctx.piktogramme}${k}.svg" alt="" aria-hidden="true">`;
     const knopf = (tun, text, cls = "zweit") => `<button type="button" class="${cls}" data-tun="${tun}">${esc(text)}</button>`;
+    const appKachel = (tunId, iconKey, label, badge, untertitel = "", aria = "") => `<button type="button" class="lh-chatnav-app" data-tun="${tunId}"${aria ? ` aria-label="${esc(aria)}"` : ""}>${pikto(iconKey)}<span>${esc(label)}</span>${untertitel ? `<span class="lh-sim-untertitel">${esc(untertitel)}</span>` : ""}${badge ? `<span class="lh-chatnav-neu">${esc(badge)}</span>` : ""}</button>`;
     const istWenig = () => {
       try {
+        const einstellungen = typeof ctx.lernEinstellungen === "function" ? ctx.lernEinstellungen() : null;
+        if (einstellungen && ["wenig", "mehr"].includes(einstellungen.menge)) return einstellungen.menge === "wenig";
         return !!(global.SoLerneIch && typeof global.SoLerneIch.getState === "function" && global.SoLerneIch.getState().menge === "wenig");
       } catch (e) { return false; }
     };
@@ -205,9 +477,10 @@
       return `<div class="chat-knoepfe">` + kn.map((k) => {
         const id = typeof k === "string" ? k : k.id;
         const text = typeof k === "string" ? (T[id] || id) : t(k.text);
-        const stil = (typeof k === "object" && k.stil) ? k.stil : (rotIds.includes(id) ? "rot" : "");
+        const antwort = opt.aktiv && opt.antworten && Object.prototype.hasOwnProperty.call(opt.antworten, id);
+        const stil = antwort ? "" : ((typeof k === "object" && k.stil) ? k.stil : (rotIds.includes(id) ? "rot" : ""));
         const getippt = (opt.an && opt.an[id]) || (el.getippt === id) ? " ist-getippt" : "";
-        const symbol = cfg.symbol ? cfg.symbol(id) : "";
+        const symbol = !antwort && cfg.symbol ? cfg.symbol(id) : "";
         return opt.aktiv
           ? `<button type="button" class="chat-knopf${extraCls} ${stil}${getippt}" data-tun="${id}">${symbol}${esc(text)}</button>`
           : `<button type="button" class="chat-knopf${extraCls} ${stil}${getippt}" disabled>${symbol}${esc(text)}</button>`;
@@ -239,7 +512,213 @@
        Ohne Farbe aus dem Baustein: Die Farbe darf die Lösung nicht verraten (§4a Punkt 3). */
     const knoepfeUnten = (el, opt = {}) => knoepfeHtml(el, opt, {});
     const mitteilung = (el, opt = {}) => `<div class="mitteilung"><p class="von">${pikto(el.typ === "email" ? "mail" : "message")}<span>${esc(el.typ === "email" ? T.email : T.sms)}</span></p><p>${tx(el.text)}</p>${knoepfeUnten(el, opt)}</div>`;
+    /* Navigierbare Smartphone-Simulation: gemeinsame Engine für GE1, WA2 und WA3.
+       Die Navigation verändert nur den sichtbaren Übungszustand im RAM (keine Bewertung,
+       keine Speicherung, kein Zugriff auf echte Kontakte oder Nachrichten). */
+    const chatNavigationModus = (el) => (el && typeof el.navigierbar === "string") ? el.navigierbar : (el && el.navigierbar ? "ge1" : "");
+    const chatNavigationStartAnsicht = (el) => (el && el.startAnsicht) || (!el || chatNavigationModus(el) === "ge1" ? "start" : "chat");
+    const chatNavigationAnsicht = (an, el) => {
+      const aktuelleAnsicht = an?.chatAnsicht;
+      return aktuelleAnsicht && (!el?.appAnsichten || Object.hasOwn(el.appAnsichten, aktuelleAnsicht))
+        ? aktuelleAnsicht
+        : chatNavigationStartAnsicht(el);
+    };
+    const CHATNAV_WEGE = {
+      ge1: {
+        start: { "chatnav-app": "liste", "chatnav-kontakte": "kontakte", "chatnav-telefon": "telefon", "chatnav-einstellungen": "einstellungen" },
+        kontakte: { "chatnav-start": "start" },
+        telefon: { "chatnav-start": "start" },
+        einstellungen: { "chatnav-start": "start" },
+        liste: { "chatnav-start": "start", "chatnav-chat": "chat", "chatnav-anna": "anna" },
+        anna: { "chatnav-liste": "liste" },
+        chat: { "chatnav-liste": "liste", "chatnav-profil": "profil" },
+        profil: { "chatnav-chat": "chat", "chatnav-block": "bestaetigen" },
+        bestaetigen: { "chatnav-profil": "profil" }
+      },
+      wa2: {
+        chat: { "chatnav-start": "start", "chatnav-link": "linkinfo" },
+        linkinfo: { "chatnav-chat": "chat" },
+        start: { "chatnav-chat": "chat", "chatnav-kontakte": "kontakte" },
+        kontakte: { "chatnav-start": "start" }
+      },
+      wa3: {
+        chat: { "chatnav-start": "start", "chatnav-profil": "profil", "chatnav-sms": "sms", "chatnav-senden": "senden" },
+        sms: { "chatnav-chat": "chat", "chatnav-start": "start" },
+        start: { "chatnav-chat": "chat", "chatnav-sms": "sms", "chatnav-telefon": "telefon", "chatnav-profil": "profil" },
+        profil: { "chatnav-chat": "chat", "chatnav-start": "start", "chatnav-telefon": "telefon" },
+        telefon: { "chatnav-profil": "profil", "chatnav-start": "start" },
+        senden: { "chatnav-chat": "chat" }
+      }
+    };
+    const CHATNAV_KONSEQUENZ = {
+      ge1: {
+        blockieren: { voraus: "bestaetigen", ziel: "blockiert" },
+        nichtAntworten: { ziel: "nichtgeantwortet" },
+        antwortenName: { ziel: "geantwortet" },
+        pruefen: { voraus: "profil", ziel: "profilgeprueft" }
+      },
+      wa2: {
+        appOeffnen: { voraus: "start", ziel: "paketgeprueft" },
+        linkNichtTippen: { ziel: "geschuetzt" },
+        linkTippen: { voraus: "linkinfo", ziel: "warnseite" },
+        linkPruefen: { voraus: "linkinfo", ziel: "linkgeprueft" }
+      },
+      wa3: {
+        codeBehalten: { ziel: "geschuetzt" },
+        freundAnrufen: { voraus: "telefon", ziel: "angerufen" },
+        codeSenden: { voraus: "senden", ziel: "gesendet" }
+      }
+    };
+    const CHATNAV_FOLGE_ANSICHTEN = new Set(["blockiert", "nichtgeantwortet", "geantwortet", "profilgeprueft", "paketgeprueft", "geschuetzt", "warnseite", "linkgeprueft", "angerufen", "gesendet"]);
+    const hatNavKonsequenz = (el, an) => {
+      if (!el?.navigierbar || !an) return false;
+      const ansicht = chatNavigationAnsicht(an, el);
+      return el.appAnsichten ? Boolean(el.appAnsichten[ansicht]?.folge) : CHATNAV_FOLGE_ANSICHTEN.has(ansicht);
+    };
+    const chatNavigationAktion = (el, an, k) => {
+      const modus = chatNavigationModus(el);
+      if (!modus || !an) return false;
+      const ansicht = chatNavigationAnsicht(an, el);
+      const wege = el.appAnsichten ? el.appAnsichten[ansicht]?.wege : CHATNAV_WEGE[modus]?.[ansicht];
+      const ziel = wege?.[k];
+      if (!ziel) return false;
+      an.chatAnsicht = ziel;
+      return true;
+    };
+    const chatNavigationKonsequenz = (el, an, k) => {
+      const modus = chatNavigationModus(el);
+      if (!modus || !an) return true;
+      const ansicht = chatNavigationAnsicht(an, el);
+      if (el.appAnsichten) {
+        /* Ein eingebettetes Bedienfeld bringt seine eigenen Schalter oder Knöpfe mit. */
+        if (el.appAnsichten[ansicht]?.bedienung) return true;
+        const ziel = el.appAnsichten[ansicht]?.handlungen?.[k];
+        if (!ziel) return false;
+        an.chatAnsicht = ziel;
+        return true;
+      }
+      const regel = (CHATNAV_KONSEQUENZ[modus] || {})[k];
+      if (!regel) return true;
+      if (regel.voraus && chatNavigationAnsicht(an, el) !== regel.voraus) return false;
+      an.chatAnsicht = regel.ziel;
+      return true;
+    };
+    const chatNavigationZurueck = (el, an, letzte) => {
+      if (!el || !el.navigierbar || !an) return;
+      const modus = chatNavigationModus(el);
+      if (modus === "ge1") an.chatAnsicht = letzte === "blockieren" ? chatNavigationStartAnsicht(el) : "chat";
+      else an.chatAnsicht = chatNavigationStartAnsicht(el);
+    };
+    function navigierbarerChat(el, opt) {
+      const an = opt.an || {}, modus = chatNavigationModus(el), ansicht = chatNavigationAnsicht(an, el);
+      const titel = (x, iconKey) => `<p class="lh-chatnav-titel" id="lh-chatnav-kopf" tabindex="-1">${iconKey ? pikto(iconKey) : ""}<span>${esc(x)}</span></p>`;
+      const nav = (id, label, cls = "", aria = "") => `<button type="button" class="lh-chatnav-knopf ${cls}" data-tun="${id}"${aria ? ` aria-label="${esc(aria)}"` : ""}>${esc(label)}</button>`;
+      const zurueck = (id, label) => nav(id, "← " + label, "lh-chatnav-zurueck");
+      const aktion = (id, labelOverride) => {
+        const k = (el.knoepfe || []).find((x) => (typeof x === "string" ? x : x.id) === id);
+        if (!k && !labelOverride) return "";
+        const label = labelOverride || (typeof k === "string" ? (T[k] || k) : t(k.text));
+        return nav(id, label);
+      };
+      const kopf = (x, back, label, iconKey) => `<div class="lh-chatnav-kopf">${back ? zurueck(back, label) : ""}${titel(x, iconKey)}</div>`;
+      const statusBox = (iconKey, text, cls = "") => `<p class="lh-chatnav-blockiert ${cls}" role="status">${pikto(iconKey)}<span>${esc(text)}</span></p>`;
+      const chatsKachel = (aktionId) => appKachel(aktionId, "message", "Chats", "1");
+      const startFuss = `<p class="lh-sim-fuss">Tippe auf eine App.</p>`;
+      const nachricht = `<div class="lh-chatnav-nachricht"><p>${tx(el.text)}</p><span class="lh-sim-zeit">14:12</span></div>`;
+      let innen = "";
+
+      if (modus === "ge1") {
+        if (ansicht === "start") {
+          innen = kopf("Übungs-Handy") + `<div class="lh-sim-grid">${chatsKachel("chatnav-app")}${appKachel("chatnav-kontakte", "friend", "Kontakte")}${appKachel("chatnav-telefon", "anruf", "Telefon")}${appKachel("chatnav-einstellungen", "einstellungen", "Einstellungen")}</div>${startFuss}`;
+        } else if (ansicht === "kontakte") {
+          innen = kopf("Kontakte", "chatnav-start", "Start", "friend") + `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">Anna · Ben · Tilda</p><p class="chat-hinweis">Die fremde Nummer steht nicht in deinen Kontakten.</p></div>`;
+        } else if (ansicht === "telefon") {
+          innen = kopf("Telefon", "chatnav-start", "Start", "anruf") + `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">Letzte Anrufe</p><p class="chat-hinweis">Anna (Gestern) · Keine Anrufe von dieser Nummer.</p></div>`;
+        } else if (ansicht === "einstellungen") {
+          innen = kopf("Einstellungen", "chatnav-start", "Start", "einstellungen") + `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">Datenschutz und Sicherheit</p><p class="chat-hinweis">Unbekannte Nummern kannst du im Chat prüfen oder blockieren.</p></div>`;
+        } else if (ansicht === "liste") {
+          innen = kopf("Chats", "chatnav-start", "Start", "message") +
+            `<button type="button" class="lh-chatnav-zeile" data-tun="chatnav-chat">${pikto("stranger")}<span><strong>${tx(el.von)}</strong><span>${tx(el.text)}</span></span><span class="lh-chatnav-neu">Neu</span></button>` +
+            `<button type="button" class="lh-chatnav-zeile" data-tun="chatnav-anna">${pikto("friend")}<span><strong>Anna</strong><span>Bis Samstag zum Kaffee!</span></span></button>`;
+        } else if (ansicht === "anna") {
+          innen = kopf("Anna", "chatnav-liste", "Chats", "friend") +
+            `<div class="lh-chatnav-nachricht"><p>Bis Samstag zum Kaffee!</p><span class="lh-sim-zeit">Gestern</span></div><p class="chat-hinweis">In deinen Kontakten gespeichert.</p>`;
+        } else if (ansicht === "chat" || ansicht === "blockiert" || ansicht === "nichtgeantwortet" || ansicht === "geantwortet") {
+          const istOffen = ansicht === "chat";
+          innen = kopf("Chat", istOffen ? "chatnav-liste" : "", "Chats", "message") +
+            (istOffen ? `<button type="button" class="lh-chatnav-zeile" data-tun="chatnav-profil">${pikto("stranger")}<span><strong>${tx(el.von)}</strong><span>Kontakt ansehen</span></span></button>` : `<p class="lh-chatnav-nummer">${tx(el.von)}</p>`) +
+            nachricht;
+          if (ansicht === "blockiert") innen += statusBox("block", "Nummer blockiert.");
+          else if (ansicht === "nichtgeantwortet") innen += statusBox("check", "Keine Antwort gesendet.");
+          else if (ansicht === "geantwortet") innen += `<div class="lh-sim-blase-eigen"><p>Ich heiße nicht Kim. Wer ist da?</p></div><div class="lh-chatnav-nachricht"><p>Oh, falsche Nummer, tut mir leid! Wie heißt du denn?</p></div>`;
+          else innen += `<p class="chat-hinweis">${tx(el.hinweis)}</p><div class="chat-knoepfe">${aktion("nichtAntworten")}</div>`;
+        } else if (ansicht === "profil" || ansicht === "profilgeprueft") {
+          const offen = ansicht === "profil";
+          innen = kopf("Kontakt", offen ? "chatnav-chat" : "", "Chat", "friend") +
+            `<div class="lh-chatnav-profil">${pikto("stranger")}<strong>${tx(el.von)}</strong><p>${tx(el.hinweis)}</p><p class="chat-hinweis">Kein Profilbild · Keine gemeinsamen Gruppen</p></div>` +
+            (offen ? `<div class="chat-knoepfe">${aktion("pruefen")}${nav("chatnav-block", "Nummer blockieren")}</div>` : statusBox("search", "Kein Foto, kein Name. Nur die Nummer."));
+        } else if (ansicht === "bestaetigen") {
+          innen = kopf("Blockieren?", "chatnav-profil", "Kontakt", "block") +
+            `<div class="lh-chatnav-dialog"><p><strong>${tx(el.von)}</strong></p><p>Diese Nummer kann dir dann hier keine direkten Nachrichten mehr schicken.</p><div class="chat-knoepfe">${nav("chatnav-profil", "Abbrechen")}${aktion("blockieren")}</div></div>`;
+        }
+      } else if (modus === "wa2") {
+        if (ansicht === "start") {
+          innen = kopf("Übungs-Handy") + `<div class="lh-sim-grid">${chatsKachel("chatnav-chat")}${appKachel("appOeffnen", "paket", "Paket-App", "", "Selbst öffnen", "Paket-App selbst öffnen")}${appKachel("chatnav-kontakte", "friend", "Kontakte")}</div>${startFuss}`;
+        } else if (ansicht === "kontakte") {
+          innen = kopf("Kontakte", "chatnav-start", "Start", "friend") + `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">Anna · Ben · Tilda</p><p class="chat-hinweis">Dieser Absender steht nicht in deinen Kontakten.</p></div>`;
+        } else if (ansicht === "chat" || ansicht === "geschuetzt") {
+          const offen = ansicht === "chat";
+          innen = kopf("Chat", offen ? "chatnav-start" : "", "Start", "message") +
+            `<p class="lh-chatnav-nummer">${pikto("paket")} <strong>${tx(el.von)}</strong></p>` +
+            nachricht +
+            (offen
+              ? `<button type="button" class="lh-chatnav-zeile lh-sim-linkkarte" data-tun="chatnav-link">${pikto("link")}<span><strong>paket-24.xyz</strong><span>Link ansehen oder prüfen</span></span><span aria-hidden="true">›</span></button><div class="chat-knoepfe">${aktion("linkNichtTippen")}</div>`
+              : statusBox("check", "Link bleibt geschlossen."));
+        } else if (ansicht === "linkinfo" || ansicht === "linkgeprueft") {
+          const offen = ansicht === "linkinfo";
+          innen = kopf("Link-Vorschau", offen ? "chatnav-chat" : "", "Chat", "link") +
+            `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">${pikto("link")} <span>paket-24.xyz</span></p><p class="chat-hinweis">Unbekannte Web-Adresse in einer unerwarteten Nachricht.</p></div>` +
+            (offen ? `<div class="chat-knoepfe">${aktion("linkPruefen")}${aktion("linkTippen")}</div>` : statusBox("search", "Keine bekannte Paket-Adresse."));
+        } else if (ansicht === "paketgeprueft") {
+          innen = kopf("Paket-App", "", "", "paket") +
+            `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">${pikto("paket")} <span>Meine Sendungen</span></p><p class="chat-hinweis">Aktuell ist kein Paket für dich angekündigt.</p></div>` +
+            statusBox("check", "Paket-App selbst geöffnet.");
+        } else if (ansicht === "warnseite") {
+          innen = kopf("Web-Browser", "", "", "warning") + `<div class="lh-browser-leiste" role="region" aria-label="Web-Adresse"><span class="lh-browser-schloss" aria-hidden="true">${pikto("warning")}</span><span class="lh-browser-url">paket-24.xyz</span></div><div class="lh-sim-karte"><p class="lh-sim-zeile-name">Adresse und Bank-Daten</p><p class="chat-hinweis">Übungs-Ansicht: Nachgemachte Seite.</p></div>`;
+        }
+      } else if (modus === "wa3") {
+        if (ansicht === "start") {
+          innen = kopf("Übungs-Handy") + `<div class="lh-sim-grid">${chatsKachel("chatnav-chat")}${appKachel("chatnav-sms", "handy", "SMS", "1")}${appKachel("chatnav-telefon", "anruf", "Telefon")}${appKachel("chatnav-profil", "friend", "Kontakte")}</div>${startFuss}`;
+        } else if (ansicht === "chat" || ansicht === "geschuetzt" || ansicht === "gesendet") {
+          const offen = ansicht === "chat";
+          innen = kopf("Chat", offen ? "chatnav-start" : "", "Start", "message") +
+            (offen ? `<button type="button" class="lh-chatnav-zeile" data-tun="chatnav-profil">${pikto("friend")}<span><strong>${tx(el.von)}</strong><span>Kontakt ansehen</span></span></button>` : `<p class="lh-chatnav-nummer">${tx(el.von)}</p>`) +
+            nachricht;
+          if (ansicht === "geschuetzt") innen += statusBox("check", "Kein Code gesendet.");
+          else if (ansicht === "gesendet") innen += `<div class="lh-sim-blase-eigen"><p>Hier ist der Code: 481-920</p></div>` + statusBox("warning", "Übungs-Handy: Konto in Gefahr.");
+          else innen += `<div class="chat-knoepfe">${nav("chatnav-sms", "SMS mit Code ansehen")}${aktion("codeBehalten")}${nav("chatnav-senden", "Code antworten")}</div>`;
+        } else if (ansicht === "sms") {
+          innen = kopf("SMS", "chatnav-chat", "Chat", "handy") +
+            `<div class="mitteilung"><p class="von">${pikto("handy")}<span>${esc(T.sms)}</span></p><p>Dein Anmelde-Code lautet: 481-920. Gib ihn an niemanden weiter.</p></div>` +
+            `<div class="chat-knoepfe">${zurueck("chatnav-start", "Startbildschirm")}</div>`;
+        } else if (ansicht === "profil") {
+          innen = kopf("Kontakt", "chatnav-chat", "Chat", "friend") +
+            `<div class="lh-chatnav-profil">${pikto("friend")}<strong>${tx(el.von)}</strong><p>+49 170 5550192</p><p class="chat-hinweis">Gespeicherter Kontakt</p></div>` +
+            `<div class="chat-knoepfe">${nav("chatnav-telefon", "Über bekannte Nummer anrufen")}${zurueck("chatnav-start", "Startbildschirm")}</div>`;
+        } else if (ansicht === "telefon" || ansicht === "angerufen") {
+          const offen = ansicht === "telefon";
+          innen = kopf("Telefon", offen ? "chatnav-profil" : "", "Kontakt", "anruf") +
+            `<div class="lh-sim-karte"><p class="lh-sim-zeile-name">${pikto("anruf")} <span>${tx(el.von)} · +49 170 5550192</span></p><p class="chat-hinweis">Bekannte Nummer aus deinen Kontakten.</p></div>` +
+            (offen ? `<div class="chat-knoepfe">${aktion("freundAnrufen")}${zurueck("chatnav-start", "Startbildschirm")}</div>` : statusBox("anruf", "Anruf an Ben · Code bleibt bei dir."));
+        } else if (ansicht === "senden") {
+          innen = kopf("Code senden?", "chatnav-chat", "Chat", "message") +
+            `<div class="lh-chatnav-dialog"><p>Empfänger: <strong>${tx(el.von)}</strong></p><p>Nachricht: „Hier ist der Code: 481-920“</p><div class="chat-knoepfe">${nav("chatnav-chat", "Abbrechen")}${aktion("codeSenden")}</div></div>`;
+        }
+      }
+      return `<div class="lh-chatnav" data-chat-modus="${esc(modus)}" data-chat-ansicht="${esc(ansicht)}">${innen}<p class="lh-sim-hinweis">Nur zum Üben</p></div>`;
+    }
     const chat = (el, opt = {}) => {
+      if (el.navigierbar && (opt.aktiv || (opt.konsequenz && hatNavKonsequenz(el, opt.an)))) return navigierbarerChat(el, opt);
       let h = `<div class="chat"><p class="von">${el.piktogramm ? pikto(el.piktogramm) : ""}${tx(el.von)}</p><p>${tx(el.text)}</p>`;
       if (el.hinweis) h += `<p class="chat-hinweis">${tx(el.hinweis)}</p>`;
       h += knoepfeHtml(el, opt, { rotIds: ["blockieren"], symbol: symStandard });
@@ -333,15 +812,72 @@
       if (el.beschreibung) h += `<p class="lh-schalter-desc">${tx(el.beschreibung)}</p>`;
       h += `</div>`;
       if (opt.aktiv) {
-        h += `<button type="button" class="lh-schalter-knopf${statusKlasse}" data-tun="${btnId}" role="switch" aria-checked="${an}"><span class="lh-schalter-regler"></span><span class="lh-schalter-beschriftung">${esc(statusText)}</span></button>`;
+        h += `<button type="button" class="lh-schalter-knopf${statusKlasse}" data-tun="${esc(btnId)}" role="switch" aria-label="${tx(el.titel)}" aria-checked="${an}"><span class="lh-schalter-regler"></span><span class="lh-schalter-beschriftung">${esc(statusText)}</span></button>`;
       } else {
         h += `<div class="lh-schalter-knopf${statusKlasse}" aria-hidden="true"><span class="lh-schalter-regler"></span><span class="lh-schalter-beschriftung">${esc(statusText)}</span></div>`;
       }
       h += `</div>`;
       if (el.hinweis) h += `<p class="chat-hinweis">${tx(el.hinweis)}</p>`;
-      h += knoepfeHtml(el, opt, { extraCls: "lh-profil-knopf", rotIds: ["blockieren", "ablehnen"], symbol: symProfil });
+      h += knoepfeHtml({ ...el, knoepfe: (el.knoepfe || []).filter(k => (k.id || k) !== btnId) }, opt,
+        { extraCls: "lh-profil-knopf", rotIds: ["blockieren", "ablehnen"], symbol: symProfil });
       h += `</div>`;
       return h;
+    };
+
+    /* App-Ansichten teilen den flüchtigen Navigationszustand mit dem Chat.
+       Erst eine fachliche Handlung schließt die Übung ab. */
+    const appUebung = (el, opt) => {
+      const id = chatNavigationAnsicht(opt.an, el);
+      const ansicht = el.appAnsichten[id];
+      if (!ansicht) return "";
+      const istRueckweg = (aktion, andere) => !ansicht.startbildschirm && (
+        aktion === "chatnav-start" || aktion === "chatnav-uebersicht" ||
+        /^(?:Zurück|Zum Startbildschirm)\b/.test(andere.zugang || "")
+      );
+      let zurueckKnopf = "";
+      const knoepfe = [];
+      for (const [aktion, ziel] of Object.entries(ansicht.wege || {})) {
+        const andere = el.appAnsichten[ziel];
+        if (!andere) continue;
+        const rueckText = ansicht.rueckwege && ansicht.rueckwege[aktion];
+        if (!zurueckKnopf && (rueckText || istRueckweg(aktion, andere))) {
+          zurueckKnopf = knopf(aktion, "← " + (rueckText || andere.zugang), "lh-chatnav-knopf lh-chatnav-zurueck");
+        } else if (ansicht.startbildschirm) {
+          knoepfe.push(appKachel(aktion, andere.icon || el.icon, andere.appName || andere.zugang));
+        } else {
+          knoepfe.push(knopf(aktion, andere.zugang, "lh-chatnav-knopf"));
+        }
+      }
+      const vorhandene = (el.knoepfe || []).filter(k => Object.hasOwn(ansicht.handlungen || {}, k.id));
+      const browserLeiste = ansicht.url
+        ? `<p class="lh-browser-leiste">${pikto("globe")}<span>${esc(ansicht.url)}</span></p>`
+        : "";
+      const hinweis = ansicht.zeilen?.length
+        ? `<div class="lh-sim-karte">${ansicht.zeilen.map(zeile => `<p>${tx(zeile)}</p>`).join("")}</div>`
+        : "";
+      const fotoSrc = ansicht.foto && `${ctx.bilder}scenes/${ansicht.foto.datei}`;
+      const foto = fotoSrc
+        ? global.BildMedien?.bild({ src: fotoSrc, alt: t(ansicht.foto.alt), art: "lernmedium--prueffoto", herkunft: false })
+          || `<img class="lh-prueffoto" src="${esc(fotoSrc)}" alt="${tx(ansicht.foto.alt)}">`
+        : "";
+      const quelle = ansicht.fotoquelle;
+      const bildnachweis = quelle
+        ? `<p>${tx(quelle.text)} <a href="${esc(quelle.url)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="${esc(quelle.lizenz)}" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></p>${global.BildMedien?.kennzeichen(`${ctx.bilder}scenes/fn2-polizeiauto.webp`) || ""}`
+        : "";
+      const kopfIcon = ansicht.startbildschirm ? (ansicht.icon || "handy") : (ansicht.icon || el.icon || "video");
+      return `<div class="lh-chatnav" data-app-ansicht="${esc(id)}">
+        <div class="lh-chatnav-kopf"${ansicht.folge ? ' role="status"' : ""}>${zurueckKnopf}<p class="lh-chatnav-titel" id="lh-chatnav-kopf" tabindex="-1">${pikto(kopfIcon)}<span>${tx(ansicht.titel)}</span></p></div>
+        ${quelle ? "" : browserLeiste}
+        ${foto}
+        ${hinweis}
+        ${bildnachweis}
+        ${quelle ? browserLeiste : ""}
+        ${ansicht.bedienung && INHALT[el.typ] ? INHALT[el.typ]({ ...el, navigierbar: false }, opt) : ""}
+        ${knoepfe.length ? `<div class="${ansicht.startbildschirm ? "lh-sim-grid" : "chat-knoepfe"}">${knoepfe.join("")}</div>` : ""}
+        ${knoepfeHtml({ ...el, knoepfe: vorhandene }, opt, { extraCls: "lh-chatnav-knopf" })}
+        ${ansicht.startbildschirm ? `<p class="lh-sim-fuss">Tippe auf eine App.</p>` : ""}
+        <p class="lh-sim-hinweis">Nur zum Üben</p>
+      </div>`;
     };
 
     /* Video: Videoplayer, Werbung erkennen, Trends, Pausen */
@@ -365,10 +901,15 @@
     const shop = (el, opt = {}) => {
       let h = `<div class="lh-shop-karte">`;
       h += `<div class="lh-shop-kopf">${pikto("einkaufen")}<span class="lh-shop-name">${tx(el.name || el.titel)}</span></div>`;
-      if (el.produkt) {
-        h += `<div class="lh-shop-produkt"><p class="lh-shop-pname">${tx(el.produkt)}</p>`;
+      const produkt = el.produkt || el.artikel;
+      if (produkt || el.preis) {
+        h += `<div class="lh-shop-produkt">`;
+        if (produkt) h += `<p class="lh-shop-pname">${tx(produkt)}</p>`;
         if (el.preis) h += `<p class="lh-shop-preis">${tx(el.preis)}</p>`;
         h += `</div>`;
+      }
+      if (Array.isArray(el.kasse) && el.kasse.length) {
+        h += `<p class="chat-hinweis">Bezahlarten: ${el.kasse.map((k) => tx(k)).join(" · ")}</p>`;
       }
       if (el.siegel) h += `<div class="lh-shop-siegel">${pikto("check")}<span>${tx(el.siegel)}</span></div>`;
       if (el.hinweis) h += `<p class="chat-hinweis">${tx(el.hinweis)}</p>`;
@@ -530,7 +1071,7 @@
               h += `    <button type="button" class="chat-knopf zweit" data-tun="mb-gefahr-antworten"><span>Antworten</span></button>`;
             } else {
               h += `    <button type="button" class="chat-knopf" data-tun="mb-antworten">${pikto("mail")}<span>Antworten</span></button>`;
-              h += `    <button type="button" class="chat-knopf rot" data-tun="mb-loeschen">${pikto("no")}<span>Löschen</span></button>`;
+              h += `    <button type="button" class="chat-knopf rot" data-tun="mb-loeschen">${pikto("loeschen-entwurf-v1")}<span>Löschen</span></button>`;
             }
             h += `  </div>`;
           }
@@ -554,7 +1095,12 @@
         h += `    <button type="button" class="lh-mail-schreib-tab${s.tab === 'freitext' ? ' aktiv' : ''}" data-tun="mb-tab-freitext" role="tab" aria-selected="${s.tab === 'freitext'}">3. Selbst schreiben</button>`;
         h += `  </div>`;
 
-        if (s.tab === "bausteine") {
+        if (s.v7Preview && Array.isArray(data.antwort.bausteine) && data.antwort.bausteine.some((b) => b.id === s.v7Preview)) {
+          const b = data.antwort.bausteine.find((x) => x.id === s.v7Preview);
+          h += `<div class="lh-mail-tab-inhalt"><p><strong>Deine E-Mail:</strong></p><p>${tx(b.text)}</p>` +
+            `<button type="button" class="chat-knopf breit" data-tun="mb-v7-send">Diese E-Mail senden</button>` +
+            `<button type="button" class="chat-knopf zweit" data-tun="mb-v7-cancel">Andere Antwort wählen</button><p>Das ist eine Übung. Es wird keine echte E-Mail gesendet.</p></div>`;
+        } else if (s.tab === "bausteine") {
           const alleB = data.antwort.bausteine || [];
           const gefB = (istWenig() && Array.isArray(data.antwort.wenig) && data.antwort.wenig.length)
             ? alleB.filter((b) => data.antwort.wenig.includes(b.id))
@@ -636,26 +1182,48 @@
     /* Eine Szene: SMS und E-Mail stehen oben wie eine Benachrichtigung */
     function szene(liste, opt = {}) {
       const sortiert = [...(liste || [])].sort((a, b) => (istMitteilung(a) ? -1 : 0) - (istMitteilung(b) ? -1 : 0));
-      return sortiert.map((el) => INHALT[el.typ] ? INHALT[el.typ](el, opt) : "").join("");
+      return sortiert.map((el) => {
+        if (el.appAnsichten && (opt.aktiv || (opt.konsequenz && hatNavKonsequenz(el, opt.an)))) return appUebung(el, opt);
+        return INHALT[el.typ] ? INHALT[el.typ](el, opt) : "";
+      }).join("");
     }
     const szeneTyp = (liste) => (liste || []).some((e) => e.typ === "anruf") ? "anruf" : "handy";
     /* Was man HÖRT, steht außerhalb des Handys */
     const gehoert = (text) => text ? `<div class="gehoert"><p class="wer">${pikto("anruf")}<span>${esc(T.amTelefon)}</span></p><p>${tx(text)}</p></div>` : "";
     /* Entscheidung: Frage als Überschrift der Gruppe, native Einzelauswahl, „Das nehme ich“ */
+    /* „Weniger auf einmal“ (E41): höchstens zwei Antworten. Die Rolle der Antwort entscheidet, nicht ihre Stelle (L13, 28.11.2026).
+       Meinungsfragen und Fragen ohne bewertete Antwort bleiben vollständig. Eine passende oder gleichwertige Antwort bleibt immer.
+       Gibt es mehrere gleichwertige Wege, bleiben zwei davon (keine Festlegung auf einen Weg). Sonst bleibt die passende Antwort
+       mit einem Gegenbeispiel; „Das geht auch“ entfällt zuerst. Die Reihenfolge der Aufgabe bleibt erhalten. */
+    function aufZweiReduzieren(liste) {
+      const gut = (item) => item.a.wertung === "passend" || item.a.wertung === "gleichwertig";
+      if (liste.length <= 2 || liste.every((item) => item.a.wertung === "meinung" || item.a.wertung === "neutral")) return liste;
+      const gute = liste.filter(gut);
+      if (!gute.length) return liste;
+      let behalten;
+      if (gute.length >= 2) behalten = gute.slice(0, 2);
+      else {
+        const rest = liste.filter((item) => !gut(item));
+        behalten = gute.concat([rest.find((item) => item.a.wertung !== "auchMoeglich") || rest[0]]);
+      }
+      return liste.filter((item) => behalten.includes(item));
+    }
     function entscheidung(frage, antworten, opt = {}) {
       let liste = antworten.map((a, n) => ({ a, n }));
-      if (istWenig() && liste.length > 2 && !opt.meinung) {
-        const ohneAuch = liste.filter((item) => item.a.wertung !== "auchMoeglich");
-        if (ohneAuch.length >= 2) liste = ohneAuch.slice(0, 2);
-        else {
-          const gut = liste.find((item) => item.a.wertung === "passend" || item.a.wertung === "gleichwertig");
-          const rest = liste.filter((item) => item !== gut);
-          liste = gut && rest.length ? [gut, rest[0]] : liste.slice(0, 2);
-        }
-      }
+      if (istWenig() && liste.length > 2 && !opt.meinung) liste = aufZweiReduzieren(liste);
       return `${opt.meinung ? `<p class="meinung">💬 ${esc(T.meinung)} · ${esc(T.keinRichtig)}</p>` : ""}${opt.mehrereWege ? `<p class="meinung">${esc(T.mehrereWege)}</p>` : ""}
     <fieldset class="antworten"><legend class="lh-frage" id="lh-frage" tabindex="-1">${tx(frage)}</legend>${liste.map(({ a, n }) => `<label class="antwort"><input type="radio" name="lh-wahl" value="${n}"${opt.markiert === n ? " checked" : ""}><span>${tx(a.text)}</span></label>`).join("")}</fieldset>
     <button type="button" class="haupt" id="lh-nehmen"${opt.markiert == null ? " disabled" : ""}>${esc(T.nehmen)}</button>`;
+    }
+    /* Folge im Handy: sichtbare Reaktion nach einer Entscheidung/Handlung (optional) */
+    function folge(f, von) {
+      if (!f) return "";
+      let h = `<div class="lh-folge">`;
+      if (f.du) h += `<div class="chat ich"><p class="von">Du</p><p>${esc(f.du)}</p></div>`;
+      if (f.sie) h += `<div class="chat"><p class="von">${esc(f.sieVon || von || "")}</p><p>${esc(f.sie)}</p></div>`;
+      if (f.system) h += `<p class="lr-system" role="status">${esc(f.system)}</p>`;
+      h += `</div>`;
+      return h;
     }
     /* Rückmeldung: wertung passend | gleichwertig | auchMoeglich | unpassend (vorsichtig) | eigene | meinung | neutral */
     const artVon = (w, vors) => (w === "passend" || w === "gleichwertig" || w === "auchMoeglich") ? "gut" : w === "unpassend" ? (vors ? "vorsicht" : "problem") : "info";
@@ -667,9 +1235,10 @@
         : (customKopf || (wertung === "passend" ? T.gut : wertung === "gleichwertig" ? T.guterWeg : wertung === "auchMoeglich" ? T.auch : wertung === "unpassend" ? (opt.vorsichtig ? T.vorsichtig : T.problem) : T.keinRichtig));
       const zeichen = art === "gut" ? "✓" : art === "info" ? "i" : "!";
       const figurBild = art === "gut" ? "alex-tilda-erfolg.webp" : "alex-tilda-hilfe.webp";
-      const sliEnv = (global.SoLerneIch && typeof global.SoLerneIch.getState === "function")
-        ? (global.SoLerneIch.getState().voreinstellung || "unterstuetzt")
-        : "unterstuetzt";
+      const sliEnv = ctx.lernumgebung || (typeof ctx.lernEinstellungen === "function" && ctx.lernEinstellungen() && ctx.lernEinstellungen().voreinstellung) ||
+        ((global.SoLerneIch && typeof global.SoLerneIch.getState === "function")
+          ? (global.SoLerneIch.getState().voreinstellung || "unterstuetzt")
+          : "unterstuetzt");
       const erfolgObj = opt.erfolg || null;
       const erfolgTun = opt.erfolgTun ? t(opt.erfolgTun) : (erfolgObj && erfolgObj.tun ? t(erfolgObj.tun) : "");
       let erfolgReaktion = "";
@@ -681,19 +1250,25 @@
         ? `<div class="lh-erfolg-folge"><p class="rkopf ${art}" id="lh-rkopf" tabindex="-1"><span class="symbol" aria-hidden="true">${zeichen}</span><span>${esc(kopf)}</span></p></div>`
         : `<div class="lh-erfolg-folge" id="lh-rkopf" tabindex="-1"></div>`;
       const grundText = opt.text ? tx(opt.text) : "";
+      const avatarHtml = sliEnv === "frei"
+        ? ""
+        : `<img class="lh-erfolg-avatar" src="${ctx.bilder}figures/${figurBild}" alt="" width="34" height="34" aria-hidden="true" onerror="this.hidden=true">`;
       const erfolgBlock = (erfolgTun || erfolgReaktion)
-        ? `<div class="lh-erfolg-reaktion" aria-live="polite"><img class="lh-erfolg-avatar" src="${ctx.bilder}figures/${figurBild}" alt="" width="34" height="34" aria-hidden="true" onerror="this.hidden=true"><p>${erfolgTun ? `<strong>${esc(erfolgTun)}</strong>` : ""}${erfolgTun && erfolgReaktion ? " " : ""}${erfolgReaktion ? esc(erfolgReaktion) : ""}</p></div>`
-        : (grundText ? `<div class="lh-erfolg-reaktion"><img class="lh-erfolg-avatar" src="${ctx.bilder}figures/${figurBild}" alt="" width="34" height="34" aria-hidden="true" onerror="this.hidden=true"><p><span class="warum">${esc(T.warum)}</span> ${grundText}</p></div>` : "");
+        ? `<div class="lh-erfolg-reaktion" aria-live="polite">${avatarHtml}<p>${erfolgTun ? `<strong>${esc(erfolgTun)}</strong>` : ""}${erfolgTun && erfolgReaktion ? " " : ""}${erfolgReaktion ? esc(erfolgReaktion) : ""}</p></div>`
+        : (grundText ? `<div class="lh-erfolg-reaktion">${avatarHtml}<p><span class="warum">${esc(T.warum)}</span> ${grundText}</p></div>` : "");
       const grundUnten = (erfolgTun || erfolgReaktion) && grundText ? `<p>${grundText}</p>` : "";
+      const uebungHinweisHtml = opt.uebungHinweis ? `<p class="lr-uebung"><strong>${tx(opt.uebungHinweis)}</strong></p>` : "";
+      const trostHtml = opt.trost ? `<p class="lr-trost">${tx(opt.trost)}</p>` : "";
       const nochEinWegHtml = opt.nochEinWeg ? `<p class="deine"><strong>${esc(T.nochEinWeg)}</strong> ${tx(opt.nochEinWeg)}</p>` : "";
+      const brueckeHtml = opt.bruecke ? `<p class="lr-bruecke">${tx(opt.bruecke)}</p>` : "";
       return {
         art,
-        html: `${kopfHtml}
+        html: `${opt.folgeHtml || ""}${kopfHtml}
     ${opt.deine ? `<p class="deine">${esc(T.deineAntwort)} ${tx(opt.deine)}</p>` : ""}
-    ${erfolgBlock}${grundUnten}${nochEinWegHtml}${opt.knoepfe || ""}`
+    ${uebungHinweisHtml}${erfolgBlock}${grundUnten}${trostHtml}${nochEinWegHtml}${brueckeHtml}${opt.knoepfe || ""}`
       };
     }
-    return { t, tx, pikto, knopf, istWenig, anruf, mitteilung, chat, appSeite, notiz, kontakt, schalter, video, shop, profil, berechtigung, perspektive, mailbox, szene, szeneTyp, gehoert, entscheidung, rueckmeldung, istMitteilung };
+    return { t, tx, pikto, knopf, istWenig, anruf, mitteilung, chat, chatNavigationModus, chatNavigationStartAnsicht, chatNavigationAnsicht, chatNavigationAktion, chatNavigationKonsequenz, chatNavigationZurueck, hatNavKonsequenz, appSeite, notiz, kontakt, schalter, video, shop, profil, berechtigung, perspektive, mailbox, szene, szeneTyp, gehoert, entscheidung, folge, rueckmeldung, istMitteilung };
   }
 
   /* ================= 2. Lernweg im Lern-Handy =================
@@ -732,10 +1307,60 @@
     const gewaehlt = (EIN && !NUR_ALLE) ? ALLE.filter((s) => NUR.includes(s.art) || NUR.includes(s.id)) : ALLE;
     if (EIN && !gewaehlt.length) console.warn("Lern-Handy: eingebettet ohne passenden Schritt, es werden alle gezeigt", L.id, NUR);
     const SEITEN = gewaehlt.length ? gewaehlt : ALLE;
+    const ds1 = EIN && L.id === "ds1" ? opt.themenDs1 : null;
+    const voll = SEITEN.map((_, i) => i);
+    const startKanonisch = Math.max(0, Math.min(Number.isInteger(opt.schritt) ? opt.schritt : 0, SEITEN.length - 1));
+    const signature = SEITEN.filter(b => b.id !== "anwendung" && b.id !== "s0-lage").map(b => b.id).join(",");
+    const signaturen = {
+      ds1: "s1,s2,s3,s4,auftrag",
+      h2: "s1,s2,s3,s4,auftrag",
+      "ek-post1": "s1,s2,s3,s4,s5",
+      fb2: "s1,s2,s3,s4,s5,s6,auftrag",
+      be1: "s1,s2-1,s2-2,s2-3,s2-4,s3,s4-1,s4-2,s4-3,s4-4,s5,s6-1,s6-2,s7,s8"
+    };
+    const pilot = EIN && NUR_ALLE && opt.lernformTexte && signature === signaturen[L.id] && ["gefuehrt", "unterstuetzt", "frei"].includes(opt.lernumgebung);
+    /* Die vorhandene Darstellung der Muster bleibt verfügbar. Die aktiven Lernwege verwenden dieselbe Reihenfolge. */
+    const e65Config = ["gefuehrt", "unterstuetzt", "frei"].includes(opt.lernumgebung) ? e65PlanFuer(L) : null;
+    const e65Plan = e65Config ? e65Config[opt.lernumgebung] : null;
+    const e65Aktiv = Boolean(EIN && e65Plan);
+    const e65VollerWeg = Boolean(e65Aktiv && NUR_ALLE);
+    /* Für andere Übungstypen gilt die Wahl weiterhin an Hilfe und Tipps. */
+    const allgemein = EIN && !pilot && !e65Aktiv && ["gefuehrt", "unterstuetzt", "frei"].includes(opt.lernumgebung);
+    const modus = (pilot || e65Aktiv || allgemein) ? opt.lernumgebung : null;
+    const bePilot = pilot && L.id === "be1";
+    const fbPilot = pilot && L.id === "fb2";
+    const kurzPilot = pilot && !bePilot;
+    const e65Folge = e65VollerWeg
+      ? e65Plan.pflicht.map((id) => SEITEN.findIndex((s) => s.id === id)).filter((i) => i >= 0)
+      : null;
+    const gewuenscht = e65Folge && e65Folge.length
+      ? e65Folge
+      : !pilot
+      ? voll
+      : bePilot
+        ? voll.filter((i) => modus === "gefuehrt" || (SEITEN[i].art !== "vorbild" && (modus !== "frei" || SEITEN[i].art !== "merksatz")))
+        : fbPilot
+          ? (modus === "frei" ? [3, 6] : modus === "unterstuetzt" ? [0, 3, 6] : [0, 1, 2, 3, 6])
+          : (modus === "frei" ? [3, 4] : modus === "unterstuetzt" ? [0, 3, 4] : voll);
+    /* FB2 (27.11.2026): Jede Lernform behält ihre eigene kürzere Folge. Wer auf einem Schritt gestoppt hat,
+       den die eigene Folge nicht zeigt (frühere Schritte 5 und 6 oder ein Schritt einer anderen Lernform),
+       kommt in der eigenen Lernform zur Jonas-Übung (Schritt 4) zurück. */
+    const alterFb = fbPilot && [4, 5].includes(startKanonisch);
+    const fbErsatz = fbPilot && !gewuenscht.includes(startKanonisch);
+    const folge = e65Folge && e65Folge.length
+      ? e65Folge
+      : fbPilot
+      ? gewuenscht
+      : (startKanonisch > 0 && !gewuenscht.includes(startKanonisch) ? voll : gewuenscht);
+    const reduziert = (pilot || e65VollerWeg) && folge !== voll;
+    const folgeIndex = (i) => folge.indexOf(i);
+
     const EBENE = EIN ? Math.max(2, Math.min(6, Number(opt.ueberschrift) || 2)) : 1;
     let entfernt = false;   /* nach entfernen() tut der Baustein nichts mehr (auch keine späten Rückrufe) */
     const ctx = {
       stufe: opt.stufe || "leicht",
+      lernumgebung: modus,
+      lernEinstellungen: opt.lernEinstellungen,
       piktogramme: opt.piktogramme || "../assets/pictograms/",
       bilder: opt.bilder || (opt.piktogramme ? opt.piktogramme.replace(/pictograms\/$/, "") : "../assets/")
     };
@@ -745,6 +1370,9 @@
     W.classList.add("lh");
     W.classList.toggle("eingebettet", EIN);
     W.classList.toggle("farben-seite", EIN && opt.farben === "seite");   /* Farben der Seite übernehmen (lernhandy.css) */
+    if (pilot || e65Aktiv || allgemein) W.dataset.learnEnv = modus;
+    if (e65Aktiv) W.dataset.learnAdapter = "e65-referenz";
+    else if (allgemein) W.dataset.learnAdapter = "vollstaendig";
     W.innerHTML = `
 <header class="lernleiste" data-lh="leiste"${EIN ? " hidden" : ""}>
   <button type="button" class="leisten-knopf" data-lh="beenden">${pikto("no")}${esc(T.beenden)}</button>
@@ -771,7 +1399,6 @@
     const D = { leiste: $("leiste"), lern: $("lern"), handy: $("handy"), display: $("display"), unten: $("unten"), h1: $("h1"), weiter: $("weiter"), zurueck: $("zurueck"), vorlesen: $("vorlesen"), dialog: $("dialog"), beenden: $("beenden") };
 
     /* Die eigenständige Ansicht wartet vor dem ersten Speichern auf den Kern. */
-    const startI = typeof opt.schritt === "number" ? opt.schritt : 0;
     let speicherBereit = false;
     let speichernBeimZeichnen = true;
     let zuletztGemerkt = null;
@@ -782,17 +1409,80 @@
     speicherMeldung.setAttribute("aria-atomic", "true");
     speicherMeldung.className = "lh-speicherstatus";
     if (!EIN) W.after(speicherMeldung);
-    /* Zustand: Schritt i, Ansicht v im Schritt (Situation → Entscheidung → Rückmeldung) */
-    const z = { i: Math.max(0, Math.min(startI, SEITEN.length - 1)), v: 0, markiert: null, wahl: {}, ue: {}, lese: false };
-    const seite = () => SEITEN[z.i];
+    /* Zustand: Schritt i, Ansicht v im Schritt (Situation → Entscheidung → Rückmeldung).
+       zeichnen() begrenzt v auf die nach dem Öffnen verfügbaren Ansichten. */
+    const e65Vorher = e65Aktiv && opt.e65Zustand && typeof opt.e65Zustand === "object" ? opt.e65Zustand : null;
+    const erledigtIds = new Set(Array.isArray(e65Vorher && e65Vorher.erledigtIds) ? e65Vorher.erledigtIds : []);
+    const ueProSchritt = e65Vorher && e65Vorher.ueProSchritt && typeof e65Vorher.ueProSchritt === "object"
+      ? JSON.parse(JSON.stringify(e65Vorher.ueProSchritt))
+      : {};
+    let uebergangsHinweis = false;
+    let startSchritt = fbErsatz ? 3 : (reduziert && startKanonisch === 0 ? folge[0] : startKanonisch);
+    let startAnsicht = startSchritt === startKanonisch && Number.isInteger(opt.ansicht) ? opt.ansicht : 0;
+    if (e65VollerWeg) {
+      const zielId = (e65Vorher && e65Vorher.schrittId)
+        || (!opt.neustart && Number.isInteger(opt.schritt) && SEITEN[opt.schritt] ? SEITEN[opt.schritt].id : null);
+      if (!e65Vorher) e65MerkstandUebernehmen(SEITEN, folge, zielId, erledigtIds);
+      const wechsel = e65WechselSchritt(SEITEN, folge, zielId, erledigtIds, e65Vorher && e65Vorher.vorherPflichtIds);
+      startSchritt = wechsel.index;
+      uebergangsHinweis = wechsel.gewechselt;
+      startAnsicht = !wechsel.gewechselt && Number.isInteger(opt.ansicht) ? opt.ansicht : 0;
+    }
+    const startId = SEITEN[startSchritt] ? SEITEN[startSchritt].id : null;
+    const startUe = startId && ueProSchritt[startId] ? JSON.parse(JSON.stringify(ueProSchritt[startId])) : {};
+    const z = {
+      lage: null,
+      i: startSchritt,
+      v: startAnsicht,
+      markiert: null,
+      wahl: e65Vorher && e65Vorher.wahl && typeof e65Vorher.wahl === "object" ? { ...e65Vorher.wahl } : {},
+      ue: startUe,
+      alltag: e65Vorher && e65Vorher.alltag && typeof e65Vorher.alltag === "object" ? { ...e65Vorher.alltag } : {},
+      lese: false
+    };
+    /* FB2: Die freiwillige weitere Lage (Meryem) ist eine Ansicht innerhalb von Schritt 4: kein eigener Schritt,
+       keine Gutschrift, kein zweiter Abschluss. z.lage = { seite, ue } hält den Jonas-Stand für „Zurück“. */
+    const seite = () => (z.lage ? z.lage.seite : SEITEN[z.i]);
+    const fbLage = fbPilot && SEITEN[3] && SEITEN[3].lageAngebot && SEITEN[3].lageAngebot.schritt && SEITEN[3].lageAngebot.schritt.uebung
+      ? SEITEN[3].lageAngebot : null;
     const schritt = (id) => ALLE.find((x) => x.id === id);
     const schrift = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 18;
     let handySchrift = 18;
     const zuKlein = () => handySchrift < 0.9 * schrift();
 
+    /* In einer Übung bleibt der Auftrag im Haupttext. Nur vollständige
+       Wiederholungen im Hinweis entfallen; zusätzliche Schritte bleiben. */
+    function uebungsHinweisOhneDoppelung(hinweis, haupttext) {
+      const saetze = (text) => {
+        if (typeof Intl.Segmenter === "function") {
+          return [...new Intl.Segmenter("de", { granularity: "sentence" }).segment(text)].map(x => x.segment);
+        }
+        return text.match(/[^.!?]+[.!?]+[”"»]?\s*|[^.!?]+$/g) || [text];
+      };
+      const normal = (text) => text.trim().replace(/\s+/g, " ");
+      const schonDa = new Set((Array.isArray(haupttext) ? haupttext : [haupttext])
+        .filter(x => typeof x === "string").flatMap(saetze).map(normal));
+      return saetze(hinweis).filter(x => !schonDa.has(normal(x))).join("").trim();
+    }
+
     /* ---------- Lernbereich: immer dieselbe Reihenfolge ----------
        Szene · Rollenvorbild / Transfer / Etikett · Text (groß) · weitere Texte · Hinweis · Regel · „Am Telefon hörst du:“ · Aufklappen */
-    function lernbereich(lb = {}, textErsatz, szeneKey, bArt) {
+    function lernbereich(lb = {}, textErsatz, szeneKey, bArt, extra) {
+      const planHtml = extra?.plan && extra.plan !== opt.planImKopf
+        ? `<p class="lr-ueben"><span>${esc(T.duUebst)}</span> ${esc(extra.plan)}</p>` : "";
+      let alltagHtml = "";
+      if (extra && extra.alltagswahl) {
+        const aw = extra.alltagswahl;
+        const aktivId = z.alltag[extra.id] || null;
+        alltagHtml = `<div class="lr-sache-gruppe" role="group" aria-label="${esc(aw.titel)}">`
+          + `<p class="lr-sache-titel"><strong>${esc(aw.titel)}</strong></p>`
+          + `<p>${tx(aw.einleitung)}</p>`
+          + `<div class="lr-sache-optionen">${(aw.optionen || []).map((o) =>
+            `<button type="button" class="lr-sache-btn" data-tun="alltagswahl" data-schritt-id="${esc(extra.id)}" data-wahl-id="${esc(o.id)}" aria-pressed="${aktivId === o.id ? "true" : "false"}"><strong>${esc(o.titel)}</strong><span>${tx(o.text)}</span></button>`
+          ).join("")}</div>`
+          + (aktivId ? `<p class="lr-sache-ok" role="status">${tx(aw.gewaehlt)}</p>` : "")
+          + `</div>`;
+      }
       /* D7: lernbereich.regel ist true (Regel des Lernwegs) oder die id einer Regel (GE1: WhatsApp „echt“, Instagram „hilfe“) */
       const r = lb.regel ? (opt.regeln || []).find((x) => x.id === (typeof lb.regel === "string" ? lb.regel : L.regel)) : null;
       const regel = r ? (ctx.stufe === "leicht" ? r.kurz : r[ctx.stufe]?.kurz ?? r.kurz) : "";
@@ -801,6 +1491,10 @@
       const et = lb.etikett === "uebung" ? [pikto("exercise"), T.selbst] : (!werFigur && T.vorbild[lb.etikett]) ? [pikto("example"), T.vorbild[lb.etikett]] : null;
       const text = textErsatz != null ? textErsatz : t(lb.text);
       const liste = t(lb.aufklappen && lb.aufklappen.liste);
+      const hinweis = t(lb.hinweis);
+      const sichtbarerHinweis = bArt === "uebung" && hinweis
+        ? uebungsHinweisOhneDoppelung(hinweis, [text, ...(lb.texte || []).map(x => t(x))].flat())
+        : hinweis;
       /* Phase C: Ein Text kann je Stufe eine Liste von Absätzen sein (WA3: Leicht 5 Sätze, Einfach 3, Alltag 1).
          Jeder Absatz wird ein eigenes <p>. Eine Zeichenkette ergibt genau dasselbe wie vorher. */
       const absaetze = (x, cls) => (Array.isArray(x) ? x : [x]).filter((s) => s !== "").map((s) => `<p${cls}>${esc(s)}</p>`).join("");   /* D7: "" = in dieser Stufe bewusst kein Text */
@@ -809,15 +1503,9 @@
       const themaPikto = THEMA_PIKTO[L.thema] || "themen";
       const themaTitel = THEMEN_NAMEN[L.thema] || "Thema";
 
-      let szeneHtml = "";
-      const badgeKey = szeneKey && SCENE_BADGE[szeneKey];
-      const badgeHtml = badgeKey ? `<span class="lh-szene-badge" aria-hidden="true"><img class="lh-badge-pikto" src="${ctx.piktogramme}${badgeKey}.svg" alt="" width="20" height="20"></span>` : "";
-
-      if (szeneKey && SCENE_ALT[szeneKey]) {
-        szeneHtml = `<div class="lh-szene"><img class="lh-szene-bild" src="${ctx.bilder}scenes/${szeneKey}.webp" alt="${esc(SCENE_ALT[szeneKey])}" width="104" height="104" loading="eager" onerror="this.parentElement.className='lh-szene lh-szene-platzhalter'; this.parentElement.setAttribute('role','img'); this.parentElement.setAttribute('aria-label','Thema ${esc(themaTitel)}: Bildszene in Vorbereitung'); this.parentElement.innerHTML='<img class=\\'lh-platzhalter-pikto\\' src=\\'${ctx.piktogramme}${themaPikto}.svg\\' alt=\\'\\' width=\\'36\\' height=\\'36\\' aria-hidden=\\'true\\'><span class=\\'lh-platzhalter-text\\'>${esc(themaTitel)}</span>';">${badgeHtml}</div>`;
-      } else if (istSituation) {
-        szeneHtml = `<div class="lh-szene lh-szene-platzhalter" role="img" aria-label="Thema ${esc(themaTitel)}: Bildszene in Vorbereitung"><img class="lh-platzhalter-pikto" src="${ctx.piktogramme}${themaPikto}.svg" alt="" width="36" height="36" aria-hidden="true"><span class="lh-platzhalter-text">${esc(themaTitel)}</span></div>`;
-      }
+      const szeneHtml = einstiegsbild(L, ctx.bilder, { szene: szeneKey }) || (istSituation && !postfachOhneBild(L)
+        ? `<div class="lh-szene lh-szene-platzhalter" role="img" aria-label="Thema ${esc(themaTitel)}: Bildszene in Vorbereitung"><img class="lh-platzhalter-pikto" src="${ctx.piktogramme}${themaPikto}.svg" alt="" width="36" height="36" aria-hidden="true"><span class="lh-platzhalter-text">${esc(themaTitel)}</span></div>`
+        : "");
 
       const kopfHtml = werFigur
         ? `<div class="lh-vorbild-kopf"><img class="lh-vorbild-figur" src="${ctx.bilder}figures/vormachen-${werFigur}.webp" alt="${werFigur === 'tilda' ? 'Tilda' : 'Alex'} macht es vor" width="54" height="54" onerror="this.src='${ctx.bilder}figures/vormachen-${werFigur}.webp'"><p class="etikett"><span>${esc(T.vorbild[werFigur])}</span></p></div>`
@@ -828,24 +1516,52 @@
         : "";
 
       return szeneHtml
+        + planHtml
         + kopfHtml
         + (text ? absaetze(text, ` class="gross"`) : "")
         + (lb.texte || []).map((s) => absaetze(t(s), "")).join("")
-        + (lb.hinweis ? `<p class="hinweis">${tx(lb.hinweis)}</p>` : "")
+        + (sichtbarerHinweis ? `<p class="hinweis">${esc(sichtbarerHinweis)}</p>` : "")
         + (regel ? `<p class="etikett">${pikto("remember")}<span>${esc(T.deineRegel)}</span></p><p class="gross">${esc(regel)}</p>` : "")
         + BS.gehoert(lb.gehoert)
+        + alltagHtml
         + (lb.aufklappen ? `<details><summary>${esc(AUFKLAPPEN[lb.aufklappen.titel] || lb.aufklappen.titel)}</summary><ul>${(Array.isArray(liste) ? liste : []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></details>` : "");
     }
+
+    /* „Den anderen Weg ansehen“ (E59): Die Folge erscheint im Handy. Nur Anzeige – ändert weder
+       Antwort noch Wertung, Versuch oder Lernstand und wird nicht gespeichert. */
+    function andereWege(b) {
+      if (!kurzPilot || b.id !== "s4" || b.lage || !z.ue.beendet || !b.uebung) return [];
+      const letzte = z.ue.letzte || "";
+      if (fbPilot) {
+        const gewaehlt = letzte.startsWith("fb2_") ? "annehmen" : letzte;
+        const alleKnoepfe = (b.handy || []).flatMap((el) => Array.isArray(el.knoepfe) ? el.knoepfe : []);
+        return Object.entries(b.uebung.handlungen)
+          .filter(([k]) => !k.startsWith("fb2_") && k !== gewaehlt)
+          .map(([k, h]) => ({ label: (alleKnoepfe.find((x) => x.id === k) || {}).text, folge: h.text }))
+          .filter((x) => x.label);
+      }
+      const liste = opt.lernformTexte.wasWaereWenn;
+      if (!Array.isArray(liste)) return [];
+      if (L.id === "ds1") {
+        const label = letzte === "kontakteNein" ? "Erlauben" : "Nicht erlauben";
+        return liste.filter((x) => x.label === label);
+      }
+      if (L.id === "ek-post1") return liste.filter((x) => x.label !== "Mit Bestell-Nummer antworten");
+      return liste.filter((x) => x.label !== (letzte === "tonAnSelbst" ? "Einstellungen ansehen" : letzte === "tonAnHilfe" ? "Eine Person fragen" : ""));
+    }
+    const blickOffen = (b) => (z.blick && z.blick.id === b.id && z.blick.letzte === (z.ue.letzte || "") ? andereWege(b)[z.blick.n] : null);
+    const andereWegeHtml = (liste, offen) => `<details class="v7-anderer-weg"${offen ? " open" : ""}><summary>${esc(T.andererWeg)}</summary>${offen ? "" : `<p>${esc(T.nurEinBlick)}</p>`}` +
+      liste.map((x, n) => `<button type="button" class="zweit breit" data-tun="v7Blick" data-blick="${n}" aria-pressed="${offen === x}">${tx(x.label)}</button>`).join("") + `</details>`;
 
     /* ---------- Ansichten je Schritt: { handy: {typ, html, rand}, aussen, sperrt, ue } ---------- */
     function ansichten(b) {
       const v = [];
       const szene = { typ: BS.szeneTyp(b.handy), html: BS.szene(b.handy, { an: z.ue.an }) };
-      const unitSzene = b.szene || L.szene || (Object.prototype.hasOwnProperty.call(SZENEN_MAP, L.id) ? SZENEN_MAP[L.id] : null);
+      const unitSzene = szeneVon(L, b);
       const zeigeSzene = (b.art === "situation" || b.id === "s1" || b.id === "s1-erleben") ? unitSzene : undefined;
 
       if (b.art === "entscheidung") {
-        const kontext = lernbereich(b.lernbereich, null, zeigeSzene, b.art), a = b.aufgabe;
+        const kontext = lernbereich(b.lernbereich, null, zeigeSzene, b.art, b), a = b.aufgabe;
         const hatGleichwertig = (a.antworten || []).filter((x) => x.wertung === "passend" || x.wertung === "gleichwertig").length > 1;
         v.push({ handy: szene, aussen: kontext });
         const nochmal = `<details><summary>${esc(T.situation)}</summary>${kontext}</details>`;
@@ -853,11 +1569,25 @@
         const w = z.wahl[b.id];
         if (w != null) {
           const x = a.antworten[w];
-          const knoepfe = x.wertung === "unpassend" ? knopf("nochmal", T.nochmal) + (b.nachFehler ? knopf("vorbild", vorbildVon(b.nachFehler.vorbild).zusehen) : "") : "";
-          const andererGuter = (x.wertung === "passend" || x.wertung === "gleichwertig")
-            ? (a.antworten || []).find((cand, idx) => idx !== w && (cand.wertung === "passend" || cand.wertung === "gleichwertig"))
-            : null;
-          const r = BS.rueckmeldung(x.wertung, { vorsichtig: !!x.vorsichtig, kopf: x.kopf, text: x.rueckmeldung, erfolg: x.erfolg, erfolgTun: x.erfolgTun, erfolgReaktion: x.erfolgReaktion, nochEinWeg: andererGuter ? andererGuter.text : "", deine: x.text, knoepfe });
+          const gutWahl = x.wertung === "passend" || x.wertung === "gleichwertig";
+          const andererGuter = gutWahl
+            ? (a.antworten || []).find((cand, idx) => idx !== w && (cand.wertung === "passend" || cand.wertung === "gleichwertig" || cand.wertung === "auchMoeglich"))
+            : x.wertung === "auchMoeglich"
+              ? (a.antworten || []).find((cand, idx) => idx !== w && (cand.wertung === "passend" || cand.wertung === "gleichwertig"))
+              : null;
+          const anderText = x.nochEinWeg || (andererGuter ? andererGuter.text : "");
+          const knoepfe = x.wertung === "unpassend"
+            ? knopf("nochmal", T.nochmal) + (b.nachFehler ? knopf("vorbild", vorbildVon(b.nachFehler.vorbild).zusehen) : "")
+            : ((x.folge || anderText) ? knopf("nochmal", T.andereWege) : "");
+          const absender = ((b.handy || []).find((el) => el.von) || {}).von || "";
+          const folgeHtml = x.folge ? BS.folge(x.folge, absender) : "";
+          const r = BS.rueckmeldung(x.wertung, {
+            vorsichtig: !!x.vorsichtig, kopf: x.kopf, text: x.rueckmeldung,
+            erfolg: x.erfolg, erfolgTun: x.erfolgTun, erfolgReaktion: x.erfolgReaktion,
+            nochEinWeg: anderText,
+            folgeHtml, uebungHinweis: x.uebungHinweis !== undefined ? x.uebungHinweis : x.wertung === "unpassend", trost: x.trost, bruecke: x.bruecke,
+            deine: x.text, knoepfe
+          });
           v.push({ handy: { typ: "lern", html: r.html, rand: r.art }, aussen: nochmal });
         }
       } else if (b.art === "uebung") {
@@ -866,10 +1596,220 @@
         /* Rückblick auf eine frühere Meinungs-Frage: „{antwort}“ wird durch die gewählte Antwort ersetzt */
         const rb = b.rueckblick, ein = schritt(rb.schritt), w = ein ? z.wahl[ein.id] : null;
         const gewaehlt = w != null && !ein.aufgabe.antworten[w].unsicher;
-        v.push({ handy: szene, aussen: lernbereich(b.lernbereich, gewaehlt ? t(rb.gewaehlt).replace("{antwort}", t(ein.aufgabe.antworten[w].text)) : t(rb.unsicher), zeigeSzene, b.art) });
+        v.push({ handy: szene, aussen: lernbereich(b.lernbereich, gewaehlt ? t(rb.gewaehlt).replace("{antwort}", t(ein.aufgabe.antworten[w].text)) : t(rb.unsicher), zeigeSzene, b.art, b) });
       } else {
         /* situation, vorbild, merksatz, transfer: eine Ansicht – Szene im Handy, Lernbereich daneben */
-        v.push({ handy: szene, aussen: lernbereich(b.lernbereich, null, zeigeSzene, b.art) });
+        v.push({ handy: szene, aussen: lernbereich(b.lernbereich, null, zeigeSzene, b.art, b) });
+      }
+
+      if (ds1) {
+        const an = v[0];
+        const aufgabe = schritt("s4");
+        const vorbild = schritt("s2");
+        const merksatz = schritt("s3").lernbereich;
+        const regel = lernbereich({ regel: merksatz.regel }) || lernbereich(merksatz);
+        const beispiel = `<details class="v7-lern-hilfe"><summary>Tilda macht es vor</summary>
+          ${lernbereich(vorbild.lernbereich)}${BS.szene(vorbild.handy)}</details>`;
+        const tipp = `<p class="hinweis">${tx(aufgabe.lernbereich.hinweis)}</p>`;
+        const nochmal = knopf("ds1Nochmal", T.nochmalUeben);
+        if (b.id === "s1") {
+          an.aussen += tipp + beispiel;
+        } else if (b.id === "auftrag") {
+          an.aussen = regel + an.aussen + nochmal;
+        } else if (ds1ZeigtFolge()) {
+          an.aussen = ds1 === "unterstuetzt" ? ""
+            : regel + `<details><summary>Das kannst du im Alltag tun</summary>${lernbereich(schritt("auftrag").lernbereich)}</details>`;
+          if (z.ue.beendet && ds1 !== "unterstuetzt") an.aussen += nochmal;
+        } else {
+          const lb = { ...b.lernbereich };
+          if (ds1 !== "gefuehrt") delete lb.hinweis;
+          an.aussen = lernbereich(lb, null, undefined, b.art)
+            + `<details class="v7-lern-hilfe"><summary>${esc(T.hilfeZurAufgabe)}</summary>${ds1 === "gefuehrt" ? "" : tipp}${beispiel}</details>`;
+        }
+      }
+
+      if (kurzPilot && reduziert && b.id === "s1" && modus === "unterstuetzt") {
+        v[0].aussen = `<p class="gross"><strong>${opt.lernformTexte.fragt === "tilda" ? "Tilda:" : "Alex:"}</strong> ${esc(opt.lernformTexte.frage)}</p>` +
+          `<details><summary>${esc(T.situation)}</summary>${v[0].aussen}</details>`;
+      }
+      if (b.e65Freiwillig) {
+        const zurueckBtn = `<p class="v7-lage-kopf"><strong>${esc(b.e65KategorieTitel || E65_KATEGORIE_TITEL.anwendung)}</strong> · Freiwillige Übung</p>` +
+          `<p>${knopf("e65FreiwilligZu", T.zurueckZumSchritt)}</p>`;
+        for (const a of v) {
+          a.aussen = zurueckBtn + a.aussen;
+          a.sperrt = false;
+        }
+        return v;
+      }
+      if (b.lage) {
+        const la = b.lage;
+        for (const a of v) {
+          a.aussen = `<p class="v7-lage-kopf"><strong>${esc(la.name)}</strong> · ${esc(la.gradText || "")}</p>` +
+            lernbereich({ text: la.situation }) + a.aussen;
+          a.sperrt = false;   /* freiwillig: „Weiter“ führt jederzeit zum Auftrag */
+        }
+        return v;
+      }
+      if (kurzPilot && reduziert && b.id === "s4" && modus !== "gefuehrt") {
+        const vb = ALLE.find((x) => x.id === "s2");
+        const ms = ALLE.find((x) => x.id === "s3");
+        const sit = ALLE.find((x) => x.id === "s1");
+        const hilfe = `<details class="v7-lern-hilfe"><summary>${esc(T.hilfeZurAufgabe)}</summary>${vb ? lernbereich(vb.lernbereich) : ""}${ms ? lernbereich(ms.lernbereich) : ""}</details>`;
+        const lb = Object.assign({}, b.lernbereich);
+        if (modus === "frei") {
+          lb.text = opt.lernformTexte.werkstattAuftrag;
+          delete lb.etikett;
+        }
+        const hinweis = lb.hinweis;
+        delete lb.hinweis;
+        for (const a of v) {
+          a.aussen = lernbereich(lb, null, modus === "frei" ? szeneVon(L, sit) : undefined, b.art) +
+            (hinweis ? `<details><summary>Tipp</summary><p>${tx(hinweis)}</p></details>` : "") +
+            hilfe + (sit ? `<details><summary>${esc(T.situation)}</summary>${lernbereich(sit.lernbereich)}</details>` : "");
+        }
+      }
+      if (e65Aktiv) {
+        const schrittTipp = (b.hilfe && b.hilfe.tipp) || (b.lernbereich && b.lernbereich.hinweis);
+        if (e65Plan.tippOffen && schrittTipp && !(b.lernbereich && b.lernbereich.hinweis)) {
+          for (const a of v) {
+            a.aussen = `<p class="v7-umgebung"><strong>Tipp:</strong> ${tx(schrittTipp)}</p>` + a.aussen;
+          }
+        }
+        if (e65Plan.hinweisEingeklappt && b.lernbereich && b.lernbereich.hinweis) {
+          const ohne = { ...b.lernbereich };
+          delete ohne.hinweis;
+          const original = lernbereich(b.lernbereich, null, zeigeSzene, b.art, b);
+          const ersatz = lernbereich(ohne, null, zeigeSzene, b.art, b) + `<details class="v7-tipp-details"><summary>${esc(T.tippZurAufgabe)}</summary><p>${tx(b.lernbereich.hinweis)}</p></details>`;
+          for (const a of v) {
+            a.aussen = a.aussen.replace(original, ersatz);
+          }
+        }
+        /* Verbindliche Sicherheitsinformationen (z. B. WA2: 116 116, Passwort sofort ändern, nicht deine Schuld)
+           bleiben in allen drei Lernumgebungen verpflichtend sichtbar – ohne Textdoppelung. */
+        if (e65Config.sicherheitsHinweisSchritt) {
+          const sicherheitsSchritt = schritt(e65Config.sicherheitsHinweisSchritt);
+          const zeigeSicherheit = !e65VollerWeg || (b.id === e65Config.sicherheitsZielSchritt && !e65Plan.pflicht.includes(e65Config.sicherheitsHinweisSchritt));
+          const auf = sicherheitsSchritt && sicherheitsSchritt.lernbereich && sicherheitsSchritt.lernbereich.aufklappen;
+          if (zeigeSicherheit && auf) {
+            const aufListe = t(auf.liste);
+            const aufTitel = AUFKLAPPEN[auf.titel] || auf.titel;
+            const sichHtml = `<section class="lh-sicherheit" aria-label="${esc(aufTitel)}"><p class="lh-sicherheit-titel"><strong>${esc(aufTitel)}</strong></p><ul>${(Array.isArray(aufListe) ? aufListe : []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>`;
+            for (const a of v) a.aussen += sichHtml;
+          }
+        }
+        /* Freiwillige Schritte sauber nach fachlicher Funktion getrennt (V170 §6) in einer ruhigen Klappbox. */
+        const teile = [];
+        if (!e65Plan.tippOffen && b.hilfe && b.hilfe.tipp) {
+          teile.push(`<details class="v7-hilfe-gruppe"><summary>${esc(T.hilfeBeiAufgabe)}</summary><p>${tx(b.hilfe.tipp)}</p></details>`);
+        }
+        const freiwilligQuelle = e65VollerWeg
+          ? (e65Plan.freiwillig || {})
+          : {
+              vorbild: ALLE.filter((x) => x.art === "vorbild").map((x) => x.id),
+              erklaerung: ALLE.filter((x) => x.art === "merksatz").map((x) => x.id)
+            };
+        for (const kat of ["vorbild", "erklaerung", "wiederholung", "anwendung", "alltag"]) {
+          const ids = Array.isArray(freiwilligQuelle[kat]) ? freiwilligQuelle[kat] : [];
+          if (!ids.length) continue;
+          const bloecke = ids.map((sid) => {
+            const st = schritt(sid);
+            if (!st) return "";
+            if (st.art === "entscheidung" && kat === "anwendung") {
+              const kurzTitel = st.plan || (st.teil ? t(st.teil) : "Weitere Übung ausprobieren");
+              return `<div class="v7-freiwillig-aktion"><p>${esc(kurzTitel)}</p><button type="button" class="zweit breit" data-tun="e65Freiwillig" data-schritt-id="${esc(st.id)}" data-kat="${esc(kat)}">Freiwillig ausprobieren</button></div>`;
+            }
+            if (st.art === "erinnern") {
+              const rb = st.rueckblick || {}, ein = rb.schritt ? schritt(rb.schritt) : null, w = ein ? z.wahl[ein.id] : null;
+              const gewaehlt = w != null && ein && ein.aufgabe && ein.aufgabe.antworten[w] && !ein.aufgabe.antworten[w].unsicher;
+              const txt = gewaehlt ? t(rb.gewaehlt).replace("{antwort}", t(ein.aufgabe.antworten[w].text)) : (rb.unsicher ? t(rb.unsicher) : null);
+              return lernbereich(st.lernbereich, txt, undefined, st.art, st) + (st.handy && st.handy.length ? BS.szene(st.handy) : "");
+            }
+            if (st.art === "vorbild") {
+              return lernbereich(st.lernbereich, null, undefined, st.art, st) + (st.handy && st.handy.length ? BS.szene(st.handy) : "");
+            }
+            return lernbereich(st.lernbereich, null, undefined, st.art, st);
+          }).filter(Boolean).join("");
+          if (bloecke) {
+            teile.push(`<details class="v7-hilfe-gruppe" data-e65-kat="${esc(kat)}"><summary>${esc(E65_KATEGORIE_TITEL[kat] || kat)}</summary>${bloecke}</details>`);
+          }
+        }
+        if (teile.length) {
+          const offen = !e65VollerWeg && modus === "gefuehrt";
+          const sammelHtml = `<details class="v7-lern-hilfe"${offen ? " open" : ""}><summary>${esc(T.hilfeUndSchritte)}</summary>${teile.join("")}</details>`;
+          for (const a of v) a.aussen += sammelHtml;
+        }
+        if (uebergangsHinweis) {
+          v[0].aussen = `<p class="v7-umgebung lh-wechsel-hinweis" role="status">${esc(t(E65_WECHSEL_HINWEIS))}</p>` + v[0].aussen;
+        }
+      }
+      if (allgemein && ["uebung", "entscheidung"].includes(b.art)) {
+        const modelle = ALLE.filter((x) => x.art === "vorbild");
+        const merksatz = ALLE.find((x) => x.art === "merksatz");
+        const schrittTipp = (b.hilfe && b.hilfe.tipp) || (b.lernbereich && b.lernbereich.hinweis);
+        const hilfe = modelle.map((x) => lernbereich(x.lernbereich)).join("") + (merksatz ? lernbereich(merksatz.lernbereich) : "");
+        if (modus === "gefuehrt" && schrittTipp && !(b.lernbereich && b.lernbereich.hinweis)) {
+          for (const a of v) {
+            a.aussen = `<p class="v7-umgebung"><strong>Tipp:</strong> ${tx(schrittTipp)}</p>` + a.aussen;
+          }
+        }
+        if (hilfe) {
+          for (const a of v) {
+            a.aussen += `<details class="v7-lern-hilfe"${modus === "gefuehrt" ? " open" : ""}><summary>${esc(T.hilfeZurAufgabe)}</summary>${hilfe}</details>`;
+          }
+        }
+        if (modus === "frei" && b.lernbereich && b.lernbereich.hinweis) {
+          const ohne = { ...b.lernbereich };
+          delete ohne.hinweis;
+          const original = lernbereich(b.lernbereich, null, zeigeSzene, b.art);
+          for (const a of v) {
+            a.aussen = a.aussen.replace(original, lernbereich(ohne, null, zeigeSzene, b.art) + `<details><summary>Tipp</summary><p>${tx(b.lernbereich.hinweis)}</p></details>`);
+          }
+        }
+      }
+      if (bePilot && modus !== "gefuehrt" && !["vorbild", "merksatz"].includes(b.art)) {
+        const models = ALLE.filter((x) => x.art === "vorbild");
+        const ms = ALLE.find((x) => x.art === "merksatz");
+        const html = `<details class="v7-lern-hilfe"><summary>${esc(T.hilfeZurAufgabe)}</summary>${models.map((m) => lernbereich(m.lernbereich)).join("")}${ms ? lernbereich(ms.lernbereich) : ""}</details>`;
+        for (const a of v) a.aussen += html;
+        if (b.id === "s5" && modus === "frei") {
+          for (const a of v) a.aussen = `<p class="gross">${tx(opt.lernformTexte.werkstattAuftrag)}</p>` + a.aussen;
+        }
+      }
+      if (fbPilot && b.id === "s4" && z.ue.beendet && fbLage) {
+        for (const a of v) {
+          a.aussen += `<div class="v7-lage-angebot"><button type="button" class="zweit breit" data-tun="v7Lage">${esc(T.nochEineLageAusprobieren)}` +
+            `<span class="v7-lage-unterzeile">${esc(fbLage.name)} · ${esc(fbLage.gradText || "")}</span></button></div>`;
+        }
+      }
+      if (fbPilot && b.id === "s4" && z.ue.beendet) {
+        const wege = andereWege(b), offen = blickOffen(b);
+        for (const a of v) {
+          a.aussen += (wege.length ? andereWegeHtml(wege, offen) : "") + (modus === "frei" ? knopf("v7Nochmal", "Nochmal üben") : "");
+        }
+      }
+      if (alterFb && b.id === "s4") {
+        for (const a of v) a.aussen = `<p>Diese Übung wurde überarbeitet. Du kannst sie hier neu ausprobieren.</p>` + a.aussen;
+      }
+      if (kurzPilot && !fbPilot && b.id === "s4" && z.ue.beendet && Array.isArray(opt.lernformTexte.wasWaereWenn)) {
+        const wege = andereWege(b), offen = blickOffen(b);
+        if (wege.length) for (const a of v) a.aussen += andereWegeHtml(wege, offen);
+        if (modus === "frei") {
+          for (const a of v) a.aussen += knopf("v7Nochmal", "Nochmal üben");
+        }
+      }
+      const blick = blickOffen(b);
+      if (blick) {
+        for (const a of v) {
+          a.handy = { typ: "lern", html: `<p class="deine" id="lh-blick" tabindex="-1"><strong>${esc(T.nurEinBlick)}</strong></p><p class="gross">${tx(blick.label)}</p><p>${tx(blick.folge)}</p>${knopf("v7BlickZu", T.zurueckZurUebung)}` };
+        }
+      }
+      if (pilot && !b.lage) {
+        const figur = (wer) => (wer === "tilda" ? "Tilda" : "Alex");
+        const satz = modus === "gefuehrt"
+          ? (b.id === "s1" ? T.zeigtEsDir.replace("{figur}", figur(opt.lernformTexte.machtVor))
+            : b.id === (bePilot ? "s5" : "s4") && !z.ue.beendet ? T.allein : "")
+          : (kurzPilot && modus === "unterstuetzt" && b.id === "s1" ? T.brauchtRat.replace("{figur}", figur(opt.lernformTexte.fragt)) : "");
+        if (satz) v[0].aussen = `<p class="v7-umgebung"><strong>${esc(satz)}</strong></p>` + v[0].aussen;
       }
       return v;
     }
@@ -932,23 +1872,19 @@
         return { handy, aussen: lernbereich(b.lernbereich, null, zeigeSzene, b.art), sperrt: !s.beendet, ue: true };
       }
       const oben = b.handy;
-      const saetze = U.saetze ? `<div class="uebung-saetze"><p class="lh-frage" id="lh-sagen" tabindex="-1">${tx(U.saetze.titel)}</p>${(saetzeListe.length ? saetzeListe : U.saetze.antworten).map((k) => knopf(k.id, t(k.text), "chat-knopf breit")).join("")}</div>` : "";
+      const navChat = oben.find(el => el.navigierbar);
+      const saetze = U.saetze && (!navChat || BS.chatNavigationAnsicht(s.an, navChat) === "chat") ? `<div class="uebung-saetze"><p class="lh-frage" id="lh-sagen" tabindex="-1">${tx(U.saetze.titel)}</p>${(saetzeListe.length ? saetzeListe : U.saetze.antworten).map((k) => knopf(k.id, t(k.text), "chat-knopf breit")).join("")}</div>` : "";
       let r = null;
       if (s.letzte) {
         const h = U.handlungen[s.letzte];
         const satz = U.saetze && U.saetze.antworten.find((k) => k.id === s.letzte);
         let kn = "";
-        if (s.beendet) {
-          if (s.letzte === U.ende && U.danach && !s.danach) kn = knopf(U.danach.handlung, T[U.danach.knopf] || U.danach.knopf);
-        } else if (Array.isArray(h.folgeknoepfe) && h.folgeknoepfe.length) {
-          kn = h.folgeknoepfe.map((fk) => knopf(fk.id, t(fk.text), "chat-knopf breit")).join("");
-        } else {
-          kn = knopf("zurueckUebung", h.wertung === "unpassend" ? T.nochmal : (T.zumChat || T.zumHandy)) + (h.wertung === "unpassend" && b.nachFehler ? knopf("vorbild", vorbildVon(b.nachFehler.vorbild).zusehen) : "");
-        }
-        const text = h.textDavor && U.handlungen[h.textDavor] ? `${t(U.handlungen[h.textDavor].text)} ${t(h.text)}` : h.text;
-        const andererGuterEntry = (h.wertung === "passend" || h.wertung === "gleichwertig")
-          ? Object.entries(U.handlungen || {}).find(([hk, hv]) => hk !== s.letzte && hv && (hv.wertung === "passend" || hv.wertung === "gleichwertig"))
-          : null;
+        const gutWahl = h.wertung === "passend" || h.wertung === "gleichwertig";
+        const andererGuterEntry = gutWahl
+          ? Object.entries(U.handlungen || {}).find(([hk, hv]) => hk !== s.letzte && hv && !(hv.folgeknoepfe && hv.folgeknoepfe.length) && (hv.wertung === "passend" || hv.wertung === "gleichwertig" || hv.wertung === "auchMoeglich"))
+          : h.wertung === "auchMoeglich"
+            ? Object.entries(U.handlungen || {}).find(([hk, hv]) => hk !== s.letzte && hv && !(hv.folgeknoepfe && hv.folgeknoepfe.length) && (hv.wertung === "passend" || hv.wertung === "gleichwertig"))
+            : null;
         let andererLabel = h.nochEinWeg || "";
         if (!andererLabel && andererGuterEntry) {
           const ak = andererGuterEntry[0];
@@ -961,11 +1897,39 @@
             }
           }
         }
-        r = BS.rueckmeldung(h.wertung, { kopf: h.kopf, text, erfolg: h.erfolg, erfolgTun: h.erfolgTun, erfolgReaktion: h.erfolgReaktion, nochEinWeg: andererLabel, deine: satz ? satz.text : "", knoepfe: kn });
+        if (s.beendet) {
+          if (s.letzte === U.ende && U.danach && !s.danach) kn = knopf(U.danach.handlung, T[U.danach.knopf] || U.danach.knopf);
+          if (h.folge || andererLabel) {
+            kn += knopf("zurueckUebung", h.wertung === "unpassend" ? T.nochmal : T.andereWege)
+              + (h.wertung === "unpassend" && b.nachFehler ? knopf("vorbild", vorbildVon(b.nachFehler.vorbild).zusehen) : "");
+          }
+        } else if (Array.isArray(h.folgeknoepfe) && h.folgeknoepfe.length) {
+          kn = h.folgeknoepfe.map((fk) => knopf(fk.id, t(fk.text), "chat-knopf breit")).join("");
+        } else {
+          kn = knopf("zurueckUebung", h.wertung === "unpassend" ? T.nochmal : (T.zumChat || T.zumHandy)) + (h.wertung === "unpassend" && b.nachFehler ? knopf("vorbild", vorbildVon(b.nachFehler.vorbild).zusehen) : "");
+        }
+        const text = h.textDavor && U.handlungen[h.textDavor] ? `${t(U.handlungen[h.textDavor].text)} ${t(h.text)}` : h.text;
+        const absender = ((b.handy || []).find((el) => el.von) || {}).von || "";
+        const istNavKonsequenz = navChat && BS.hatNavKonsequenz(navChat, s.an);
+        const folgeHtml = istNavKonsequenz
+          ? BS.szene(oben, { an: s.an, konsequenz: true }) : h.folge ? BS.folge(h.folge, absender) : "";
+        // GE1: Die Rückmeldung gehört in den sichtbaren Lernbereich.
+        // Im Handy bleibt der blockierte Chat als sichtbare Folge stehen.
+        const blockiert = istNavKonsequenz && BS.chatNavigationModus(navChat) === "ge1" &&
+          BS.chatNavigationAnsicht(s.an, navChat) === "blockiert";
+        r = BS.rueckmeldung(h.wertung, { kopf: h.kopf, text, erfolg: h.erfolg, erfolgTun: h.erfolgTun, erfolgReaktion: h.erfolgReaktion, nochEinWeg: andererLabel, folgeHtml: blockiert ? "" : folgeHtml, uebungHinweis: h.uebungHinweis !== undefined ? h.uebungHinweis : h.wertung === "unpassend", trost: h.trost, bruecke: h.bruecke, deine: satz ? satz.text : "", knoepfe: kn });
+        if (blockiert) {
+          return {
+            handy: { typ: "handy", html: folgeHtml, rand: r.art },
+            aussen: `<div class="lh-blockier-rueckmeldung">${r.html}</div>`,
+            sperrt: !s.beendet,
+            ue: true
+          };
+        }
       }
-      const aktivHtml = BS.szene(oben, { aktiv: true, an: s.an || {} }) + saetze;
+      const aktivHtml = BS.szene(oben, { aktiv: true, an: s.an || {}, antworten: U.handlungen }) + saetze;
       const handy = r ? { typ: "lern", html: r.html, rand: r.art } : { typ: "handy", html: aktivHtml };
-      return { handy, aussen: lernbereich(b.lernbereich, null, zeigeSzene, b.art), sperrt: !s.beendet, ue: true };
+      return { handy, aussen: lernbereich(b.lernbereich, null, zeigeSzene, b.art, b), sperrt: !s.beendet, ue: true };
     }
 
     /* ---------- Passt alles ins Handy im festen Format? Geprüft für alle Stufen, Schritte, Antworten ---------- */
@@ -981,7 +1945,7 @@
             ansichten(b).forEach((a) => pruefe(a.handy));
             continue;
           }
-          for (const ue of [{}, { sagenOffen: true }, ...Object.keys(U.handlungen).map((k) => ({ letzte: k, beendet: k === U.ende || (U.danach && k === U.danach.handlung) }))]) { z.ue = ue; ansichten(b).forEach((a) => pruefe(a.handy)); }
+          for (const ue of [{}, { sagenOffen: true }, ...Object.keys(U.handlungen).map((k) => ({ letzte: k, beendet: k === U.ende || ["passend", "gleichwertig", "auchMoeglich", "eigene"].includes(U.handlungen[k].wertung) || (U.danach && k === U.danach.handlung) }))]) { z.ue = ue; ansichten(b).forEach((a) => pruefe(a.handy)); }
           continue;
         }
         const n = b.aufgabe ? b.aufgabe.antworten.length : 0;
@@ -994,7 +1958,10 @@
 
     /* ---------- Zeichnen ---------- */
     let aktuell = null;
+    let hoerWahl = null;
+    const lernSettings = () => (typeof opt.lernEinstellungen === "function" ? opt.lernEinstellungen() : (global.SoLerneIch && typeof global.SoLerneIch.getState === "function" ? global.SoLerneIch.getState() : null)) || {};
     function zeichnen(fokus) {
+      hoerWahl = null;
       if (entfernt) return;
       const b = seite(), liste = ansichten(b);
       z.v = Math.max(0, Math.min(z.v, liste.length - 1));
@@ -1006,18 +1973,25 @@
       D.lern.innerHTML = an.aussen;
       aktuell = { liste, an };
       /* D7: Ein Schritt kann zu einem Teil gehören (GE1: WhatsApp, Instagram, TikTok); der Teil steht im Kopf hinter dem Titel */
-      const titel = t(L.titel) + (b.teil ? ` – ${t(b.teil)}` : ""), n = SEITEN.length;
+      const titel = t(L.titel), n = SEITEN.length;
+      const anzeigeI = Math.max(0, folgeIndex(z.i)), anzeigeN = folge.length;
       $("titel").textContent = titel;
-      D.h1.textContent = EIN ? `${titel} – ${T.handyName}` : `${titel}, ${T.schritt} ${z.i + 1} von ${n}`;
-      $("schritt").textContent = `${T.schritt} ${z.i + 1} von ${n}`;
-      $("balken").style.width = `${((z.i + 1) / n) * 100}%`;
+      D.h1.textContent = EIN ? `${titel} – ${T.handyName}` : `${titel}, ${T.schritt} ${anzeigeI + 1} von ${anzeigeN}`;
+      $("schritt").textContent = `${b.teil ? t(b.teil) + " · " : ""}${T.schritt} ${anzeigeI + 1} von ${anzeigeN}`;
+      $("balken").style.width = `${((anzeigeI + 1) / anzeigeN) * 100}%`;
       const letzte = z.v === liste.length - 1;
+      const istLetzterSchritt = istWegEnde();
       D.weiter.hidden = !!an.sperrt && (an.ue || letzte);
-      D.weiter.textContent = letzte && z.i === n - 1 ? T.fertig : T.weiter;
-      D.zurueck.disabled = z.i === 0 && z.v === 0;
+      D.weiter.textContent = letzte && istLetzterSchritt ? T.fertig : T.weiter;
+      D.zurueck.disabled = !z.lage && folgeIndex(z.i) <= 0 && z.v === 0;
       vorlesenStopp();
       if (fokus) {
-        const el = q(fokus) || D.h1;
+        let el = q(fokus);
+        if (ds1 && fokus === "#lh-rkopf" && !el?.textContent.trim()) {
+          el = q(".lh-erfolg-reaktion p");
+          if (el) el.tabIndex = -1;
+        }
+        el = el || D.h1;
         el.focus?.({ preventScroll: true });
         if (EIN) el.scrollIntoView?.({ block: "nearest" });   /* eingebettet: die Seite nicht an den Anfang rollen */
         else if (el === D.h1) window.scrollTo(0, 0);
@@ -1026,7 +2000,7 @@
       if (!EIN && global.SoLerneIch && typeof global.SoLerneIch.getState === "function") {
         const sliAuto = global.SoLerneIch.getState();
         const mbMod = (z.ue && z.ue.mb && z.ue.mb.modus) || "";
-        const schrittKey = `${z.i}:${z.v}:${(z.ue && z.ue.letzte) || ""}:${mbMod}`;
+        const schrittKey = `${z.i}:${z.v}:${(z.ue && z.ue.letzte) || ""}:${mbMod}:${(z.ue && z.ue.an && z.ue.an.chatAnsicht) || ""}`;
         if (sliAuto.zugang === "hoeren" && z.i > 0 && !sliAuto.screenreader && schrittKey !== letzterAutoLeseKey) {
           letzterAutoLeseKey = schrittKey;
           clearTimeout(autoLeseTimer);
@@ -1060,24 +2034,36 @@
       try { opt[name](info); } catch (e) { console.warn("Lern-Handy: Fehler im Rückruf " + name, e); }
     }
     /* Was die Seite für ihre eigenen Knöpfe braucht – dieselbe Logik wie „Weiter“ und „Zurück“ der eigenen Leiste */
+    function ds1ZeigtFolge() {
+      return !!z.ue.letzte && z.ue.letzte !== "wofuer";
+    }
+
+    function istWegEnde() {
+      return folgeIndex(z.i) === folge.length - 1 && (!e65VollerWeg ||
+        folge.every(i => i === z.i || erledigtIds.has(SEITEN[i].id)));
+    }
+
     function zustandFuerSeite() {
       const b = seite(), an = aktuell ? aktuell.an : null, liste = aktuell ? aktuell.liste : [];
       const antwortZurueck = !!(an && an.ue && !z.ue.beendet && (z.ue.letzte || z.ue.sagenOffen || (z.ue.mb && z.ue.mb.r)));
+      const abschnitt = ds1 === "gefuehrt" ? (b.id === "s1" ? 1 : ds1ZeigtFolge() ? 3 : 2)
+        : b.id === "auftrag" ? 3 : ds1ZeigtFolge() ? 2 : 1;
       return {
-        schritt: b.id, art: b.art, ...(b.grad ? { grad: b.grad } : {}), i: z.i, anzahl: SEITEN.length, ansicht: z.v, ansichten: liste.length,
+        ...(ds1 ? { abschnitt } : {}),
+        schritt: b.id, art: b.art, ...(b.grad ? { grad: b.grad } : {}), i: z.i, anzahl: SEITEN.length,
+        anzeigeI: Math.max(0, folgeIndex(z.i)), anzeigeAnzahl: folge.length, ansicht: z.v, ansichten: liste.length,
         gesperrt: !!D.weiter.hidden,
-        letzte: z.i === SEITEN.length - 1 && z.v === liste.length - 1,
+        letzte: !z.lage && istWegEnde() && z.v === liste.length - 1,
         erledigt: b.art === "uebung" ? !!z.ue.beendet : b.aufgabe ? z.wahl[b.id] != null : null,
-        kannZurueck: !D.zurueck.disabled || antwortZurueck, stufe: ctx.stufe, lese: z.lese
+        kannZurueck: !D.zurueck.disabled || antwortZurueck || !!(ds1 && z.ue.letzte), stufe: ctx.stufe, lese: z.lese
       };
     }
 
-    function speichereFortschritt(info) {
+    function speichereFortschritt(info, istFertig = false) {
       if (EIN || !speicherBereit || !speichernBeimZeichnen || !L.id) return;
       const h = lernstandHolen();
       if (!h?.ls?.enabled || global.PK.stempel(h.id) !== profilStand) return;
-      const istFertig = info.i === info.n - 1 && (info.v === 99 || z.v === (aktuell ? aktuell.liste.length - 1 : 0));
-      const eintrag = { i: info.i, v: info.v === 99 ? 0 : info.v, abgeschlossen: istFertig };
+      const eintrag = { i: info.i, v: info.v, abgeschlossen: istFertig };
       const signatur = JSON.stringify(eintrag);
       if (zuletztGemerkt === signatur) return;
       zuletztGemerkt = signatur;
@@ -1089,7 +2075,7 @@
     }
 
     function speichereFertig() {
-      speichereFortschritt({ i: SEITEN.length - 1, v: 99, n: SEITEN.length, id: seite().id });
+      speichereFortschritt({ i: z.i, v: z.v }, true);
     }
 
     function zeigeAbschluss() {
@@ -1153,9 +2139,17 @@
     function neuAufbauen() {
       if (entfernt) return;
       const m = masse();
-      setzen(m.w, 18 * m.w / m.basis);
-      z.lese = zuKlein() || !passtAlles();
-      if (z.lese) {
+      if (ds1) {
+        /* Die eingebettete Aufgabe wächst mit ihrem Inhalt. Es scrollt die Seite. */
+        setzen(Math.floor(Math.min(m.breite, 392)), m.rem);
+        z.lese = true;
+        W.style.setProperty("--hmin", "0px");
+        D.handy.classList.add("lese");
+      } else {
+        setzen(m.w, 18 * m.w / m.basis);
+        z.lese = zuKlein() || !passtAlles();
+      }
+      if (z.lese && !ds1) {
         const w = Math.floor(Math.min(m.breite, 17 * m.rem));
         setzen(w, m.rem);
         W.style.setProperty("--hmin", Math.round(Math.min(w * 19.5 / 9, m.raum)) + "px");
@@ -1172,11 +2166,39 @@
     window.addEventListener("resize", beiGroesse);
 
     /* ---------- Bedienung ---------- */
+    const v7Abgeschlossene = new Set(Array.isArray(e65Vorher && e65Vorher.abgeschlosseneIds) ? e65Vorher.abgeschlosseneIds : []);
+    function merkeSchrittStand() {
+      const akt = seite();
+      if (!akt || akt.e65Freiwillig) return;
+      if (akt.art === "uebung") {
+        ueProSchritt[akt.id] = JSON.parse(JSON.stringify(z.ue || {}));
+        if (z.ue && z.ue.beendet) erledigtIds.add(akt.id);
+      } else if (akt.aufgabe) {
+        if (z.wahl[akt.id] != null) erledigtIds.add(akt.id);
+      } else {
+        erledigtIds.add(akt.id);
+      }
+    }
+    function ladeSchrittUe(id) {
+      return id && ueProSchritt[id] ? JSON.parse(JSON.stringify(ueProSchritt[id])) : {};
+    }
     function weiter() {
+      if (entfernt || D.weiter.hidden || !aktuell) return;
       const { liste } = aktuell;
+      z.blick = null;
+      uebergangsHinweis = false;
+      if (z.lage && z.lage.seite && z.lage.seite.e65Freiwillig) {
+        if (z.v < liste.length - 1) { z.v++; return zeichnen(liste[z.v]?.sperrt ? "#lh-frage" : "#lh-h1"); }
+        z.ue = z.lage.ue; z.v = z.lage.v || 0; z.lage = null; z.markiert = null;
+        return zeichnen("#lh-h1");
+      }
       if (z.v < liste.length - 1) { z.v++; return zeichnen(liste[z.v]?.sperrt ? "#lh-frage" : "#lh-h1"); }
-      if (z.i < SEITEN.length - 1) {
-        z.i++; z.v = 0; z.markiert = null; z.ue = {};
+      merkeSchrittStand();
+      const naechster = folge[folgeIndex(z.i) + 1]
+        ?? (e65VollerWeg ? folge.find(i => !erledigtIds.has(SEITEN[i].id)) : undefined);
+      if (naechster !== undefined) {
+        z.i = naechster; z.v = 0; z.markiert = null; z.lage = null;
+        if (!ds1 || seite().id !== "auftrag") z.ue = e65Aktiv ? ladeSchrittUe(seite().id) : {};
         zeichnen("#lh-h1");
         if (!EIN) window.scrollTo(0, 0);
       } else if (EIN) {
@@ -1190,21 +2212,57 @@
     function mbMelden(handlung, wertung, warBeendet) {
       const info = { schritt: seite().id, handlung, wertung, regel: L.regel || null };
       melden("beiHandlung", { ...info, beendet: !!z.ue.beendet });
-      if (!warBeendet && z.ue.beendet) melden("beiAbschluss", info);
+      if (!warBeendet && z.ue.beendet && (!pilot || !v7Abgeschlossene.has(seite().id))) {
+        if (pilot) v7Abgeschlossene.add(seite().id);
+        melden("beiAbschluss", info);
+      }
     }
     function zurueck() {
+      if (ds1 && seite().id === "s4" && z.ue.letzte) {
+        z.ue = {};
+        return zeichnen("#lh-h1");
+      }
+      if (blickOffen(seite())) { z.blick = null; return zeichnen(".v7-anderer-weg summary"); }
+      z.blick = null;
       if (aktuell.an.ue && !z.ue.beendet && z.ue.mb && z.ue.mb.r) {
         const smb = z.ue.mb;
         smb.r = null;
         smb.modus = smb.vorherModus || (smb.mailId ? "detail" : "liste");
         return zeichnen();
       }
-      if (aktuell.an.ue && !z.ue.beendet && (z.ue.letzte || z.ue.sagenOffen)) { z.ue.letzte = null; z.ue.sagenOffen = false; return zeichnen(); }
+      if (aktuell.an.ue && !z.ue.beendet && (z.ue.letzte || z.ue.sagenOffen)) {
+        // Rückkehr aus einer Rückmeldung: dieselbe Navigation wie bei „Nochmal versuchen“.
+        const navChat = (seite().handy || []).find(el => el.navigierbar);
+        if (navChat) BS.chatNavigationZurueck(navChat, z.ue.an, z.ue.letzte);
+        z.ue.letzte = null; z.ue.sagenOffen = false;
+        return zeichnen();
+      }
+      if (z.lage) {
+        const warE65 = !!(z.lage.seite && z.lage.seite.e65Freiwillig);
+        const vorV = z.lage.v || 0;
+        z.ue = z.lage.ue; z.lage = null; z.v = warE65 ? vorV : 0; z.markiert = null;
+        return zeichnen(warE65 ? "#lh-h1" : "[data-tun='v7Lage']");
+      }
+      uebergangsHinweis = false;
       if (z.v > 0) { z.v--; return zeichnen("#lh-h1"); }
-      if (z.i > 0) { z.i--; z.v = 99; z.ue = {}; zeichnen("#lh-h1"); }
+      if (folgeIndex(z.i) > 0) {
+        merkeSchrittStand();
+        const vomAuftrag = ds1 && seite().id === "auftrag";
+        z.i = folge[folgeIndex(z.i) - 1]; z.v = 99;
+        if (!vomAuftrag) z.ue = e65Aktiv ? ladeSchrittUe(seite().id) : {};
+        zeichnen("#lh-h1");
+      }
     }
     function ueTun(k) {
       const s = z.ue; s.an = s.an || {};
+      const navChat = (seite().handy || []).find(el => el.navigierbar);
+      if (k.startsWith("chatnav-")) {
+        if (BS.chatNavigationAktion(navChat, s.an, k)) {
+          if (e65Aktiv && !seite().e65Freiwillig) ueProSchritt[seite().id] = JSON.parse(JSON.stringify(s));
+          zeichnen("#lh-chatnav-kopf");
+        }
+        return;
+      }
       if (k.startsWith("mb-") || k === "zurueckMailbox") {
         const b = seite();
         const szId = (z.ue.mb && z.ue.mb.szenarioId) || (b.handy && b.handy.find(e => e.szenarioId)?.szenarioId) || (typeof L !== "undefined" && (L.szenarioId || L.id)) || "ek-post1";
@@ -1225,7 +2283,7 @@
           const reply = customReply || (data && data.antwort && data.antwort.automatischeAntwort);
           if (!reply) return;
           setTimeout(() => {
-            if (!W.isConnected) return;
+            if (!W.isConnected || z.ue.mb !== smb) return;
             data.ordner.inbox = (data.ordner.inbox || []).filter((m) => m.id !== reply.id && !m._autoReply);
             const copy = JSON.parse(JSON.stringify(reply));
             copy._autoReply = true;
@@ -1241,15 +2299,16 @@
           smb.modus = "liste";
           smb.mailId = null;
           smb.r = null;
+          smb.v7Preview = null;
           smb.absenderOffen = false;
           smb.linkOffen = false;
           smb.anhangOffen = false;
           return zeichnen();
         }
 
-        if (k === "mb-ordner-inbox") { smb.ordner = "inbox"; smb.modus = "liste"; smb.mailId = null; return zeichnen(); }
-        if (k === "mb-ordner-sent") { smb.ordner = "sent"; smb.modus = "liste"; smb.mailId = null; return zeichnen(); }
-        if (k === "mb-ordner-trash") { smb.ordner = "trash"; smb.modus = "liste"; smb.mailId = null; return zeichnen(); }
+        if (k === "mb-ordner-inbox") { smb.ordner = "inbox"; smb.modus = "liste"; smb.mailId = null; smb.v7Preview = null; return zeichnen(); }
+        if (k === "mb-ordner-sent") { smb.ordner = "sent"; smb.modus = "liste"; smb.mailId = null; smb.v7Preview = null; return zeichnen(); }
+        if (k === "mb-ordner-trash") { smb.ordner = "trash"; smb.modus = "liste"; smb.mailId = null; smb.v7Preview = null; return zeichnen(); }
         if (k.startsWith("mb-mail-")) { smb.mailId = k.replace("mb-mail-", ""); smb.modus = "detail"; smb.absenderOffen = false; smb.linkOffen = false; smb.anhangOffen = false; return zeichnen(); }
         if (k === "mb-zurueck-liste") { smb.modus = "liste"; smb.mailId = null; smb.absenderOffen = false; smb.linkOffen = false; smb.anhangOffen = false; return zeichnen(); }
         if (k === "mb-pruefe-absender") { smb.absenderOffen = !smb.absenderOffen; return zeichnen(); }
@@ -1358,17 +2417,33 @@
           }
           smb.mailId = null; smb.modus = "liste"; return zeichnen();
         }
-        if (k === "mb-tab-bausteine") { smb.tab = "bausteine"; return zeichnen(); }
-        if (k === "mb-tab-satzstarter") { smb.tab = "satzstarter"; return zeichnen(); }
-        if (k === "mb-tab-freitext") { smb.tab = "freitext"; return zeichnen(); }
+        if (k === "mb-tab-bausteine") { smb.tab = "bausteine"; smb.v7Preview = null; return zeichnen(); }
+        if (k === "mb-tab-satzstarter") { smb.tab = "satzstarter"; smb.v7Preview = null; return zeichnen(); }
+        if (k === "mb-tab-freitext") { smb.tab = "freitext"; smb.v7Preview = null; return zeichnen(); }
         if (k.startsWith("mb-starter-a-")) { smb.starter.a = k.replace("mb-starter-a-", ""); return zeichnen(); }
         if (k.startsWith("mb-starter-b-")) { smb.starter.b = k.replace("mb-starter-b-", ""); return zeichnen(); }
         if (k.startsWith("mb-starter-c-")) { smb.starter.c = k.replace("mb-starter-c-", ""); return zeichnen(); }
 
+        if (pilot && L.id === "ek-post1" && k === "mb-v7-cancel") {
+          smb.v7Preview = null;
+          return zeichnen();
+        }
+        if (pilot && L.id === "ek-post1" && k === "mb-v7-send") {
+          if (!smb.v7Preview) return;
+          const id = smb.v7Preview;
+          smb.v7Preview = null;
+          smb.v7Confirmed = true;
+          return ueTun("mb-baustein-" + id);
+        }
         if (k.startsWith("mb-baustein-") && data) {
           const bId = k.replace("mb-baustein-", "");
           const bObj = data.antwort.bausteine.find(x => x.id === bId);
           if (bObj) {
+            if (pilot && L.id === "ek-post1" && !smb.v7Confirmed) {
+              smb.v7Preview = bId;
+              return zeichnen();
+            }
+            smb.v7Confirmed = false;
             if (bObj.wertung === "passend" || bObj.wertung === "gleichwertig" || bObj.wertung === "auchMoeglich" || bObj.wertung === "eigene") {
               z.ue.beendet = true;
               data.ordner.sent.push({ id: "mail-alex-gesendet-" + Date.now(), von: { name: "Alex", adresse: "alex@meine-mail.de" }, an: dynEmpfaenger, datum: "Gerade eben", gelesen: true, betreff: dynBetreff, text: bObj.text });
@@ -1457,13 +2532,16 @@
       if (!U) return;
       if (k === "sagen") { s.sagenOffen = true; return zeichnen("#lh-sagen"); }
       if (k === "sagenZu" || k === "zurueckAnruf" || k === "zurueckUebung") {
+        if (navChat) BS.chatNavigationZurueck(navChat, s.an, s.letzte);
         s.letzte = null; s.sagenOffen = false;
-        return zeichnen(".chat-knoepfe button, .anruf-knoepfe button, .lh-schalter-knopf, .lh-video-knopf, .lh-shop-knopf, .lh-profil-knopf");
+        return zeichnen(navChat ? "#lh-chatnav-kopf" : ".chat-knoepfe button, .anruf-knoepfe button, .lh-schalter-knopf, .lh-video-knopf, .lh-shop-knopf, .lh-profil-knopf");
       }
       if (!U.handlungen || !U.handlungen[k]) return;
+      if (navChat && !BS.chatNavigationKonsequenz(navChat, s.an, k)) return;
       const warBeendet = !!s.beendet;
       if (UMSCHALTER.includes(k) || k.startsWith("schalter") || k === "pauseTimer" || k === "kontoPrivat" || k === "geistermodus") {
-        s.an[k] = !s.an[k];
+        const sichtbar = q(`[role="switch"][data-tun="${k}"]`)?.getAttribute("aria-checked");
+        s.an[k] = sichtbar == null ? !s.an[k] : sichtbar !== "true";
       }
       if (!(U.handlungen[k].folgeknoepfe && U.handlungen[k].folgeknoepfe.length) && (k === U.ende || U.handlungen[k].wertung === "passend" || U.handlungen[k].wertung === "gleichwertig" || U.handlungen[k].wertung === "auchMoeglich" || U.handlungen[k].wertung === "eigene")) {
         s.beendet = true;
@@ -1471,40 +2549,133 @@
       if (U.danach && k === U.danach.handlung) s.danach = true;
       s.sagenOffen = false; s.letzte = k;
       zeichnen("#lh-rkopf");
+      if (z.lage) return;   /* freiwillige weitere Lage: nichts melden, nichts gutschreiben */
       const info = { schritt: seite().id, handlung: k, wertung: U.handlungen[k].wertung, regel: L.regel || null };
+      if (e65Aktiv && !seite().e65Freiwillig) {
+        ueProSchritt[seite().id] = JSON.parse(JSON.stringify(z.ue || {}));
+        if (s.beendet) erledigtIds.add(seite().id);
+      }
       melden("beiHandlung", { ...info, beendet: !!s.beendet });
-      if (!warBeendet && s.beendet) melden("beiAbschluss", info);
+      if (!warBeendet && s.beendet && (!pilot && !e65Aktiv || !v7Abgeschlossene.has(seite().id))) {
+        if (pilot || e65Aktiv) v7Abgeschlossene.add(seite().id);
+        melden("beiAbschluss", info);
+      }
+    }
+    function hoerBestaetigen(key, el) {
+      const sli = lernSettings();
+      const aktiv = !sli.screenreader && (sli.zugang === "hoeren" || sli.zweiTap === true || sli.zweiTapAktiv === true);
+      if (!aktiv) {
+        hoerWahl = null;
+        return true;
+      }
+      if (hoerWahl === key) {
+        hoerWahl = null;
+        return true;
+      }
+      hoerWahl = key;
+      if (typeof opt.vorlesenStoppen === "function") opt.vorlesenStoppen();
+      W.querySelectorAll(".sli-two-tap-pending").forEach((n) => {
+        n.classList.remove("sli-two-tap-pending");
+        n.removeAttribute("aria-describedby");
+      });
+      el.classList.add("sli-two-tap-pending");
+      el.setAttribute("aria-describedby", "v7-hoer-hinweis");
+      let live = W.querySelector("#v7-hoer-hinweis");
+      if (!live) {
+        live = document.createElement("p");
+        live.id = "v7-hoer-hinweis";
+        live.className = "v7-hoer-hinweis";
+        live.setAttribute("aria-live", "polite");
+        D.lern.prepend(live);
+      }
+      const label = (el.getAttribute("aria-label") || el.innerText || "").trim();
+      live.textContent = label + ". Tippe noch einmal. Dann nimmst du die Antwort.";
+      if (stimmeDesGeraets()) vorlesenStart(live.textContent);
+      else live.textContent += " Vorlesen braucht eine deutsche Stimme auf diesem Gerät.";
+      return false;
     }
     W.addEventListener("click", (e) => {
       if (e.target.closest("#lh-nehmen") && z.markiert != null) {
         z.wahl[seite().id] = z.markiert;
+        if (e65Aktiv && !seite().e65Freiwillig) erledigtIds.add(seite().id);
         z.markiert = null; z.v++; return zeichnen("#lh-rkopf");
       }
       const tun = e.target.closest("[data-tun]");
       if (!tun) return;
       const k = tun.dataset.tun, b = seite();
+      if (k === "e65Freiwillig" && e65Aktiv && !z.lage) {
+        const zielId = tun.dataset.schrittId;
+        const ziel = schritt(zielId);
+        if (!ziel) return;
+        const kat = tun.dataset.kat || "anwendung";
+        z.lage = {
+          seite: Object.assign({}, ziel, { e65Freiwillig: true, e65KategorieTitel: E65_KATEGORIE_TITEL[kat] || E65_KATEGORIE_TITEL.anwendung }),
+          ue: z.ue,
+          v: z.v
+        };
+        z.ue = {}; z.markiert = null; z.v = 0;
+        return zeichnen("#lh-h1");
+      }
+      if (k === "e65FreiwilligZu" && z.lage && z.lage.seite && z.lage.seite.e65Freiwillig) {
+        const vorV = z.lage.v || 0;
+        z.ue = z.lage.ue; z.lage = null; z.v = vorV; z.markiert = null;
+        return zeichnen("#lh-h1");
+      }
+      if (ds1 && k === "ds1Nochmal") {
+        z.i = folge[0]; z.v = 0; z.ue = {};
+        return zeichnen("#lh-h1");
+      }
+      if (k === "v7Blick") {
+        const n = Number(tun.dataset.blick);
+        if (!andereWege(b)[n]) return;
+        z.blick = { id: b.id, letzte: z.ue.letzte || "", n };
+        return zeichnen("#lh-blick");
+      }
+      if (k === "v7BlickZu") { z.blick = null; return zeichnen(".v7-anderer-weg summary"); }
+      if (k === "v7Nochmal" && pilot && modus === "frei" && b.art === "uebung" && z.ue.beendet) { z.ue = {}; return zeichnen("#lh-h1"); }
+      if (k === "v7Lage" && fbLage && !z.lage && b.id === "s4" && z.ue.beendet) {
+        z.lage = { seite: Object.assign({}, fbLage.schritt, { id: "s4", lage: fbLage }), ue: z.ue };
+        z.ue = {}; z.markiert = null; z.v = 0;
+        return zeichnen("#lh-h1");
+      }
+      if (k === "alltagswahl") {
+        const wid = tun.dataset.wahlId;
+        const sid = tun.dataset.schrittId || b.id;
+        const warInHilfe = !!tun.closest(".v7-lern-hilfe");
+        if (wid) {
+          z.alltag[sid] = z.alltag[sid] === wid ? null : wid;
+          zeichnen(`[data-wahl-id="${wid}"][data-schritt-id="${sid}"]`);
+          if (warInHilfe) {
+            const hBox = W.querySelector(".v7-lern-hilfe");
+            const aBox = W.querySelector('.v7-hilfe-gruppe[data-e65-kat="alltag"]');
+            if (hBox) hBox.open = true;
+            if (aBox) aBox.open = true;
+            const zielBtn = W.querySelector(`[data-wahl-id="${wid}"][data-schritt-id="${sid}"]`);
+            if (zielBtn && typeof zielBtn.focus === "function") zielBtn.focus();
+          }
+        }
+        return;
+      }
       if (k === "nochmal") { delete z.wahl[b.id]; z.markiert = null; z.v--; return zeichnen("#lh-frage"); }
       if (k === "vorbild") { const vb = vorbildVon(b.nachFehler.vorbild); return dialogZeigen(vb.titel, `<div class="lh-dialog-figur"><img src="${ctx.bilder}figures/vormachen-${vb.wer}.webp" alt="${vb.wer === 'tilda' ? 'Tilda' : 'Alex'} macht es vor" width="72" height="72" onerror="this.src='${ctx.bilder}figures/vormachen-${vb.wer}.webp'"></div><p>${tx(vb.seite.lernbereich && vb.seite.lernbereich.text)}</p>`); }
-      const istUebungHandlung = Boolean(b.uebung && b.uebung.handlungen && b.uebung.handlungen[k]);
-      if (istUebungHandlung && global.SoLerneIch && typeof global.SoLerneIch.getState === "function") {
-        const sli = global.SoLerneIch.getState();
-        if (sli.zweiTapAktiv && !sli.screenreader && !global.SoLerneIch.pruefeZweiTap("lh:" + b.id + ":" + k, tun.innerText.trim())) {
-          W.querySelectorAll(".sli-two-tap-pending").forEach((el) => el.classList.remove("sli-two-tap-pending"));
-          tun.classList.add("sli-two-tap-pending");
-          return;
-        }
-        W.querySelectorAll(".sli-two-tap-pending").forEach((el) => el.classList.remove("sli-two-tap-pending"));
-      }
+      const istUebungHandlung = Boolean(b.uebung && ((b.uebung.handlungen && b.uebung.handlungen[k]) || (k.startsWith("mb-") && /^(mb-mail-|mb-baustein-|mb-v7-send|mb-send|mb-starter|mb-freitext|mb-gefahr-)/.test(k))));
+      if (istUebungHandlung && !hoerBestaetigen(b.id + ":" + z.v + ":" + k, tun)) return;
+      hoerWahl = null;
       ueTun(k);
+    });
+    W.addEventListener("input", (e) => {
+      if ((pilot || allgemein) && e.target && e.target.id === "lhMailFreitext" && z.ue && z.ue.mb) {
+        z.ue.mb.freitext = e.target.value;
+      }
     });
     W.addEventListener("change", (e) => {
       if (e.target.name !== "lh-wahl") return;
       z.markiert = Number(e.target.value);
       q("#lh-nehmen").disabled = false;   /* kein Neuzeichnen: Auswahl und Tastaturfokus bleiben */
-      const sli = global.SoLerneIch && typeof global.SoLerneIch.getState === "function" ? global.SoLerneIch.getState() : null;
+      const sli = lernSettings();
       const b = seite();
       const ant = b && b.aufgabe && b.aufgabe.antworten && b.aufgabe.antworten[z.markiert];
-      if (ant && sli && (sli.zugang === "hoeren" || sli.zugang === "beides" || sli.zweiTapAktiv) && !sli.screenreader) {
+      if (ant && sli && (sli.zugang === "hoeren" || sli.zugang === "beides" || sli.zweiTap || sli.zweiTapAktiv) && !sli.screenreader) {
         if (stimmeDesGeraets()) vorlesenStart(tx(ant.text));
       }
     });
@@ -1516,7 +2687,7 @@
         <p>Du kannst später jederzeit weitermachen oder neu starten.</p>
         <div style="display:grid;gap:8px;margin-top:1em;">
           <a href="index.html" class="haupt" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;">Zur Themen-Übersicht</a>
-          <a href="../zugang.html" class="zweit" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;">Zur Startseite</a>
+          <a href="../index.html#start" class="zweit" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;">Zur Startseite</a>
           <button type="button" class="zweit" id="lh-weiterlernen-btn" style="min-height:48px;">Hier weitermachen</button>
         </div>
       `;
@@ -1652,6 +2823,7 @@
     }
     function vorlesenStart(text) {
       vorlesenStopp();
+      if (lernSettings().screenreader) return false;
       const inhalt = String(text || "").trim();
       if (!inhalt) return false;
       if (!global.speechSynthesis || typeof global.speechSynthesis.speak !== "function" || typeof global.SpeechSynthesisUtterance !== "function") {
@@ -1741,10 +2913,27 @@
 
     return {
       schritte: SEITEN.map((b) => ({ id: b.id, art: b.art })),
+      sichtbareSchritte: () => folge.map((i) => ({ i, id: SEITEN[i].id, art: SEITEN[i].art })),
       stufe(s) { if (!STUFEN.includes(s)) return; ctx.stufe = s; neuAufbauen(); },
       neuAufbauen,
-      springen(i) { Object.assign(z, { i, v: 0, markiert: null, ue: {} }); zeichnen("#lh-h1"); },
-      zustand: () => ({ i: z.i, v: z.v, lese: z.lese, stufe: ctx.stufe }),
+      springen(i) { if (reduziert && !folge.includes(i)) return; Object.assign(z, { i, v: 0, markiert: null, ue: {}, lage: null }); zeichnen("#lh-h1"); },
+      zustand: () => ({ i: z.i, v: z.v, lese: z.lese, stufe: ctx.stufe, umgebung: modus, ...(ds1 ? { kannZurueck: zustandFuerSeite().kannZurueck } : {}) }),
+      sicherungsZustand: () => {
+        if (e65Aktiv && seite() && !seite().e65Freiwillig && seite().art === "uebung") {
+          ueProSchritt[seite().id] = JSON.parse(JSON.stringify(z.ue || {}));
+        }
+        return {
+          schrittId: SEITEN[z.i] ? SEITEN[z.i].id : null,
+          vorherUmgebung: modus,
+          vorherPflichtIds: e65Plan ? e65Plan.pflicht.slice() : null,
+          ansicht: z.v,
+          wahl: { ...z.wahl },
+          ueProSchritt: JSON.parse(JSON.stringify(ueProSchritt)),
+          alltag: { ...z.alltag },
+          erledigtIds: Array.from(erledigtIds),
+          abgeschlosseneIds: Array.from(v7Abgeschlossene)
+        };
+      },
       vorleseText,
       /* Für die eingebettete Betriebsart: Die Seite hat die Knöpfe, der Baustein die Funktionen */
       weiter, zurueck, vorlesenStopp,
@@ -1752,7 +2941,7 @@
       hilfe() {
         const alsText = (x) => { const v = t(x); return Array.isArray(v) ? v.filter(Boolean).join(" ") : (v || ""); };
         const h = seite().hilfe || {}, ms = ALLE.find((x) => x.art === "merksatz");
-        return { tipp: h.tipp ? alsText(h.tipp) : "", merksatz: ms && ms.lernbereich ? alsText(ms.lernbereich.text) : "" };
+        return { tipp: alsText(h.tipp || (ds1 && schritt("s4").lernbereich.hinweis)), merksatz: ms && ms.lernbereich ? alsText(ms.lernbereich.text) : "" };
       },
       entfernen
     };
@@ -1876,5 +3065,14 @@
     return m;
   }
 
-  global.LernHandy = { FORMAT, T, bausteine, lernweg, pruefen, aktivLernstandSchluessel };
+  global.E65_LERNWEG_PLAENE = E65_LERNWEG_PLAENE;
+  global.LernHandy = {
+    FORMAT, T, bausteine, lernweg, pruefen, aktivLernstandSchluessel, einstiegsbild,
+    e65Plaene: E65_LERNWEG_PLAENE,
+    e65PlanFuer,
+    e65MerkstandUebernehmen,
+    e65KategorieTitel: E65_KATEGORIE_TITEL,
+    e65WechselHinweis: E65_WECHSEL_HINWEIS,
+    e65WechselSchritt
+  };
 })(window);

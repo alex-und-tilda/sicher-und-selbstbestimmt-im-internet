@@ -7,9 +7,15 @@
   const SLOTS = {
     tilda_fragend: {
       wunsch: "Tilda schaut fragend (E36)",
-      neuPfad: null,
+      neuPfad: "figures/fragend-entwurf-v1.webp",
       rueckfall: "figures/alex-tilda-nachdenken.webp",
-      alt: "Tilda schaut fragend"
+      alt: "Tilda hebt fragend beide Hände."
+    },
+    alex_schaut_auf_handy: {
+      wunsch: "Alex fragt",
+      neuPfad: null,
+      rueckfall: "figures/vormachen-alex.webp",
+      alt: "Alex"
     },
     tilda_erleichtert: {
       wunsch: "Tilda erleichtert (E36)",
@@ -19,9 +25,9 @@
     },
     auf_augenhoehe: {
       wunsch: "Zwei Menschen auf Augenhöhe mit Handy in der Hand der ersten Person (E36)",
-      neuPfad: null,
+      neuPfad: "figures/auf-augenhoehe-64px-v201.webp",
       rueckfall: "figures/alex-tilda-themen.webp",
-      alt: "Zwei Menschen schauen gemeinsam auf ein Thema"
+      alt: "Alex und Tilda sitzen einander zugewandt."
     },
     ruhiger_alltag: {
       wunsch: "Ruhige Alltagsszene (E36)",

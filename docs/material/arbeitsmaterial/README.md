@@ -1,8 +1,8 @@
 # Arbeitsmaterial für die fünf Workshop-Module
 
-**Stand:** 20.09.2026 · **Gilt für:** Instagram, Facebook, TikTok, Snapchat, Cybermobbing · **Status:** erste Fassung. Noch nicht gedruckt, noch nicht im Praxistest erprobt.
+**Gilt für:** Instagram, Facebook, TikTok, Snapchat, Cybermobbing
 
-Alle Vorlagen gibt es zweimal: als **PowerPoint zum Bearbeiten** und als **PDF zum Drucken**. Gestaltung: Liberation Sans, die Farben der Workshop-Folien, keine Bilder.
+Alle Vorlagen gibt es zweimal: als **PowerPoint zum Bearbeiten** und als **PDF zum Drucken**. Schrift und Farben entsprechen den Workshop-Folien. In den Profil-Karten helfen Piktogramme beim Sortieren. Die Situationskarten zeigen eine einzelne und mehrere verletzende Nachrichten im Vergleich. Die Anzahl ist keine Regel für Cybermobbing.
 
 | Datei | Format | Seiten |
 |---|---|---|
@@ -37,14 +37,15 @@ Ausgefüllt wird **in der PowerPoint-Datei, vor dem Drucken**. Dann sind alle Ka
 **Hilfe-Karte, Vorderseite:**
 
 1. **Ansprechperson vor Ort** – Name und Telefon der Person, die in der Einrichtung zuständig ist.
-2. **Beratung am Telefon** – drei freie Zeilen. Hier kommen geprüfte Beratungsstellen hinein.
+2. **Beratung am Telefon** – TelefonSeelsorge und WEISSER RING stehen schon auf der Karte. Auf die freie Zeile kommt eine geprüfte Beratungsstelle aus der Region.
 3. **geprüft am** – das Datum der Prüfung. Es steht sichtbar auf der Karte.
 
-Vorschläge für die Zeilen. **Bitte vor jedem Workshop prüfen**, ob die Nummern noch stimmen:
+Diese Angaben stehen auf der Karte. **Bitte vor jedem Workshop prüfen**, ob sie noch stimmen:
 
-- Telefon-Seelsorge: 0800 111 0 111 und 0800 111 0 222 – kostenlos, Tag und Nacht, der Name muss nicht gesagt werden
-- Weisser Ring: 116 006
-- dazu eine Beratungsstelle aus der Region
+- TelefonSeelsorge: 0800 111 0 111 und 0800 111 0 222 – kostenlos, Tag und Nacht, der Name muss nicht gesagt werden (telefonseelsorge.de)
+- WEISSER RING: 116 006, jeden Tag von 7 bis 22 Uhr (weisser-ring.de/hilfe-fuer-opfer/opfer-telefon)
+- Notruf Polizei: 110
+- Notruf Rettungsdienst und Feuerwehr: 112
 
 **Nicht ausfüllen:** die Zeilen unter „Meine vertraute Person“. Wen sie eintragen, entscheiden die Teilnehmenden selbst.
 
@@ -84,15 +85,3 @@ Prüfe beim ersten Druck, ob die Vorder- und Rückseiten der Hilfe-Karte überei
 - Niemand muss den Namen seiner vertrauten Person in der Gruppe sagen.
 - Eine **ausgefüllte** Hilfe-Karte wird nie veröffentlicht und nie in den Ordner der Lernplattform gelegt. Öffentlich wird nur die leere Vorlage.
 - Auf den Karten der Aktivierung stehen nur erfundene Angaben. Sie beschreiben keine echten Personen.
-
-## 7. Bilder
-
-In diesem Ordner sind **keine Bilder**. Vorschläge für spätere Bilder stehen in den **Notizen der PowerPoint-Dateien**, damit auf dem Druck kein leerer Rahmen erscheint. Beispiel: Für die Hilfe-Karte ist das Motiv G02 vorgemerkt – eine Person zeigt ihr Handy einer vertrauten Person (siehe `../BILDER.md`).
-
-## 8. Offene Punkte
-
-1. **Regel-Plakat und Folie 3 sind nicht gleich.** Auf dem Plakat stehen vier Regeln. Folie 3 der Module nennt heute andere, zum Beispiel „Jede Frage ist gut.“ und „Wir hören einander zu.“ Die Angleichung ist noch nicht entschieden.
-2. **Cybermobbing, Folie 5:** Dort gibt es nur drei Stapel („Streit“, „Cybermobbing“, „unsicher“). Der Stapel „Das ist verletzend.“ fehlt auf der Folie noch. Die Karten decken beide Wege ab.
-3. **TikTok, Folie 5:** Der Platzhalter nennt als Beispiel „lange die Luft anhalten“. Die dritte Trend-Karte nennt stattdessen eine allgemeine Mutprobe mit Gruppendruck, ohne eine gefährliche Handlung zu nennen.
-4. **Die Hilfe-Nummern sind noch nicht gegengeprüft.** Das muss vor dem ersten Workshop passieren.
-5. **Noch kein Testdruck.** Papier, Schnittlinien und der beidseitige Druck der Hilfe-Karte sind noch nicht an einem echten Drucker geprüft.

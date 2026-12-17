@@ -23,32 +23,55 @@
     }
   };
 
-  const state = {
+  const BEWEGUNG_DAUER = {
+    standard: 240,
+    ruhig: 0,
+    schneller: 1800,
+    sanft: 3000,
+    langsam: 4400,
+    "sehr-langsam": 5800
+  };
+
+  function normBewegung(wert) {
+    if (wert === "ruhig" || wert === "off") return "ruhig";
+    if (wert === "normal" || wert === "on") return "sehr-langsam";
+    return Object.prototype.hasOwnProperty.call(BEWEGUNG_DAUER, wert) ? wert : "standard";
+  }
+
+  /* V205-S (V204S-01): Grundwerte an einer Stelle. Sie gelten beim Laden und
+     immer dann, wenn der Tab an eine andere Person gebunden oder gesperrt wird. */
+  function grundzustand() {
+    return {
     voreinstellung: "unterstuetzt",
     sprache: "leicht",       // leicht | einfach | alltag
     zugang: "beides",        // lesen | hoeren | beides (Vorlesen bereit, ohne Auto-Start)
     schrift: "normal",       // normal | gross | sehr-gross
     menge: "mehr",           // wenig | mehr
     lernform: "allein",      // allein | gemeinsam | unterstuetzung
-    bewegung: "normal",      // ruhig | normal
+    bewegung: "standard", // standard | ruhig | schneller | sanft | langsam | sehr-langsam
     thema: (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light", // light | dark
     vorbild: "wunsch",       // immer | wunsch | aus
     tippSichtbar: false,
     screenreader: false,
     zweiTap: false,
+    satzProSeite: false,     // Lern-Handy-Wege mit einem Satz pro Seite zeigen (Darstellung, kein Lernstand)
     startfrageOffen: false,
     selbstEinstellen: false,
     zweiTapWahl: null,
     startFokus: "",
     meinLernweg: { companion: "beide", goals: [], checked: {}, custom: [], ausprobiert: [] },
     nutzerFelder: {}
-  };
+    };
+  }
+  const state = grundzustand();
 
   const listeners = new Set();
   let dialogEl = null;
   let lastTrigger = null;
+  let lastTriggerSelector = "";
   let dialogStep = 0;
-  let moreDetailsOpen = false;
+  let dialogShowAll = false;
+  let beispielAntwortText = "";
 
   const DS1_BEISPIEL = {
     text: {
@@ -74,7 +97,7 @@
     schrift: "normal",
     menge: "mehr",
     lernform: "allein",
-    bewegung: "normal"
+    bewegung: "standard"
   };
 
   function applyRootAttributes() {
@@ -90,13 +113,18 @@
     else root.removeAttribute("data-text-size");
     root.setAttribute("data-amount", state.menge);
     root.setAttribute("data-motion", state.bewegung);
+    const reduziert = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hatUrlUebergang = typeof window !== "undefined" && window.location && /(?:^\?|&)uebergang=\d+/.test(window.location.search || "");
+    if (!hatUrlUebergang) {
+      const ms = reduziert ? 0 : (BEWEGUNG_DAUER[state.bewegung] ?? 240);
+      root.style.setProperty("--kachel-wechsel-dauer", ms + "ms");
+    }
     root.setAttribute("data-screenreader", String(state.screenreader));
   }
 
-  const TAB_KEY = "AT_SLI_V1:";
   const PERSIST_KEYS = [
     "voreinstellung", "sprache", "zugang", "schrift", "menge",
-    "lernform", "bewegung", "thema", "vorbild", "tippSichtbar", "screenreader", "zweiTap", "startFokus", "meinLernweg", "nutzerFelder"
+    "lernform", "bewegung", "thema", "vorbild", "tippSichtbar", "screenreader", "zweiTap", "satzProSeite", "startFokus", "meinLernweg", "nutzerFelder"
   ];
 
   /* PS1: Profil und Sperre kommen ausschließlich aus dem Profil-Kern
@@ -142,23 +170,15 @@
 
   function saveTabState() {
     if (typeof window === "undefined") return;
-    try {
-      /* Zusammenführen: Felder anderer Teile (z. B. die Profil-Bindung `pk`
-         des Profil-Kerns) bleiben erhalten (PS1). */
-      let payload = {};
-      if (typeof window.name === "string" && window.name.startsWith(TAB_KEY)) {
-        try { const alt = JSON.parse(window.name.slice(TAB_KEY.length)); if (alt && typeof alt === "object" && !Array.isArray(alt)) payload = alt; } catch (e) {}
-      }
-      PERSIST_KEYS.forEach((k) => { payload[k] = state[k]; });
-      window.name = TAB_KEY + JSON.stringify(payload);
-    } catch (e) {}
+    const patch = {};
+    PERSIST_KEYS.forEach(k => { patch[k] = state[k]; });
+    window.PK?.tabSchreiben?.(patch);
   }
 
   function loadTabState() {
     if (typeof window === "undefined") return;
     try {
-      if (typeof window.name !== "string" || !window.name.startsWith(TAB_KEY)) return;
-      const parsed = JSON.parse(window.name.slice(TAB_KEY.length));
+      const parsed = window.PK?.tabLesen?.();
       if (!parsed || typeof parsed !== "object") return;
       if (parsed.voreinstellung && (VOREINSTELLUNGEN[parsed.voreinstellung] || parsed.voreinstellung === "eigene")) {
         state.voreinstellung = parsed.voreinstellung;
@@ -168,13 +188,24 @@
       if (["normal", "gross", "sehr-gross"].includes(parsed.schrift)) state.schrift = parsed.schrift;
       if (["wenig", "mehr"].includes(parsed.menge)) state.menge = parsed.menge;
       if (["allein", "gemeinsam", "unterstuetzung"].includes(parsed.lernform)) state.lernform = parsed.lernform;
-      if (["ruhig", "normal"].includes(parsed.bewegung)) state.bewegung = parsed.bewegung;
+      if (["standard", "ruhig", "normal", "schneller", "sanft", "langsam", "sehr-langsam", "off", "on"].includes(parsed.bewegung)) {
+        state.bewegung = normBewegung(parsed.bewegung);
+      }
       if (["light", "dark"].includes(parsed.thema)) state.thema = parsed.thema;
       if (["immer", "wunsch", "aus"].includes(parsed.vorbild)) state.vorbild = parsed.vorbild;
       if (typeof parsed.tippSichtbar === "boolean") state.tippSichtbar = parsed.tippSichtbar;
       if (typeof parsed.screenreader === "boolean") state.screenreader = parsed.screenreader;
       if (typeof parsed.zweiTap === "boolean") state.zweiTap = parsed.zweiTap;
+      if (typeof parsed.satzProSeite === "boolean") state.satzProSeite = parsed.satzProSeite;
       if (typeof parsed.startFokus === "string" && /^[a-z0-9_-]{1,40}$/i.test(parsed.startFokus)) state.startFokus = parsed.startFokus;
+      /* Vor „meinLernweg“ lesen: dort kann der Tab neu geschrieben werden (V205-S). */
+      if (parsed.nutzerFelder && typeof parsed.nutzerFelder === "object" && !Array.isArray(parsed.nutzerFelder)) {
+        const nf = {};
+        Object.keys(parsed.nutzerFelder).forEach((k) => {
+          if (parsed.nutzerFelder[k] === true) nf[k] = true;
+        });
+        state.nutzerFelder = nf;
+      }
       if (parsed.meinLernweg && typeof parsed.meinLernweg === "object") {
         const ml = parsed.meinLernweg;
         const kontext = ermittleProfilKontextFuerSli();
@@ -206,50 +237,78 @@
           }
         }
       }
-      if (parsed.nutzerFelder && typeof parsed.nutzerFelder === "object" && !Array.isArray(parsed.nutzerFelder)) {
-        const nf = {};
-        Object.keys(parsed.nutzerFelder).forEach((k) => {
-          if (parsed.nutzerFelder[k] === true) nf[k] = true;
-        });
-        state.nutzerFelder = nf;
-      }
     } catch (e) {}
   }
 
-  function notify() {
+  /* V205-S (V204S-01): Ein einmal geladener Dialog darf keine Werte einer
+     früheren Person in den Tab zurückschreiben. Ändert sich die Bindung des
+     Tabs (andere Person, neue Anmeldung oder Sperre), liest er seinen Zustand
+     vor jeder weiteren Verwendung neu aus dem Tab. */
+  function bindungsKennung() {
+    try {
+      const b = window.PK?.tabLesen?.()?.pk;
+      return b && typeof b === "object" ? [b.id ?? "", b.sitzung ?? "", b.z === "gesperrt" ? "gesperrt" : ""].join("|") : "";
+    } catch (e) { return ""; }
+  }
+  let geladenFuer = "";
+  function zustandAusTab() {
+    const kennung = bindungsKennung();
+    Object.assign(state, grundzustand());
+    if (kennung.endsWith("|gesperrt")) {
+      /* V207-S (V206S-01): Gesperrter Tab, auch auf Seiten ohne app.js.
+         Persönliche Einstellungen und eigene Sätze im Tab auf Grundwerte,
+         offenen Dialog schließen. Die Bindung (pk) bleibt unverändert. */
+      state.meinLernweg = leeresMeinLernweg(null);
+      saveTabState();
+      if (dialogEl && dialogEl.open) dialogEl.close();
+    } else {
+      loadTabState();
+    }
+    geladenFuer = kennung;
+    applyRootAttributes();
+    if (dialogEl && dialogEl.open) renderDialog();
+  }
+  function profilPruefen() {
+    if (bindungsKennung() !== geladenFuer) zustandAusTab();
+  }
+
+  function notify(geaenderteFelder = []) {
     applyRootAttributes();
     saveTabState();
     listeners.forEach((fn) => {
-      try { fn(getState()); } catch (e) {}
+      try { fn(getState(), geaenderteFelder); } catch (e) {}
     });
   }
 
   function getState() {
+    profilPruefen();
     return Object.assign({}, state, {
-      zweiTapAktiv: state.zugang === "hoeren" || state.zweiTap
+      zweiTapAktiv: !state.screenreader && (state.zugang === "hoeren" || state.zweiTap)
     });
   }
 
-  function setField(key, value, keepPreset) {
+  function setField(key, value, keepPreset, { eigeneWahl = true } = {}) {
+    profilPruefen();
     if (!(key in state)) return;
-    state[key] = value;
-    state.nutzerFelder = Object.assign({}, state.nutzerFelder, { [key]: true });
+    state[key] = key === "bewegung" ? normBewegung(value) : value;
+    if (eigeneWahl) state.nutzerFelder = Object.assign({}, state.nutzerFelder, { [key]: true });
     if (key === "schrift" && typeof document !== "undefined" && document.documentElement.style.fontSize) {
       document.documentElement.style.fontSize = "";
     }
-    if (!keepPreset && ["menge", "vorbild", "tippSichtbar"].includes(key)) {
+    if (!keepPreset && ["vorbild", "tippSichtbar"].includes(key)) {
       state.voreinstellung = "eigene";
     }
     state.zweiTapWahl = null;
-    notify();
+    notify([key]);
     if (dialogEl && dialogEl.open) renderDialog();
   }
 
   function applyPreset(presetId) {
+    profilPruefen();
     const p = VOREINSTELLUNGEN[presetId];
     if (!p) return;
     state.voreinstellung = p.id;
-    state.menge = p.werte.menge;
+    if (!selbstGewaehlt("menge")) state.menge = p.werte.menge;
     state.vorbild = p.werte.vorbild;
     state.tippSichtbar = p.werte.tippSichtbar;
     state.nutzerFelder = Object.assign({}, state.nutzerFelder, { voreinstellung: true });
@@ -267,8 +326,43 @@
     }
   }
 
+  let vorlesenAbschliessen = null;
+
   function stoppVorlesen() {
+    if (vorlesenAbschliessen) vorlesenAbschliessen("stopp");
     if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  function findeLokaleDeutscheStimme() {
+    if (typeof window === "undefined" || !window.speechSynthesis || typeof window.speechSynthesis.getVoices !== "function") return null;
+    const stimmen = window.speechSynthesis.getVoices() || [];
+    const lokal = stimmen.filter((v) => v && v.localService === true && /^de([-_]|$)/i.test(v.lang || ""));
+    if (!lokal.length) return null;
+    return lokal.find((v) => v.default) || lokal[0];
+  }
+
+  function zeigVorleseHinweis(msg) {
+    if (!dialogEl) return;
+    let box = dialogEl.querySelector("#sli-vorlese-hinweis");
+    if (!msg) {
+      if (box) {
+        box.textContent = "";
+        box.hidden = true;
+      }
+      return;
+    }
+    if (!box) {
+      box = document.createElement("p");
+      box.id = "sli-vorlese-hinweis";
+      box.setAttribute("role", "status");
+      box.setAttribute("aria-live", "polite");
+      box.style.cssText = "margin:10px 0;padding:10px 14px;border-radius:10px;border-left:4px solid var(--at-accent, #195B5D);background:var(--at-surface-soft, #E7F0EE);font-weight:700;";
+      const head = dialogEl.querySelector(".sli-dialog-head");
+      if (head && head.parentNode === dialogEl) head.insertAdjacentElement("afterend", box);
+      else dialogEl.prepend(box);
+    }
+    box.textContent = msg;
+    box.hidden = false;
   }
 
   function vorlesen(text, opts) {
@@ -278,19 +372,49 @@
       return false;
     }
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
-      announce("Vorlesen ist in diesem Browser nicht verfügbar. " + text);
+      const meldung = "Vorlesen ist in diesem Browser nicht verfügbar.";
+      announce(meldung + " " + text);
+      zeigVorleseHinweis(meldung);
+      opts?.onUnavailable?.(meldung);
       return false;
     }
-    window.speechSynthesis.cancel();
+    stoppVorlesen();
+    const stimme = findeLokaleDeutscheStimme();
+    if (!stimme) {
+      const hinweis = "Vorlesen nutzt aus Datenschutzgründen nur eine deutsche Gerätestimme. Auf diesem Gerät wurde keine lokale deutsche Stimme gefunden.";
+      announce(hinweis);
+      zeigVorleseHinweis(hinweis);
+      opts?.onUnavailable?.(hinweis);
+      return false;
+    }
+    zeigVorleseHinweis("");
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "de-DE";
-    u.rate = 0.94;
-    window.speechSynthesis.speak(u);
-    return true;
+    u.voice = stimme;
+    u.lang = stimme.lang || "de-DE";
+    u.rate = opts?.rate ?? 0.94;
+    const abschliessen = (grund) => {
+      if (vorlesenAbschliessen !== abschliessen) return;
+      vorlesenAbschliessen = null;
+      opts?.onEnd?.(grund);
+    };
+    vorlesenAbschliessen = abschliessen;
+    u.onstart = () => {
+      if (vorlesenAbschliessen !== abschliessen) return;
+      opts?.onStart?.();
+    };
+    u.onend = () => abschliessen("ende");
+    u.onerror = () => abschliessen("fehler");
+    try {
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) {
+      abschliessen("fehler");
+      return false;
+    }
   }
 
   function pruefeZweiTap(key, labelText) {
-    const aktiv = state.zugang === "hoeren" || state.zweiTap;
+    const aktiv = !state.screenreader && (state.zugang === "hoeren" || state.zweiTap);
     if (!aktiv) {
       state.zweiTapWahl = null;
       return true;
@@ -319,7 +443,9 @@
     dialogEl.className = "sli-dialog";
     dialogEl.setAttribute("aria-labelledby", "sli-dialog-title");
     dialogEl.addEventListener("close", () => {
-      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      let ziel = lastTrigger?.isConnected ? lastTrigger : (lastTrigger?.id ? document.getElementById(lastTrigger.id) : null);
+      if (!ziel && lastTriggerSelector) ziel = document.querySelector(lastTriggerSelector);
+      ziel?.focus();
     });
     dialogEl.addEventListener("click", (e) => {
       const presetBtn = e.target.closest("[data-sli-preset]");
@@ -345,13 +471,54 @@
       const navBtn = e.target.closest("[data-sli-nav]");
       if (navBtn) {
         if (navBtn.dataset.sliNav === "prev" && dialogStep > 0) dialogStep -= 1;
-        if (navBtn.dataset.sliNav === "next" && dialogStep < 7) dialogStep += 1;
+        if (navBtn.dataset.sliNav === "next" && dialogStep < DIALOG_STEPS.length - 1) dialogStep += 1;
+        beispielAntwortText = "";
+        renderDialog();
+        dialogEl.querySelector(".sli-group-title")?.focus();
+        return;
+      }
+      const gotoBtn = e.target.closest("[data-sli-goto]");
+      if (gotoBtn) {
+        const idx = Number(gotoBtn.dataset.sliGoto);
+        if (Number.isInteger(idx) && idx >= 0 && idx < DIALOG_STEPS.length) {
+          dialogStep = idx;
+          dialogShowAll = false;
+          beispielAntwortText = "";
+          renderDialog();
+          dialogEl.querySelector(".sli-group-title")?.focus();
+        }
+        return;
+      }
+      const viewToggleBtn = e.target.closest("[data-sli-view-toggle]");
+      if (viewToggleBtn) {
+        dialogShowAll = !dialogShowAll;
+        beispielAntwortText = "";
+        renderDialog();
+        dialogEl.querySelector(".sli-group-title")?.focus();
+        return;
+      }
+      const exChip = e.target.closest("[data-sli-example-choice]");
+      if (exChip) {
+        const label = exChip.textContent.trim();
+        const key = "ex:" + exChip.dataset.sliExampleChoice;
+        if (!pruefeZweiTap(key, label)) {
+          beispielAntwortText = "Vorgemerkt: „" + label + "“. Tippe noch einmal zum Auswählen.";
+          renderDialog();
+          return;
+        }
+        beispielAntwortText = "Im Beispiel gewählt: „" + label + "“. Das ist nur eine Vorschau.";
+        announce(beispielAntwortText);
         renderDialog();
         return;
       }
       const exReadBtn = e.target.closest("[data-sli-example-read]");
       if (exReadBtn) {
         vorlesen(DS1_BEISPIEL.text[state.sprache] || DS1_BEISPIEL.text.leicht, { force: true });
+        return;
+      }
+      const motionPreviewBtn = e.target.closest("[data-sli-motion-preview]");
+      if (motionPreviewBtn) {
+        spieleBewegungsVorschau(motionPreviewBtn);
         return;
       }
       const resetAllBtn = e.target.closest("[data-sli-reset-all]");
@@ -361,9 +528,22 @@
       }
       const closeBtn = e.target.closest("[data-sli-close]");
       if (closeBtn) { dialogEl.close(); return; }
+      const settingsLink = e.target.closest("[data-sli-settings-link]");
+      if (settingsLink) {
+        const details = document.getElementById("weitere-einstellungen");
+        if (details) details.open = true;
+        dialogEl.close();
+        return;
+      }
       const readBtn = e.target.closest("[data-sli-read]");
       if (readBtn) {
-        vorlesen("So lerne ich. Du stellst immer eine Sache ein. Unten siehst du gleich: So sieht es dann aus.", { force: true });
+        const steps = dialogShowAll ? DIALOG_STEPS : [DIALOG_STEPS[dialogStep]];
+        const auswahl = dialogEl.querySelector(".sli-umgebung");
+        const hilfen = auswahl.open
+          ? ["Wie möchtest du üben?", ...Object.values(VOREINSTELLUNGEN).map(p => p.knopf + " " + p.beschreibung)]
+          : [auswahl.querySelector("summary").textContent.trim()];
+        const text = steps.map(({ titel, optionen }) => [titel, ...optionen.map(([, label]) => label)].join(" "));
+        vorlesen([...hilfen, ...text].join(" "), { force: true });
       }
     });
     dialogEl.addEventListener("change", (e) => {
@@ -402,76 +582,249 @@
     ).join("")}</div>${istVor ? voreinstellungZeile(vorId, aktiv.label) : ""}`;
   }
 
-  function renderStepBody() {
-    const vorUmgebung = umgebungVoreinstellung("dialog");
+  const BEWEGUNG_TITEL = {
+    leicht: "Wie soll sich die Seite bewegen?",
+    einfach: "Wie schnell sollen sich Übergänge bewegen?",
+    alltag: "Übergangsgeschwindigkeit wählen"
+  };
+
+  const BEWEGUNG_VORSCHAU_TEXT = {
+    leicht: {
+      probieren: "Probiere es aus.",
+      zurueck: "Zurück zur Kachel",
+      offen: "Kachel öffnet sich",
+      zu: "Zurück auf der Kachel",
+      ruhig: "Direkter Wechsel ohne Bewegung.",
+      orientHin: "Du kannst Themen entdecken und Dinge ausprobieren.",
+      orientRueck: "Du kommst zurück zur Auswahl."
+    },
+    einfach: {
+      probieren: "Probiere es aus.",
+      zurueck: "Zurück zur Kachel",
+      offen: "Bereich geöffnet",
+      zu: "Zurück zur Kachel",
+      ruhig: "Wechsel ohne Bewegung.",
+      orientHin: "Entdecke Themen rund um Handy und Internet und probiere Übungen aus.",
+      orientRueck: "Du gehst zurück zur vorherigen Auswahl."
+    },
+    alltag: {
+      probieren: "Probiere es aus.",
+      zurueck: "Zurück zur Kachel",
+      offen: "Zielbereich geöffnet",
+      zu: "Ausgangskachel wiederhergestellt",
+      ruhig: "Direkter Wechsel (0 ms).",
+      orientHin: "Themen rund um Smartphone und Internet entdecken und direkt ausprobieren.",
+      orientRueck: "Rückkehr zur vorherigen Auswahlansicht."
+    }
+  };
+
+  let vorschauOffen = false;
+  let vorschauAnims = [];
+
+  function stoppeVorschauAnims(box) {
+    vorschauAnims.forEach(a => { try { a.cancel(); } catch {} });
+    vorschauAnims = [];
+    box?.querySelectorAll(".sli-motion-expand").forEach(n => n.remove());
+  }
+
+  function spieleBewegungsVorschau(btn) {
+    const box = btn?.closest(".sli-motion-preview");
+    if (!box) return;
+    const buehne = box.querySelector(".sli-motion-stage");
+    const umgebung = box.querySelector(".sli-motion-tiles");
+    const kachel = box.querySelector(".sli-motion-tile");
+    const ziel = box.querySelector(".sli-motion-target");
+    const zielKopf = box.querySelector(".sli-motion-target-head");
+    const zielInhalt = box.querySelector(".sli-motion-target-body");
+    const status = box.querySelector(".sli-motion-status");
+    const txt = BEWEGUNG_VORSCHAU_TEXT[state.sprache] || BEWEGUNG_VORSCHAU_TEXT.leicht;
+    const reduziert = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dauer = reduziert ? 0 : (BEWEGUNG_DAUER[state.bewegung] ?? 240);
+    const easing = "cubic-bezier(0.42, 0, 0.58, 1)";
+
+    stoppeVorschauAnims(box);
+
+    const kachelRect = kachel ? kachel.getBoundingClientRect() : null;
+    const buehneRect = buehne ? buehne.getBoundingClientRect() : null;
+
+    vorschauOffen = !vorschauOffen;
+    buehne.classList.toggle("is-open", vorschauOffen);
+    btn.textContent = vorschauOffen ? txt.zurueck : txt.probieren;
+    if (status) {
+      status.textContent = dauer === 0
+        ? txt.ruhig
+        : `${vorschauOffen ? txt.offen : txt.zu} (${(dauer / 1000).toLocaleString("de-DE")} Sekunden)`;
+    }
+
+    if (dauer <= 0 || !buehne || !buehneRect || !kachelRect || typeof buehne.animate !== "function") return;
+
+    const zielRect = zielKopf ? zielKopf.getBoundingClientRect() : ziel.getBoundingClientRect();
+    const backRect = kachel ? kachel.getBoundingClientRect() : kachelRect;
+    const vonR = vorschauOffen ? kachelRect : zielRect;
+    const nachR = vorschauOffen ? zielRect : backRect;
+
+    /* 0–31 % Entfalten, 31–69 % vollständiger Stillstand + Orientierungstext, 69–100 % Zusammenführen */
+    const expand = document.createElement("div");
+    expand.className = "sli-motion-expand";
+    expand.setAttribute("aria-hidden", "true");
+    const imgSrc = kachel?.querySelector("img")?.getAttribute("src") || "";
+    const orientText = vorschauOffen ? txt.orientHin : txt.orientRueck;
+    expand.innerHTML = `<span class="sli-motion-expand-kopf">${imgSrc ? `<img src="${imgSrc}" alt="" width="28" height="28">` : ""}<span>Themen</span></span><span class="sli-motion-expand-text">${orientText}</span>`;
+    buehne.appendChild(expand);
+
+    const zuT = (r) => {
+      const sx = Math.max(0.25, r.width / Math.max(1, buehneRect.width));
+      const sy = Math.max(0.22, r.height / Math.max(1, buehneRect.height));
+      const dx = (r.left + r.width / 2) - (buehneRect.left + buehneRect.width / 2);
+      const dy = (r.top + r.height / 2) - (buehneRect.top + buehneRect.height / 2);
+      return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    };
+
+    const expandAnim = expand.animate([
+      { transform: zuT(vonR), opacity: 0.96, borderRadius: "14px", easing },
+      { offset: 0.310, transform: "translate(0px, 0px) scale(1, 1)", opacity: 0.99, borderRadius: "16px", easing: "linear" },
+      { offset: 0.690, transform: "translate(0px, 0px) scale(1, 1)", opacity: 0.99, borderRadius: "16px", easing },
+      { offset: 0.890, transform: zuT(nachR), opacity: 0.92, borderRadius: "12px", easing },
+      { transform: zuT(nachR), opacity: 0, borderRadius: "12px" }
+    ], { duration: dauer, fill: "forwards" });
+    expandAnim.addEventListener("finish", () => { if (expand.isConnected) expand.remove(); }, { once: true });
+    expandAnim.addEventListener("cancel", () => { if (expand.isConnected) expand.remove(); }, { once: true });
+    vorschauAnims.push(expandAnim);
+
+    const expText = expand.querySelector(".sli-motion-expand-text");
+    if (expText) {
+      vorschauAnims.push(expText.animate([
+        { opacity: 0 },
+        { offset: 0.310, opacity: 0, easing },
+        { offset: 0.414, opacity: 1, easing: "linear" },
+        { offset: 0.690, opacity: 1, easing },
+        { offset: 0.770, opacity: 0 },
+        { opacity: 0 }
+      ], { duration: dauer, fill: "forwards" }));
+    }
+
+    if (vorschauOffen && zielKopf && zielInhalt) {
+      vorschauAnims.push(zielKopf.animate([
+        { opacity: 0 }, { offset: 0.85, opacity: 0, easing }, { offset: 0.96, opacity: 1 }, { opacity: 1 }
+      ], { duration: dauer }));
+      vorschauAnims.push(zielInhalt.animate([
+        { opacity: 0, transform: "translateY(8px)" },
+        { offset: 0.74, opacity: 0, transform: "translateY(8px)", easing },
+        { opacity: 1, transform: "none" }
+      ], { duration: dauer }));
+    } else if (!vorschauOffen && umgebung) {
+      vorschauAnims.push(umgebung.animate([
+        { opacity: 0 }, { offset: 0.76, opacity: 0, easing }, { opacity: 1 }
+      ], { duration: dauer }));
+    }
+  }
+
+  function renderBewegungsVorschau(basis) {
+    vorschauOffen = false;
+    const txt = BEWEGUNG_VORSCHAU_TEXT[state.sprache] || BEWEGUNG_VORSCHAU_TEXT.leicht;
+    const dauer = BEWEGUNG_DAUER[state.bewegung] ?? 240;
+    const sek = dauer === 0 ? "0 Sekunden" : `${(dauer / 1000).toLocaleString("de-DE")} Sekunden`;
     return `
-      <div class="sli-group">
-        <p class="sli-group-title">1. Welche Sprache willst du?</p>
-        ${btnRow("sprache", [
-          { val: "leicht", label: "Leichte Sprache" },
-          { val: "einfach", label: "Einfache Sprache" },
-          { val: "alltag", label: "Alltagssprache" }
-        ])}
-      </div>
-      <div class="sli-group">
-        <p class="sli-group-title">2. Wie möchtest du üben?</p>
+      <div class="sli-motion-preview" data-motion-preview="${state.bewegung}">
+        <div class="sli-motion-stage" aria-live="polite">
+          <div class="sli-motion-tiles">
+            <div class="sli-motion-tile">
+              <img src="${basis}assets/pictograms/themen.svg" alt="" width="28" height="28" aria-hidden="true">
+              <span>Themen</span>
+            </div>
+            <div class="sli-motion-tile-muted" aria-hidden="true">
+              <span>Hilfe</span>
+            </div>
+          </div>
+          <div class="sli-motion-target">
+            <div class="sli-motion-target-head">
+              <img src="${basis}assets/pictograms/themen.svg" alt="" width="24" height="24" aria-hidden="true">
+              <strong>Themen – Zielbereich</strong>
+            </div>
+            <p class="sli-motion-target-body">Hier lernst du Schritt für Schritt.</p>
+          </div>
+        </div>
+        <div class="sli-motion-actions">
+          <button type="button" class="sli-btn-inline" data-sli-motion-preview="1">${txt.probieren}</button>
+          <span class="sli-motion-status" role="status">${sek}</span>
+        </div>
+      </div>`;
+  }
+
+  const DIALOG_STEPS = [
+    { kurz: "1. Sprache", titel: "Welche Sprache willst du?", feld: "sprache",
+      optionen: [["leicht", "Leichte Sprache"], ["einfach", "Einfache Sprache"], ["alltag", "Alltagssprache"]] },
+    { kurz: "2. Lesen und Hören", titel: "Wie willst du lernen?", feld: "zugang",
+      optionen: [["lesen", "Ich lese."], ["hoeren", "Ich höre zu."], ["beides", "Ich lese und höre."]] },
+    { kurz: "3. Schrift", titel: "Wie groß soll die Schrift sein?", feld: "schrift",
+      optionen: [["normal", "Normal"], ["gross", "Groß"], ["sehr-gross", "Sehr groß"]] },
+    { kurz: "4. Antworten", titel: "Wie viele Antworten willst du sehen?", feld: "menge",
+      optionen: [["wenig", "Weniger."], ["mehr", "Alle."]] },
+    { kurz: "5. Mit wem", titel: "Mit wem lernst du heute?", feld: "lernform",
+      optionen: [["allein", "Allein."], ["gemeinsam", "Gemeinsam lernen."], ["unterstuetzung", "Mit Unterstützung."]] },
+    { kurz: "6. Bewegung", titel: "Wie soll sich die Seite bewegen?", feld: "bewegung",
+      optionen: [
+        ["standard", "Standard"],
+        ["ruhig", "Ohne Bewegung"],
+        ["schneller", "Etwas schneller"],
+        ["sanft", "Sanft"],
+        ["langsam", "Langsam"],
+        ["sehr-langsam", "Sehr langsam"]
+      ] }
+  ];
+
+  function renderSingleStep(idx, basis = "") {
+    const step = DIALOG_STEPS[idx];
+    const titel = step.feld === "bewegung" ? (BEWEGUNG_TITEL[state.sprache] || step.titel) : step.titel;
+    return `
+      <section class="sli-group">
+        <h3 class="sli-group-title" tabindex="-1">${titel}</h3>
+        ${btnRow(step.feld, step.optionen.map(([val, label]) => ({ val, label })))}
+        ${step.feld === "bewegung" ? renderBewegungsVorschau(basis) : ""}
+      </section>`;
+  }
+
+  function renderLernumgebung(offen) {
+    const vorUmgebung = umgebungVoreinstellung("dialog");
+    const aktuell = VOREINSTELLUNGEN[state.voreinstellung]?.knopf;
+    return `<details class="sli-umgebung"${offen ? " open" : ""}>
+      <summary>Hilfen beim Üben${aktuell ? `: ${aktuell}` : ""}</summary>
+      <div class="sli-more-body">
         <div class="sli-preset-grid">
           ${Object.values(VOREINSTELLUNGEN).map((p) => `
             <button type="button" class="sli-btn" data-sli-preset="${p.id}" aria-pressed="${state.voreinstellung === p.id}"${vorUmgebung && state.voreinstellung === p.id ? ` aria-describedby="${vorUmgebung.id}"` : ""}>
               <span><strong>${p.knopf}</strong></span>
+              <span style="font-size:0.9rem;font-weight:400;">${p.beschreibung}</span>
             </button>
           `).join("")}
         </div>
         ${vorUmgebung ? voreinstellungZeile(vorUmgebung.id, vorUmgebung.label) : ""}
       </div>
-      <div class="sli-group">
-        <p class="sli-group-title">3. Schriftgröße &amp; Ansicht</p>
-        ${btnRow("schrift", [
-          { val: "normal", label: "Normal" },
-          { val: "gross", label: "Groß" },
-          { val: "sehr-gross", label: "Sehr groß" }
+    </details>`;
+  }
+
+  function renderWeitereEinstellungen(offen, basis) {
+    return `<details class="sli-more-details"${offen ? " open" : ""}>
+      <summary>Mehr Einstellungen</summary>
+      <div class="sli-more-body">
+        <nav class="sli-step-bar" aria-label="Schritte in So lerne ich">${DIALOG_STEPS.map((s, i) =>
+          `<button type="button" class="sli-step-pill" data-sli-goto="${i}"${!dialogShowAll && dialogStep === i ? ' aria-current="step"' : ""}>${s.kurz}</button>`
+        ).join("")}</nav>
+        <button type="button" class="sli-btn-inline" data-sli-view-toggle="1">${dialogShowAll ? "Schritt für Schritt" : "Alle Punkte zeigen"}</button>
+        <a class="sli-btn-inline" data-sli-settings-link href="${basis}index.html#einstellungen">Alle Einstellungen</a>
+        <h3 class="sli-group-title">Hell oder Dunkel?</h3>
+        ${btnRow("thema", [
+          { val: "light", label: "Hell" },
+          { val: "dark", label: "Dunkel" }
         ])}
-        <div style="margin-top:8px;">
-          ${btnRow("thema", [
-            { val: "light", label: "Hell" },
-            { val: "dark", label: "Dunkel" }
-          ])}
-        </div>
-      </div>
-      <details class="sli-more-details"${moreDetailsOpen ? " open" : ""}>
-        <summary>Weitere Einstellungen (Lesen/Hören, Menge, Mit wem, Bewegung, Vorlese-Programm)</summary>
-        <div class="sli-more-body">
-          <div class="sli-group">
-            <p class="sli-group-title">Wie willst du lernen?</p>
-            ${btnRow("zugang", [
-              { val: "lesen", label: "Ich lese." },
-              { val: "hoeren", label: "Ich höre zu." },
-              { val: "beides", label: "Ich lese und höre." }
-            ])}
-          </div>
-          <div class="sli-group">
-            <p class="sli-group-title">Wie viel willst du auf einmal sehen?</p>
-            ${btnRow("menge", [
-              { val: "wenig", label: "Wenig." },
-              { val: "mehr", label: "Mehr." }
-            ])}
-          </div>
-          <div class="sli-group">
-            <p class="sli-group-title">Mit wem lernst du heute?</p>
-            ${btnRow("lernform", [
-              { val: "allein", label: "Allein." },
-              { val: "gemeinsam", label: "Gemeinsam lernen." },
-              { val: "unterstuetzung", label: "Mit Unterstützung." }
-            ])}
-          </div>
-          <div class="sli-group">
-            <p class="sli-group-title">Soll sich etwas bewegen?</p>
-            ${btnRow("bewegung", [
-              { val: "normal", label: "Ja, ruhig." },
-              { val: "ruhig", label: "Nein." }
-            ])}
-          </div>
-          <div class="sli-mehr">
+          <div class="sli-mehr" style="margin-top:12px;">
+            <div class="sli-check-wrap">
+              <label class="sli-check">
+                <input type="checkbox" data-sli-check="zweiTap" ${state.zweiTap || state.zugang === "hoeren" ? "checked" : ""}>
+                <span>Erst hören. Dann wählen.</span>
+              </label>
+              <p class="sli-check-desc">Du tippst einmal: Du hörst die Antwort. Du tippst noch einmal: Du nimmst die Antwort.</p>
+            </div>
             <div class="sli-check-wrap">
               <label class="sli-check">
                 <input type="checkbox" data-sli-check="screenreader" ${state.screenreader ? "checked" : ""}>
@@ -481,16 +834,26 @@
             </div>
             <div class="sli-check-wrap">
               <label class="sli-check">
-                <input type="checkbox" data-sli-check="zweiTap" ${state.zweiTap || state.zugang === "hoeren" ? "checked" : ""}>
-                <span>Erst hören. Dann wählen.</span>
+                <input type="checkbox" data-sli-check="satzProSeite" ${state.satzProSeite ? "checked" : ""}>
+                <span>Ein Satz pro Seite.</span>
               </label>
-              <p class="sli-check-desc">Du tippst einmal: Du hörst die Antwort. Du tippst noch einmal: Du nimmst die Antwort.</p>
+              <p class="sli-check-desc">Im Handy steht auf jeder Seite ein Satz.</p>
             </div>
-            <p style="margin:12px 0 0;"><button type="button" class="sli-btn-inline" data-sli-reset-all="1">Alles wieder wie am Anfang</button></p>
           </div>
-        </div>
-      </details>
-    `;
+        <button type="button" class="sli-btn-inline" data-sli-reset-all="1">Alles wieder wie am Anfang</button>
+      </div>
+    </details>`;
+  }
+
+  function renderStepNavigation() {
+    return `
+      <div class="sli-dialog-foot">
+        <button type="button" class="sli-btn-inline" data-sli-nav="prev" ${dialogStep === 0 ? "disabled" : ""}>← Zurück</button>
+        ${dialogStep < DIALOG_STEPS.length - 1
+          ? `<button type="button" class="sli-btn-inline" data-sli-nav="next">Weiter →</button>`
+          : `<button type="button" class="sli-close" data-sli-close="1">Fertig</button>`}
+        <span class="sli-step-meta">Schritt ${dialogStep + 1} von ${DIALOG_STEPS.length}</span>
+      </div>`;
   }
 
   function renderBeispiel() {
@@ -507,19 +870,19 @@
           <button type="button" class="sli-btn-inline" data-sli-example-read="1">${audioAktiv ? "Beispiel anhören" : "Beispiel vorlesen"}</button>
         </div>
         <p style="margin:0 0 6px;"><strong>${text}</strong></p>
-        ${hinweis ? `<p style="margin:0;color:var(--at-ink-soft, #43544B);">${hinweis}</p>` : ""}
-        <div class="sli-example-choices" aria-label="Antworten im Beispiel">
-          ${antworten.map((a) => `<span class="sli-example-chip">${a.label}</span>`).join("")}
+        ${hinweis ? `<p style="margin:0;color:var(--at-ink-soft, #2C4345);">${hinweis}</p>` : ""}
+        <div class="sli-example-choices" role="group" aria-label="Antworten im Beispiel">
+          ${antworten.map((a) => `<button type="button" class="sli-example-chip${state.zweiTapWahl === "ex:" + a.id ? " sli-two-tap-pending" : ""}" data-sli-example-choice="${a.id}">${a.label}</button>`).join("")}
         </div>
-        <p class="sli-example-caption">So sieht es dann aus.</p>
+        ${beispielAntwortText ? `<p class="sli-example-caption" role="status">${beispielAntwortText}</p>` : `<p class="sli-example-caption">So sieht es dann aus.</p>`}
       </section>
     `;
   }
 
   function renderDialog() {
     const dlg = ensureDialog();
-    const det = dlg.querySelector(".sli-more-details");
-    if (det) moreDetailsOpen = det.open;
+    const detailsOffen = dlg.open && dlg.querySelector(".sli-more-details")?.open;
+    const umgebungOffen = dlg.open ? dlg.querySelector(".sli-umgebung")?.open : lastTrigger?.dataset.sliUmgebung === "true";
     const akt = dlg.open && dlg.contains(document.activeElement) ? document.activeElement : null;
     let focusSel = "";
     if (akt && akt.dataset) {
@@ -527,40 +890,52 @@
       else if (akt.dataset.sliKey && akt.dataset.sliSet) focusSel = `[data-sli-key="${akt.dataset.sliKey}"][data-sli-set="${akt.dataset.sliSet}"]`;
       else if (akt.dataset.sliCheck) focusSel = `[data-sli-check="${akt.dataset.sliCheck}"]`;
       else if (akt.dataset.sliResetAll) focusSel = `[data-sli-reset-all]`;
+      else if (akt.dataset.sliGoto) focusSel = `[data-sli-goto="${akt.dataset.sliGoto}"]`;
+      else if (akt.dataset.sliViewToggle) focusSel = `[data-sli-view-toggle]`;
+      else if (akt.dataset.sliExampleChoice) focusSel = `[data-sli-example-choice="${akt.dataset.sliExampleChoice}"]`;
     }
     const basis = (typeof window !== "undefined" && (window.location.pathname.includes("/lernhandy/") || window.location.pathname.includes("/lernkreis/") || window.location.pathname.includes("/praxis/") || window.location.pathname.includes("/material/"))) ? "../" : "";
     dlg.innerHTML = `
       <div class="sli-dialog-head">
-        <div>
-          <h2 id="sli-dialog-title" style="margin:0;">So lerne ich</h2>
-          <p class="sli-step-meta">Du stellst alles an einem Ort ein. Unten siehst du gleich ein Beispiel.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="sli-btn-inline" style="text-decoration:none;display:inline-flex;align-items:center;" href="${basis}index.html#einstellungen">Alle Einstellungen</a>
+        <h2 id="sli-dialog-title" style="margin:0;">So lerne ich</h2>
+        <div class="sli-dialog-actions">
           <button type="button" class="sli-btn-inline" data-sli-read="1">Vorlesen</button>
-          <button type="button" class="sli-close" data-sli-close="1">Fertig &amp; Schließen</button>
+          <button type="button" class="sli-close" data-sli-close="1">Schließen</button>
         </div>
       </div>
 
-      ${renderStepBody()}
+      ${renderLernumgebung(umgebungOffen)}
+      ${dialogShowAll ? DIALOG_STEPS.map((_, i) => renderSingleStep(i, basis)).join("") : renderSingleStep(dialogStep, basis)}
       ${renderBeispiel()}
+      ${dialogShowAll ? "" : renderStepNavigation()}
+      ${renderWeitereEinstellungen(detailsOffen, basis)}
     `;
-    const newDet = dlg.querySelector(".sli-more-details");
-    if (newDet) {
-      newDet.addEventListener("toggle", () => { moreDetailsOpen = newDet.open; });
-    }
     if (focusSel) {
       const target = dlg.querySelector(focusSel);
       if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
     }
   }
 
+  function merkeAusloeserSelektor(el) {
+    if (!el || typeof el !== "object") return "";
+    if (el.id) return "#" + (typeof CSS !== "undefined" && typeof CSS.escape === "function" ? CSS.escape(el.id) : el.id);
+    if (el.classList?.contains("at-werkzeug--sli")) return "#content .tool-row .at-werkzeug--sli, .tool-row .at-werkzeug--sli";
+    if (el.classList?.contains("thema-lernumgebung")) return "#content .thema-lernumgebung";
+    if (el.dataset?.sliOpen) return "[data-sli-open]";
+    return "";
+  }
+
   function oeffnen(triggerEl) {
+    profilPruefen();
     lastTrigger = triggerEl || document.activeElement;
+    lastTriggerSelector = merkeAusloeserSelektor(lastTrigger);
     dialogStep = 0;
-    moreDetailsOpen = false;
+    dialogShowAll = false;
+    beispielAntwortText = "";
     renderDialog();
     if (!dialogEl.open) dialogEl.showModal();
+    if (triggerEl?.dataset.sliUmgebung === "true") dialogEl.querySelector(".sli-umgebung summary")?.focus();
+    if (triggerEl?.dataset.sliSprache === "true") dialogEl.querySelector('[data-sli-key="sprache"][aria-pressed="true"]')?.focus();
   }
 
   function renderStartfrageHtml() {
@@ -594,10 +969,10 @@
               { val: "hoeren", label: "Ich höre zu." },
               { val: "beides", label: "Ich lese und höre." }
             ], "start")}
-            <p class="sli-group-title" style="margin-top:10px;">Wie viel willst du auf einmal sehen?</p>
+            <p class="sli-group-title" style="margin-top:10px;">Wie viele Antworten willst du sehen?</p>
             ${btnRow("menge", [
-              { val: "wenig", label: "Wenig." },
-              { val: "mehr", label: "Mehr." }
+              { val: "wenig", label: "Weniger." },
+              { val: "mehr", label: "Alle." }
             ], "start")}
             <p class="sli-group-title" style="margin-top:10px;">Mit wem lernst du heute?</p>
             ${btnRow("lernform", [
@@ -612,8 +987,17 @@
     `;
   }
 
-  // Tab-Einstellungen zuerst aus window.name laden (datenschutzfreundlich, ohne URL-Lecks & ohne Speicher)
+  // Flüchtigen Tab-Zustand aus dem Profil-Kern übernehmen
   loadTabState();
+  geladenFuer = bindungsKennung();
+  /* V207-S (V206S-01): Ein schon gesperrter Tab startet neutral. Sperren aus
+     anderen Tabs und die Rückkehr aus dem Seitenspeicher wirken sofort, ohne
+     dass die Seite selbst nachfragen muss. */
+  if (geladenFuer.endsWith("|gesperrt")) zustandAusTab();
+  if (typeof window !== "undefined") {
+    try { window.PK?.beiAenderung?.(() => profilPruefen()); } catch (e) { /* ohne Kern nichts zu tun */ }
+    window.addEventListener("pageshow", () => profilPruefen());
+  }
 
   // Explizite URL-Parameter lesen (optional, z. B. für direkte Bereichs-Links)
   const params = (typeof URLSearchParams === "function" && window.location)
@@ -638,8 +1022,8 @@
       state.nutzerFelder = Object.assign({}, state.nutzerFelder, { schrift: true });
     }
     if (params.get("menge") && ["wenig", "mehr"].includes(params.get("menge"))) state.menge = params.get("menge");
-    if (params.get("bewegung") && ["ruhig", "normal"].includes(params.get("bewegung"))) {
-      state.bewegung = params.get("bewegung");
+    if (params.get("bewegung") && ["standard", "ruhig", "normal", "schneller", "sanft", "langsam", "sehr-langsam", "off", "on"].includes(params.get("bewegung"))) {
+      state.bewegung = normBewegung(params.get("bewegung"));
       state.nutzerFelder = Object.assign({}, state.nutzerFelder, { bewegung: true });
     }
     if (params.get("sr") === "1") state.screenreader = true;
@@ -650,6 +1034,7 @@
 
   window.SoLerneIch = {
     VOREINSTELLUNGEN,
+    BEWEGUNG_DAUER,
     getState,
     setField,
     applyPreset,
@@ -659,10 +1044,12 @@
     pruefeZweiTap,
     renderStartfrageHtml,
     setStartFokus: function (id) {
+      profilPruefen();
       state.startFokus = (typeof id === "string" && /^[a-z0-9_-]{1,40}$/i.test(id)) ? id : "";
       saveTabState();
     },
     consumeStartFokus: function () {
+      profilPruefen();
       const id = state.startFokus || "";
       if (id) {
         state.startFokus = "";
@@ -670,7 +1057,13 @@
       }
       return id;
     },
+    leereMeinLernweg: function () {
+      profilPruefen();
+      state.meinLernweg = leeresMeinLernweg(null);
+      saveTabState();
+    },
     getMeinLernweg: function () {
+      profilPruefen();
       const kontext = ermittleProfilKontextFuerSli();
       if (kontext.status === "gesperrt") {
         return leeresMeinLernweg(null);
@@ -697,6 +1090,7 @@
       };
     },
     setMeinLernweg: function (patch) {
+      profilPruefen();
       if (!patch || typeof patch !== "object") return;
       const kontext = ermittleProfilKontextFuerSli();
       if (kontext.status === "gesperrt") {
@@ -716,6 +1110,7 @@
       saveTabState();
     },
     markAusprobiert: function (id, titel, href) {
+      profilPruefen();
       if (!id || !titel) return;
       const kontext = ermittleProfilKontextFuerSli();
       if (kontext.status === "gesperrt") {
@@ -739,18 +1134,20 @@
       saveTabState();
     },
     reset: function () {
+      profilPruefen();
       state.voreinstellung = "unterstuetzt";
       state.sprache = "leicht";
       state.zugang = "beides";
       state.schrift = "normal";
       state.menge = "mehr";
       state.lernform = "allein";
-      state.bewegung = "normal";
+      state.bewegung = "sehr-langsam";
       state.thema = (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
       state.vorbild = "wunsch";
       state.tippSichtbar = false;
       state.screenreader = false;
       state.zweiTap = false;
+      state.satzProSeite = false;
       state.zweiTapWahl = null;
       state.startFokus = "";
       state.meinLernweg = { companion: "beide", goals: [], checked: {}, custom: [], ausprobiert: [] };
@@ -758,15 +1155,15 @@
       if (typeof document !== "undefined" && document.documentElement.style.fontSize) {
         document.documentElement.style.fontSize = "";
       }
-      if (typeof window !== "undefined" && typeof window.name === "string" && window.name.startsWith(TAB_KEY)) {
-        /* Nur die Lern-Einstellungen leeren; die Profil-Bindung `pk` bleibt,
-           sonst wäre der Tab danach ohne Bindung (PS1). */
-        let pkFeld = null;
-        try { const alt = JSON.parse(window.name.slice(TAB_KEY.length)); if (alt && typeof alt === "object") pkFeld = alt.pk || null; } catch (e) {}
-        window.name = pkFeld ? TAB_KEY + JSON.stringify({ pk: pkFeld }) : "";
-      }
-      notify();
+      notify(PERSIST_KEYS);
       if (dialogEl && dialogEl.open) renderDialog();
+    },
+    /* V205-S: Zustand nach Profilwechsel oder Sperre aus dem Tab übernehmen,
+       ohne Rückmeldung an die App (kein Zurückschreiben). Ein offener Dialog
+       wird mit `schliessen` geschlossen. */
+    uebernehmeTab: function ({ schliessen = false } = {}) {
+      zustandAusTab();
+      if (schliessen && dialogEl && dialogEl.open) dialogEl.close();
     },
     onChange: function (fn) {
       listeners.add(fn);

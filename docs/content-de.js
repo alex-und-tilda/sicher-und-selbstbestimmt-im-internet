@@ -562,28 +562,28 @@ const CONTENT_VERSIONS = {
     "Start": {
       einfach: {
         text: [
-          { text: "Stell dir vor: Eine fremde Nummer schreibt dir bei WhatsApp, und in der Nachricht ist ein Link. Was machst du? Darum geht es in diesem Thema." },
+          { text: "Stell dir vor: Eine fremde Nummer schreibt dir in deiner Chat-App, und in der Nachricht ist ein Link. Was machst du? Darum geht es in diesem Thema." },
           { text: "Du lernst, wie du Nachrichten sicher nutzt und Betrug erkennst." }
         ]
       },
       standard: {
         text: [
-          { text: "Stell dir vor: Eine unbekannte Nummer schreibt dir bei WhatsApp und schickt einen Link. Wie reagierst du? In diesem Kapitel geht es um den sicheren Umgang mit WhatsApp. Du erfährst, wie du fremde Nachrichten einschätzt, Betrugsversuche erkennst und mit Codes, Gruppen und Fotos vorsichtig umgehst." }
+          { text: "Stell dir vor: Eine unbekannte Nummer schreibt dir in deiner Chat-App und schickt einen Link. Wie reagierst du? Hier übst du, im Chat sicher zu handeln. Du erfährst, wie du fremde Nachrichten einschätzt, Betrugsversuche erkennst und mit Codes, Gruppen und Fotos vorsichtig umgehst." }
         ]
       }
     },
 
-    "WhatsApp nutzen": {
+    "Im Chat schreiben": {
       einfach: {
         text: [
-          { text: "Mit WhatsApp kannst du Nachrichten, Bilder und Sprach-Nachrichten verschicken und auch in Gruppen schreiben." },
+          { text: "In einer Chat-App kannst du Nachrichten, Bilder und Sprach-Nachrichten verschicken. Du kannst auch in Gruppen schreiben." },
           { text: "Du entscheidest dabei selbst, mit wem du schreibst und wem du antwortest." }
         ],
         remember: "Ich entscheide selbst, wem ich antworte."
       },
       standard: {
         text: [
-          { text: "Mit WhatsApp kannst du Textnachrichten, Fotos und Sprachnachrichten verschicken und in Gruppen schreiben. Du bestimmst dabei selbst, mit wem du Kontakt hast und wem du antwortest." }
+          { text: "In einer Chat-App kannst du Textnachrichten, Fotos und Sprachnachrichten verschicken und in Gruppen schreiben. Du bestimmst dabei selbst, mit wem du Kontakt hast und wem du antwortest." }
         ],
         remember: "Ich entscheide selbst, mit wem ich schreibe und wem ich antworte."
       }
@@ -639,17 +639,17 @@ const CONTENT_VERSIONS = {
       }
     },
 
-    "WhatsApp-Code": {
-      einfach: { warning: "Der Code, den du per SMS bekommst, schützt dein WhatsApp. Gib diesen Code niemals weiter – auch nicht an Freunde oder angebliche Mitarbeiter. Wer danach fragt, will dein Konto übernehmen.",
+    "Code zum Anmelden": {
+      einfach: { warning: "Der Code, den du per SMS bekommst, schützt dein Chat-Konto. Gib diesen Code niemals weiter – auch nicht an Freunde oder angebliche Mitarbeiter. Wer danach fragt, will dein Konto übernehmen.",
         text: [
-          { text: "Manchmal bekommst du einen Code per SMS, der dein WhatsApp schützt." },
+          { text: "Beim Anmelden in einer Chat-App kannst du einen Code per SMS bekommen." },
           { text: "Dieser Code ist nur für dich bestimmt." },
           { text: "Gib ihn niemals an andere weiter, auch wenn jemand danach fragt." }
         ]
       },
-      standard: { warning: "Der per SMS zugeschickte Bestätigungscode schützt dein Konto. Gib ihn niemals weiter; seriöse Stellen fragen nie danach. Wer den Code haben will, versucht dein WhatsApp zu übernehmen.",
+      standard: { warning: "Der per SMS zugeschickte Bestätigungscode schützt dein Konto. Gib ihn niemals weiter; seriöse Stellen fragen nie danach. Wer den Code haben will, versucht dein Chat-Konto zu übernehmen.",
         text: [
-          { text: "Gelegentlich erhältst du einen Bestätigungscode per SMS. Dieser Code schützt dein WhatsApp-Konto vor fremdem Zugriff. Gib ihn niemals weiter – wer dich danach fragt, will dein Konto übernehmen." }
+          { text: "Gelegentlich erhältst du einen Bestätigungscode per SMS. Dieser Code schützt dein Chat-Konto vor fremdem Zugriff. Gib ihn niemals weiter – wer dich danach fragt, will dein Konto übernehmen." }
         ]
       }
     },
@@ -698,22 +698,22 @@ const CONTENT_VERSIONS = {
       }
     },
 
-    "Die KI in WhatsApp": {
+    "KI im Chat": {
       einfach: {
         text: [
-          { text: "In WhatsApp gibt es eine KI mit dem Namen Meta AI, die du an einem blauen Kreis erkennst." },
+          { text: "Manche Chat-Apps bieten einen Chat mit einer KI an. Schau auf den Namen: Dort kann zum Beispiel „KI-Assistent“ stehen." },
           { text: "Diese KI ist kein Mensch, sondern ein Programm." },
           { text: "Du musst sie nicht benutzen, und du schreibst ihr keine privaten Dinge." }
         ],
         bullets: ["Die KI kann Fragen beantworten.", "Die KI kann sich irren.", "Schreib der KI keine privaten Dinge."],
-        remember: "Die KI in WhatsApp ist kein Mensch."
+        remember: "Hinter dem KI-Chat steckt ein Programm."
       },
       standard: {
         text: [
-          { text: "In WhatsApp ist eine künstliche Intelligenz namens Meta AI eingebaut, erkennbar an einem blauen Kreis. Sie ist kein Mensch, sondern ein Computerprogramm: Sie kann Fragen beantworten, macht aber auch Fehler. Du musst sie nicht nutzen – und persönliche oder vertrauliche Dinge solltest du ihr nicht anvertrauen." }
+          { text: "Manche Chat-Apps bieten einen Chat mit künstlicher Intelligenz an. Schau auf die Bezeichnung, etwa „KI-Assistent“. Farben und Symbole können sich je nach App unterscheiden. Dahinter steckt ein Computerprogramm. Es kann Fragen beantworten und Fehler machen. Du kannst den Chat ignorieren und behältst persönliche Daten für dich." }
         ],
         bullets: [],
-        remember: "Die KI in WhatsApp ist ein Programm, kein Mensch – ich teile ihr nichts Privates mit."
+        remember: "Im Chat mit einer KI gebe ich keine privaten Daten ein."
       }
     },
 
@@ -756,11 +756,11 @@ const CONTENT_VERSIONS = {
   facebook: {
     "Start": {
       einfach: { text: [
-        { text: "Stell dir vor: Eine Person, die du nicht kennst, schickt dir bei Facebook eine Freundschafts-Anfrage. Was machst du? Darum geht es in diesem Thema." },
+        { text: "Stell dir vor: Eine Person, die du nicht kennst, schickt dir im sozialen Netzwerk eine Freundschafts-Anfrage. Was machst du? Darum geht es in diesem Thema." },
         { text: "Du lernst, wie du dein Profil schützt und dich vor unbekannten Kontakten in Acht nimmst." }
       ] },
       standard: { text: [
-        { text: "Stell dir vor: Jemand, den du nicht kennst, schickt dir bei Facebook eine Freundschaftsanfrage. Nimmst du sie an? In diesem Kapitel geht es um den sicheren Umgang mit Facebook. Du erfährst, wie du dein Profil schützt, Beiträge und Freundschaftsanfragen einschätzt und respektvoll mit anderen umgehst." }
+        { text: "Stell dir vor: Jemand, den du nicht kennst, schickt dir im sozialen Netzwerk eine Freundschaftsanfrage. Nimmst du sie an? In diesem Kapitel geht es um den sicheren Umgang mit sozialen Netzwerken. Du erfährst, wie du dein Profil schützt, Beiträge und Freundschaftsanfragen einschätzt und respektvoll mit anderen umgehst." }
       ] }
     },
     "Profil": {
@@ -791,11 +791,11 @@ const CONTENT_VERSIONS = {
     },
     "Wer darf etwas sehen?": {
       einfach: { text: [
-        { text: "Du kannst bei Facebook einstellen, wer deine Beiträge sehen darf – das nennt man Privatsphäre-Einstellungen." },
+        { text: "Du kannst im sozialen Netzwerk einstellen, wer deine Beiträge sehen darf – das nennt man Privatsphäre-Einstellungen." },
         { text: "Diese Einstellungen lohnen sich, und du darfst dir dabei ruhig helfen lassen." }
       ] },
       standard: { text: [
-        { text: "Facebook bietet Einstellungen, mit denen du festlegst, wer deine Beiträge sehen darf – zum Beispiel nur Freunde statt aller Nutzer. Diese Privatsphäre-Einstellungen lohnen sich. Wenn sie unübersichtlich sind, lass dir ruhig dabei helfen." }
+        { text: "Das soziale Netzwerk bietet Einstellungen, mit denen du festlegst, wer deine Beiträge sehen darf – zum Beispiel nur Freunde statt aller Nutzer. Diese Privatsphäre-Einstellungen lohnen sich. Wenn sie unübersichtlich sind, lass dir ruhig dabei helfen." }
       ] }
     },
     "Freundschafts-Anfragen": {
@@ -829,7 +829,7 @@ const CONTENT_VERSIONS = {
       },
       standard: { warning: "Beleidigungen im Netz sind nicht in Ordnung – und nicht deine Schuld. Reagiere nicht mit Gegenbeleidigungen, sondern melde und blockiere die Person und hol dir bei Bedarf Unterstützung.",
         text: [
-          { text: "Auch auf Facebook kommt es zu Streit und Beleidigungen. Du musst dich darauf nicht einlassen und nicht zurückbeleidigen. Stattdessen kannst du die Nachricht aufbewahren, die Person blockieren, den Beitrag melden und dir Unterstützung holen." }
+          { text: "Auch im sozialen Netzwerk kommt es zu Streit und Beleidigungen. Du musst dich darauf nicht einlassen und nicht zurückbeleidigen. Stattdessen kannst du die Nachricht aufbewahren, die Person blockieren, den Beitrag melden und dir Unterstützung holen." }
         ],
         bullets: []
       }
@@ -846,7 +846,7 @@ const CONTENT_VERSIONS = {
     "Was kann ich tun?": {
       einfach: {
         text: [
-          { text: "Wenn dich auf Facebook etwas stört oder jemand gemein zu dir ist, musst du das nicht alleine aushalten." },
+          { text: "Wenn dich im sozialen Netzwerk etwas stört oder jemand gemein zu dir ist, musst du das nicht alleine aushalten." },
           { text: "Du kannst die Person blockieren und den Beitrag melden. Und du kannst es einer Person sagen, der du vertraust." }
         ],
         bullets: ["Die Person blockieren.", "Den Beitrag oder Kommentar melden.", "Einer vertrauten Person davon erzählen.", "Hilfe holen."],
@@ -855,7 +855,7 @@ const CONTENT_VERSIONS = {
       },
       standard: {
         text: [
-          { text: "Wenn dich auf Facebook etwas belastet oder jemand verletzend ist, musst du das nicht alleine tragen. Du kannst die Person blockieren, den Beitrag oder Kommentar melden und dir Unterstützung holen – sprich am besten mit jemandem, dem du vertraust. Wichtig: Es ist nicht deine Schuld." }
+          { text: "Wenn dich im sozialen Netzwerk etwas belastet oder jemand verletzend ist, musst du das nicht alleine tragen. Du kannst die Person blockieren, den Beitrag oder Kommentar melden und dir Unterstützung holen – sprich am besten mit jemandem, dem du vertraust. Wichtig: Es ist nicht deine Schuld." }
         ],
         bullets: [],
         warning: "Nicht jede Person, die sich freundlich gibt, meint es auch gut – besonders wenn schnell um Geld oder private Daten gebeten wird, ist Vorsicht angebracht.",
@@ -877,11 +877,11 @@ const CONTENT_VERSIONS = {
   instagram: {
     "Start": {
       einfach: { text: [
-        { text: "Stell dir vor: Du willst ein Foto bei Instagram posten, auf dem auch deine Freundin zu sehen ist. Was machst du? Darum geht es in diesem Thema." },
+        { text: "Stell dir vor: Du willst ein Foto in der Foto-App posten, auf dem auch deine Freundin zu sehen ist. Was machst du? Darum geht es in diesem Thema." },
         { text: "Du lernst, worauf du beim Posten von Fotos und Videos achtest und wie du deinen Standort schützt." }
       ] },
       standard: { text: [
-        { text: "Stell dir vor: Du möchtest ein Foto auf Instagram posten – deine Freundin ist mit drauf. Was tust du vorher? In diesem Kapitel geht es um den sicheren Umgang mit Instagram. Du erfährst, worauf du beim Posten von Fotos und Videos achtest, wie du deinen Standort schützt und fremde Nachrichten einschätzt." }
+        { text: "Stell dir vor: Du möchtest ein Foto in der Foto-App posten – deine Freundin ist mit drauf. Was tust du vorher? In diesem Kapitel geht es um den sicheren Umgang mit Fotos und Beiträgen. Du erfährst, worauf du beim Posten von Fotos und Videos achtest, wie du deinen Standort schützt und fremde Nachrichten einschätzt." }
       ] }
     },
     "Foto posten": {
@@ -950,11 +950,11 @@ const CONTENT_VERSIONS = {
     },
     "Bearbeitete Bilder": {
       einfach: { text: [
-        { text: "Auf Instagram wirkt vieles perfekt, doch viele Bilder sind bearbeitet oder mit Filtern verändert." },
+        { text: "In der Foto-App wirkt vieles perfekt, doch viele Bilder sind bearbeitet oder mit Filtern verändert." },
         { text: "Mach dir bewusst, dass nicht alles echt ist. Du musst dich damit nicht vergleichen." }
       ] },
       standard: { text: [
-        { text: "Vieles auf Instagram wirkt makellos – doch zahlreiche Bilder sind nachbearbeitet oder mit Filtern verändert. Mach dir bewusst: Das Gezeigte entspricht oft nicht der Wirklichkeit, und du musst dich damit nicht vergleichen." }
+        { text: "Vieles in der Foto-App wirkt makellos – doch zahlreiche Bilder sind nachbearbeitet oder mit Filtern verändert. Mach dir bewusst: Das Gezeigte entspricht oft nicht der Wirklichkeit, und du musst dich damit nicht vergleichen." }
       ] }
     },
     "Was kann ich tun?": {
@@ -991,10 +991,10 @@ const CONTENT_VERSIONS = {
   youtube: {
     "Start": {
       einfach: { text: [
-        { text: "Stell dir vor: Ein Video bei YouTube erzählt etwas sehr Überraschendes. Stimmt das wirklich? Darum geht es in diesem Thema." },
+        { text: "Stell dir vor: Ein Video in einer Video-App erzählt etwas sehr Überraschendes. Stimmt das wirklich? Darum geht es in diesem Thema." },
         { text: "Du lernst, wie du Videos und Werbung einschätzt und gut auf Pausen achtest." }
       ] },
-      standard: { text: [{ text: "Stell dir vor: Ein YouTube-Video behauptet etwas sehr Überraschendes. Wie findest du heraus, ob es stimmt? In diesem Kapitel geht es um den sicheren Umgang mit YouTube. Du erfährst, wie du Videos und Werbung einschätzt, Pausen machst und mit beängstigenden oder gefälschten Inhalten umgehst." }] }
+      standard: { text: [{ text: "Stell dir vor: Ein Video behauptet etwas sehr Überraschendes. Wie findest du heraus, ob es stimmt? In diesem Kapitel geht es um den sicheren Umgang mit Videos. Du erfährst, wie du Videos und Werbung einschätzt, Pausen machst und mit beängstigenden oder gefälschten Inhalten umgehst." }] }
     },
     "Videos prüfen": {
       einfach: { examples: ["Ein Video verspricht: „Mit diesem Trick bist du in einer Woche reich.“", "Ein Video sagt, dass ein bestimmtes Wasser jede Krankheit heilt."], text: [
@@ -1012,11 +1012,11 @@ const CONTENT_VERSIONS = {
     },
     "Autoplay und Zeit": {
       einfach: { text: [
-        { text: "YouTube spielt automatisch das nächste Video ab, sodass man schnell sehr lange schaut." },
+        { text: "Wenn Autoplay eingeschaltet ist, spielt die Video-App oft automatisch das nächste Video ab, sodass man schnell sehr lange schaut." },
         { text: "Achte darauf, wie lange du schon schaust." },
         { text: "Du darfst jederzeit stoppen und eine Pause machen." }
       ] },
-      standard: { text: [{ text: "YouTube startet automatisch das nächste Video, sodass man schnell viel Zeit verliert. Achte darauf, wie lange du schon schaust, und mach bewusst Pausen. Du darfst jederzeit stoppen." }] }
+      standard: { text: [{ text: "Solange Autoplay aktiviert ist, startet die Video-App meist automatisch das nächste Video, sodass man schnell viel Zeit verliert. Achte darauf, wie lange du schon schaust, und mach bewusst Pausen. Du darfst jederzeit stoppen." }] }
     },
     "Gefährliche Mutproben": {
       einfach: { warning: "Manche Videos zeigen gefährliche Mutproben, die zu Verletzungen führen können. Mach so etwas nicht nach – deine Gesundheit ist wichtiger als ein Video.", text: [
@@ -1051,12 +1051,12 @@ const CONTENT_VERSIONS = {
         text: [
           { text: "Manche Videos sind mit KI gemacht und sehen echt aus, sind aber gefälscht." },
           { text: "So kann man sogar bekannte Menschen täuschend echt nachmachen." },
-          { text: "Mehr dazu lernst du im Thema „Fake News und KI-Fakes“." }
+          { text: "Mehr dazu lernst du im Thema „Informationen und Bilder prüfen“." }
         ],
         remember: "Auch Videos können gefälscht sein."
       },
       standard: {
-        text: [{ text: "Manche Videos werden mit künstlicher Intelligenz erzeugt. Sie wirken echt, sind aber gefälscht – mitunter werden sogar bekannte Personen täuschend echt nachgebildet. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“." }],
+        text: [{ text: "Manche Videos werden mit künstlicher Intelligenz erzeugt. Sie wirken echt, sind aber gefälscht – mitunter werden sogar bekannte Personen täuschend echt nachgebildet. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“." }],
         remember: "Auch echt wirkende Videos können gefälscht sein."
       }
     },
@@ -1092,18 +1092,18 @@ const CONTENT_VERSIONS = {
   snapchat: {
     "Start": {
       einfach: { text: [
-        { text: "Stell dir vor: Jemand bei Snapchat will unbedingt ein Foto von dir, aber du willst das nicht. Was machst du? Darum geht es in diesem Thema." },
+        { text: "Stell dir vor: Jemand im Bild-Chat will unbedingt ein Foto von dir, aber du willst das nicht. Was machst du? Darum geht es in diesem Thema." },
         { text: "Du lernst, warum Bilder nicht wirklich verschwinden und wie du Stress erkennst." }
       ] },
-      standard: { text: [{ text: "Stell dir vor: Jemand drängt dich bei Snapchat, ein Foto von dir zu schicken – du willst das aber nicht. Was machst du? In diesem Kapitel geht es um den sicheren Umgang mit Snapchat. Du erfährst, warum Bilder trotz „Verschwinden“ gespeichert werden können, wie du deinen Standort schützt und Stress erkennst." }] }
+      standard: { text: [{ text: "Stell dir vor: Jemand drängt dich im Bild-Chat, ein Foto von dir zu schicken – du willst das aber nicht. Was machst du? In diesem Kapitel geht es um den sicheren Umgang mit privaten Bildern und Nachrichten. Du erfährst, warum Bilder trotz „Verschwinden“ gespeichert werden können, wie du deinen Standort schützt und Stress erkennst." }] }
     },
     "Bilder verschwinden nicht immer": {
       einfach: { examples: ["Du schickst ein lustiges Bild, das nach 10 Sekunden verschwindet. Aber dein Freund hat es vorher gespeichert.", "Ein Bild, das du nur einer Person geschickt hast, taucht später in einer Gruppe auf."], text: [
-        { text: "Bei Snapchat ist ein Bild oft nur kurz zu sehen." },
+        { text: "Im Bild-Chat ist ein Bild oft nur kurz zu sehen." },
         { text: "Trotzdem kann der andere das Bild speichern oder abfotografieren." },
         { text: "Sende deshalb nur Bilder, die auch dauerhaft sichtbar sein dürften." }
       ], warning: "Auch wenn ein Bild schnell verschwindet, kann es jemand vorher speichern. Sende deshalb nur Bilder, die andere sehen dürfen." },
-      standard: { examples: ["Ein Bild verschwindet nach zehn Sekunden – der Empfänger hat es vorher per Bildschirmfoto gespeichert.", "Ein Bild, das nur für eine Person gedacht war, taucht Wochen später in einem Gruppenchat auf."], text: [{ text: "Bei Snapchat sind Bilder oft nur kurz sichtbar. Das bedeutet aber nicht, dass sie wirklich verschwunden sind: Der Empfänger kann sie speichern oder abfotografieren. Sende deshalb nur Bilder, die auch dauerhaft sichtbar sein dürften." }], warning: "Ein Snap verschwindet zwar nach kurzer Zeit, lässt sich aber vorher per Screenshot sichern. Verschicke deshalb nur Bilder, deren Weitergabe für dich in Ordnung ist." }
+      standard: { examples: ["Ein Bild verschwindet nach zehn Sekunden – der Empfänger hat es vorher per Bildschirmfoto gespeichert.", "Ein Bild, das nur für eine Person gedacht war, taucht Wochen später in einem Gruppenchat auf."], text: [{ text: "Im Bild-Chat sind Bilder oft nur kurz sichtbar. Das bedeutet aber nicht, dass sie wirklich verschwunden sind: Der Empfänger kann sie speichern oder abfotografieren. Sende deshalb nur Bilder, die auch dauerhaft sichtbar sein dürften." }], warning: "Ein Snap verschwindet zwar nach kurzer Zeit, lässt sich aber vorher per Screenshot sichern. Verschicke deshalb nur Bilder, deren Weitergabe für dich in Ordnung ist." }
     },
     "Bild vom Bildschirm": {
       einfach: {
@@ -1127,11 +1127,11 @@ const CONTENT_VERSIONS = {
     },
     "Standort": {
       einfach: { text: [
-        { text: "Snapchat kann anderen zeigen, wo du gerade bist." },
+        { text: "Die App kann anderen zeigen, wo du gerade bist." },
         { text: "Das muss nicht jeder wissen und kann unsicher sein." },
         { text: "Schalte die Standort-Anzeige aus, wenn du das nicht möchtest." }
       ] },
-      standard: { text: [{ text: "Snapchat kann über die „Snap Map“ deinen Standort anzeigen. Dann sehen andere, wo du dich aufhältst – das kann unsicher sein. Schalte die Standortfreigabe aus oder nutze den „Geistmodus“, wenn du das nicht möchtest." }] }
+      standard: { text: [{ text: "Die App kann über die „Karte für den Standort“ deinen Standort anzeigen. Dann sehen andere, wo du dich aufhältst – das kann unsicher sein. Schalte die Standortfreigabe aus oder nutze den „Geistmodus“, wenn du das nicht möchtest." }] }
     },
     "Kontakte": {
       einfach: { text: [
@@ -1155,7 +1155,7 @@ const CONTENT_VERSIONS = {
           { text: "Zeig die Nachricht einer Person, der du vertraust, und hol dir Unterstützung." }
         ],
         bullets: ["Nein sagen.", "Kein Bild senden.", "Die Nachricht zeigen.", "Unterstützung holen."],
-        warning: "Ein gesendetes Bild kannst du nicht mehr zurückholen. Das gilt auch, wenn Snapchat es danach löscht.",
+        warning: "Ein gesendetes Bild kannst du nicht mehr zurückholen. Das gilt auch, wenn der Bild-Chat es danach löscht.",
         success: "Nein zu sagen ist immer richtig, auch wenn jemand Stress macht."
       },
       standard: {
@@ -1180,26 +1180,26 @@ const CONTENT_VERSIONS = {
   tiktok: {
     "Start": {
       einfach: { text: [
-        { text: "Stell dir vor: Bei TikTok machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? Darum geht es in diesem Thema." },
+        { text: "Stell dir vor: In der App für kurze Videos machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? Darum geht es in diesem Thema." },
         { text: "Du lernst, wie du gefährliche Trends erkennst, deine Daten schützt und Pausen machst." }
       ] },
-      standard: { text: [{ text: "Stell dir vor: Auf TikTok machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? In diesem Kapitel geht es um den sicheren Umgang mit TikTok. Du erfährst, wie du gefährliche Trends erkennst, deine Daten schützt, Pausen machst und gefälschte Videos einordnest." }] }
+      standard: { text: [{ text: "Stell dir vor: In der App für kurze Videos machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? In diesem Kapitel geht es um den sicheren Umgang mit kurzen Videos. Du erfährst, wie du gefährliche Trends erkennst, deine Daten schützt, Pausen machst und gefälschte Videos einordnest." }] }
     },
     "Trends": {
       einfach: { text: [
-        { text: "Auf TikTok machen viele Menschen bei Trends mit, und manche Trends sind lustig." },
+        { text: "In der App für kurze Videos machen viele Menschen bei Trends mit, und manche Trends sind lustig." },
         { text: "Andere Trends sind aber gefährlich." },
         { text: "Du entscheidest selbst, ob du mitmachst, und musst es nicht." }
       ] },
-      standard: { text: [{ text: "Auf TikTok verbreiten sich Trends sehr schnell. Viele sind harmlos und lustig, manche aber gefährlich. Du entscheidest selbst, ob du mitmachst – und musst es nicht." }] }
+      standard: { text: [{ text: "In der App für kurze Videos verbreiten sich Trends sehr schnell. Viele sind harmlos und lustig, manche aber gefährlich. Du entscheidest selbst, ob du mitmachst – und musst es nicht." }] }
     },
     "Ähnliche Videos": {
       einfach: { text: [
-        { text: "TikTok merkt sich, was du anschaust, und zeigt dir immer mehr vom Gleichen." },
+        { text: "Die Video-App merkt sich, was du anschaust, und zeigt dir immer mehr vom Gleichen." },
         { text: "Dadurch schaust du schnell sehr lange." },
         { text: "Mach dir das bewusst und leg bewusst Pausen ein." }
       ] },
-      standard: { text: [{ text: "TikTok beobachtet, welche Videos du ansiehst, und zeigt dir immer mehr vom Gleichen. Dieser Sog führt dazu, dass man schnell sehr lange schaut. Mach dir das bewusst und leg bewusst Pausen ein." }] }
+      standard: { text: [{ text: "Viele Video-Apps berücksichtigen, welche Videos du ansiehst. Deshalb können sich Vorschläge für ein Thema häufen. Dieser Sog führt dazu, dass man schnell sehr lange schaut. Mach dir das bewusst und leg bewusst Pausen ein." }] }
     },
     "Gefährliche Trends erkennen": {
       einfach: { examples: ["Bei einem Trend sollen alle so lange wie möglich die Luft anhalten. Das ist gefährlich für deine Gesundheit.", "Bei einem Trend essen alle sehr scharfe Chips. Das kann weh tun und dich krank machen."], warning: "Manche Trends sehen lustig aus, können aber gefährlich sein und weh tun. Mach bei solchen Trends nicht mit – deine Gesundheit ist wichtiger.",
@@ -1215,11 +1215,11 @@ const CONTENT_VERSIONS = {
       }
     },
     "Private Nachrichten": {
-      einfach: { examples: ["„Ich mag deine Videos. Gib mir deine Telefon-Nummer, dann schreiben wir privat.“", "„Ich schicke dir Geld, wenn du mir ein Foto von dir schickst.“"], warning: "Fremde Personen können dir bei TikTok schreiben und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Daten nicht weiter und blockiere den Kontakt im Zweifel.", text: [
-        { text: "Auch auf TikTok können dir Fremde schreiben und nach Adresse, Fotos oder anderen Daten fragen." },
+      einfach: { examples: ["„Ich mag deine Videos. Gib mir deine Telefon-Nummer, dann schreiben wir privat.“", "„Ich schicke dir Geld, wenn du mir ein Foto von dir schickst.“"], warning: "Fremde Personen können dir in der Video-App schreiben und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Daten nicht weiter und blockiere den Kontakt im Zweifel.", text: [
+        { text: "Auch in der Video-App können dir Fremde schreiben und nach Adresse, Fotos oder anderen Daten fragen." },
         { text: "Gib solche Daten nicht weiter und blockiere den Kontakt im Zweifel." }
       ] },
-      standard: { examples: ["„Deine Videos sind toll! Gib mir deine Telefonnummer, dann können wir privat schreiben.“", "„Ich schicke dir 50 Euro, wenn du mir ein Foto von dir schickst.“"], warning: "Auch bei TikTok können dir Fremde schreiben und nach Adresse, Fotos oder persönlichen Daten fragen. Gib solche Daten nicht weiter und blockiere den Kontakt im Zweifel.", text: [{ text: "Auch auf TikTok können dir Fremde private Nachrichten schicken und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Informationen nicht weiter und blockiere den Kontakt im Zweifel." }] }
+      standard: { examples: ["„Deine Videos sind toll! Gib mir deine Telefonnummer, dann können wir privat schreiben.“", "„Ich schicke dir 50 Euro, wenn du mir ein Foto von dir schickst.“"], warning: "Auch in der Video-App können dir Fremde schreiben und nach Adresse, Fotos oder persönlichen Daten fragen. Gib solche Daten nicht weiter und blockiere den Kontakt im Zweifel.", text: [{ text: "Auch in der Video-App können dir Fremde private Nachrichten schicken und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Informationen nicht weiter und blockiere den Kontakt im Zweifel." }] }
     },
     "Videos posten": {
       einfach: { text: [
@@ -1241,27 +1241,27 @@ const CONTENT_VERSIONS = {
       einfach: {
         text: [
           { text: "Manche Videos machen traurig, wütend oder nervös." },
-          { text: "Du darfst TikTok jederzeit schließen und eine Pause machen." },
+          { text: "Du darfst die Video-App jederzeit schließen und eine Pause machen." },
           { text: "Über belastende Gefühle kannst du mit einer vertrauten Person sprechen." }
         ],
-        remember: "Ich darf TikTok weglegen."
+        remember: "Ich darf die Video-App schließen."
       },
       standard: {
         text: [{ text: "Manche Videos lösen Traurigkeit, Wut oder Unruhe aus. Du darfst die App jederzeit schließen und eine Pause machen. Über belastende Gefühle kannst du mit einer vertrauten Person sprechen." }],
-        remember: "Ich darf TikTok jederzeit weglegen."
+        remember: "Ich darf die Video-App jederzeit schließen."
       }
     },
     "Nicht jedes Video ist echt": {
       einfach: {
         text: [
-          { text: "Viele Videos auf TikTok sind mit KI gemacht und sehen echt aus, sind aber gefälscht." },
+          { text: "Manche Videos sind mit KI gemacht. Sie können echt aussehen, obwohl sie etwas Erfundenes zeigen." },
           { text: "Sogar Stimmen und Gesichter lassen sich täuschend echt nachmachen." },
-          { text: "Mehr dazu lernst du im Thema „Fake News und KI-Fakes“." }
+          { text: "Mehr dazu lernst du im Thema „Informationen und Bilder prüfen“." }
         ],
         remember: "Auch Videos können gefälscht sein."
       },
       standard: {
-        text: [{ text: "Viele TikTok-Videos werden mit künstlicher Intelligenz erstellt. Sie wirken echt, sind aber gefälscht – sogar Stimmen und Gesichter lassen sich täuschend echt nachbilden. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“." }],
+        text: [{ text: "Viele kurze Videos werden mit künstlicher Intelligenz erstellt. Sie wirken echt, sind aber gefälscht – sogar Stimmen und Gesichter lassen sich täuschend echt nachbilden. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“." }],
         remember: "Auch echt wirkende Videos können gefälscht sein."
       }
     },
@@ -1438,7 +1438,7 @@ const CONTENT_VERSIONS = {
             "text": "Wenn etwas gemein oder verboten ist, kannst du es melden. Die App prüft das dann."
           },
           {
-            "text": "Bei WhatsApp, Instagram und TikTok geht das jeweils etwas anders. Das lernst du in diesen Themen."
+            "text": "Je nach App sehen die Schritte etwas anders aus. In den Themen kannst du sie üben."
           }
         ],
         "remember": "Vieles kann ich selbst lösen."
@@ -1461,7 +1461,7 @@ const CONTENT_VERSIONS = {
             "text": "Etwas ist gemein oder verboten? Dann melde es, die App prüft das."
           },
           {
-            "text": "Wie das in WhatsApp, Instagram oder TikTok genau geht, lernst du in diesen Themen."
+            "text": "In den Themen übst du, worauf du achten kannst, auch wenn Knöpfe in anderen Apps anders heißen."
           }
         ],
         "remember": "Vieles kann ich selbst lösen."
@@ -1658,11 +1658,11 @@ const CONTENT_VERSIONS = {
           { text: "KI steckt heute in vielen Apps, oft ohne dass du es sofort merkst." },
           { text: "Hier sind ein paar bekannte Beispiele." }
         ],
-        bullets: ["Chatbots wie ChatGPT", "Sprach-Hilfen wie Alexa oder Siri", "KI in WhatsApp und Instagram, zum Beispiel Meta AI", "KI-Bilder und KI-Videos im Internet"],
+        bullets: ["Programme zum Schreiben und Fragen", "Programme für gesprochene Fragen", "KI-Funktionen in Chat- und Foto-Apps", "KI-Bilder und KI-Videos im Internet"],
         remember: "KI steckt in vielen Apps – auch wenn ich sie nicht sehe."
       },
       standard: {
-        text: [{ text: "Künstliche Intelligenz steckt heute in vielen Programmen und Apps, oft ohne dass man es sofort merkt – etwa in Chatbots wie ChatGPT, in Sprachassistenten wie Alexa oder Siri, in WhatsApp und Instagram sowie in KI-erzeugten Bildern und Videos." }],
+        text: [{ text: "Künstliche Intelligenz steckt heute in vielen Programmen und Apps, oft ohne dass man es sofort merkt – etwa in Chatbots, in Sprachassistenten, in Chat- und Foto-Apps sowie in KI-erzeugten Bildern und Videos." }],
         bullets: [],
         remember: "KI ist vielerorts im Einsatz – auch unsichtbar."
       }
@@ -1727,12 +1727,12 @@ const CONTENT_VERSIONS = {
           { text: "Wenn du unsicher bist, prüfst du selbst nach." },
           { text: "Ruf die echte Person über eine Nummer an, die du schon kennst." },
           { text: "Du kannst auch eine vertraute Person fragen." },
-          { text: "Mehr dazu lernst du im Thema „Fake News und KI-Fakes“." }
+          { text: "Mehr dazu lernst du im Thema „Informationen und Bilder prüfen“." }
         ],
         warning: "Ein Bild kann wie ein echtes Foto aussehen, auch wenn eine KI es gemacht hat. Auch Stimmen kann eine KI nachmachen. Nachfragen ist erlaubt und klug."
       },
       standard: {
-        text: [{ text: "Mit KI lassen sich Bilder erzeugen und Stimmen nachahmen, die täuschend echt wirken. Betrüger nutzen das aus, etwa für gefälschte Anrufe oder Sprachnachrichten. Bist du unsicher, prüfst du selbst nach – zum Beispiel mit einem Rückruf bei der echten Person über eine Nummer, die du schon kennst. Auch eine Rückfrage bei einer Person, der du vertraust, ist ein guter Weg. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“." }],
+        text: [{ text: "Mit KI lassen sich Bilder erzeugen und Stimmen nachahmen, die täuschend echt wirken. Betrüger nutzen das aus, etwa für gefälschte Anrufe oder Sprachnachrichten. Bist du unsicher, prüfst du selbst nach – zum Beispiel mit einem Rückruf bei der echten Person über eine Nummer, die du schon kennst. Auch eine Rückfrage bei einer Person, der du vertraust, ist ein guter Weg. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“." }],
         warning: "Echt wirkende Bilder und Stimmen können mit KI gefälscht sein. Nachfragen ist erlaubt und klug."
       }
     },
@@ -1905,7 +1905,7 @@ const CONTENT_VERSIONS = {
       einfach: {
         text: [
           { text: "Betrug kommt fast immer überraschend. Oft ist es eine Nachricht, die dir Stress macht. Oder ein Anruf, der dir Angst macht." },
-          { text: "Ein fester Plan hilft dir, ruhig zu bleiben. Denn wer ruhig bleibt, macht keinen Fehler." }
+          { text: "Ein fester Plan hilft dir, ruhig zu bleiben." }
         ],
         bullets: [
           { text: "Bei Stress mache ich Stopp." },
@@ -1997,10 +1997,10 @@ const CONTENT_VERSIONS = {
     },
     "Der Hallo-Mama-Trick": {
       einfach: { text: [
-        { text: "Eine WhatsApp-Nachricht sagt: „Hallo Mama, ich habe eine neue Nummer und brauche schnell Geld.“" },
+        { text: "In einer Chat-Nachricht steht: „Hallo Mama, ich habe eine neue Nummer und brauche schnell Geld.“" },
         { text: "Das ist ein bekannter Betrug, also überweise nichts und ruf die echte Person an." }
       ] },
-      standard: { text: [{ text: "Beim „Hallo-Mama-Trick“ geben sich Betrüger über WhatsApp als Sohn oder Tochter mit neuer Nummer aus und bitten dringend um Geld. Überweise nichts, sondern ruf die echte Person unter ihrer bekannten Nummer an." }] }
+      standard: { text: [{ text: "Beim „Hallo-Mama-Trick“ geben sich Betrüger in einem Chat als Sohn oder Tochter mit neuer Nummer aus und bitten dringend um Geld. Überweise nichts, sondern ruf die echte Person unter ihrer bekannten Nummer an." }] }
     },
     "Liebe im Internet": {
       "einfach": {
@@ -2077,7 +2077,7 @@ const CONTENT_VERSIONS = {
         warning: "Leg auf und ruf die Person selbst an, unter der Nummer, die du kennst. Die echte Polizei fordert nie Geld am Telefon."
       },
       standard: {
-        text: [{ text: "Bei Schockanrufen erzeugen Betrüger gezielt Angst – etwa mit der Behauptung, ein Angehöriger hatte einen Unfall und brauche sofort Geld. Mit KI kann die Stimme sogar vertraut klingen, und manche geben sich als Polizei aus. Der Notfall ist erfunden: Leg auf und ruf die echte Person oder Stelle selbst an, unter der Nummer, die du kennst. Sprich danach mit jemandem darüber – solche Anrufe wirken nach." }],
+        text: [{ text: "Bei Schockanrufen erzeugen Betrüger gezielt Angst – etwa mit der Behauptung, ein Angehöriger habe einen Unfall gehabt und brauche sofort Geld. Mit KI kann die Stimme sogar vertraut klingen, und manche geben sich als Polizei aus. Der Notfall ist erfunden: Leg auf und ruf die echte Person oder Stelle selbst an, unter der Nummer, die du kennst. Sprich danach mit jemandem darüber – solche Anrufe wirken nach." }],
         remember: "Bei Angst-Anrufen lege ich auf und rufe selbst zurück.",
         warning: "Polizei und Behörden verlangen niemals Geld oder Wertsachen am Telefon."
       }
@@ -2095,25 +2095,25 @@ const CONTENT_VERSIONS = {
           { text: "Ein Angebot lockt mit „Kostenlos testen!“, doch im Kleingedruckten steht, dass es danach jeden Monat Geld kostet." },
           { text: "Das nennt man Abo-Falle, deshalb lies genau, bevor du etwas bestellst." }
         ],
-        bullets: ["Steht da ein Preis pro Monat?", "Wie lange läuft das Abo?", "Frag eine Person, bevor du bestellst."],
+        bullets: ["Steht da ein Preis pro Monat?", "Wie lange läuft das Abo?", "Prüf Preis und Laufzeit, dann entscheidest du."],
         remember: "Kostenlos kann teuer werden. Ich lese genau."
       },
       standard: {
-        text: [{ text: "Bei Abo-Fallen lockt ein „kostenloser Test“, doch im Kleingedruckten verbirgt sich eine monatliche Zahlung. Lies vor jeder Bestellung genau nach: Gibt es einen monatlichen Preis, wie lange läuft der Vertrag? Im Zweifel frag jemanden, bevor du bestellst." }],
+        text: [{ text: "Bei Abo-Fallen lockt ein „kostenloser Test“, doch im Kleingedruckten verbirgt sich eine monatliche Zahlung. Lies vor jeder Bestellung genau nach: Gibt es einen monatlichen Preis, wie lange läuft der Vertrag? Bestell erst, wenn du beides weißt. Du kannst dafür auch jemanden fragen." }],
         bullets: [],
         remember: "„Kostenlos“ kann teuer werden – ich lese das Kleingedruckte."
       }
     },
     "Codes nie weitergeben": {
       einfach: { text: [
-        { text: "Manchmal bekommst du einen Code per SMS, zum Beispiel von der Bank oder von WhatsApp." },
+        { text: "Manchmal bekommst du einen Code per SMS, zum Beispiel von der Bank oder zum Anmelden in einer Chat-App." },
         { text: "Dieser Code ist nur für dich, und Betrüger fragen danach." },
         { text: "Gib ihn deshalb niemals weiter." },
         { text: "Betrüger rufen auch an und geben sich als Bank oder als Computer-Service aus. Echte Firmen fragen nie nach deinem Code." }
       ],
       warning: "Leg auf und ruf die Firma selbst an – unter der Nummer, die du kennst.",
       examples: ["„Ich bin von Ihrer Bank. Sagen Sie mir bitte den Code aus der SMS.“", "„Ihr Computer ist kaputt. Lassen Sie mich aus der Ferne darauf zugreifen.“"] },
-      standard: { text: [{ text: "Bestätigungscodes per SMS – etwa von der Bank oder von WhatsApp – sind nur für dich bestimmt. Betrüger versuchen, an sie zu gelangen, um dein Konto zu übernehmen. Gib einen solchen Code niemals weiter. Häufig kommt so ein Versuch per Anruf: Jemand gibt sich als Bank-Mitarbeiterin oder als technischer Kundenservice aus und will den Code oder Zugriff auf deinen Computer. Seriöse Unternehmen fragen so etwas nie." }], warning: "Leg auf und ruf das Unternehmen selbst zurück – über die Nummer, die du kennst, nicht über die aus dem Anruf.", examples: ["„Ich bin von Ihrer Bank. Bitte nennen Sie mir den Code aus der SMS.“", "„Ihr Computer ist kaputt. Lassen Sie mich per Fernwartung darauf zugreifen.“"] }
+      standard: { text: [{ text: "Bestätigungscodes per SMS – etwa von der Bank oder zum Anmelden in einer Chat-App – sind nur für dich bestimmt. Betrüger versuchen, an sie zu gelangen, um dein Konto zu übernehmen. Gib einen solchen Code niemals weiter. Häufig kommt so ein Versuch per Anruf: Jemand gibt sich als Bank-Mitarbeiterin oder als technischer Kundenservice aus und will den Code oder Zugriff auf deinen Computer. Seriöse Unternehmen fragen so etwas nie." }], warning: "Leg auf und ruf das Unternehmen selbst zurück – über die Nummer, die du kennst, nicht über die aus dem Anruf.", examples: ["„Ich bin von Ihrer Bank. Bitte nennen Sie mir den Code aus der SMS.“", "„Ihr Computer ist kaputt. Lassen Sie mich per Fernwartung darauf zugreifen.“"] }
     },
     "Was tun nach einem Betrug?": {
       einfach: {
@@ -2187,10 +2187,10 @@ const CONTENT_VERSIONS = {
           { text: "Es gibt verschiedene Arten zu bezahlen, und manche sind sicherer als andere." },
           { text: "Die folgenden Hinweise zeigen dir, worauf es ankommt." }
         ],
-        bullets: ["Kauf auf Rechnung ist sicher: Du zahlst erst, wenn die Ware da ist.", "PayPal und ähnliche Dienste haben einen Käufer-Schutz.", "Vorkasse an Fremde ist riskant: Das Geld ist oft weg.", "Sende nie Geld an Privat-Personen, die du nicht kennst.", "Bei privaten Anzeigen gilt: erst die Ware ansehen, dann bezahlen.", "Wähle beim Bezahlen nie die Funktion „Geld an Freunde senden“ – dabei gilt der Käufer-Schutz nicht."]
+        bullets: ["Kauf auf Rechnung ist sicher: Du zahlst erst, wenn die Ware da ist.", "Manche Bezahl-Dienste bieten Käufer-Schutz. Lies vor dem Bezahlen, wann er gilt.", "Vorkasse an Fremde ist riskant: Das Geld ist oft weg.", "Sende nie Geld an Privat-Personen, die du nicht kennst.", "Bei privaten Anzeigen gilt: erst die Ware ansehen, dann bezahlen.", "Wähle beim Bezahlen nie die Funktion „Geld an Freunde senden“ – dabei gilt der Käufer-Schutz nicht."]
       },
       standard: {
-        text: [{ text: "Beim Bezahlen gibt es sicherere und riskantere Wege. Der Kauf auf Rechnung ist sicher, weil du erst nach Erhalt der Ware zahlst. Dienste wie PayPal bieten einen Käuferschutz. Vorkasse an Unbekannte ist dagegen riskant – das Geld ist im Betrugsfall meist verloren. Bei privaten Kleinanzeigen zahlst du am besten erst bei der Übergabe, und nie über die Funktion „Geld an Freunde senden“: Dort greift der Käuferschutz nicht." }],
+        text: [{ text: "Beim Bezahlen gibt es sicherere und riskantere Wege. Der Kauf auf Rechnung ist sicher, weil du erst nach Erhalt der Ware zahlst. Manche Zahlungsdienste bieten für bestimmte Einkäufe einen Käuferschutz. Vorkasse an Unbekannte ist dagegen riskant – das Geld ist im Betrugsfall meist verloren. Bei privaten Kleinanzeigen zahlst du am besten erst bei der Übergabe, und nie über die Funktion „Geld an Freunde senden“: Dort greift der Käuferschutz nicht." }],
         bullets: []
       }
     },
@@ -2469,7 +2469,7 @@ const KURZ_VERSIONS = {
         ],
         "remember": "Ich lege selbst fest, wer meine Daten sieht.",
         "vorbild": [
-          "Tilda stellt ein neues Profilfoto ein und prüft, wer es sehen kann: alle im Internet. Das will sie nicht – deshalb stellt sie es auf „Nur Freunde“ um."
+          "Tilda teilt ein neues Foto und prüft, wer es sehen kann: alle im Internet. Das will sie nicht – deshalb stellt sie es auf „Nur Freunde“ um."
         ]
       }
     }
@@ -2507,19 +2507,19 @@ const KURZ_VERSIONS = {
         vorbild: ["Von einer unbekannten Nummer kommt eine Nachricht mit Link. Alex tippt ihn nicht an und löscht die Nachricht."]
       }
     },
-    "Dein WhatsApp-Code": {
+    "Dein Anmelde-Code": {
       einfach: {
         text: [
-          { text: "Manchmal schickt dir WhatsApp einen Code per SMS." },
+          { text: "Beim Anmelden in einer Chat-App bekommst du manchmal einen Code per SMS." },
           { text: "Diesen Code gibst du niemandem weiter, auch nicht deinen Freunden." },
           { text: "Wer den Code bekommt, kann damit dein Konto stehlen." }
         ],
-        remember: "Den WhatsApp-Code gibst du nie weiter.",
+        remember: "Den Anmelde-Code gibst du nie weiter.",
         vorbild: ["Tilda bekommt eine SMS mit einem Code.", "Kurz danach bittet jemand in einer Nachricht um genau diesen Code.", "Tilda schickt ihn nicht, denn der Code gehört nur ihr."]
       },
       standard: {
-        text: [{ text: "WhatsApp schickt dir manchmal einen Bestätigungscode per SMS. Diesen Code gibst du niemals weiter – auch nicht an Freunde. Wer ihn hat, kann damit dein Konto übernehmen." }],
-        remember: "Den WhatsApp-Code gibst du niemals weiter.",
+        text: [{ text: "Beim Anmelden in einer Chat-App kannst du einen Bestätigungscode per SMS bekommen. Diesen Code gibst du niemals weiter – auch nicht an Freunde. Wer ihn hat, kann damit dein Konto übernehmen." }],
+        remember: "Den Anmelde-Code gibst du niemals weiter.",
         vorbild: ["Tilda erhält einen Code per SMS, kurz darauf fragt jemand genau danach. Tilda gibt ihn nicht weiter – der Code gehört nur ihr."]
       }
     }
@@ -2528,18 +2528,18 @@ const KURZ_VERSIONS = {
     "Dein Facebook-Profil": {
       einfach: {
         text: [
-          { text: "Auf Facebook hast du ein Profil, das andere Menschen sehen können." },
+          { text: "Im sozialen Netzwerk hast du ein Profil, das andere Menschen sehen können." },
           { text: "Dein Name, dein aktuelles Profil-Bild und dein Titel-Bild sind öffentlich. Das Titel-Bild ist das große Bild oben im Profil." },
           { text: "Für deine Beiträge wählst du aus, wer sie sehen kann." },
           { text: "Du kannst für deine Beiträge Freunde auswählen. Wenn du möchtest, stellst du das zusammen mit einer anderen Person ein." }
         ],
         remember: "Ich prüfe, wer meinen Beitrag sehen kann.",
-        vorbild: ["Alex öffnet bei Facebook die Einstellungen.", "Für seine neuen Beiträge wählt er Freunde aus.", "Jetzt sehen nur noch seine Freunde, was er neu postet."]
+        vorbild: ["Alex öffnet im sozialen Netzwerk die Einstellungen.", "Für seine neuen Beiträge wählt er Freunde aus.", "Jetzt sehen nur noch seine Freunde, was er neu postet."]
       },
       standard: {
         text: [{ text: "Dein Name, dein aktuelles Profilbild und dein Titelbild sind öffentlich sichtbar. Für Beiträge und weitere Profilangaben kannst du die Sichtbarkeit einzeln wählen. Bei neuen Beiträgen kannst du zum Beispiel Freunde auswählen. Wenn du möchtest, gehst du die Einstellungen mit jemandem zusammen durch." }],
         remember: "Ich prüfe, wer meinen Beitrag sehen kann.",
-        vorbild: ["Alex öffnet die Facebook-Einstellungen und wählt für seine neuen Beiträge Freunde aus. Danach sehen nur noch seine Freunde, was er neu postet."]
+        vorbild: ["Alex öffnet die Einstellungen im Netzwerk und wählt für seine neuen Beiträge Freunde aus. Danach sehen nur noch seine Freunde, was er neu postet."]
       }
     },
     "Unbekannte Personen": {
@@ -2566,12 +2566,12 @@ const KURZ_VERSIONS = {
           { text: "Kommt die Nachricht von einem Freund? Dann rufst du ihn an und fragst, ob er das wirklich geschrieben hat." }
         ],
         remember: "Komische Nachrichten tippe ich nicht an.",
-        vorbild: ["Jemand schreibt Alex, dass er schnell Geld braucht, und schickt einen Link.", "Alex tippt nicht auf den Link und schickt kein Geld. Er meldet die Nachricht bei Facebook."]
+        vorbild: ["Jemand schreibt Alex, dass er schnell Geld braucht, und schickt einen Link.", "Alex tippt nicht auf den Link und schickt kein Geld. Er meldet die Nachricht im sozialen Netzwerk."]
       },
       standard: {
         text: [{ text: "Seltsame Nachrichten, in denen jemand nach Geld fragt oder einen Link schickt, sind oft Betrug. Tippe nichts an und schick kein Geld. Kommt die Nachricht von einem Freund, ruf ihn an und frag, ob er sie wirklich geschrieben hat." }],
         remember: "Seltsame Nachrichten tippe ich nicht an.",
-        vorbild: ["Jemand bittet Alex per Nachricht dringend um Geld und schickt einen Link. Alex tippt ihn nicht an, schickt kein Geld und meldet die Nachricht bei Facebook."]
+        vorbild: ["Jemand bittet Alex per Nachricht dringend um Geld und schickt einen Link. Alex tippt ihn nicht an, schickt kein Geld und meldet die Nachricht im sozialen Netzwerk."]
       }
     }
   },
@@ -2579,17 +2579,17 @@ const KURZ_VERSIONS = {
     "Deine Fotos auf Instagram": {
       einfach: {
         text: [
-          { text: "Wenn du Fotos auf Instagram postest, können andere Menschen sie sehen." },
+          { text: "Wenn du Fotos in der Foto-App postest, können andere Menschen sie sehen." },
           { text: "Du kannst einstellen, wer deine Fotos sieht." },
           { text: "Am besten stellst du dein Konto auf privat. Dann sehen nur deine Freunde deine Fotos." }
         ],
         remember: "Stell dein Konto auf privat.",
-        vorbild: ["Tilda stellt ihr Instagram-Konto auf privat.", "Jetzt sehen nur noch ihre Freunde ihre Fotos."]
+        vorbild: ["Tilda stellt ihr Konto in der Foto-App auf privat.", "Jetzt sehen nur noch ihre Freunde ihre Fotos."]
       },
       standard: {
-        text: [{ text: "Fotos, die du auf Instagram postest, sind für andere sichtbar. Stellst du dein Konto auf privat, sehen nur noch die Menschen deine Fotos, die du selbst bestätigt hast." }],
+        text: [{ text: "Fotos, die du in der Foto-App postest, sind für andere sichtbar. Stellst du dein Konto auf privat, sehen nur noch die Menschen deine Fotos, die du selbst bestätigt hast." }],
         remember: "Stell dein Konto auf privat.",
-        vorbild: ["Tilda stellt ihr Instagram-Konto auf privat – jetzt sehen nur noch bestätigte Freunde ihre Fotos."]
+        vorbild: ["Tilda stellt ihr Konto in der Foto-App auf privat – jetzt sehen nur noch bestätigte Freunde ihre Fotos."]
       }
     },
     "Fotos von anderen Personen": {
@@ -2629,7 +2629,7 @@ const KURZ_VERSIONS = {
     "Videos prüfen": {
       einfach: {
         text: [
-          { text: "Manche Videos auf YouTube erzählen Dinge, die nicht stimmen." },
+          { text: "Manche Videos in der Video-App erzählen Dinge, die nicht stimmen." },
           { text: "Frag dich deshalb beim Schauen: Stimmt das wirklich?" },
           { text: "Schau nach, was ein anderer Kanal dazu sagt. Oder frag eine vertraute Person." }
         ],
@@ -2637,7 +2637,7 @@ const KURZ_VERSIONS = {
         vorbild: ["Ein Video behauptet, dass es morgen kein Wasser gibt.", "Alex glaubt das nicht sofort und schaut auf einer anderen Seite nach."]
       },
       standard: {
-        text: [{ text: "Nicht jedes Video auf YouTube erzählt die Wahrheit. Frag dich deshalb, ob stimmt, was du siehst: Vergleiche mit anderen Kanälen oder sprich mit einer Person, der du vertraust." }],
+        text: [{ text: "Nicht jedes Video in der Video-App erzählt die Wahrheit. Frag dich deshalb, ob stimmt, was du siehst: Vergleiche mit anderen Kanälen oder sprich mit einer Person, der du vertraust." }],
         remember: "Videos prüfen, bevor du ihnen glaubst.",
         vorbild: ["Ein Video behauptet, morgen gebe es kein Wasser. Alex glaubt das nicht vorschnell und prüft es auf einer anderen Seite."]
       }
@@ -2661,17 +2661,20 @@ const KURZ_VERSIONS = {
     "Pausen machen": {
       einfach: {
         text: [
-          { text: "Wenn du lange Videos schaust, ist das anstrengend für Augen und Kopf." },
-          { text: "Mach deshalb nach einer Stunde eine Pause." },
-          { text: "Geh zum Beispiel raus oder beweg dich ein bisschen. Das tut dir gut." }
+          { text: "In manchen Video-Apps startet das nächste Video oft von allein, wenn Autoplay eingeschaltet ist." },
+          { text: "Du kannst Autoplay ausschalten. Und du entscheidest selbst, wann du eine Pause machst. Vielleicht bist du müde, oder du hast etwas anderes vor." },
+          { text: "Ein Timer kann dir dabei helfen, wenn du möchtest." }
         ],
-        remember: "Nach einer Stunde machst du Pause.",
-        vorbild: ["Alex schaut schon seit einer Stunde Videos.", "Er macht eine Pause und geht kurz nach draußen."]
+        remember: "Ich entscheide selbst, wann ich eine Pause mache. Ein Timer kann mir helfen.",
+        vorbild: ["Alex schaut Videos in der Video-App und merkt, dass er müde wird.", "Er schaltet Autoplay aus und macht eine Pause."]
       },
       standard: {
-        text: [{ text: "Lange Videos am Stück sind anstrengend. Mach spätestens nach einer Stunde eine Pause – geh an die frische Luft oder beweg dich. Das tut Körper und Kopf gut." }],
-        remember: "Nach einer Stunde eine Pause einlegen.",
-        vorbild: ["Nach einer Stunde Videos macht Alex bewusst Pause und geht kurz an die frische Luft."]
+        text: [
+          { text: "In manchen Video-Apps startet das nächste Video meist automatisch, solange die Autoplay-Einstellung aktiviert ist. Wann du eine Pause machst, entscheidest du selbst – etwa wenn du müde wirst oder etwas anderes vorhast." },
+          { text: "Du kannst Autoplay ausschalten, und ein Timer kann dich zusätzlich unterstützen, wenn du möchtest." }
+        ],
+        remember: "Ich entscheide selbst, wann ich eine Pause einlege. Ein Timer kann mich unterstützen.",
+        vorbild: ["Alex merkt beim Schauen, dass er müde wird. Er schaltet Autoplay aus und macht eine Pause."]
       }
     }
   },
@@ -2679,15 +2682,15 @@ const KURZ_VERSIONS = {
     "Bilder verschwinden nicht wirklich": {
       einfach: {
         text: [
-          { text: "Auf Snapchat verschwindet ein Bild nach kurzer Zeit wieder." },
+          { text: "Im Bild-Chat verschwindet ein Bild nach kurzer Zeit wieder." },
           { text: "Andere können es aber vorher speichern, zum Beispiel mit einem Bildschirm-Foto. Dann ist das Bild für immer da." },
           { text: "Schick deshalb nur Bilder, die alle sehen dürfen." }
         ],
-        remember: "Auch Bilder auf Snapchat können für immer bleiben.",
-        vorbild: ["Bevor Tilda ein Bild bei Snapchat schickt, fragt sie sich: Dürfen alle das Bild sehen?", "Erst als die Antwort Ja ist, schickt sie es."]
+        remember: "Auch Bilder im Bild-Chat können für immer bleiben.",
+        vorbild: ["Bevor Tilda ein Bild im Bild-Chat schickt, fragt sie sich: Dürfen alle das Bild sehen?", "Erst als die Antwort Ja ist, schickt sie es."]
       },
       standard: {
-        text: [{ text: "Auf Snapchat verschwinden Bilder nach kurzer Zeit – aber nur scheinbar. Andere können sie vorher mit einem Screenshot speichern, und dann bleiben sie dauerhaft erhalten. Schick deshalb nur Bilder, die jeder sehen darf." }],
+        text: [{ text: "Im Bild-Chat verschwinden Bilder nach kurzer Zeit – aber nur scheinbar. Andere können sie vorher mit einem Screenshot speichern, und dann bleiben sie dauerhaft erhalten. Schick deshalb nur Bilder, die jeder sehen darf." }],
         remember: "Was du schickst, kann für immer bleiben.",
         vorbild: ["Bevor Tilda ein Bild verschickt, fragt sie sich, ob es jeder sehen dürfte – erst dann schickt sie es."]
       }
@@ -2695,17 +2698,17 @@ const KURZ_VERSIONS = {
     "Dein Standort": {
       einfach: {
         text: [
-          { text: "Snapchat kann anderen zeigen, wo du gerade bist. Das nennt man Standort." },
+          { text: "Die App kann anderen zeigen, wo du gerade bist. Das nennt man Standort." },
           { text: "Das ist gefährlich, weil dich so auch Fremde finden können." },
           { text: "Schalte deinen Standort deshalb aus. Wenn du möchtest, stellst du das zusammen mit einer anderen Person ein." }
         ],
         remember: "Du schaltest deinen Standort aus.",
-        vorbild: ["Alex sieht, dass Snapchat seinen Ort auf einer Karte zeigt.", "Er schaltet den Standort aus. Jetzt sieht niemand mehr seinen Ort."]
+        vorbild: ["Alex sieht, dass der Bild-Chat seinen Ort auf einer Karte zeigt.", "Er schaltet den Standort aus. Jetzt sieht niemand mehr seinen Ort."]
       },
       standard: {
-        text: [{ text: "Snapchat kann deinen Standort auf einer Karte anzeigen – dann sehen andere, wo du gerade bist. Das kann gefährlich werden. Schalte die Standort-Freigabe deshalb aus. Wenn du möchtest, gehst du die Einstellung mit jemandem zusammen durch." }],
+        text: [{ text: "Die App kann deinen Standort auf einer Karte anzeigen – dann sehen andere, wo du gerade bist. Das kann gefährlich werden. Schalte die Standort-Freigabe deshalb aus. Wenn du möchtest, gehst du die Einstellung mit jemandem zusammen durch." }],
         remember: "Standort-Freigabe ausschalten.",
-        vorbild: ["Alex merkt, dass Snapchat seinen Standort auf einer Karte zeigt. Er schaltet die Freigabe aus."]
+        vorbild: ["Alex merkt, dass der Bild-Chat seinen Standort auf einer Karte zeigt. Er schaltet die Freigabe aus."]
       }
     },
     "Niemand darf dich zwingen": {
@@ -2729,32 +2732,32 @@ const KURZ_VERSIONS = {
     "Was du bei TikTok siehst": {
       einfach: {
         text: [
-          { text: "TikTok zeigt dir sehr viele Videos. Dabei merkt sich die App, was dir gefällt." },
+          { text: "Die Video-App zeigt dir sehr viele Videos. Dabei merkt sich die App, was dir gefällt." },
           { text: "Deshalb zeigt sie dir immer mehr Videos von derselben Art." },
           { text: "So siehst du oft das Gleiche. Schau darum auch andere Kanäle an." },
           { text: "Manche Videos zeigen gefährliche Trends oder Mutproben. Da musst du nicht mitmachen, auch wenn viele andere es tun." }
         ],
-        remember: "TikTok zeigt dir nur einen Teil der Videos.",
-        vorbild: ["Bei TikTok springen gerade viele von einer hohen Mauer.", "Alex weiß, dass das gefährlich ist, und macht es nicht nach."]
+        remember: "Die Video-App zeigt dir nur einen Teil der Videos.",
+        vorbild: ["In der App für kurze Videos springen gerade viele von einer hohen Mauer.", "Alex weiß, dass das gefährlich ist, und macht es nicht nach."]
       },
       standard: {
-        text: [{ text: "TikTok merkt sich, welche Videos dir gefallen, und zeigt dir immer mehr davon. So entsteht schnell ein einseitiges Bild. Schau deshalb bewusst auch andere Kanäle und Meinungen an. Manche Videos zeigen gefährliche Trends oder Mutproben – mitmachen musst du nicht, auch wenn es alle tun." }],
-        remember: "TikTok zeigt dir eine Auswahl – nicht alles.",
-        vorbild: ["Auf TikTok springen gerade viele von einer hohen Mauer. Alex macht den gefährlichen Trend nicht mit."]
+        text: [{ text: "Viele Video-Apps können aus angesehenen Videos ableiten, welche Themen dich interessieren. Dann schlagen sie oft ähnliche Videos vor. So entsteht schnell ein einseitiges Bild. Schau deshalb bewusst auch andere Kanäle und Meinungen an. Manche Videos zeigen gefährliche Trends oder Mutproben – mitmachen musst du nicht, auch wenn es alle tun." }],
+        remember: "Die Video-App zeigt dir eine Auswahl – nicht alles.",
+        vorbild: ["In der App für kurze Videos springen gerade viele von einer hohen Mauer. Alex macht den gefährlichen Trend nicht mit."]
       }
     },
     "Nachrichten auf TikTok": {
       einfach: {
         text: [
-          { text: "Manchmal schreibt dir auf TikTok eine Person, die du nicht kennst." },
+          { text: "Manchmal schreibt dir in der Video-App eine Person, die du nicht kennst." },
           { text: "Du musst nicht antworten, auch wenn die Nachricht freundlich klingt. Prüfe zuerst, wer dir schreibt und was die Person von dir möchte." },
           { text: "Dann entscheidest du selbst: Du kannst die Nachricht stehen lassen oder das Profil blockieren. Wenn du möchtest, sprichst du vorher mit jemandem darüber." }
         ],
         remember: "Bei einem fremden Profil entscheide ich selbst, und ich darf mir Hilfe holen.",
-        vorbild: ["Eine fremde Person schreibt Tilda bei TikTok eine private Nachricht.", "Tilda antwortet nicht und blockiert das Profil."]
+        vorbild: ["Eine fremde Person schreibt Tilda in der Video-App eine private Nachricht.", "Tilda antwortet nicht und blockiert das Profil."]
       },
       standard: {
-        text: [{ text: "Schreibt dir auf TikTok jemand, den du nicht kennst, musst du nicht antworten. Prüfe zuerst, wer dir schreibt und was die Person von dir möchte, und entscheide dann selbst. Du kannst die Nachricht ignorieren oder das Profil blockieren – und wenn du möchtest, sprichst du vorher mit jemandem darüber." }],
+        text: [{ text: "Schreibt dir in der Video-App jemand, den du nicht kennst, musst du nicht antworten. Prüfe zuerst, wer dir schreibt und was die Person von dir möchte, und entscheide dann selbst. Du kannst die Nachricht ignorieren oder das Profil blockieren – und wenn du möchtest, sprichst du vorher mit jemandem darüber." }],
         remember: "Fremdes Profil: Ich entscheide selbst und darf mir Hilfe holen.",
         vorbild: ["Eine fremde Person schreibt Tilda privat an. Sie antwortet nicht und blockiert das Profil."]
       }
@@ -2762,17 +2765,20 @@ const KURZ_VERSIONS = {
     "Pause machen": {
       einfach: {
         text: [
-          { text: "TikTok ist so gemacht, dass du möglichst lange schaust. Das ist anstrengend." },
-          { text: "Stell dir deshalb einen Timer, zum Beispiel auf eine Stunde." },
-          { text: "Wenn der Timer klingelt, machst du Pause." }
+          { text: "In der App für kurze Videos kommen viele kurze Videos direkt hintereinander. Die App hört nicht von allein auf. So vergeht beim Schauen oft viel Zeit." },
+          { text: "Du entscheidest selbst, wann du aufhörst. Du kannst dir ein eigenes Ziel setzen, zum Beispiel 30 Minuten." },
+          { text: "Ein Timer kann dir dabei helfen. Du musst ihn aber nicht benutzen." }
         ],
-        remember: "Du stellst einen Timer und machst Pause.",
-        vorbild: ["Alex stellt sich einen Timer auf eine Stunde.", "Als der Timer klingelt, legt er das Handy weg."]
+        remember: "Ich entscheide selbst, wann ich aufhöre. Ein Timer kann mir helfen.",
+        vorbild: ["Alex will heute Abend ungefähr 30 Minuten schauen und stellt sich einen Timer.", "Als der Timer klingelt, legt er das Handy weg."]
       },
       standard: {
-        text: [{ text: "TikTok ist darauf ausgelegt, dich möglichst lange in der App zu halten. Stell dir deshalb einen Timer, etwa auf eine Stunde, und mach eine Pause, sobald er klingelt." }],
-        remember: "Timer stellen, Pause machen.",
-        vorbild: ["Alex stellt sich einen Timer auf eine Stunde – und legt das Handy weg, als er klingelt."]
+        text: [
+          { text: "In der App für kurze Videos folgen viele kurze Videos direkt aufeinander. Die App hört nicht von selbst auf, sodass man beim Schauen leicht die Zeit vergisst." },
+          { text: "Wann du aufhörst, entscheidest du selbst. Du kannst dir ein eigenes Ziel setzen, zum Beispiel 30 Minuten, und einen Timer als Unterstützung nutzen – oder darauf verzichten." }
+        ],
+        remember: "Ich entscheide selbst, wann ich aufhöre. Ein Timer kann mich unterstützen.",
+        vorbild: ["Alex will heute Abend etwa 30 Minuten schauen und stellt sich dafür einen Timer. Als der Timer klingelt, legt er das Handy weg."]
       }
     }
   },
@@ -3079,16 +3085,16 @@ const KURZ_VERSIONS = {
     "Sicher bezahlen": {
       einfach: {
         text: [
-          { text: "PayPal und der Kauf auf Rechnung sind sicherer als andere Bezahl-Arten. Bei Rechnung bekommst du zuerst die Ware und zahlst danach." },
+          { text: "Bei einer Rechnung zahlst du später. Bei einem Bezahl-Dienst prüfst du zuerst den Käufer-Schutz. Bei Rechnung bekommst du zuerst die Ware und zahlst danach." },
           { text: "Deine Kreditkarte gibst du nicht auf jeder Seite ein." },
           { text: "Wenn es Probleme gibt, schreibst du zuerst dem Shop. Wenn du möchtest, holst du dir dabei Hilfe." }
         ],
-        remember: "PayPal oder Rechnung ist sicherer.",
+        remember: "Ich prüfe die Bezahl-Art vor dem Kauf.",
         vorbild: ["Tilda kauft zum ersten Mal in einem Shop.", "Sie bezahlt auf Rechnung, damit sie zuerst die Ware bekommt."]
       },
       standard: {
-        text: [{ text: "Sicherer bezahlst du auf Rechnung – dann zahlst du erst, wenn die Ware da ist – oder über PayPal mit Käuferschutz. Deine Kreditkartendaten gibst du nicht auf jeder Seite ein. Gibt es Probleme, schreib zuerst dem Shop – und hol dir dabei Hilfe, wenn du möchtest." }],
-        remember: "Rechnung oder PayPal sind sicherer.",
+        text: [{ text: "Sicherer bezahlst du auf Rechnung – dann zahlst du erst, wenn die Ware da ist – oder über einen Dienst mit Käuferschutz, sofern er für den Kauf gilt. Deine Kreditkartendaten gibst du nicht auf jeder Seite ein. Gibt es Probleme, schreib zuerst dem Shop – und hol dir dabei Hilfe, wenn du möchtest." }],
+        remember: "Ich prüfe vor dem Kauf, ob ich später zahlen kann oder Schutz habe.",
         vorbild: ["Beim ersten Einkauf in einem Shop zahlt Tilda auf Rechnung – so bekommt sie zuerst die Ware."]
       }
     }
@@ -3118,14 +3124,47 @@ const LERNZIELE = {
   },
   whatsapp: {
     kurz: {
-      leicht:   ["Bei fremden Nachrichten richtig handeln.", "Fremde Links erkennen.", "Deinen WhatsApp-Code schützen."],
-      einfach:  ["Richtig reagieren, wenn dir eine fremde Nummer schreibt.", "Gefährliche Links in Nachrichten erkennen.", "Deinen WhatsApp-Code schützen, auch vor Freunden."],
-      standard: ["Nachrichten von Unbekannten sicher einschätzen.", "Verdächtige Links erkennen und nicht antippen.", "Deinen Bestätigungscode vor Missbrauch schützen."]
+      leicht: [
+        "Fremde Nummern prüfen. Nicht sofort antworten.",
+        "Verdächtige Links nicht antippen.",
+        "Deinen Anmelde-Code nicht weitergeben."
+      ],
+      einfach: [
+        "Bei einer fremden Nummer vor dem Antworten prüfen, wer dir schreibt.",
+        "Verdächtige Links in Nachrichten erkennen und nicht antippen.",
+        "Deinen Anmelde-Code für dich behalten, auch wenn Freunde danach fragen."
+      ],
+      standard: [
+        "Bei Nachrichten von unbekannten Nummern vor dem Antworten prüfen, wer wirklich schreibt.",
+        "Verdächtige Links in Nachrichten erkennen und ungeöffnet lassen.",
+        "Den Bestätigungscode für dein Chat-Konto auch auf Anfrage vermeintlich bekannter Kontakte nicht weitergeben."
+      ]
     },
     lang: {
-      leicht:   ["Bei fremden Nummern richtig handeln.", "Codes schützen.", "Bei Geld-Bitten richtig handeln."],
-      einfach:  ["Richtig reagieren, wenn dir eine fremde Nummer schreibt.", "Codes nie weitergeben.", "Bei Geld-Bitten erst nachprüfen."],
-      standard: ["Nachrichten fremder Nummern sicher einschätzen.", "Bestätigungscodes konsequent schützen.", "Geldforderungen über einen bekannten Weg überprüfen."]
+      leicht: [
+        "Fremde Nummern prüfen. Bei Bedarf blockieren.",
+        "Verdächtige Links nicht antippen.",
+        "Deinen Anmelde-Code nicht weitergeben.",
+        "Bei einer Bitte um Geld selbst anrufen. Eine bekannte Nummer benutzen.",
+        "Gruppen stumm stellen.",
+        "Fotos vor dem Senden prüfen."
+      ],
+      einfach: [
+        "Bei einer fremden Nummer prüfen, wer schreibt, und den Kontakt bei Bedarf blockieren.",
+        "Verdächtige Links in Nachrichten erkennen und nicht antippen.",
+        "Deinen Anmelde-Code für dich behalten, auch wenn Freunde danach fragen.",
+        "Bei einer Bitte um Geld die Person selbst unter einer bekannten Nummer anrufen.",
+        "Gruppen stumm stellen, wenn dich die vielen Nachrichten stören.",
+        "Vor dem Senden prüfen, was auf einem Foto zu sehen ist."
+      ],
+      standard: [
+        "Bei unbekannten Nummern prüfen, wer wirklich schreibt, und unerwünschte Kontakte blockieren.",
+        "Verdächtige Links in Nachrichten erkennen und ungeöffnet lassen.",
+        "Den Bestätigungscode für dein Chat-Konto auch auf Anfrage vermeintlich bekannter Kontakte nicht weitergeben.",
+        "Eine Geldforderung durch einen eigenen Anruf unter einer bereits bekannten Rufnummer überprüfen.",
+        "Benachrichtigungen einer Chat-Gruppe bei Bedarf stummschalten.",
+        "Vor dem Teilen eines Fotos prüfen, was darauf zu sehen ist."
+      ]
     }
   },
   facebook: {
@@ -3160,20 +3199,20 @@ const LERNZIELE = {
     },
     lang: {
       leicht:   ["Videos prüfen: Stimmt das?", "Werbung erkennen.", "Pausen machen und gesund bleiben."],
-      einfach:  ["Prüfen, ob ein Video stimmt.", "Werbung bei YouTube erkennen.", "Pausen machen und auf dich achten."],
+      einfach:  ["Prüfen, ob ein Video stimmt.", "Werbung in Videos erkennen.", "Pausen machen und auf dich achten."],
       standard: ["Den Wahrheitsgehalt von Videos überprüfen.", "Werbung und Produktplatzierungen erkennen.", "Gesund mit deiner Bildschirmzeit umgehen."]
     }
   },
   snapchat: {
     kurz: {
       leicht:   ["Sichere Bilder auswählen.", "Deinen Standort ausschalten.", "Nein sagen."],
-      einfach:  ["Nur Bilder schicken, die alle sehen dürfen.", "Deinen Standort bei Snapchat ausschalten.", "Nein sagen, wenn dich jemand unter Druck setzt."],
+      einfach:  ["Nur Bilder schicken, die alle sehen dürfen.", "Deinen Standort im Bild-Chat ausschalten.", "Nein sagen, wenn dich jemand unter Druck setzt."],
       standard: ["Bewusst auswählen, welche Bilder du verschickst.", "Deine Standort-Freigabe ausschalten.", "Dich gegen Druck abgrenzen und Hilfe holen."]
     },
     lang: {
-      leicht:   ["Wissen: Snaps bleiben oft gespeichert.", "Deinen Standort schützen.", "Bei Stress richtig handeln."],
-      einfach:  ["Verstehen, dass Snaps gespeichert werden können.", "Deinen Standort schützen.", "Richtig reagieren, wenn dir jemand Stress macht."],
-      standard: ["Einschätzen, was mit verschickten Snaps passieren kann.", "Deinen Standort vor Fremden schützen.", "Auf Druck und Belästigung richtig reagieren."]
+      leicht:   ["Wissen: kurze Foto-Nachrichten bleiben oft gespeichert.", "Deinen Standort schützen.", "Bei Stress richtig handeln."],
+      einfach:  ["Verstehen, dass kurze Foto-Nachrichten gespeichert werden können.", "Deinen Standort schützen.", "Richtig reagieren, wenn dir jemand Stress macht."],
+      standard: ["Einschätzen, was mit verschickten kurze Foto-Nachrichten passieren kann.", "Deinen Standort vor Fremden schützen.", "Auf Druck und Belästigung richtig reagieren."]
     }
   },
   tiktok: {
@@ -3183,9 +3222,9 @@ const LERNZIELE = {
       standard: ["Gefährliche Trends erkennen und nicht mitmachen.", "Private Nachrichten von Fremden sicher einschätzen.", "Deine Nutzungszeit mit einem Timer begrenzen."]
     },
     lang: {
-      leicht:   ["Verstehen: So wählt TikTok Videos aus.", "Bei Nachrichten und Kontakten aufpassen.", "Gesund mit TikTok umgehen."],
-      einfach:  ["Verstehen, wie TikTok Videos für dich auswählt.", "Bei Nachrichten und Kontakten aufpassen.", "Gesund mit TikTok umgehen."],
-      standard: ["Nachvollziehen, wie TikTok Inhalte auswählt.", "Kontakte und Nachrichten sicher einschätzen.", "Bewusst und gesund mit TikTok umgehen."]
+      leicht:   ["Verstehen: So wählt die Video-App Videos aus.", "Bei Nachrichten und Kontakten aufpassen.", "Gesund mit kurzen Videos umgehen."],
+      einfach:  ["Verstehen, wie die Video-App Videos für dich auswählt.", "Bei Nachrichten und Kontakten aufpassen.", "Gesund mit kurzen Videos umgehen."],
+      standard: ["Nachvollziehen, wie die Video-App Inhalte auswählt.", "Kontakte und Nachrichten sicher einschätzen.", "Bewusst und gesund mit kurzen Videos umgehen."]
     }
   },
   /* Paket H1 (30.09.2026): neue Lernziel-Struktur mit 6 Zielen (fachlich in
@@ -4996,7 +5035,7 @@ const AUFGABEN_VERSIONS = {
     },
     "whatsapp/quiz/gutschein-gruppe": {
       "einfach": {
-        "question": "In der WhatsApp-Gruppe von deinem Sportverein steht: Gutschein über 50 Euro für alle! Hier tippen. Was machst du?",
+        "question": "In der Chat-Gruppe von deinem Sportverein steht: Gutschein über 50 Euro für alle! Hier tippen. Was machst du?",
         "hinweis": "Überlege, warum eine ganze Gruppe auf einmal einen Gutschein bekommen soll.",
         "answers": [
           "Ich tippe auf den Link, weil 50 Euro viel Geld sind.",
@@ -5011,7 +5050,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Gutscheine für alle sind oft ein Trick. Der Link kann auf eine falsche Seite führen, die deine Daten haben will."
       },
       "standard": {
-        "question": "In der WhatsApp-Gruppe deines Sportvereins steht: Gutschein über 50 Euro für alle! Hier tippen. Was tust du?",
+        "question": "In der Chat-Gruppe deines Sportvereins steht: Gutschein über 50 Euro für alle! Hier tippen. Was tust du?",
         "hinweis": "Warum sollte eine ganze Gruppe auf einmal einen Gutschein bekommen?",
         "answers": [
           "Ich tippe auf den Link, 50 Euro sind viel Geld.",
@@ -5036,11 +5075,11 @@ const AUFGABEN_VERSIONS = {
           "Ich sage nur die ersten Zahlen vom Code."
         ],
         "feedbackWrong": [
-          "Mit dem Code kann der Anrufer dein WhatsApp übernehmen. Der Code ist nur für dich, deshalb sagst du ihn niemandem.",
+          "Mit dem Code kann der Anrufer dein Chat-Konto übernehmen. Der Code ist nur für dich, deshalb sagst du ihn niemandem.",
           null,
-          "Der ganze Code ist geheim, auch ein Teil davon. Wer danach fragt, will dein WhatsApp, und du kannst einfach auflegen."
+          "Der ganze Code ist geheim, auch ein Teil davon. Wer danach fragt, will dein Chat-Konto, und du kannst einfach auflegen."
         ],
-        "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer am Telefon nach dem Code fragt, will dein WhatsApp übernehmen, deshalb legst du auf."
+        "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer am Telefon nach dem Code fragt, will dein Chat-Konto übernehmen, deshalb legst du auf."
       },
       "standard": {
         "question": "Ein Anruf: „Hier ist Ihr Handyladen. Wir haben Ihnen eine SMS mit einem Code geschickt. Nennen Sie uns bitte den Code.“ Wie reagierst du?",
@@ -5051,11 +5090,11 @@ const AUFGABEN_VERSIONS = {
           "Ich nenne nur die ersten Ziffern."
         ],
         "feedbackWrong": [
-          "Mit dem Code kann der Anrufer dein WhatsApp-Konto übernehmen. Gib ihn deshalb niemandem weiter.",
+          "Mit dem Code kann der Anrufer dein Chat-Konto übernehmen. Gib ihn deshalb niemandem weiter.",
           null,
           "Der ganze Code ist geheim, auch ein Teil davon. Wer danach fragt, will dein Konto – leg einfach auf."
         ],
-        "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer am Telefon danach fragt, will dein WhatsApp-Konto übernehmen – du legst also auf."
+        "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer am Telefon danach fragt, will dein Chat-Konto übernehmen – du legst also auf."
       }
     },
     "whatsapp/lang/WhatsApp nutzen": {
@@ -5105,7 +5144,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine Nummer, die du nicht kennst, schreibt dir: Du hast 500 Euro gewonnen. Schick uns deinen Namen und deine Adresse. Was machst du?",
         "answers": [
           "Ich schicke meinen Namen und meine Adresse, weil ich den Gewinn haben möchte.",
-          "Ich melde die Nummer bei WhatsApp und blockiere sie danach.",
+          "Ich melde die Nachricht in der App und blockiere danach die Nummer.",
           "Ich antworte der Nummer nicht."
         ],
         "feedbackWrong": [
@@ -5115,7 +5154,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "Dann kann WhatsApp die Nummer prüfen, und sie kann dir nicht mehr schreiben.",
+          "Durch die Meldung kann der Dienst die Nachricht prüfen. Das Blockieren stoppt direkte Nachrichten von dieser Nummer.",
           null
         ],
         "feedbackCorrect": "Du kennst die Nummer nicht, und sie will deine privaten Daten haben. Deshalb antwortest du nicht.",
@@ -5125,7 +5164,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine unbekannte Nummer schreibt: Du hast 500 Euro gewonnen. Schick uns deinen Namen und deine Adresse. Wie reagierst du?",
         "answers": [
           "Ich schicke Namen und Adresse, schließlich möchte ich den Gewinn.",
-          "Ich melde die Nummer bei WhatsApp und blockiere sie.",
+          "Ich melde die Nachricht in der App und blockiere die Nummer.",
           "Ich antworte nicht."
         ],
         "feedbackWrong": [
@@ -5135,7 +5174,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "WhatsApp kann die Nummer dann prüfen, und sie kann dir nicht mehr schreiben.",
+          "Der Dienst kann die gemeldete Nachricht prüfen. Durch das Blockieren kommen keine direkten Nachrichten von der Nummer mehr an.",
           null
         ],
         "feedbackCorrect": "Du kennst die Nummer nicht, und sie will an deine privaten Daten. Deshalb antwortest du nicht.",
@@ -5198,7 +5237,7 @@ const AUFGABEN_VERSIONS = {
           "Tippe besser gar nicht auf den Link, denn die falsche Seite sieht oft echt aus. Wenn du schon getippt hast, gib dort keine Daten ein."
         ],
         "feedbackCorrect": "Beim Paketdienst siehst du selbst, wo dein Paket ist. Der Link bleibt zu.",
-        "remember": "Wenn ich einen Link nicht kenne, öffne ich ihn nicht sofort."
+        "remember": "Fremde Links öffne ich nicht. Ich prüfe die Nachricht auf einem anderen Weg."
       },
       "standard": {
         "question": "Eine unbekannte Nummer schreibt: Dein Paket kann nicht zugestellt werden. Tippe hier. Du wartest tatsächlich gerade auf ein Paket. Wie reagierst du?",
@@ -5213,44 +5252,44 @@ const AUFGABEN_VERSIONS = {
           "Am besten öffnest du den Link gar nicht, denn gefälschte Seiten sehen oft echt aus. Falls du schon getippt hast, gib dort keine Daten ein."
         ],
         "feedbackCorrect": "Beim Paketdienst siehst du selbst, wo dein Paket ist. Der Link bleibt zu.",
-        "remember": "Unbekannte Links öffne ich nicht sofort."
+        "remember": "Links aus verdächtigen Nachrichten öffne ich nicht. Ich prüfe die Nachricht direkt in der App oder über einen bekannten Kontakt."
       }
     },
     "whatsapp/lang/WhatsApp-Code": {
       "einfach": {
-        "question": "Du bekommst eine Nachricht: Hier ist WhatsApp. Wir sperren dein Konto. Schick uns den Code aus der SMS. Was machst du?",
+        "question": "Du bekommst eine Nachricht: Hier ist der Hilfe-Dienst für deine Chat-App. Wir sperren dein Konto. Schick uns den Code aus der SMS. Was machst du?",
         "answers": [
           "Ich schicke den Code, weil ich mein Konto behalten möchte.",
-          "Ich frage zurück, ob die Nachricht wirklich von WhatsApp kommt.",
+          "Ich frage zurück, ob die Nachricht wirklich vom Hilfe-Dienst kommt.",
           "Ich schicke den Code nicht."
         ],
         "feedbackWrong": [
-          "Die Nachricht soll dir Angst machen. Mit dem Code kann jemand dein WhatsApp übernehmen.",
+          "Die Nachricht soll dir Angst machen. Mit dem Code kann jemand dein Chat-Konto übernehmen.",
           "Betrüger antworten einfach mit Ja, deshalb schützt dich die Frage nicht. Dein Code bleibt bei dir.",
           null
         ],
         "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer danach fragt, will dein Konto übernehmen.",
-        "remember": "Ich behalte meinen WhatsApp-Code für mich, damit er geheim bleibt."
+        "remember": "Ich behalte meinen Anmelde-Code für mich, damit er geheim bleibt."
       },
       "standard": {
-        "question": "Du erhältst die Nachricht: Hier ist WhatsApp. Wir sperren dein Konto. Schick uns den Code aus der SMS. Wie reagierst du?",
+        "question": "Du erhältst die Nachricht: Hier ist der Hilfe-Dienst für deine Chat-App. Wir sperren dein Konto. Schick uns den Code aus der SMS. Wie reagierst du?",
         "answers": [
           "Ich schicke den Code, ich möchte mein Konto behalten.",
-          "Ich frage nach, ob die Nachricht wirklich von WhatsApp stammt.",
+          "Ich frage nach, ob die Nachricht wirklich vom Hilfe-Dienst stammt.",
           "Ich gebe den Code nicht weiter."
         ],
         "feedbackWrong": [
-          "Die Nachricht soll dir Angst machen. Mit dem Code kann jemand dein WhatsApp-Konto übernehmen.",
+          "Die Nachricht soll dir Angst machen. Mit dem Code kann jemand dein Chat-Konto übernehmen.",
           "Betrüger antworten einfach mit Ja – die Rückfrage schützt dich also nicht. Behalte den Code für dich.",
           null
         ],
         "feedbackCorrect": "Der Code ist nur für dich bestimmt. Wer danach fragt, will dein Konto übernehmen.",
-        "remember": "Ich halte meinen WhatsApp-Code geheim."
+        "remember": "Ich halte meinen Anmelde-Code geheim."
       }
     },
     "whatsapp/lang/Gruppen": {
       "einfach": {
-        "question": "Du ziehst um und möchtest deine neue Adresse in die WhatsApp-Gruppe von deiner Arbeit schreiben. In der Gruppe sind 30 Menschen. Was machst du?",
+        "question": "Du ziehst um und möchtest deine neue Adresse in die Chat-Gruppe von deiner Arbeit schreiben. In der Gruppe sind 30 Menschen. Was machst du?",
         "answers": [
           "Ich schreibe die Adresse in die Gruppe, damit es alle wissen.",
           "Ich schicke die Adresse einzeln an meine Freunde.",
@@ -5270,7 +5309,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich schreibe in einer Gruppe nur Dinge, die alle dort sehen dürfen."
       },
       "standard": {
-        "question": "Du ziehst um und willst deine neue Adresse in die WhatsApp-Gruppe deiner Arbeit schreiben. Die Gruppe hat 30 Mitglieder. Wie gehst du vor?",
+        "question": "Du ziehst um und willst deine neue Adresse in die Chat-Gruppe deiner Arbeit schreiben. Die Gruppe hat 30 Mitglieder. Wie gehst du vor?",
         "answers": [
           "Ich schreibe die Adresse in die Gruppe, dann wissen alle Bescheid.",
           "Ich schicke die Adresse einzeln an meine Freunde.",
@@ -5366,7 +5405,7 @@ const AUFGABEN_VERSIONS = {
     },
     "whatsapp/lang/Die KI in WhatsApp": {
       "einfach": {
-        "question": "Du fragst die KI in WhatsApp, wo es Pizza in deiner Nähe gibt. Die KI fragt dich nach deiner Adresse. Was machst du?",
+        "question": "Du fragst die KI in der Chat-App, wo es Pizza in deiner Nähe gibt. Die KI fragt dich nach deiner Adresse. Was machst du?",
         "answers": [
           "Ich schreibe meine Adresse nicht in den Chat.",
           "Ich schreibe meine Adresse in den Chat, weil es nur ein Programm ist.",
@@ -5386,7 +5425,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich schreibe der KI keine privaten Dinge von mir."
       },
       "standard": {
-        "question": "Du fragst die KI in WhatsApp, wo es Pizza in deiner Nähe gibt. Daraufhin möchte die KI deine Adresse wissen. Wie reagierst du?",
+        "question": "Du fragst die KI in der Chat-App, wo es Pizza in deiner Nähe gibt. Daraufhin möchte die KI deine Adresse wissen. Wie reagierst du?",
         "answers": [
           "Ich gebe meine Adresse nicht ein.",
           "Ich gebe meine Adresse ein. Es ist schließlich nur ein Programm.",
@@ -5454,7 +5493,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Du hast die Nummer in WhatsApp blockiert und erhältst von ihr keine direkten Nachrichten mehr."
+          "Du hast die Nummer in der Chat-App blockiert und erhältst von ihr keine direkten Nachrichten mehr."
         ],
         "feedbackCorrect": "Du antwortest nicht und gibst keine weiteren Angaben über dich weiter. Weitere Nachrichten sind möglich; du kannst die Nummer später blockieren.",
         "remember": "Einer fremden Nummer erzähle ich nichts über mich."
@@ -5474,7 +5513,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Die Nummer ist in WhatsApp blockiert. Direkte Nachrichten von dieser Nummer erreichen dich nicht mehr."
+          "Die Nummer ist in der Chat-App blockiert. Direkte Nachrichten von dieser Nummer erreichen dich nicht mehr."
         ],
         "feedbackCorrect": "Du lässt die Nachricht unbeantwortet und gibst keine weiteren persönlichen Angaben preis. Weitere Nachrichten bleiben möglich; bei Bedarf kannst du die Nummer blockieren.",
         "remember": "Unbekannten Nummern gebe ich nichts über mich preis."
@@ -5486,7 +5525,7 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Ich tippe auf den Link, weil ich mehr wissen will.",
           "Ich tippe den Link nicht an.",
-          "Ich frage erst jemanden und lasse den Link zu."
+          "Ich frage erst jemanden und öffne den Link nicht."
         ],
         "feedbackWrong": [
           "Die Nachricht verspricht viel Geld, damit du neugierig wirst. Der Link kann auf eine falsche Seite führen, auf der jemand deine Daten haben will.",
@@ -5506,7 +5545,7 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Ich tippe auf den Link, um mehr zu erfahren.",
           "Ich tippe den Link nicht an.",
-          "Ich frage erst jemanden und lasse den Link zu."
+          "Ich frage erst jemanden und öffne den Link nicht."
         ],
         "feedbackWrong": [
           "Das Versprechen von viel Geld soll dich neugierig machen. Der Link kann auf eine gefälschte Seite führen, die deine Daten abgreifen will.",
@@ -5524,7 +5563,7 @@ const AUFGABEN_VERSIONS = {
     },
     "whatsapp/kurz/Dein WhatsApp-Code": {
       "einfach": {
-        "question": "Ein Freund schreibt dir: Schick mir bitte deinen WhatsApp-Code. Was machst du?",
+        "question": "Ein Freund schreibt dir: Schick mir bitte deinen Anmelde-Code. Was machst du?",
         "answers": [
           "Ich schicke ihm den Code, weil er mein Freund ist.",
           "Ich schicke den Code nicht.",
@@ -5541,10 +5580,10 @@ const AUFGABEN_VERSIONS = {
           "Du behältst den Code für dich und fragst deinen Freund über seine bekannte Nummer nach der Nachricht. Auch am Telefon gibst du den Code nicht weiter."
         ],
         "feedbackCorrect": "Mit dem Code kann jemand dein Konto stehlen. Deshalb behältst du ihn immer für dich.",
-        "remember": "Ich gebe meinen WhatsApp-Code niemals an andere weiter."
+        "remember": "Ich gebe meinen Anmelde-Code niemals an andere weiter."
       },
       "standard": {
-        "question": "Ein Freund schreibt: Schick mir bitte deinen WhatsApp-Code. Wie reagierst du?",
+        "question": "Ein Freund schreibt: Schick mir bitte deinen Anmelde-Code. Wie reagierst du?",
         "answers": [
           "Ich schicke den Code, schließlich ist es ein Freund.",
           "Ich gebe den Code nicht weiter.",
@@ -5561,7 +5600,7 @@ const AUFGABEN_VERSIONS = {
           "Du gibst den Code nicht weiter und fragst über die bereits bekannte Nummer nach. Auch das Gespräch ist kein Grund, den Code weiterzugeben."
         ],
         "feedbackCorrect": "Mit dem Code kann jemand dein Konto übernehmen. Deshalb behältst du ihn immer für dich.",
-        "remember": "Meinen WhatsApp-Code gebe ich nie weiter."
+        "remember": "Meinen Anmelde-Code gebe ich nie weiter."
       }
     },
     "whatsapp/quiz/feier-foto": {
@@ -5630,7 +5669,7 @@ const AUFGABEN_VERSIONS = {
     },
     "whatsapp/quiz/gruppe-stumm": {
       "einfach": {
-        "question": "In der WhatsApp-Gruppe von deiner Arbeit kommen jeden Abend sehr viele Nachrichten. Dein Handy piept ständig, und das stört dich. Was machst du?",
+        "question": "In der Chat-Gruppe von deiner Arbeit kommen jeden Abend sehr viele Nachrichten. Dein Handy piept ständig, und das stört dich. Was machst du?",
         "hinweis": "Du kannst in der Gruppe bleiben und trotzdem Ruhe haben. Überlege, wie das geht.",
         "answers": [
           "Ich schalte die Gruppe auf stumm.",
@@ -5645,7 +5684,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Dann piept dein Handy nicht mehr, und du bleibst trotzdem in der Gruppe. Die Nachrichten liest du, wann du willst."
       },
       "standard": {
-        "question": "In der WhatsApp-Gruppe deiner Arbeit wird jeden Abend viel geschrieben. Dein Handy piept ständig, und das nervt dich. Was tust du?",
+        "question": "In der Chat-Gruppe deiner Arbeit wird jeden Abend viel geschrieben. Dein Handy piept ständig, und das nervt dich. Was tust du?",
         "hinweis": "Du kannst in der Gruppe bleiben und trotzdem Ruhe haben. Wie geht das?",
         "answers": [
           "Ich schalte die Gruppe stumm.",
@@ -5726,7 +5765,7 @@ const AUFGABEN_VERSIONS = {
     },
     "whatsapp/quiz/krank-gruppe": {
       "einfach": {
-        "question": "Du bist krank und möchtest es deiner Chefin sagen. Sie ist in der WhatsApp-Gruppe von der Arbeit, in der 25 Menschen sind. Was machst du?",
+        "question": "Du bist krank und möchtest es deiner Chefin sagen. Sie ist in der Chat-Gruppe von der Arbeit, in der 25 Menschen sind. Was machst du?",
         "hinweis": "Überlege, wie viele Menschen in der Gruppe mitlesen.",
         "answers": [
           "Ich schreibe es nur meiner Chefin.",
@@ -5746,7 +5785,7 @@ const AUFGABEN_VERSIONS = {
         ]
       },
       "standard": {
-        "question": "Du bist krank und willst deiner Chefin Bescheid geben. Sie ist in der WhatsApp-Gruppe der Arbeit, die 25 Mitglieder hat. Wie gehst du vor?",
+        "question": "Du bist krank und willst deiner Chefin Bescheid geben. Sie ist in der Chat-Gruppe der Arbeit, die 25 Mitglieder hat. Wie gehst du vor?",
         "hinweis": "Wie viele Menschen lesen in der Gruppe mit?",
         "answers": [
           "Ich schreibe es nur meiner Chefin.",
@@ -5842,11 +5881,11 @@ const AUFGABEN_VERSIONS = {
           "Ich mache jetzt eine Pause."
         ],
         "feedbackWrong": [
-          "Du hast schon viel Zeit mit Videos verbracht. Mach deshalb lieber eine Pause.",
-          "Wenn du noch 1 Stunde schaust, wird es noch mehr Zeit. Mach lieber eine Pause.",
+          "Das nächste Video startet oft von selbst, und die Pause musst du selbst machen.",
+          "Dann schaust du noch länger. Du kannst jederzeit eine Pause machen.",
           null
         ],
-        "feedbackCorrect": "Bei YouTube startet oft gleich das nächste Video. So vergeht schnell viel Zeit. Eine Pause tut dir jetzt gut."
+        "feedbackCorrect": "In manchen Video-Apps startet oft gleich das nächste Video, und so vergeht schnell viel Zeit. Du bestimmst, wann Schluss ist."
       },
       "standard": {
         "question": "Du wolltest 1 Video sehen, doch inzwischen ist 1 Stunde vergangen. Wie entscheidest du dich?",
@@ -5857,16 +5896,16 @@ const AUFGABEN_VERSIONS = {
           "Ich lege eine Pause ein."
         ],
         "feedbackWrong": [
-          "Du hast schon viel Zeit damit verbracht. Eine Pause wäre jetzt besser.",
-          "Damit verbringst du noch mehr Zeit vor den Videos. Mach lieber eine Pause.",
+          "Das nächste Video startet oft automatisch, die Pause musst du selbst einlegen.",
+          "Damit schaust du noch länger. Du kannst jederzeit eine Pause einlegen.",
           null
         ],
-        "feedbackCorrect": "Auf YouTube startet oft automatisch das nächste Video, und so vergeht schnell viel Zeit. Eine Pause tut dir jetzt gut."
+        "feedbackCorrect": "In manchen Video-Apps startet oft automatisch das nächste Video, und so vergeht schnell viel Zeit. Wann Schluss ist, bestimmst du."
       }
     },
-    "Eine YouTuberin lobt ein Produkt. Am Video steht: Anzeige. Darunter steht ein Link zum Kaufen. Was ist das?": {
+    "Eine YouTuberin lobt ein Produkt. Darunter steht ein Link zum Kaufen. Was ist das?": {
       "einfach": {
-        "question": "Eine YouTuberin lobt ein Produkt. Am Video steht Anzeige, und darunter ist ein Link, über den du das Produkt kaufen kannst. Was ist das?",
+        "question": "Eine Person im Video lobt ein Produkt. Am Video steht Anzeige, und darunter ist ein Link, über den du das Produkt kaufen kannst. Was ist das?",
         "hinweis": "Am Video steht das Wort Anzeige. Überlege, was das bedeutet.",
         "answers": [
           "Es ist Werbung für ein Produkt.",
@@ -5876,12 +5915,12 @@ const AUFGABEN_VERSIONS = {
         "feedbackWrong": [
           null,
           "Das Wort Anzeige am Video zeigt dir, dass das Video Werbung ist.",
-          "Am Video steht Anzeige, weil die YouTuberin hier für ein Produkt wirbt. Das ist keine Sendung mit Nachrichten."
+          "Am Video steht Anzeige, weil die Person im Video hier für ein Produkt wirbt. Das ist keine Sendung mit Nachrichten."
         ],
         "feedbackCorrect": "Wenn am Video das Wort Anzeige steht, ist das ein Hinweis auf Werbung."
       },
       "standard": {
-        "question": "Eine YouTuberin empfiehlt ein Produkt. Das Video ist als Anzeige gekennzeichnet, darunter steht ein Link zum Kauf. Was ist das?",
+        "question": "Eine Person im Video empfiehlt ein Produkt. Das Video ist als Anzeige gekennzeichnet, darunter steht ein Link zum Kauf. Was ist das?",
         "hinweis": "Was bedeutet die Kennzeichnung Anzeige am Video?",
         "answers": [
           "Werbung für ein Produkt.",
@@ -5940,7 +5979,7 @@ const AUFGABEN_VERSIONS = {
     },
     "youtube/lang/Werbung erkennen": {
       "einfach": {
-        "question": "Ein YouTuber zeigt in seinem Video einen Mixer und sagt: Den Link findest du unter dem Video. Mit meinem Code sparst du 10 Euro. Was machst du?",
+        "question": "Eine Person zeigt in ihrem Video einen Mixer und sagt: Den Link findest du unter dem Video. Mit meinem Code sparst du 10 Euro. Was machst du?",
         "answers": [
           "Ich kaufe nicht sofort und überlege, ob ich den Mixer brauche.",
           "Ich kaufe den Mixer gleich, weil ich mit dem Code Geld spare.",
@@ -5948,7 +5987,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "Das ist Werbung, und der YouTuber bekommt oft Geld dafür. Werbung kann aussehen wie ein ganz normales Video. Kauf deshalb nicht sofort.",
+          "Das ist Werbung, und die Person im Video kann dafür Geld bekommen. Werbung kann aussehen wie ein ganz normales Video. Kauf deshalb nicht sofort.",
           null
         ],
         "feedbackAuch": [
@@ -5956,11 +5995,11 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann siehst du, ob der Preis wirklich gut ist, und entscheidest in Ruhe."
         ],
-        "feedbackCorrect": "Das ist Werbung, und der YouTuber bekommt oft Geld dafür. Du entscheidest in Ruhe.",
+        "feedbackCorrect": "Das ist Werbung, und die Person im Video kann dafür Geld bekommen. Du entscheidest in Ruhe.",
         "remember": "Ich kaufe nichts sofort aus einem Video."
       },
       "standard": {
-        "question": "Ein YouTuber stellt in seinem Video einen Mixer vor: Den Link findest du unter dem Video, mit meinem Code sparst du 10 Euro. Was machst du?",
+        "question": "Eine Person stellt in ihrem Video einen Mixer vor: Den Link findest du unter dem Video, mit meinem Code sparst du 10 Euro. Was machst du?",
         "answers": [
           "Ich kaufe nicht sofort und überlege, ob ich ihn brauche.",
           "Ich kaufe ihn gleich, mit dem Code spare ich ja Geld.",
@@ -5968,7 +6007,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "Das ist Werbung, für die der YouTuber oft Geld bekommt. Werbung kann wie ein ganz normales Video aussehen. Kauf deshalb nicht sofort.",
+          "Das ist Werbung, für die die Person im Video Geld bekommen kann. Werbung kann wie ein ganz normales Video aussehen. Kauf deshalb nicht sofort.",
           null
         ],
         "feedbackAuch": [
@@ -5976,20 +6015,20 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann siehst du, ob der Preis wirklich gut ist, und entscheidest in Ruhe."
         ],
-        "feedbackCorrect": "Das ist Werbung, für die der YouTuber oft Geld bekommt. Du entscheidest in Ruhe.",
+        "feedbackCorrect": "Das ist Werbung, für die die Person im Video Geld bekommen kann. Du entscheidest in Ruhe.",
         "remember": "Aus einem Video heraus kaufe ich nichts sofort."
       }
     },
     "youtube/lang/Autoplay und Zeit": {
       "einfach": {
-        "question": "Du willst vor dem Schlafen nur noch ein Video sehen, aber YouTube startet danach immer das nächste. Was machst du?",
+        "question": "Du willst vor dem Schlafen nur noch ein Video sehen, aber weil Autoplay an ist, startet danach oft gleich das nächste. Was machst du?",
         "answers": [
           "Ich schaue weiter, bis ich müde bin.",
           "Ich lege das Handy nach dem Video weg.",
           "Ich schalte Autoplay aus."
         ],
         "feedbackWrong": [
-          "Dann bestimmt YouTube deinen Abend. Du darfst das Video stoppen und musst nicht weiterschauen.",
+          "Dann läuft ein Video nach dem anderen. Du darfst das Video stoppen und musst nicht weiterschauen.",
           null,
           null
         ],
@@ -6002,14 +6041,14 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich darf Videos stoppen."
       },
       "standard": {
-        "question": "Du willst vor dem Schlafen nur noch ein Video sehen, aber YouTube startet danach immer das nächste. Was machst du?",
+        "question": "Du willst vor dem Schlafen nur noch ein Video sehen, aber solange Autoplay aktiviert ist, startet danach oft gleich das nächste. Was machst du?",
         "answers": [
           "Ich schaue weiter, bis ich müde bin.",
           "Ich lege das Handy nach dem Video weg.",
           "Ich schalte Autoplay aus."
         ],
         "feedbackWrong": [
-          "Dann bestimmt YouTube deinen Abend. Du darfst das Video stoppen und musst nicht weiterschauen.",
+          "Dann läuft ein Video nach dem anderen. Du darfst das Video stoppen und musst nicht weiterschauen.",
           null,
           null
         ],
@@ -6186,7 +6225,7 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Ich stoppe das Video und mache es nicht nach.",
           "Ich probiere es auch aus, weil so viele mitmachen.",
-          "Ich mache nicht mit und melde das Video bei YouTube."
+          "Ich mache nicht mit und melde das Video in der Video-App."
         ],
         "feedbackWrong": [
           null,
@@ -6196,7 +6235,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Du machst nicht mit, und YouTube prüft dann das Video."
+          "Du machst nicht mit, und der Dienst kann das Video prüfen."
         ],
         "feedbackCorrect": "Viele Aufrufe heißen nicht, dass etwas sicher ist. Du musst nicht mitmachen.",
         "remember": "Ich mache gefährliche Videos nicht nach."
@@ -6206,7 +6245,7 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Ich stoppe das Video und mache es nicht nach.",
           "Ich probiere es auch aus, es machen ja so viele mit.",
-          "Ich mache nicht mit und melde das Video bei YouTube."
+          "Ich mache nicht mit und melde das Video in der Video-App."
         ],
         "feedbackWrong": [
           null,
@@ -6216,7 +6255,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Du machst nicht mit, und YouTube prüft dann das Video."
+          "Du machst nicht mit, und der Dienst kann das Video prüfen."
         ],
         "feedbackCorrect": "Viele Aufrufe bedeuten nicht, dass etwas sicher ist. Mitmachen musst du nicht.",
         "remember": "Gefährliche Videos mache ich nicht nach."
@@ -6308,34 +6347,44 @@ const AUFGABEN_VERSIONS = {
     },
     "youtube/kurz/Pausen machen": {
       "einfach": {
-        "question": "Du schaust seit einer Stunde Videos, und deine Augen brennen. Das nächste Video startet schon. Was machst du?",
+        "question": "Du schaust schon länger Videos und merkst, dass du müde wirst. Das nächste Video startet schon. Was machst du?",
         "answers": [
           "Ich schaue weiter, weil das Video ja schon angefangen hat.",
           "Ich stelle einen Wecker und höre in 10 Minuten auf.",
           "Ich mache jetzt eine Pause."
         ],
         "feedbackWrong": [
-          "Das nächste Video startet immer von allein. Die Pause musst du deshalb selbst machen.",
-          "Der Wecker ist eine gute Idee, aber deine Augen brennen schon jetzt. Mach die Pause lieber gleich.",
+          "Wenn Autoplay an ist, startet oft gleich das nächste Video. Die Pause musst du deshalb selbst machen.",
+          null,
           null
         ],
-        "feedbackCorrect": "Deine Augen brauchen eine Pause, und du bestimmst das Ende selbst, nicht YouTube.",
-        "remember": "Nach einer Stunde mache ich eine Pause."
+        "feedbackAuch": [
+          null,
+          "Ein Wecker kann dir helfen, und du entscheidest, wie lange du noch schaust. Bist du schon müde, kannst du auch gleich eine Pause machen.",
+          null
+        ],
+        "feedbackCorrect": "Du merkst, was du brauchst, und du bestimmst das Ende selbst, nicht die Video-App.",
+        "remember": "Ich entscheide selbst: Jetzt ist Pause."
       },
       "standard": {
-        "question": "Du schaust seit einer Stunde Videos, deine Augen brennen, und das nächste Video startet schon. Was machst du?",
+        "question": "Du schaust schon länger Videos, merkst, dass du müde wirst, und das nächste Video startet schon. Was machst du?",
         "answers": [
           "Ich schaue weiter, das Video hat ja schon angefangen.",
           "Ich stelle einen Wecker und höre in zehn Minuten auf.",
           "Ich mache jetzt eine Pause."
         ],
         "feedbackWrong": [
-          "Das nächste Video startet immer von selbst. Die Pause musst du deshalb selbst einlegen.",
-          "Der Wecker ist eine gute Idee, aber deine Augen brennen schon jetzt. Leg die Pause lieber gleich ein.",
+          "Solange Autoplay aktiviert ist, startet oft gleich das nächste Video. Die Pause musst du deshalb selbst einlegen.",
+          null,
           null
         ],
-        "feedbackCorrect": "Deine Augen brauchen eine Pause, und das Ende bestimmst du selbst – nicht YouTube.",
-        "remember": "Nach einer Stunde lege ich eine Pause ein."
+        "feedbackAuch": [
+          null,
+          "Ein Wecker kann dich unterstützen, und du entscheidest, wie lange du noch schaust. Bist du schon müde, kannst du auch gleich eine Pause einlegen.",
+          null
+        ],
+        "feedbackCorrect": "Du merkst, was du brauchst, und das Ende bestimmst du selbst – nicht die Video-App.",
+        "remember": "Ich entscheide selbst, wann Pause ist."
       }
     },
     "youtube/quiz/reich-mittel": {
@@ -6532,7 +6581,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was ist eine gute YouTube-Regel?": {
       "einfach": {
-        "question": "Welche Regel hilft dir bei YouTube?",
+        "question": "Welche Regel hilft dir in der Video-App?",
         "hinweis": "Überlege: Wer bestimmt, wann Schluss ist?",
         "answers": [
           "Ich muss immer weiterschauen.",
@@ -6547,7 +6596,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du bestimmst selbst, wie lange du schaust. Deshalb darfst du jederzeit stoppen."
       },
       "standard": {
-        "question": "Welche Regel ist bei YouTube sinnvoll?",
+        "question": "Welche Regel ist in der Video-App sinnvoll?",
         "hinweis": "Wer bestimmt, wann Schluss ist?",
         "answers": [
           "Weiterschauen ist Pflicht.",
@@ -6564,36 +6613,36 @@ const AUFGABEN_VERSIONS = {
     }
   },
   "snapchat": {
-    "Du hast ein Foto als Snap geschickt. Nach 10 Sekunden siehst du es nicht mehr. Ist das Foto dann überall weg?": {
+    "Du hast ein Foto geschickt. Nach 10 Sekunden siehst du es nicht mehr. Ist das Foto dann überall weg?": {
       "einfach": {
-        "question": "Du hast ein Foto als Snap geschickt, das du nach 10 Sekunden nicht mehr sehen kannst. Ist das Foto dann auch überall weg?",
-        "hinweis": "Andere können den Snap 10 Sekunden lang sehen. Überlege, was sie in dieser Zeit damit machen können.",
+        "question": "Du hast ein Foto geschickt, das du nach 10 Sekunden nicht mehr sehen kannst. Ist das Foto dann auch überall weg?",
+        "hinweis": "Andere können das Foto 10 Sekunden lang sehen. Überlege, was sie in dieser Zeit damit machen können.",
         "answers": [
-          "Ja, dann ist der Snap auf allen Handys weg.",
+          "Ja, dann ist das Foto auf allen Handys weg.",
           "Ja, aber erst nach einer Woche.",
-          "Nein, jemand kann den Snap gespeichert haben."
+          "Nein, jemand kann das Foto gespeichert haben."
         ],
         "feedbackWrong": [
-          "Andere können den Snap speichern, bevor er verschwindet.",
-          "Es kommt nicht darauf an, wie viel Zeit vergeht. Andere können den Snap vorher speichern.",
+          "Andere können das Foto speichern, bevor es verschwindet.",
+          "Es kommt nicht darauf an, wie viel Zeit vergeht. Andere können das Foto vorher speichern.",
           null
         ],
-        "feedbackCorrect": "Ein Snap kann gespeichert sein, auch wenn er bei Snapchat verschwindet."
+        "feedbackCorrect": "Ein Foto im Chat kann gespeichert sein, auch wenn es im Bild-Chat verschwindet."
       },
       "standard": {
-        "question": "Du hast ein Foto als Snap verschickt. Nach 10 Sekunden ist es für dich nicht mehr sichtbar. Ist das Foto damit überall verschwunden?",
-        "hinweis": "Der Snap ist 10 Sekunden lang sichtbar. Was können andere in dieser Zeit damit machen?",
+        "question": "Du hast ein Foto verschickt. Nach 10 Sekunden ist es für dich nicht mehr sichtbar. Ist das Foto damit überall verschwunden?",
+        "hinweis": "Das Foto im Chat ist 10 Sekunden lang sichtbar. Was können andere in dieser Zeit damit machen?",
         "answers": [
-          "Ja, er ist dann überall verschwunden.",
-          "Ja, nach einer Woche ist er überall gelöscht.",
-          "Nein, jemand kann ihn gespeichert haben."
+          "Ja, es ist dann überall verschwunden.",
+          "Ja, nach einer Woche ist es überall gelöscht.",
+          "Nein, jemand kann es gespeichert haben."
         ],
         "feedbackWrong": [
-          "Andere können den Snap speichern, bevor er verschwindet.",
-          "Die vergangene Zeit entscheidet das nicht: Andere können den Snap vorher gespeichert haben.",
+          "Andere können das Foto speichern, bevor es verschwindet.",
+          "Die vergangene Zeit entscheidet das nicht: Andere können das Foto vorher gespeichert haben.",
           null
         ],
-        "feedbackCorrect": "Ein Snap kann gespeichert bleiben."
+        "feedbackCorrect": "Ein Foto im Chat kann gespeichert bleiben."
       }
     },
     "Jemand sagt: Wenn du mich magst, schick mir das Bild. Du willst kein Bild schicken. Was machst du?": {
@@ -6662,10 +6711,10 @@ const AUFGABEN_VERSIONS = {
     },
     "snapchat/lang/Bilder verschwinden nicht immer": {
       "einfach": {
-        "question": "Du hast ein Foto von deinem Ausweis. Ein Freund schreibt: Schick es mir kurz als Snap, ich will dein altes Foto sehen. Was machst du?",
+        "question": "Du hast ein Foto von deinem Ausweis. Ein Freund schreibt: Schick es mir kurz als Foto im Chat, ich will dein altes Foto sehen. Was machst du?",
         "answers": [
           "Ich schicke es nicht.",
-          "Ich schicke es, weil der Snap ja gleich wieder weg ist.",
+          "Ich schicke es, weil das Foto ja gleich wieder weg ist.",
           "Ich zeige ihm den Ausweis beim nächsten Treffen."
         ],
         "feedbackWrong": [
@@ -6678,14 +6727,14 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann sieht er das Foto, aber er hat kein Bild davon."
         ],
-        "feedbackCorrect": "Auch ein Snap kann gespeichert werden, und ein Ausweis-Foto gehört nicht in einen Chat.",
+        "feedbackCorrect": "Auch ein Foto im Chat kann gespeichert werden, und ein Ausweis-Foto gehört nicht in einen Chat.",
         "remember": "Ich sende nur Bilder, die auch andere sehen dürfen."
       },
       "standard": {
-        "question": "Du hast ein Foto deines Ausweises. Ein Freund schreibt: Schick es mir kurz als Snap, ich will dein altes Foto sehen. Was machst du?",
+        "question": "Du hast ein Foto deines Ausweises. Ein Freund schreibt: Schick es mir kurz als Foto im Chat, ich will dein altes Foto sehen. Was machst du?",
         "answers": [
           "Ich schicke es nicht.",
-          "Ich schicke es, der Snap verschwindet ja gleich wieder.",
+          "Ich schicke es, das Foto verschwindet ja gleich wieder.",
           "Ich zeige ihm den Ausweis beim nächsten Treffen."
         ],
         "feedbackWrong": [
@@ -6698,37 +6747,37 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann sieht er das Foto, hat aber kein Bild davon."
         ],
-        "feedbackCorrect": "Auch ein Snap lässt sich speichern, und ein Ausweisfoto gehört nicht in einen Chat.",
+        "feedbackCorrect": "Auch ein verschwindendes Foto lässt sich speichern, und ein Ausweisfoto gehört nicht in einen Chat.",
         "remember": "Ich sende nur Bilder, die auch andere sehen dürften."
       }
     },
     "snapchat/lang/Bild vom Bildschirm": {
       "einfach": {
-        "question": "Du willst einen Snap schicken und stellst ein, dass er nur 3 Sekunden sichtbar ist. Ist dein Bild dann geschützt?",
+        "question": "Du willst ein Foto schicken und stellst ein, dass es nur 3 Sekunden sichtbar ist. Ist dein Bild dann geschützt?",
         "answers": [
           "Ja, weil das in 3 Sekunden niemand schafft.",
           "Nein, weil ein Bildschirm-Foto trotzdem geht.",
-          "Nein, aber Snapchat sagt mir dann Bescheid."
+          "Nein, aber der Bild-Chat sagt mir dann Bescheid."
         ],
         "feedbackWrong": [
           "Ein Bildschirm-Foto dauert nur eine Sekunde, und danach ist dein Bild gespeichert.",
           null,
-          "Snapchat sagt dir oft Bescheid, aber dann ist das Bild schon gespeichert."
+          "Der Bild-Chat sagt dir oft Bescheid, aber dann ist das Bild schon gespeichert."
         ],
         "feedbackCorrect": "Ein Bildschirm-Foto dauert nur eine Sekunde. Deshalb überlegst du vor dem Senden, ob das Bild bleiben darf.",
         "remember": "Ich denke vor dem Senden nach."
       },
       "standard": {
-        "question": "Du willst einen Snap schicken und stellst ein, dass er nur drei Sekunden sichtbar ist. Ist dein Bild damit geschützt?",
+        "question": "Du willst ein Foto schicken und stellst ein, dass es nur drei Sekunden sichtbar ist. Ist dein Bild damit geschützt?",
         "answers": [
           "Ja, in drei Sekunden schafft das niemand.",
           "Nein, ein Screenshot geht trotzdem.",
-          "Nein, aber Snapchat meldet mir das dann."
+          "Nein, aber der Bild-Chat meldet mir das dann."
         ],
         "feedbackWrong": [
           "Ein Screenshot dauert nur eine Sekunde, und danach ist dein Bild gespeichert.",
           null,
-          "Snapchat meldet es dir oft, aber dann ist das Bild schon gespeichert."
+          "Der Bild-Chat meldet es dir oft, aber dann ist das Bild schon gespeichert."
         ],
         "feedbackCorrect": "Ein Screenshot dauert nur eine Sekunde. Deshalb überlegst du vor dem Senden, ob das Bild bleiben darf.",
         "remember": "Vor dem Senden denke ich nach."
@@ -6820,15 +6869,15 @@ const AUFGABEN_VERSIONS = {
     },
     "snapchat/lang/Kontakte": {
       "einfach": {
-        "question": "Snapchat schlägt dir eine Person vor: Lina. Ihr habt drei gemeinsame Freunde, und Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
+        "question": "Der Bild-Chat schlägt dir eine Person vor: Lina. Ihr habt drei gemeinsame Freunde, und Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
         "answers": [
           "Ich nehme die Anfrage nicht an.",
-          "Ich nehme an, weil Snapchat sie ja vorschlägt.",
+          "Ich nehme an, weil der Bild-Chat sie ja vorschlägt.",
           "Ich frage erst einen gemeinsamen Freund nach Lina."
         ],
         "feedbackWrong": [
           null,
-          "Snapchat schlägt viele Menschen vor, aber das heißt nicht, dass du sie kennst. Du weißt nicht, wer Lina ist.",
+          "Der Bild-Chat schlägt viele Menschen vor, aber das heißt nicht, dass du sie kennst. Du weißt nicht, wer Lina ist.",
           null
         ],
         "feedbackAuch": [
@@ -6836,19 +6885,19 @@ const AUFGABEN_VERSIONS = {
           null,
           "Danach weißt du mehr über Lina. Die Anfrage kann so lange warten."
         ],
-        "feedbackCorrect": "Du kennst Lina nicht, und ein Vorschlag von Snapchat sagt wenig. Du musst niemanden annehmen.",
+        "feedbackCorrect": "Du kennst Lina nicht, und ein Vorschlag vom Bild-Chat sagt wenig. Du musst niemanden annehmen.",
         "remember": "Ich prüfe, wer mir schreibt."
       },
       "standard": {
-        "question": "Snapchat schlägt dir eine Person vor: Lina. Ihr habt drei gemeinsame Freunde, und Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
+        "question": "Der Bild-Chat schlägt dir eine Person vor: Lina. Ihr habt drei gemeinsame Freunde, und Lina schickt dir eine Anfrage. Du kennst sie nicht. Was machst du?",
         "answers": [
           "Ich nehme die Anfrage nicht an.",
-          "Ich nehme an, Snapchat schlägt sie ja vor.",
+          "Ich nehme an, der Bild-Chat schlägt sie ja vor.",
           "Ich frage erst einen gemeinsamen Freund nach ihr."
         ],
         "feedbackWrong": [
           null,
-          "Snapchat schlägt viele Menschen vor – das heißt nicht, dass du sie kennst. Du weißt nicht, wer Lina ist.",
+          "Der Bild-Chat schlägt viele Menschen vor – das heißt nicht, dass du sie kennst. Du weißt nicht, wer Lina ist.",
           null
         ],
         "feedbackAuch": [
@@ -6856,7 +6905,7 @@ const AUFGABEN_VERSIONS = {
           null,
           "Danach weißt du mehr über Lina. Die Anfrage kann so lange warten."
         ],
-        "feedbackCorrect": "Du kennst Lina nicht, und ein Vorschlag von Snapchat sagt wenig. Annehmen musst du niemanden.",
+        "feedbackCorrect": "Du kennst Lina nicht, und ein Vorschlag vom Bild-Chat sagt wenig. Annehmen musst du niemanden.",
         "remember": "Ich prüfe, wer mir schreibt, bevor ich annehme."
       }
     },
@@ -6946,14 +6995,14 @@ const AUFGABEN_VERSIONS = {
     },
     "snapchat/kurz/Bilder verschwinden nicht wirklich": {
       "einfach": {
-        "question": "Du hast ein albernes Foto von dir gemacht und willst es einem Freund als Snap schicken. Was überlegst du vorher?",
+        "question": "Du hast ein albernes Foto von dir gemacht und willst es einem Freund schicken. Was überlegst du vorher?",
         "answers": [
-          "Nichts, weil der Snap ja nach 10 Sekunden weg ist.",
+          "Nichts, weil das Foto ja nach 10 Sekunden weg ist.",
           "Ich überlege, ob auch andere das Foto sehen dürfen.",
           "Ich schicke es, weil mein Freund es bestimmt niemandem zeigt."
         ],
         "feedbackWrong": [
-          "Der Snap verschwindet nur auf deinem Bildschirm. Dein Freund kann vorher ein Bildschirm-Foto machen.",
+          "Das Foto verschwindet nur auf deinem Bildschirm. Dein Freund kann vorher ein Bildschirm-Foto machen.",
           null,
           "Das kann sein, aber sicher weißt du es nicht. Ein Bildschirm-Foto kann er weiterschicken, auch aus Versehen."
         ],
@@ -6961,14 +7010,14 @@ const AUFGABEN_VERSIONS = {
         "remember": "Bilder verschwinden nicht wirklich."
       },
       "standard": {
-        "question": "Du hast ein albernes Foto von dir gemacht und willst es einem Freund als Snap schicken. Was überlegst du vorher?",
+        "question": "Du hast ein albernes Foto von dir gemacht und willst es einem Freund schicken. Was überlegst du vorher?",
         "answers": [
-          "Nichts, der Snap verschwindet ja nach zehn Sekunden.",
+          "Nichts, das Foto verschwindet ja nach zehn Sekunden.",
           "Ich überlege, ob es auch andere sehen dürften.",
           "Ich schicke es, mein Freund zeigt es bestimmt niemandem."
         ],
         "feedbackWrong": [
-          "Der Snap verschwindet nur von deinem Bildschirm. Dein Freund kann vorher einen Screenshot machen.",
+          "Das Foto verschwindet nur von deinem Bildschirm. Dein Freund kann vorher einen Screenshot machen.",
           null,
           "Mag sein, aber sicher weißt du es nicht. Einen Screenshot kann er weiterleiten, auch aus Versehen."
         ],
@@ -6978,7 +7027,7 @@ const AUFGABEN_VERSIONS = {
     },
     "snapchat/kurz/Dein Standort": {
       "einfach": {
-        "question": "Du öffnest die Karte bei Snapchat und siehst, dass alle deine Kontakte deinen Ort sehen können, auch fast fremde Menschen. Was machst du?",
+        "question": "Du öffnest die Karte im Bild-Chat und siehst, dass alle deine Kontakte deinen Ort sehen können, auch fast fremde Menschen. Was machst du?",
         "answers": [
           "Ich lasse es so, damit meine Freunde mich finden.",
           "Ich zeige meinen Ort nur noch zwei guten Freunden.",
@@ -6993,7 +7042,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich schalte den Standort aus."
       },
       "standard": {
-        "question": "Du öffnest die Snapchat-Karte und stellst fest: Alle deine Kontakte sehen deinen Standort, auch flüchtige Bekannte. Was machst du?",
+        "question": "Du öffnest die Standort-Karte und stellst fest: Alle deine Kontakte sehen deinen Standort, auch flüchtige Bekannte. Was machst du?",
         "answers": [
           "Ich lasse es so, dann finden mich meine Freunde.",
           "Ich zeige meinen Standort nur noch zwei guten Freunden.",
@@ -7010,7 +7059,7 @@ const AUFGABEN_VERSIONS = {
     },
     "snapchat/kurz/Niemand darf dich zwingen": {
       "einfach": {
-        "question": "Ein Bekannter schreibt dir bei Snapchat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
+        "question": "Ein Bekannter schreibt dir im Bild-Chat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
         "answers": [
           "Ich schreibe ihm, dass ich das nicht will.",
           "Ich schicke ein Bild, weil es alle anderen ja auch machen.",
@@ -7030,7 +7079,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich darf Nein sagen."
       },
       "standard": {
-        "question": "Ein Bekannter schreibt dir bei Snapchat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
+        "question": "Ein Bekannter schreibt dir im Bild-Chat: Schick mir ein Bild von dir. Alle anderen machen das auch. Du willst das nicht. Was machst du?",
         "answers": [
           "Ich schreibe ihm, dass ich das nicht möchte.",
           "Ich schicke eins, alle anderen machen es ja auch.",
@@ -7052,34 +7101,34 @@ const AUFGABEN_VERSIONS = {
     },
     "Eine Person schickt dir viele Snaps. Du kennst sie nicht. Was machst du?": {
       "einfach": {
-        "question": "Eine Person, die du nicht kennst, schickt dir viele Snaps. Was machst du?",
+        "question": "Eine Person, die du nicht kennst, schickt dir viele kurze Foto-Nachrichten. Was machst du?",
         "hinweis": "Überlege: Was darfst du tun, wenn du die Person nicht kennst?",
         "answers": [
           "Ich schicke etwas zurück.",
           "Ich blockiere die Person.",
-          "Ich schaue mir alle Snaps an."
+          "Ich schaue mir alle kurzen Foto-Nachrichten an."
         ],
         "feedbackWrong": [
           "Du weißt nicht, wer das ist. Deshalb schickst du nichts zurück.",
           null,
           "Das Anschauen bringt dir nichts. Blockiere die Person lieber."
         ],
-        "feedbackCorrect": "Du weißt nicht, wer die Person ist. Nach dem Blockieren kann sie dir keine Snaps mehr schicken."
+        "feedbackCorrect": "Du weißt nicht, wer die Person ist. Nach dem Blockieren kann sie dir keine kurzen Foto-Nachrichten mehr schicken."
       },
       "standard": {
-        "question": "Eine unbekannte Person schickt dir lauter Snaps. Wie reagierst du?",
+        "question": "Eine unbekannte Person schickt dir lauter kurze Foto-Nachrichten. Wie reagierst du?",
         "hinweis": "Was darfst du tun, wenn du die Person nicht kennst?",
         "answers": [
           "Ich schicke etwas zurück.",
           "Ich blockiere die Person.",
-          "Ich schaue mir alle Snaps an."
+          "Ich schaue mir alle kurzen Foto-Nachrichten an."
         ],
         "feedbackWrong": [
           "Du weißt nicht, wer dahintersteckt – schick nichts zurück.",
           null,
           "Das Anschauen bringt dir nichts. Blockiere die Person lieber."
         ],
-        "feedbackCorrect": "Du weißt nicht, wer dahintersteckt. Nach dem Blockieren kann dir die Person keine Snaps mehr schicken."
+        "feedbackCorrect": "Du weißt nicht, wer dahintersteckt. Nach dem Blockieren kann dir die Person keine kurzen Foto-Nachrichten mehr schicken."
       }
     },
     "Eine Nachricht sagt: Schick ein Bild, aber sag es niemandem. Was ist das?": {
@@ -7116,7 +7165,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Snapchat zeigt deinen Ort auf einer Karte. Was ist sicherer?": {
       "einfach": {
-        "question": "Snapchat zeigt deinen Ort auf einer Karte. Was ist am sichersten?",
+        "question": "Die Karte im Bild-Chat zeigt deinen Ort. Was ist am sichersten?",
         "hinweis": "Überlege, woher die Karte weiß, wo du bist.",
         "answers": [
           "Ich lasse die Karte für alle an.",
@@ -7131,7 +7180,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Wenn die Ort-Anzeige aus ist, zeigt die Karte deinen Ort nicht. Achte trotzdem darauf, was auf deinen Bildern zu sehen ist."
       },
       "standard": {
-        "question": "Snapchat zeigt deinen Standort auf einer Karte. Was ist am sichersten?",
+        "question": "Die Karte im Bild-Chat zeigt deinen Standort. Was ist am sichersten?",
         "hinweis": "Woher weiß die Karte, wo du bist?",
         "answers": [
           "Die Karte für alle anlassen.",
@@ -7148,7 +7197,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was darfst du bei Stress sagen?": {
       "einfach": {
-        "question": "Jemand macht dir bei Snapchat Stress. Was darfst du sagen?",
+        "question": "Jemand macht dir im Bild-Chat Stress. Was darfst du sagen?",
         "hinweis": "Überlege, welches Wort du bei Stress immer sagen darfst.",
         "answers": [
           "Ich muss immer Ja sagen.",
@@ -7163,7 +7212,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du darfst Nein sagen. Ein klares Nein schützt dich besser als Schweigen."
       },
       "standard": {
-        "question": "Jemand setzt dich auf Snapchat unter Druck. Was darfst du sagen?",
+        "question": "Jemand setzt dich im Bild-Chat unter Druck. Was darfst du sagen?",
         "hinweis": "Welches Wort darfst du bei Druck immer sagen?",
         "answers": [
           "Immer Ja.",
@@ -7192,7 +7241,7 @@ const AUFGABEN_VERSIONS = {
           "Dabei wird nichts gelöscht. Du hast ein Foto gemacht.",
           null
         ],
-        "feedbackCorrect": "Du hast ein Foto von allem, was auf dem Bildschirm zu sehen war. So kann man auch Snaps speichern."
+        "feedbackCorrect": "Du hast ein Foto von allem, was auf dem Bildschirm zu sehen war. So kann man auch kurze Foto-Nachrichten speichern."
       },
       "standard": {
         "question": "Du machst auf deinem Handy einen Screenshot. Was hast du dann?",
@@ -7207,12 +7256,12 @@ const AUFGABEN_VERSIONS = {
           "Dabei wird nichts gelöscht – du hast ein Foto gemacht.",
           null
         ],
-        "feedbackCorrect": "Ein Screenshot ist ein Foto von allem, was zu sehen war – so lassen sich auch Snaps speichern."
+        "feedbackCorrect": "Ein Screenshot ist ein Foto von allem, was zu sehen war – so lassen sich auch kurze Foto-Nachrichten speichern."
       }
     },
     "Was machst du bei komischen Kontakten?": {
       "einfach": {
-        "question": "Ein Kontakt bei Snapchat kommt dir komisch vor. Was machst du?",
+        "question": "Ein Kontakt im Bild-Chat kommt dir komisch vor. Was machst du?",
         "hinweis": "Überlege, welcher erste Schritt bei Unbekannten immer hilft.",
         "answers": [
           "Ich prüfe den Kontakt erst.",
@@ -7227,7 +7276,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Ein Kontakt, der dir komisch vorkommt, kann gefälscht sein. Deshalb prüfst du ihn zuerst."
       },
       "standard": {
-        "question": "Ein Kontakt auf Snapchat kommt dir seltsam vor. Was tust du?",
+        "question": "Ein Kontakt im Bild-Chat kommt dir seltsam vor. Was tust du?",
         "hinweis": "Welcher erste Schritt hilft bei Unbekannten immer?",
         "answers": [
           "Ich prüfe den Kontakt erst.",
@@ -7244,7 +7293,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was ist eine gute Snapchat-Regel?": {
       "einfach": {
-        "question": "Welche Regel hilft dir bei Snapchat?",
+        "question": "Welche Regel hilft dir im Bild-Chat?",
         "hinweis": "Ein Bild, das du gesendet hast, kannst du nicht zurückholen.",
         "answers": [
           "Ich denke erst und sende dann.",
@@ -7256,10 +7305,10 @@ const AUFGABEN_VERSIONS = {
           "Wenn du schnell schickst, kann das Probleme machen.",
           "Löschen kommt oft zu spät. Denk lieber vorher nach."
         ],
-        "feedbackCorrect": "Andere können einen Snap speichern. Deshalb denkst du erst nach und sendest dann."
+        "feedbackCorrect": "Andere können ein Foto speichern. Deshalb denkst du erst nach und sendest dann."
       },
       "standard": {
-        "question": "Welche Regel ist bei Snapchat sinnvoll?",
+        "question": "Welche Regel ist im Bild-Chat sinnvoll?",
         "hinweis": "Was gesendet ist, lässt sich nicht zurückholen.",
         "answers": [
           "Erst denken, dann senden.",
@@ -7271,7 +7320,7 @@ const AUFGABEN_VERSIONS = {
           "Schnelles Verschicken kann Probleme machen.",
           "Löschen kommt oft zu spät. Denk lieber vorher nach."
         ],
-        "feedbackCorrect": "Andere können einen Snap speichern. Deshalb denkst du erst nach und sendest dann."
+        "feedbackCorrect": "Andere können ein Foto speichern. Deshalb denkst du erst nach und sendest dann."
       }
     }
   },
@@ -7369,12 +7418,12 @@ const AUFGABEN_VERSIONS = {
           null,
           "Auch nach drei Videos folgen wieder neue. Leg das Handy lieber weg."
         ],
-        "feedbackCorrect": "Du bestimmst selbst, wann Schluss ist."
+        "feedbackCorrect": "Du bestimmst das Ende."
       }
     },
     "tiktok/lang/Trends": {
       "einfach": {
-        "question": "Bei TikTok tanzen gerade viele zu einem Lied, und du hast Lust mitzumachen. Was überlegst du?",
+        "question": "In der App für kurze Videos tanzen gerade viele zu einem Lied, und du hast Lust mitzumachen. Was überlegst du?",
         "answers": [
           "Ich mache lieber nie mit, weil alle Trends gefährlich sind.",
           "Ich prüfe, ob der Trend gefährlich ist, und mache dann mit.",
@@ -7389,7 +7438,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich mache gefährliche Trends nicht nach."
       },
       "standard": {
-        "question": "Auf TikTok tanzen gerade viele zu einem Lied, und du hast Lust mitzumachen. Was überlegst du?",
+        "question": "In der App für kurze Videos tanzen gerade viele zu einem Lied, und du hast Lust mitzumachen. Was überlegst du?",
         "answers": [
           "Ich mache lieber nie mit, alle Trends sind gefährlich.",
           "Ich prüfe erst, ob er gefährlich ist, und mache dann mit.",
@@ -7448,15 +7497,15 @@ const AUFGABEN_VERSIONS = {
     },
     "tiktok/lang/Ähnliche Videos": {
       "einfach": {
-        "question": "Du hast ein paar traurige Videos angeschaut, und jetzt zeigt TikTok dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
+        "question": "Du hast ein paar traurige Videos angeschaut, und jetzt zeigt die Video-App dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
         "answers": [
-          "Ich mache eine Pause von TikTok.",
-          "Ich schaue weiter. TikTok zeigt eben, was zu mir passt.",
+          "Ich mache eine Pause von den kurzen Videos.",
+          "Ich schaue weiter. Die Video-App zeigt eben, was zu mir passt.",
           "Ich suche selbst nach anderen Videos."
         ],
         "feedbackWrong": [
           null,
-          "TikTok merkt nur, was du lange anschaust. Das ist nicht immer das, was dir guttut.",
+          "Die Dauer beim Anschauen kann die Vorschläge beeinflussen. Das ist nicht immer das, was dir guttut.",
           null
         ],
         "feedbackAuch": [
@@ -7464,19 +7513,19 @@ const AUFGABEN_VERSIONS = {
           null,
           "Auch so bestimmst du selbst, was du anschaust."
         ],
-        "feedbackCorrect": "Die Videos tun dir nicht gut, also darfst du Pause machen. TikTok merkt nur, was du lange anschaust.",
+        "feedbackCorrect": "Die Videos tun dir nicht gut, also darfst du Pause machen. Die Dauer beim Anschauen kann die Vorschläge beeinflussen.",
         "remember": "Wenn mir etwas nicht guttut, mache ich eine Pause."
       },
       "standard": {
-        "question": "Du hast ein paar traurige Videos angesehen, und jetzt zeigt TikTok dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
+        "question": "Du hast ein paar traurige Videos angesehen, und jetzt zeigt die Video-App dir fast nur noch traurige Videos. Das tut dir nicht gut. Was machst du?",
         "answers": [
-          "Ich lege eine TikTok-Pause ein.",
-          "Ich schaue weiter, TikTok zeigt eben, was zu mir passt.",
+          "Ich lege eine Pause vom Bildschirm ein.",
+          "Ich schaue weiter, die Video-App zeigt eben, was zu mir passt.",
           "Ich suche selbst nach anderen Videos."
         ],
         "feedbackWrong": [
           null,
-          "TikTok registriert nur, was du lange ansiehst – nicht, was dir guttut.",
+          "Langes Zuschauen kann die Vorschläge beeinflussen – nicht, was dir guttut.",
           null
         ],
         "feedbackAuch": [
@@ -7484,7 +7533,7 @@ const AUFGABEN_VERSIONS = {
           null,
           "Auch so bestimmst du selbst, was du dir ansiehst."
         ],
-        "feedbackCorrect": "Die Videos tun dir nicht gut, also darfst du eine Pause machen. TikTok registriert nur, was du lange ansiehst.",
+        "feedbackCorrect": "Die Videos tun dir nicht gut, also darfst du eine Pause machen. Langes Zuschauen kann die Vorschläge beeinflussen.",
         "remember": "Wenn mir etwas nicht guttut, lege ich eine Pause ein."
       }
     },
@@ -7493,7 +7542,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine fremde Person schreibt dir: Ich mag deine Videos und will dich als Model. Schick mir deinen Namen und deine Telefon-Nummer. Was machst du?",
         "answers": [
           "Ich schicke nur meine Telefon-Nummer, aber nicht den Namen.",
-          "Ich schicke nichts und melde das Profil bei TikTok.",
+          "Ich schicke nichts und melde das Profil in der Video-App.",
           "Ich schicke nichts."
         ],
         "feedbackWrong": [
@@ -7503,7 +7552,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "Deine Daten bleiben bei dir, und TikTok kann das Profil prüfen.",
+          "Deine Daten bleiben bei dir, und der Dienst kann das Profil prüfen.",
           null
         ],
         "feedbackCorrect": "Du kennst die Person nicht, und dein Name und deine Telefon-Nummer sind privat.",
@@ -7513,7 +7562,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine fremde Person schreibt dir: Ich mag deine Videos und möchte dich als Model. Schick mir deinen Namen und deine Telefonnummer. Was machst du?",
         "answers": [
           "Ich schicke nur meine Telefonnummer, den Namen nicht.",
-          "Ich schicke nichts und melde das Profil bei TikTok.",
+          "Ich schicke nichts und melde das Profil in der Video-App.",
           "Ich schicke nichts."
         ],
         "feedbackWrong": [
@@ -7523,7 +7572,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "Deine Daten bleiben bei dir, und TikTok kann das Profil prüfen.",
+          "Deine Daten bleiben bei dir, und der Dienst kann das Profil prüfen.",
           null
         ],
         "feedbackCorrect": "Du kennst die Person nicht, und dein Name und deine Telefonnummer sind privat.",
@@ -7577,7 +7626,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Unter deinem Tanz-Video schreiben drei Personen: Du kannst gar nicht tanzen. Hör auf damit. Das macht dich traurig. Was machst du?",
         "answers": [
           "Ich halte das aus und sage nichts.",
-          "Ich melde die Kommentare bei TikTok.",
+          "Ich melde die Kommentare in der Video-App.",
           "Ich hole mir Unterstützung und rede mit jemandem darüber."
         ],
         "feedbackWrong": [
@@ -7590,14 +7639,14 @@ const AUFGABEN_VERSIONS = {
           null,
           "Das ist Unterstützung, und Reden tut gut. Danach entscheidest du in Ruhe."
         ],
-        "feedbackCorrect": "TikTok kann verletzende Kommentare prüfen, und dein Video darf bleiben. Du hast nichts falsch gemacht.",
+        "feedbackCorrect": "Der Dienst kann gemeldete Kommentare prüfen, und dein Video darf bleiben. Du hast nichts falsch gemacht.",
         "remember": "Ich hole Unterstützung bei verletzenden Kommentaren."
       },
       "standard": {
         "question": "Unter deinem Tanzvideo schreiben drei Personen: Du kannst gar nicht tanzen. Hör auf damit. Das macht dich traurig. Was machst du?",
         "answers": [
           "Ich halte das aus und sage nichts.",
-          "Ich melde die Kommentare bei TikTok.",
+          "Ich melde die Kommentare in der Video-App.",
           "Ich hole mir Unterstützung und rede mit jemandem darüber."
         ],
         "feedbackWrong": [
@@ -7610,13 +7659,13 @@ const AUFGABEN_VERSIONS = {
           null,
           "Das ist Unterstützung, und Reden tut gut. Danach entscheidest du in Ruhe."
         ],
-        "feedbackCorrect": "TikTok kann verletzende Kommentare prüfen, und dein Video darf bleiben. Du hast nichts falsch gemacht.",
+        "feedbackCorrect": "Der Dienst kann gemeldete Kommentare prüfen, und dein Video darf bleiben. Du hast nichts falsch gemacht.",
         "remember": "Bei verletzenden Kommentaren hole ich mir Unterstützung."
       }
     },
     "tiktok/lang/Gefühle und Pausen": {
       "einfach": {
-        "question": "Du schaust abends TikTok. Nach vielen Videos bist du nervös und kannst nicht abschalten. Was machst du?",
+        "question": "Du schaust abends kurze Videos. Nach vielen Videos bist du nervös und kannst nicht abschalten. Was machst du?",
         "answers": [
           "Ich schaue weiter, weil vielleicht ein ruhiges Video kommt.",
           "Ich schließe die App und rede mit jemandem.",
@@ -7632,11 +7681,11 @@ const AUFGABEN_VERSIONS = {
           "Die App ist zu, und Reden hilft beim Abschalten.",
           null
         ],
-        "feedbackCorrect": "Du darfst TikTok weglegen, denn dein Kopf braucht jetzt Ruhe.",
-        "remember": "Ich darf TikTok weglegen."
+        "feedbackCorrect": "Du darfst die Video-App schließen, denn dein Kopf braucht jetzt Ruhe.",
+        "remember": "Ich darf die Video-App schließen."
       },
       "standard": {
-        "question": "Du schaust abends TikTok. Nach vielen Videos bist du nervös und kannst nicht abschalten. Was machst du?",
+        "question": "Du schaust abends kurze Videos. Nach vielen Videos bist du nervös und kannst nicht abschalten. Was machst du?",
         "answers": [
           "Ich schaue weiter, vielleicht kommt ein ruhiges Video.",
           "Ich schließe die App und rede mit jemandem.",
@@ -7652,8 +7701,8 @@ const AUFGABEN_VERSIONS = {
           "Die App ist zu, und Reden hilft beim Abschalten.",
           null
         ],
-        "feedbackCorrect": "Du darfst TikTok weglegen – dein Kopf braucht jetzt Ruhe.",
-        "remember": "TikTok darf ich jederzeit weglegen."
+        "feedbackCorrect": "Du darfst die Video-App schließen – dein Kopf braucht jetzt Ruhe.",
+        "remember": "Ich darf die Video-App jederzeit schließen."
       }
     },
     "tiktok/lang/Nicht jedes Video ist echt": {
@@ -7714,7 +7763,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Deine Daten bleiben bei dir, und TikTok kann den Kommentar prüfen."
+          "Deine Daten bleiben bei dir, und der Dienst kann den Kommentar prüfen."
         ],
         "feedbackCorrect": "Die Eile ist Absicht, und private Daten sendest du nicht unter Stress.",
         "remember": "Private Daten sende ich nie, wenn ich Stress habe."
@@ -7734,7 +7783,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Deine Daten bleiben bei dir, und TikTok kann den Kommentar prüfen."
+          "Deine Daten bleiben bei dir, und der Dienst kann den Kommentar prüfen."
         ],
         "feedbackCorrect": "Der Zeitdruck ist gewollt. Private Daten sendest du nicht unter Druck.",
         "remember": "Unter Druck sende ich keine privaten Daten."
@@ -7742,7 +7791,7 @@ const AUFGABEN_VERSIONS = {
     },
     "tiktok/kurz/Was du bei TikTok siehst": {
       "einfach": {
-        "question": "Bei TikTok springen viele von einer hohen Mauer, und ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
+        "question": "In der App für kurze Videos springen viele von einer hohen Mauer, und ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
         "answers": [
           "Ich mache nicht mit.",
           "Ich mache mit, weil es ja alle machen.",
@@ -7762,7 +7811,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich muss bei keinem Trend mitmachen."
       },
       "standard": {
-        "question": "Auf TikTok springen viele von einer hohen Mauer, und ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
+        "question": "In der App für kurze Videos springen viele von einer hohen Mauer, und ein Freund schreibt dir: Mach auch ein Video davon. Was machst du?",
         "answers": [
           "Ich mache nicht mit.",
           "Ich mache mit, es machen ja alle.",
@@ -7826,44 +7875,44 @@ const AUFGABEN_VERSIONS = {
     },
     "tiktok/kurz/Pause machen": {
       "einfach": {
-        "question": "Du willst heute Abend nur 30 Minuten TikTok schauen, aber du weißt, dass du oft die Zeit vergisst. Was machst du vorher?",
+        "question": "Du willst heute Abend ungefähr 30 Minuten kurze Videos ansehen und hast danach etwas anderes vor. Du weißt aber, dass du oft die Zeit vergisst. Was machst du vorher?",
         "answers": [
           "Nichts, weil ich das schon selbst merke.",
-          "Ich stelle in TikTok die Pausen-Erinnerung ein.",
+          "Ich stelle in der Video-App die Pausen-Erinnerung ein.",
           "Ich stelle einen Timer auf 30 Minuten."
         ],
         "feedbackWrong": [
-          "Die App hört nicht von selbst auf, und beim Schauen vergisst man leicht die Zeit. Ein Timer erinnert dich.",
+          "Du weißt, dass du oft die Zeit vergisst. Dann kann dir etwas helfen, das dich erinnert, zum Beispiel ein Timer.",
           null,
           null
         ],
         "feedbackAuch": [
           null,
-          "Dann erinnert dich TikTok selbst an die Pause.",
+          "Dann erinnert dich die Video-App an die Pause.",
           null
         ],
-        "feedbackCorrect": "Ein Timer erinnert dich, denn die App hört nicht von selbst auf.",
-        "remember": "Ich stelle einen Timer."
+        "feedbackCorrect": "Ein Timer erinnert dich an dein Ziel, denn die App hört nicht von allein auf und die Zeit vergeht sehr schnell.",
+        "remember": "Ein Timer kann mir helfen. Ich entscheide selbst, wann ich aufhöre."
       },
       "standard": {
-        "question": "Du willst heute Abend nur 30 Minuten TikTok schauen, weißt aber, dass du oft die Zeit vergisst. Was machst du vorher?",
+        "question": "Du willst heute Abend ungefähr 30 Minuten kurze Videos ansehen, hast danach etwas anderes vor und weißt, dass du oft die Zeit vergisst. Was machst du vorher?",
         "answers": [
           "Nichts, das merke ich schon selbst.",
-          "Ich stelle in TikTok die Pausen-Erinnerung ein.",
+          "Ich stelle in der Video-App die Pausen-Erinnerung ein.",
           "Ich stelle einen Timer auf 30 Minuten."
         ],
         "feedbackWrong": [
-          "Die App hört nicht von selbst auf, und beim Schauen vergisst man leicht die Zeit. Ein Timer erinnert dich.",
+          "Du weißt, dass du oft die Zeit vergisst. Dann kann dir eine Erinnerung helfen, zum Beispiel ein Timer.",
           null,
           null
         ],
         "feedbackAuch": [
           null,
-          "Dann erinnert dich TikTok selbst an die Pause.",
+          "Dann erinnert dich die Video-App an die Pause.",
           null
         ],
-        "feedbackCorrect": "Ein Timer erinnert dich – die App hört nicht von selbst auf.",
-        "remember": "Ich stelle mir einen Timer."
+        "feedbackCorrect": "Ein Timer erinnert dich an dein Ziel – die App hört nicht von selbst auf, sodass die Zeit sonst oft unbemerkt vergeht.",
+        "remember": "Ein Timer kann mich unterstützen. Ich entscheide selbst, wann ich aufhöre."
       }
     },
     "In deinem Video sieht man das Straßen-Schild. Was machst du?": {
@@ -7901,7 +7950,7 @@ const AUFGABEN_VERSIONS = {
     "Unter deinem Video macht sich jemand über dich lustig. Was tust du?": {
       "einfach": {
         "question": "Unter deinem Video macht sich jemand in einem Kommentar über dich lustig. Was tust du?",
-        "hinweis": "Überlege, was TikTok dir gegen gemeine Kommentare anbietet.",
+        "hinweis": "Überlege, was die Video-App dir gegen gemeine Kommentare anbietet.",
         "answers": [
           "Ich lese den Kommentar immer wieder.",
           "Ich schreibe etwas Gemeines zurück.",
@@ -7912,11 +7961,11 @@ const AUFGABEN_VERSIONS = {
           "Dann wird der Streit größer. Melde den Kommentar lieber.",
           null
         ],
-        "feedbackCorrect": "Melden ist erlaubt. Dann prüft TikTok den Kommentar. Du kannst die Person auch blockieren."
+        "feedbackCorrect": "Melden ist erlaubt. Der Dienst kann den Kommentar dann prüfen. Du kannst die Person auch blockieren."
       },
       "standard": {
         "question": "Unter deinem Video macht sich jemand in einem Kommentar über dich lustig. Wie reagierst du?",
-        "hinweis": "Was bietet TikTok gegen gemeine Kommentare an?",
+        "hinweis": "Was bietet die Video-App gegen gemeine Kommentare an?",
         "answers": [
           "Ich lese den Kommentar immer wieder.",
           "Ich schreibe etwas Gemeines zurück.",
@@ -7927,13 +7976,13 @@ const AUFGABEN_VERSIONS = {
           "Damit wird der Streit nur größer. Melde den Kommentar lieber.",
           null
         ],
-        "feedbackCorrect": "Melden ist erlaubt: Dann prüft TikTok den Kommentar. Du kannst die Person auch blockieren."
+        "feedbackCorrect": "Melden ist erlaubt: Der Dienst kann den Kommentar dann prüfen. Du kannst die Person auch blockieren."
       }
     },
     "Was macht TikTok mit ähnlichen Videos?": {
       "einfach": {
-        "question": "Du schaust bei TikTok ein paar Videos über Hunde. Was zeigt TikTok dir danach?",
-        "hinweis": "Überlege, warum TikTok dir oft ähnliche Videos zeigt.",
+        "question": "Du schaust in der Video-App ein paar Videos über Hunde. Was zeigt die Video-App dir danach?",
+        "hinweis": "Überlege, warum die Video-App dir oft ähnliche Videos zeigt.",
         "answers": [
           "Oft noch mehr Videos über Hunde.",
           "Gar nichts, die App stoppt sofort.",
@@ -7941,14 +7990,14 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "TikTok stoppt nicht von selbst.",
+          "Die Video-App stoppt nicht von selbst.",
           "Meistens kommt noch mehr vom Gleichen."
         ],
-        "feedbackCorrect": "TikTok merkt sich, was du schaust, und zeigt dir oft mehr davon."
+        "feedbackCorrect": "Die Video-App merkt sich, was du schaust, und zeigt dir oft mehr davon."
       },
       "standard": {
-        "question": "Du schaust auf TikTok ein paar Videos über Hunde. Was zeigt dir TikTok danach?",
-        "hinweis": "Warum zeigt TikTok dir oft ähnliche Videos?",
+        "question": "Du schaust in der Video-App ein paar Videos über Hunde. Was zeigt dir die Video-App danach?",
+        "hinweis": "Warum zeigt die Video-App dir oft ähnliche Videos?",
         "answers": [
           "Oft noch mehr Hundevideos.",
           "Gar nichts – die App stoppt sofort.",
@@ -7956,15 +8005,15 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "TikTok stoppt nicht von selbst.",
+          "Die Video-App stoppt nicht von selbst.",
           "Meistens kommt noch mehr vom Gleichen."
         ],
-        "feedbackCorrect": "TikTok merkt sich, was du anschaust, und zeigt dir oft mehr davon."
+        "feedbackCorrect": "Die Video-App merkt sich, was du anschaust, und zeigt dir oft mehr davon."
       }
     },
     "Was schützt dich bei Trends?": {
       "einfach": {
-        "question": "Ein neuer Trend geht bei TikTok herum. Was schützt dich?",
+        "question": "Ein neuer Trend geht in der Video-App herum. Was schützt dich?",
         "hinweis": "Überlege, welcher Schritt dir überall hilft.",
         "answers": [
           "Ich mache immer mit.",
@@ -7979,7 +8028,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Manche Trends können gefährlich sein. Deshalb prüfst du einen Trend, bevor du mitmachst."
       },
       "standard": {
-        "question": "Auf TikTok macht ein neuer Trend die Runde. Was schützt dich?",
+        "question": "In der App für kurze Videos macht ein neuer Trend die Runde. Was schützt dich?",
         "hinweis": "Welcher Schritt hilft dir überall?",
         "answers": [
           "Immer mitmachen.",
@@ -7996,7 +8045,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was schützt private Daten?": {
       "einfach": {
-        "question": "Wie schützt du deine privaten Daten bei TikTok?",
+        "question": "Wie schützt du deine privaten Daten in der Video-App?",
         "hinweis": "Überlege, wem deine Daten gehören.",
         "answers": [
           "Ich schicke sie allen, die fragen.",
@@ -8011,7 +8060,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Fremde können deine Daten weitergeben. Deshalb sendest du deine privaten Daten nicht an Fremde."
       },
       "standard": {
-        "question": "Wie schützt du auf TikTok deine privaten Daten?",
+        "question": "Wie schützt du in der Video-App deine privaten Daten?",
         "hinweis": "Wem gehören deine Daten?",
         "answers": [
           "Ich schicke sie jedem, der fragt.",
@@ -8028,10 +8077,10 @@ const AUFGABEN_VERSIONS = {
     },
     "Was darfst du bei TikTok machen?": {
       "einfach": {
-        "question": "Du hast genug von TikTok. Was darfst du tun?",
+        "question": "Du hast genug von den kurzen Videos. Was darfst du tun?",
         "hinweis": "Überlege: Wer bestimmt, wann Schluss ist?",
         "answers": [
-          "Ich schließe TikTok.",
+          "Ich schließe die Video-App.",
           "Ich mache trotzdem keine Pause.",
           "Ich warte, bis die Videos aufhören."
         ],
@@ -8040,13 +8089,13 @@ const AUFGABEN_VERSIONS = {
           "Pausen sind erlaubt.",
           "Die Videos hören nicht von selbst auf."
         ],
-        "feedbackCorrect": "Du bestimmst selbst, wann Schluss ist. Die Videos hören nicht von selbst auf, deshalb schließt du TikTok, wenn du genug hast."
+        "feedbackCorrect": "Du bestimmst das Ende. Die Videos hören nicht von selbst auf, deshalb schließt du die Video-App, wenn du genug hast."
       },
       "standard": {
-        "question": "Du hast für heute genug von TikTok. Was darfst du tun?",
+        "question": "Du hast für heute genug von den kurzen Videos. Was darfst du tun?",
         "hinweis": "Wer bestimmt, wann Schluss ist?",
         "answers": [
-          "TikTok schließen.",
+          "Die Video-App schließen.",
           "Trotzdem keine Pause machen.",
           "Warten, bis die Videos aufhören."
         ],
@@ -8055,12 +8104,12 @@ const AUFGABEN_VERSIONS = {
           "Pausen sind ausdrücklich erlaubt.",
           "Die Videos hören nicht von selbst auf."
         ],
-        "feedbackCorrect": "Du bestimmst selbst, wann Schluss ist. Die Videos hören nicht von selbst auf – deshalb schließt du TikTok, wenn du genug hast."
+        "feedbackCorrect": "Du bestimmst das Ende. Die Videos hören nicht von selbst auf – deshalb schließt du die Video-App, wenn du genug hast."
       }
     },
     "Was ist eine gute TikTok-Regel?": {
       "einfach": {
-        "question": "Welche Regel hilft dir bei TikTok?",
+        "question": "Welche Regel hilft dir in der Video-App?",
         "hinweis": "Ein Video im Internet sehen sofort viele Menschen.",
         "answers": [
           "Ich poste sofort.",
@@ -8075,7 +8124,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Andere sehen ein Video oft schnell, und Löschen kommt dann zu spät. Deshalb prüfst du erst und postest dann."
       },
       "standard": {
-        "question": "Welche Regel ist bei TikTok sinnvoll?",
+        "question": "Welche Regel ist in der Video-App sinnvoll?",
         "hinweis": "Ein Video im Netz erreicht sofort sehr viele Menschen.",
         "answers": [
           "Sofort posten.",
@@ -9030,31 +9079,31 @@ const AUFGABEN_VERSIONS = {
     },
     "ki/lang/Wo triffst du KI?": {
       "einfach": {
-        "question": "In WhatsApp siehst du einen neuen blauen Kreis. Du tippst darauf, und ein Chat geht auf: Frag Meta AI. Was ist das?",
+        "question": "In einer Chat-App siehst du den Eintrag „KI-Assistent“. Du tippst darauf, und ein Chat öffnet sich. Wer antwortet dort?",
         "answers": [
-          "Eine KI, die in WhatsApp eingebaut ist.",
-          "Ein neuer Kontakt, also ein Mensch von WhatsApp.",
-          "Ein Fehler, deshalb lösche ich lieber WhatsApp."
+          "Eine KI in der Chat-App.",
+          "Ein neuer Kontakt, also ein Mensch.",
+          "Ein Fehler, deshalb lösche ich die App."
         ],
         "feedbackWrong": [
           null,
-          "Meta AI ist kein Mensch, sondern eine KI, die in WhatsApp eingebaut ist.",
-          "Das ist kein Fehler, und du musst WhatsApp nicht löschen. Du musst die KI auch nicht benutzen."
+          "In diesem Chat antwortet ein Computerprogramm. Die Bezeichnung weist darauf hin.",
+          "Der Eintrag ist eine Funktion der App. Du kannst sie nutzen oder ignorieren."
         ],
         "feedbackCorrect": "KI ist in vielen Apps eingebaut, und du entscheidest selbst, ob du sie benutzen willst.",
         "remember": "KI ist in vielen Apps."
       },
       "standard": {
-        "question": "In WhatsApp fällt dir ein neuer blauer Kreis auf. Du tippst darauf, und ein Chat öffnet sich: Frag Meta AI. Was ist das?",
+        "question": "In der Chatliste ist ein neuer Eintrag als „KI-Assistent“ gekennzeichnet. Wer antwortet in diesem Chat?",
         "answers": [
-          "Eine KI, die in WhatsApp eingebaut ist.",
-          "Ein neuer Kontakt, ein Mensch von WhatsApp.",
-          "Ein Fehler, ich lösche lieber WhatsApp."
+          "Eine KI in der Chat-App.",
+          "Ein neuer Kontakt, ein Mensch.",
+          "Ein Fehler in der Chat-App."
         ],
         "feedbackWrong": [
           null,
-          "Meta AI ist kein Mensch, sondern eine KI, die in WhatsApp eingebaut ist.",
-          "Das ist kein Fehler, und löschen musst du WhatsApp nicht. Nutzen musst du die KI auch nicht."
+          "In diesem Chat antwortet ein Computerprogramm. Die Bezeichnung weist darauf hin.",
+          "Die App bietet den KI-Chat als freiwillige Funktion an."
         ],
         "feedbackCorrect": "KI ist in vielen Apps eingebaut, und du entscheidest selbst, ob du sie nutzen willst.",
         "remember": "KI steckt in vielen Apps."
@@ -9742,7 +9791,7 @@ const AUFGABEN_VERSIONS = {
     },
     "instagram/quiz/kern-privatkonto": {
       "einfach": {
-        "question": "Du hast ein neues Instagram-Konto, dem noch niemand folgt. Es ist öffentlich. Du willst selbst entscheiden, wer deine Fotos sehen kann. Was stellst du vor dem ersten Foto ein?",
+        "question": "Du hast ein neues Konto in der Foto-App, dem noch niemand folgt. Es ist öffentlich. Du willst selbst entscheiden, wer deine Fotos sehen kann. Was stellst du vor dem ersten Foto ein?",
         "answers": [
           "Ich stelle mein Konto auf privat.",
           "Ich ändere nur mein Profilbild.",
@@ -9758,7 +9807,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Stell dein Konto auf privat."
       },
       "standard": {
-        "question": "Dein neues Instagram-Konto ist öffentlich und hat noch keine Follower. Du möchtest selbst entscheiden, wer deine Fotos sehen kann. Welche Einstellung wählst du vor dem ersten Foto?",
+        "question": "Dein neues Konto in der Foto-App ist öffentlich und hat noch keine Follower. Du möchtest selbst entscheiden, wer deine Fotos sehen kann. Welche Einstellung wählst du vor dem ersten Foto?",
         "answers": [
           "Ich stelle mein Konto auf privat.",
           "Ich ändere nur mein Profilbild.",
@@ -9776,13 +9825,13 @@ const AUFGABEN_VERSIONS = {
     },
     "instagram/quiz/kern-foto-zustimmung": {
       "einfach": {
-        "question": "Beim Ausflug machst du ein Foto von deiner Freundin. Sie sagt, dass es ihr gefällt. Du möchtest es auf Instagram posten, aber ihr habt noch nicht darüber gesprochen. Was machst du zuerst?",
+        "question": "Beim Ausflug machst du ein Foto von deiner Freundin. Sie sagt, dass es ihr gefällt. Du möchtest es in der Foto-App posten, aber ihr habt noch nicht darüber gesprochen. Was machst du zuerst?",
         "answers": [
           "Ich poste das Foto ohne ihren Namen.",
-          "Ich frage: Darf ich das Foto auf Instagram posten?",
+          "Ich frage: Darf ich das Foto in der Foto-App posten?",
           "Ich poste das Foto nur in meinem privaten Konto."
         ],
-        "feedbackCorrect": "Du fragst ausdrücklich nach dem Posten auf Instagram. Nur wenn deine Freundin Ja sagt, postest du das Foto.",
+        "feedbackCorrect": "Du fragst ausdrücklich nach dem Posten in der Foto-App. Nur wenn deine Freundin Ja sagt, postest du das Foto.",
         "feedbackWrong": [
           "Deine Freundin ist auch ohne Namen erkennbar. Frage sie zuerst, ob du das Foto posten darfst.",
           null,
@@ -9792,13 +9841,13 @@ const AUFGABEN_VERSIONS = {
         "remember": "Fotos von anderen postest du nur, wenn sie Ja sagen."
       },
       "standard": {
-        "question": "Du fotografierst deine Freundin bei einem Ausflug. Ihr gefällt das Foto. Du möchtest es auf Instagram posten; darüber habt ihr bisher nicht gesprochen. Was tust du zuerst?",
+        "question": "Du fotografierst deine Freundin bei einem Ausflug. Ihr gefällt das Foto. Du möchtest es in der Foto-App posten; darüber habt ihr bisher nicht gesprochen. Was tust du zuerst?",
         "answers": [
           "Ich poste das Foto ohne ihren Namen.",
-          "Ich frage: Darf ich das Foto auf Instagram posten?",
+          "Ich frage: Darf ich das Foto in der Foto-App posten?",
           "Ich poste das Foto nur in meinem privaten Konto."
         ],
-        "feedbackCorrect": "Du fragst nach ihrer Zustimmung zur Veröffentlichung auf Instagram. Dass ihr das Foto gefällt, ist noch keine Erlaubnis zum Posten.",
+        "feedbackCorrect": "Du fragst nach ihrer Zustimmung zur Veröffentlichung in der Foto-App. Dass ihr das Foto gefällt, ist noch keine Erlaubnis zum Posten.",
         "feedbackWrong": [
           "Ein fehlender Name ersetzt die Zustimmung nicht, denn deine Freundin ist auf dem Foto erkennbar.",
           null,
@@ -9902,7 +9951,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "Andere können ein Bild vom Bildschirm machen. Dann bleibt deine Story, auch wenn sie bei Instagram schon weg ist.",
+          "Andere können ein Bild vom Bildschirm machen. Dann bleibt deine Story, auch wenn sie in der Foto-App schon weg ist.",
           "Löschen hilft nicht immer, denn andere haben die Story vielleicht schon gespeichert."
         ],
         "feedbackCorrect": "Andere können ein Bild vom Bildschirm machen, und dann bleibt deine Story. Deshalb prüfst du sie vorher.",
@@ -9917,7 +9966,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackWrong": [
           null,
-          "Andere können einen Screenshot machen. Dann bleibt deine Story erhalten, auch wenn sie auf Instagram längst verschwunden ist.",
+          "Andere können einen Screenshot machen. Dann bleibt deine Story erhalten, auch wenn sie in der Foto-App längst verschwunden ist.",
           "Löschen hilft nicht immer: Andere haben die Story vielleicht schon gespeichert."
         ],
         "feedbackCorrect": "Andere können einen Screenshot machen, dann bleibt deine Story erhalten. Deshalb prüfst du sie vorher.",
@@ -9926,7 +9975,7 @@ const AUFGABEN_VERSIONS = {
     },
     "instagram/lang/Standort": {
       "einfach": {
-        "question": "Du bist im Urlaub am Meer und postest ein Foto. Instagram fragt, ob du den Ort hinzufügen willst. Was machst du?",
+        "question": "Du bist im Urlaub am Meer und postest ein Foto. Die Foto-App fragt, ob du den Ort hinzufügen willst. Was machst du?",
         "answers": [
           "Ich füge den Ort hinzu. So sehen alle, wo ich bin.",
           "Ich füge keinen Ort hinzu.",
@@ -9942,11 +9991,11 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann weiß während des Urlaubs niemand, dass du gerade weit weg bist."
         ],
-        "feedbackCorrect": "Ohne Ort zeigt Instagram nicht an, wo du bist. Auch auf dem Foto kann man den Ort aber manchmal erkennen.",
+        "feedbackCorrect": "Ohne Ort zeigt die Foto-App nicht an, wo du bist. Auch auf dem Foto kann man den Ort aber manchmal erkennen.",
         "remember": "Ich teile meinen Standort nicht einfach."
       },
       "standard": {
-        "question": "Du postest im Urlaub ein Foto vom Meer. Instagram schlägt vor, den Ort hinzuzufügen. Was machst du?",
+        "question": "Du postest im Urlaub ein Foto vom Meer. Die Foto-App schlägt vor, den Ort hinzuzufügen. Was machst du?",
         "answers": [
           "Ich füge den Ort hinzu, alle sollen sehen, wo ich bin.",
           "Ich füge keinen Ort hinzu.",
@@ -9962,7 +10011,7 @@ const AUFGABEN_VERSIONS = {
           null,
           "So erfährt während des Urlaubs niemand, dass du gerade weit weg bist."
         ],
-        "feedbackCorrect": "Ohne Ortsangabe zeigt Instagram nicht an, wo du bist. Auf dem Foto selbst lässt sich der Ort aber manchmal erkennen.",
+        "feedbackCorrect": "Ohne Ortsangabe zeigt die Foto-App nicht an, wo du bist. Auf dem Foto selbst lässt sich der Ort aber manchmal erkennen.",
         "remember": "Meinen Standort teile ich nur bewusst."
       }
     },
@@ -9982,7 +10031,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Das Foto bleibt bei dir, und Instagram kann das Profil prüfen."
+          "Das Foto bleibt bei dir, und die App kann das Profil prüfen."
         ],
         "feedbackCorrect": "Du kennst die Person nur vom Schreiben, und ein Foto kannst du nicht zurückholen. Deshalb bleibt es bei dir.",
         "remember": "Ich schicke fremden Personen keine privaten Fotos."
@@ -10002,7 +10051,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Das Foto bleibt bei dir, und Instagram kann das Profil prüfen."
+          "Das Foto bleibt bei dir, und die App kann das Profil prüfen."
         ],
         "feedbackCorrect": "Du kennst die Person nur aus Nachrichten, und ein Foto lässt sich nicht zurückholen. Deshalb bleibt es bei dir.",
         "remember": "Fremden schicke ich keine privaten Fotos."
@@ -10055,7 +10104,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine Bekannte postet nur perfekte Fotos, und du denkst: Mein Leben ist nicht so schön. Was hilft dir?",
         "answers": [
           "Ich denke daran: Viele Fotos sind bearbeitet.",
-          "Ich mache eine Pause von Instagram.",
+          "Ich mache eine Pause von der Foto-App.",
           "Ich schaue mir noch mehr Fotos von ihr an."
         ],
         "feedbackWrong": [
@@ -10075,7 +10124,7 @@ const AUFGABEN_VERSIONS = {
         "question": "Eine Bekannte postet nur perfekte Fotos, und du denkst: Mein Leben ist nicht so schön. Was hilft dir?",
         "answers": [
           "Ich mache mir klar, dass viele Fotos bearbeitet sind.",
-          "Ich lege eine Instagram-Pause ein.",
+          "Ich mache eine Pause von der Foto-App.",
           "Ich sehe mir noch mehr Fotos von ihr an, um zu vergleichen."
         ],
         "feedbackWrong": [
@@ -10136,7 +10185,7 @@ const AUFGABEN_VERSIONS = {
     },
     "instagram/kurz/Deine Fotos auf Instagram": {
       "einfach": {
-        "question": "Dein Instagram-Konto ist privat, und ein fremdes Profil möchte dir folgen. Was machst du?",
+        "question": "Dein Konto in der Foto-App ist privat, und ein fremdes Profil möchte dir folgen. Was machst du?",
         "answers": [
           "Ich nehme an, weil mein Konto ja privat ist.",
           "Ich lehne die Anfrage ab.",
@@ -10156,7 +10205,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Mein Konto ist privat."
       },
       "standard": {
-        "question": "Dein Instagram-Konto ist privat. Ein fremdes Profil möchte dir folgen. Was machst du?",
+        "question": "Dein Konto in der Foto-App ist privat. Ein fremdes Profil möchte dir folgen. Was machst du?",
         "answers": [
           "Ich nehme an, mein Konto ist ja privat.",
           "Ich lehne die Anfrage ab.",
@@ -10220,7 +10269,7 @@ const AUFGABEN_VERSIONS = {
     },
     "instagram/kurz/Nachrichten von Unbekannten": {
       "einfach": {
-        "question": "Ein fremdes Profil schreibt dir bei Instagram: Hallo, du siehst nett aus. Wo wohnst du? Was machst du?",
+        "question": "Ein fremdes Profil schreibt dir in der Foto-App: Hallo, du siehst nett aus. Wo wohnst du? Was machst du?",
         "answers": [
           "Ich antworte nicht.",
           "Ich schreibe zurück und nenne nur meine Stadt.",
@@ -10240,7 +10289,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Fremden Profilen muss ich nicht antworten."
       },
       "standard": {
-        "question": "Ein fremdes Profil schreibt dir auf Instagram: Hallo, du siehst nett aus. Wo wohnst du? Was machst du?",
+        "question": "Ein fremdes Profil schreibt dir in der Foto-App: Hallo, du siehst nett aus. Wo wohnst du? Was machst du?",
         "answers": [
           "Ich antworte nicht.",
           "Ich antworte und nenne nur meine Stadt.",
@@ -10382,7 +10431,7 @@ const AUFGABEN_VERSIONS = {
         "hinweis": "Was kannst du selbst gegen die Kommentare tun?",
         "answers": [
           "Ich lösche das Foto, dann hört es auf.",
-          "Ich melde die Kommentare bei Instagram.",
+          "Ich melde die Kommentare in der Foto-App.",
           "Ich zeige es einer Vertrauensperson."
         ],
         "feedbackWrong": [
@@ -10432,7 +10481,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was ist eine gute Regel für Instagram?": {
       "einfach": {
-        "question": "Welche Regel hilft dir bei Instagram?",
+        "question": "Welche Regel hilft dir in der Foto-App?",
         "hinweis": "Ein Bild, das du geteilt hast, bekommst du nicht mehr zurück.",
         "answers": [
           "Ich poste alles immer sofort.",
@@ -10447,7 +10496,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Auf einem Bild ist oft mehr zu sehen, als man denkt. Deshalb gilt: erst prüfen, dann teilen."
       },
       "standard": {
-        "question": "Welche Regel ist bei Instagram sinnvoll?",
+        "question": "Welche Regel ist in der Foto-App sinnvoll?",
         "hinweis": "Ein geteiltes Bild lässt sich kaum zurückholen.",
         "answers": [
           "Immer alles sofort posten.",
@@ -10496,7 +10545,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was hilft bei komischen Nachrichten?": {
       "einfach": {
-        "question": "Du bekommst bei Instagram eine komische Nachricht. Was hilft dir zuerst?",
+        "question": "Du bekommst in der Foto-App eine komische Nachricht. Was hilft dir zuerst?",
         "hinweis": "Überlege, welcher erste Schritt dir bei komischen Nachrichten immer hilft.",
         "answers": [
           "Ich sende gleich meine privaten Daten.",
@@ -10511,7 +10560,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du machst Stopp und hast so Zeit zum Nachdenken."
       },
       "standard": {
-        "question": "Du bekommst auf Instagram eine seltsame Nachricht. Was hilft zuerst?",
+        "question": "Du bekommst in der Foto-App eine seltsame Nachricht. Was hilft zuerst?",
         "hinweis": "Welcher erste Schritt hilft bei seltsamen Nachrichten immer?",
         "answers": [
           "Sofort private Daten senden.",
@@ -10528,8 +10577,8 @@ const AUFGABEN_VERSIONS = {
     },
     "Wie schützt du bei Instagram deinen Standort?": {
       "einfach": {
-        "question": "Wie schützt du deinen Standort, wenn du Instagram benutzt?",
-        "hinweis": "Überlege, woher Instagram weiß, wo du gerade bist.",
+        "question": "Wie schützt du deinen Standort, wenn du die Foto-App benutzt?",
+        "hinweis": "Überlege, woher die Foto-App weiß, wo du gerade bist.",
         "answers": [
           "Ich gebe immer den Ort an.",
           "Ich gebe einen falschen Ort an.",
@@ -10540,11 +10589,11 @@ const AUFGABEN_VERSIONS = {
           "Das ist unnötig und kann andere verwirren. Schalte den Standort lieber aus.",
           null
         ],
-        "feedbackCorrect": "Ohne Standort kann Instagram deinen Ort nicht anzeigen. Achte trotzdem darauf, was auf deinen Fotos zu sehen ist."
+        "feedbackCorrect": "Ohne Standort kann die Foto-App deinen Ort nicht anzeigen. Achte trotzdem darauf, was auf deinen Fotos zu sehen ist."
       },
       "standard": {
-        "question": "Wie schützt du auf Instagram deinen Standort?",
-        "hinweis": "Woher weiß Instagram eigentlich, wo du bist?",
+        "question": "Wie schützt du in der Foto-App deinen Standort?",
+        "hinweis": "Woher weiß die Foto-App eigentlich, wo du bist?",
         "answers": [
           "Ich markiere immer meinen Ort.",
           "Ich markiere einen falschen Ort.",
@@ -10555,7 +10604,7 @@ const AUFGABEN_VERSIONS = {
           "Das ist unnötig. Schalte den Standortzugriff lieber aus.",
           null
         ],
-        "feedbackCorrect": "Ohne Standortzugriff kann Instagram deinen Ort nicht anzeigen. Trotzdem können Details auf Fotos verraten, wo du bist."
+        "feedbackCorrect": "Ohne Standortzugriff kann die Foto-App deinen Ort nicht anzeigen. Trotzdem können Details auf Fotos verraten, wo du bist."
       }
     }
   },
@@ -10786,7 +10835,7 @@ const AUFGABEN_VERSIONS = {
     },
     "einkaufen/lang/Sicher bezahlen": {
       "einfach": {
-        "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld mit PayPal und wähle dabei: Geld an Freunde senden. Dann bringe ich dir das Rad. Was machst du?",
+        "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld über den Bezahl-Dienst und wähle: Geld an Freunde senden. Dann bringe ich dir das Rad. Was machst du?",
         "answers": [
           "Ich schicke das Geld so, weil er das Rad ja bringt.",
           "Ich schaue mir das Rad erst an und zahle dann.",
@@ -10801,7 +10850,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Rechnung ist sicherer als Vorkasse."
       },
       "standard": {
-        "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld per PayPal über die Funktion Geld an Freunde senden, dann bringe ich dir das Rad. Was machst du?",
+        "question": "Du willst ein gebrauchtes Fahrrad kaufen. Der Verkäufer schreibt: Schick mir das Geld über den Bezahl-Dienst als private Zahlung an Freunde, dann bringe ich dir das Rad. Was machst du?",
         "answers": [
           "Ich schicke das Geld so, er bringt das Rad ja.",
           "Ich sehe mir das Rad erst an und zahle dann.",
@@ -11092,10 +11141,10 @@ const AUFGABEN_VERSIONS = {
     },
     "einkaufen/kurz/Sicher bezahlen": {
       "einfach": {
-        "question": "Du bestellst zum ersten Mal in einem Shop und kannst wählen: vorher überweisen, Rechnung oder PayPal. Was nimmst du?",
+        "question": "Du bestellst zum ersten Mal in einem Shop und kannst wählen: vorher überweisen, Rechnung oder Bezahl-Dienst mit Käufer-Schutz. Was nimmst du?",
         "answers": [
           "Ich überweise vorher, damit das Paket schneller kommt.",
-          "Ich zahle mit PayPal.",
+          "Ich zahle mit Käufer-Schutz über den Bezahl-Dienst.",
           "Ich zahle auf Rechnung."
         ],
         "feedbackWrong": [
@@ -11105,17 +11154,17 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "PayPal hat einen Käufer-Schutz. Wenn keine Ware kommt, kannst du dein Geld zurückfordern.",
+          "Wenn der Käufer-Schutz für deinen Einkauf gilt, kannst du bei Problemen eine Rückzahlung beantragen.",
           null
         ],
         "feedbackCorrect": "Bei Rechnung bekommst du zuerst die Ware, und dann zahlst du.",
         "remember": "Rechnung ist sicherer als Vorkasse."
       },
       "standard": {
-        "question": "Du bestellst zum ersten Mal in einem Shop und kannst wählen: Vorkasse per Überweisung, Rechnung oder PayPal. Was nimmst du?",
+        "question": "Du bestellst zum ersten Mal in einem Shop und kannst wählen: Vorkasse per Überweisung, Rechnung oder Bezahl-Dienst mit Käufer-Schutz. Was nimmst du?",
         "answers": [
           "Ich überweise vorab, dann kommt das Paket schneller.",
-          "Ich zahle mit PayPal.",
+          "Ich zahle mit Käufer-Schutz über den Bezahl-Dienst.",
           "Ich zahle auf Rechnung."
         ],
         "feedbackWrong": [
@@ -11125,7 +11174,7 @@ const AUFGABEN_VERSIONS = {
         ],
         "feedbackAuch": [
           null,
-          "PayPal bietet einen Käuferschutz: Kommt keine Ware, kannst du dein Geld zurückfordern.",
+          "Bei dieser gewerblichen Zahlung kann der Käuferschutz greifen. Prüfe vorher die Bedingungen und Fristen.",
           null
         ],
         "feedbackCorrect": "Bei Rechnung kommt erst die Ware, dann zahlst du.",
@@ -11616,7 +11665,7 @@ const AUFGABEN_VERSIONS = {
     },
     "betrug/lang/Der Hallo-Mama-Trick": {
       "einfach": {
-        "question": "Eine fremde Nummer schreibt dir bei WhatsApp: Hallo, ich bin es, dein Bruder. Mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
+        "question": "Eine fremde Nummer schreibt dir im Chat: Hallo, ich bin es, dein Bruder. Mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
         "answers": [
           "Ich rufe meinen Bruder unter der alten Nummer an.",
           "Ich überweise, weil mein Bruder ja Hilfe braucht.",
@@ -11631,7 +11680,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Bei Geld-Nachrichten rufe ich die bekannte Nummer an."
       },
       "standard": {
-        "question": "Eine unbekannte Nummer schreibt dir bei WhatsApp: Hallo, ich bin's, dein Bruder. Mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
+        "question": "Eine unbekannte Nummer schreibt dir im Chat: Hallo, ich bin's, dein Bruder. Mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir heute 300 Euro überweisen? Was machst du?",
         "answers": [
           "Ich rufe meinen Bruder unter der alten Nummer an.",
           "Ich überweise, mein Bruder braucht ja Hilfe.",
@@ -12422,7 +12471,7 @@ const AUFGABEN_VERSIONS = {
   "facebook": {
     "facebook/quiz/kern-profil-sichtbarkeit": {
       "einfach": {
-        "question": "Dein Geburtstag steht in deinem Facebook-Profil. Die Einstellung dafür ist „Öffentlich“. Du möchtest ihn nur deinen Facebook-Freunden zeigen. Welche Einstellung wählst du?",
+        "question": "Dein Geburtstag steht in deinem Profil im sozialen Netzwerk. Die Einstellung dafür ist „Öffentlich“. Du möchtest ihn nur deinen bestätigten Kontakten zeigen. Welche Einstellung wählst du?",
         "answers": [
           "Ich lasse „Öffentlich“ stehen und ändere mein Profilbild.",
           "Ich stelle für den Geburtstag „Freunde“ ein.",
@@ -12438,7 +12487,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich entscheide, wer meine Daten sehen darf."
       },
       "standard": {
-        "question": "In deinem Facebook-Profil ist dein Geburtstag als „Öffentlich“ eingestellt. Du möchtest ihn nur deinen Facebook-Freunden zeigen. Welche Einstellung wählst du dafür?",
+        "question": "In deinem Profil im sozialen Netzwerk ist dein Geburtstag als „Öffentlich“ eingestellt. Du möchtest ihn nur deinen bestätigten Kontakten zeigen. Welche Einstellung wählst du dafür?",
         "answers": [
           "Ich lasse „Öffentlich“ eingestellt und ändere mein Profilbild.",
           "Ich stelle für den Geburtstag „Freunde“ ein.",
@@ -12456,7 +12505,7 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/quiz/kern-unbekannte-anfrage": {
       "einfach": {
-        "question": "Du bekommst auf Facebook eine Freundschafts-Anfrage. Das Profil zeigt ein Foto, aber du kennst die Person nicht. Was machst du?",
+        "question": "Du bekommst im sozialen Netzwerk eine Freundschafts-Anfrage. Das Profil zeigt ein Foto, aber du kennst die Person nicht. Was machst du?",
         "answers": [
           "Ich nehme sie an, weil das Foto freundlich aussieht.",
           "Ich nehme sie erst einmal an und entscheide später.",
@@ -12465,14 +12514,14 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du kennst die Person nicht und lehnst die Anfrage ab. Ein freundlich wirkendes Foto ist kein Grund, die Anfrage anzunehmen.",
         "feedbackWrong": [
           "Das Foto zeigt dir nicht, ob du der Person vertrauen kannst. Wenn du sie nicht kennst, nimmst du die Anfrage nicht an.",
-          "Mit dem Annehmen machst du die Person bereits zu deinem Facebook-Freund. Lehne die Anfrage von der unbekannten Person ab.",
+          "Mit dem Annehmen machst du die Person bereits zu einem Kontakt im Netzwerk. Lehne die Anfrage von der unbekannten Person ab.",
           null
         ],
         "hinweis": "Denk daran, ob du die Person wirklich kennst.",
         "remember": "Anfragen von Unbekannten lehnst du ab."
       },
       "standard": {
-        "question": "Ein Profil mit Foto schickt dir auf Facebook eine Freundschaftsanfrage. Du kennst die Person nicht. Wie reagierst du?",
+        "question": "Ein Profil mit Foto schickt dir im sozialen Netzwerk eine Freundschaftsanfrage. Du kennst die Person nicht. Wie reagierst du?",
         "answers": [
           "Ich nehme an, weil das Foto freundlich wirkt.",
           "Ich nehme vorläufig an und entscheide später.",
@@ -12481,7 +12530,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du lehnst die Anfrage ab. Das Foto allein hilft dir nicht, die Person einzuschätzen, und du musst unbekannte Personen nicht als Freunde hinzufügen.",
         "feedbackWrong": [
           "Ein freundlich wirkendes Foto ist kein verlässlicher Grund, jemanden als Freund hinzuzufügen, den du nicht kennst.",
-          "Vorläufig annehmen heißt bereits, die Person als Facebook-Freund hinzuzufügen. Lehne die unbekannte Anfrage ab.",
+          "Vorläufig annehmen heißt bereits, die Person als Kontakt im Netzwerk hinzuzufügen. Lehne die unbekannte Anfrage ab.",
           null
         ],
         "hinweis": "Kennst du die Person hinter dem Profil?",
@@ -12490,7 +12539,7 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/quiz/kern-geld-link": {
       "einfach": {
-        "question": "Ein fremdes Profil schreibt dir auf Facebook. Du kennst die Person nicht. Die Nachricht lautet: Kannst du mir 20 Euro leihen? Über diesen Link geht es. Wie reagierst du?",
+        "question": "Ein fremdes Profil schreibt dir im sozialen Netzwerk. Du kennst die Person nicht. Die Nachricht lautet: Kannst du mir 20 Euro leihen? Über diesen Link geht es. Wie reagierst du?",
         "answers": [
           "Ich öffne den Link nicht und sende auch kein Geld.",
           "Ich öffne den Link, sende aber noch kein Geld.",
@@ -12506,7 +12555,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Auf fremde Links tippe ich nicht."
       },
       "standard": {
-        "question": "Ein unbekanntes Profil bittet dich auf Facebook um 20 Euro: Kannst du mir das Geld leihen? Über diesen Link geht es. Du kennst die Person nicht. Was tust du?",
+        "question": "Ein unbekanntes Profil bittet dich im sozialen Netzwerk um 20 Euro: Kannst du mir das Geld leihen? Über diesen Link geht es. Du kennst die Person nicht. Was tust du?",
         "answers": [
           "Ich öffne den Link nicht und sende kein Geld.",
           "Ich öffne den Link, ohne gleich Geld zu senden.",
@@ -12524,14 +12573,14 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/lang/Profil": {
       "einfach": {
-        "question": "Facebook fragt dich, ob du deine Telefon-Nummer ins Profil schreiben willst. Was machst du?",
+        "question": "Das soziale Netzwerk fragt dich, ob du deine Telefon-Nummer ins Profil schreiben willst. Was machst du?",
         "answers": [
-          "Ich trage sie ein, weil Facebook danach fragt.",
+          "Ich trage sie ein, weil das soziale Netzwerk danach fragt.",
           "Ich trage sie ein, damit alte Freunde mich finden.",
           "Ich lasse das Feld leer."
         ],
         "feedbackWrong": [
-          "Facebook fragt nach vielen Angaben, aber du musst nicht alles ausfüllen. Deine Telefon-Nummer ist privat.",
+          "Das soziale Netzwerk fragt nach vielen Angaben, aber du musst nicht alles ausfüllen. Deine Telefon-Nummer ist privat.",
           "Alte Freunde finden dich über deinen Namen. Deine Nummer können dann vielleicht auch fremde Menschen sehen.",
           null
         ],
@@ -12539,14 +12588,14 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich zeige nicht alles in meinem Profil."
       },
       "standard": {
-        "question": "Facebook schlägt dir vor, deine Telefonnummer ins Profil einzutragen. Was machst du?",
+        "question": "Das soziale Netzwerk schlägt dir vor, deine Telefonnummer ins Profil einzutragen. Was machst du?",
         "answers": [
-          "Ich trage sie ein, Facebook fragt ja danach.",
+          "Ich trage sie ein, das soziale Netzwerk fragt ja danach.",
           "Ich trage sie ein, damit alte Freunde mich finden.",
           "Ich lasse das Feld leer."
         ],
         "feedbackWrong": [
-          "Facebook fragt viele Angaben ab, aber du musst nicht alles ausfüllen. Deine Telefonnummer ist privat.",
+          "Das soziale Netzwerk fragt viele Angaben ab, aber du musst nicht alles ausfüllen. Deine Telefonnummer ist privat.",
           "Alte Freunde finden dich über deinen Namen. Deine Nummer sehen dann womöglich auch Fremde.",
           null
         ],
@@ -12640,7 +12689,7 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/lang/Freundschafts-Anfragen": {
       "einfach": {
-        "question": "Du bekommst eine Freundschafts-Anfrage von deinem Kollegen Tom, aber ihr seid bei Facebook schon lange befreundet. Was machst du?",
+        "question": "Du bekommst eine Freundschafts-Anfrage von deinem Kollegen Tom, aber ihr seid im sozialen Netzwerk schon lange befreundet. Was machst du?",
         "answers": [
           "Ich nehme die Anfrage erst einmal nicht an.",
           "Ich nehme an, weil Tom vielleicht ein neues Profil hat.",
@@ -12660,7 +12709,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Ich nehme unbekannte Anfragen nicht sofort an."
       },
       "standard": {
-        "question": "Du bekommst eine Freundschaftsanfrage von deinem Kollegen Tom, obwohl ihr auf Facebook längst befreundet seid. Was machst du?",
+        "question": "Du bekommst eine Freundschaftsanfrage von deinem Kollegen Tom, obwohl ihr im sozialen Netzwerk längst befreundet seid. Was machst du?",
         "answers": [
           "Ich nehme die Anfrage vorerst nicht an.",
           "Ich nehme an, Tom hat wohl ein neues Profil.",
@@ -12812,7 +12861,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Auch das ist gut. Das Bildschirm-Foto ist dein Beweis, und Facebook prüft dann die Nachrichten."
+          "Auch das ist gut. Das Bildschirm-Foto ist dein Beweis, und die App prüft dann die Nachrichten."
         ],
         "feedbackCorrect": "Das Bildschirm-Foto ist dein Beweis. Und wenn du die Person blockierst, kann sie dir keine Nachrichten mehr schicken.",
         "remember": "Ich blockiere, ich melde und ich hole Hilfe."
@@ -12832,7 +12881,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackAuch": [
           null,
           null,
-          "Auch das ist gut. Der Screenshot ist dein Beweis, und Facebook prüft dann die Nachrichten."
+          "Auch das ist gut. Der Screenshot ist dein Beweis, und die App prüft dann die Nachrichten."
         ],
         "feedbackCorrect": "Der Screenshot ist dein Beweis. Nach dem Blockieren kann dir die Person nicht mehr schreiben.",
         "remember": "Ich blockiere, melde und hole mir Hilfe."
@@ -12840,7 +12889,7 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/kurz/Dein Facebook-Profil": {
       "einfach": {
-        "question": "In deinem Facebook-Profil stehen private Angaben, zum Beispiel dein Wohn-Ort. Wer soll diese Angaben sehen?",
+        "question": "In deinem Profil im sozialen Netzwerk stehen private Angaben, zum Beispiel dein Wohn-Ort. Wer soll diese Angaben sehen?",
         "answers": [
           "Alle, weil ich nichts zu verstecken habe.",
           "Nur meine Freunde, und das stelle ich so ein.",
@@ -12860,7 +12909,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Meine privaten Angaben zeige ich nur meinen Freunden."
       },
       "standard": {
-        "question": "In deinem Facebook-Profil stehen private Angaben, etwa dein Wohnort. Wer soll sie sehen?",
+        "question": "In deinem Profil im sozialen Netzwerk stehen private Angaben, etwa dein Wohnort. Wer soll sie sehen?",
         "answers": [
           "Alle, ich habe ja nichts zu verbergen.",
           "Nur meine Freunde, das stelle ich ein.",
@@ -12876,13 +12925,13 @@ const AUFGABEN_VERSIONS = {
           null,
           "Dann sieht die Angabe niemand mehr. Du musst nicht alles ins Profil schreiben."
         ],
-        "feedbackCorrect": "Private Angaben gibst du nur für Freunde frei. Name, aktuelles Profilbild und Titelbild bleiben bei Facebook öffentlich.",
+        "feedbackCorrect": "Private Angaben gibst du nur für Freunde frei. Name, aktuelles Profilbild und Titelbild bleiben im sozialen Netzwerk öffentlich.",
         "remember": "Private Angaben gebe ich nur für Freunde frei."
       }
     },
     "facebook/kurz/Unbekannte Personen": {
       "einfach": {
-        "question": "Bei Facebook bekommst du eine Freundschafts-Anfrage von Jonas Weber. Ihr habt zwei gemeinsame Freunde, aber du kennst Jonas nicht. Was machst du?",
+        "question": "Im sozialen Netzwerk bekommst du eine Freundschafts-Anfrage von Jonas Weber. Ihr habt zwei gemeinsame Freunde, aber du kennst Jonas nicht. Was machst du?",
         "answers": [
           "Ich nehme an, weil wir gemeinsame Freunde haben.",
           "Ich frage erst einen der gemeinsamen Freunde nach Jonas.",
@@ -12902,7 +12951,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Unbekannte Anfragen lehne ich ab."
       },
       "standard": {
-        "question": "Auf Facebook schickt dir Jonas Weber eine Freundschaftsanfrage. Ihr habt zwei gemeinsame Freunde, aber du kennst ihn nicht. Was machst du?",
+        "question": "Im sozialen Netzwerk schickt dir Jonas Weber eine Freundschaftsanfrage. Ihr habt zwei gemeinsame Freunde, aber du kennst ihn nicht. Was machst du?",
         "answers": [
           "Ich nehme an, wir haben ja gemeinsame Freunde.",
           "Ich frage erst einen der gemeinsamen Freunde nach ihm.",
@@ -12924,7 +12973,7 @@ const AUFGABEN_VERSIONS = {
     },
     "facebook/kurz/Komische Nachrichten": {
       "einfach": {
-        "question": "Dein Facebook-Freund Markus schickt dir eine Nachricht mit einem Link: Bist du das in dem Video? Schau mal. Was machst du?",
+        "question": "Dein Freund Markus aus dem sozialen Netzwerk schickt dir eine Nachricht mit einem Link: Bist du das in dem Video? Schau mal. Was machst du?",
         "answers": [
           "Ich tippe nicht auf den Link.",
           "Ich tippe auf den Link, weil ich das Video sehen will.",
@@ -12944,7 +12993,7 @@ const AUFGABEN_VERSIONS = {
         "remember": "Fremde Links tippe ich nicht an."
       },
       "standard": {
-        "question": "Dein Facebook-Freund Markus schickt dir einen Link und schreibt: Bist du das in dem Video? Schau mal. Was machst du?",
+        "question": "Dein Freund Markus aus dem sozialen Netzwerk schickt dir einen Link und schreibt: Bist du das in dem Video? Schau mal. Was machst du?",
         "answers": [
           "Ich öffne den Link nicht.",
           "Ich öffne den Link, ich will das Video sehen.",
@@ -12966,7 +13015,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Du willst ein Foto von deiner neuen Wohnung posten. Woran denkst du zuerst?": {
       "einfach": {
-        "question": "Du bist umgezogen und willst bei Facebook ein Foto von deiner neuen Wohnung posten. Woran denkst du zuerst?",
+        "question": "Du bist umgezogen und willst im sozialen Netzwerk ein Foto von deiner neuen Wohnung posten. Woran denkst du zuerst?",
         "hinweis": "Überlege, was ein Foto von zu Hause über dich zeigen kann.",
         "answers": [
           "Ob die Farben auf dem Foto schön sind.",
@@ -12981,7 +13030,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du prüfst zuerst, wer das Foto sehen kann, denn ein Foto von zu Hause zeigt oft mehr, als man denkt."
       },
       "standard": {
-        "question": "Du bist umgezogen und möchtest ein Foto deiner neuen Wohnung auf Facebook posten. Woran denkst du zuerst?",
+        "question": "Du bist umgezogen und möchtest ein Foto deiner neuen Wohnung im sozialen Netzwerk posten. Woran denkst du zuerst?",
         "hinweis": "Ein Foto von zu Hause verrät oft mehr als nur die Einrichtung.",
         "answers": [
           "Ob die Farben gut wirken.",
@@ -13030,7 +13079,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Jemand schreibt etwas. Du findest es dumm. Wie antwortest du?": {
       "einfach": {
-        "question": "Jemand schreibt bei Facebook einen Kommentar. Du findest ihn dumm. Wie antwortest du?",
+        "question": "Jemand schreibt im sozialen Netzwerk einen Kommentar. Du findest ihn dumm. Wie antwortest du?",
         "hinweis": "Überlege, was du selbst gern lesen würdest.",
         "answers": [
           "Ich antworte freundlich und sachlich.",
@@ -13062,7 +13111,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was kann privat sein?": {
       "einfach": {
-        "question": "Du willst bei Facebook einen öffentlichen Beitrag schreiben. Was davon ist privat?",
+        "question": "Du willst im sozialen Netzwerk einen öffentlichen Beitrag schreiben. Was davon ist privat?",
         "hinweis": "Überlege, welche Angabe nur zu dir gehört.",
         "answers": [
           "Ein Gruß an alle.",
@@ -13077,7 +13126,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Deine Telefon-Nummer ist privat, denn mit ihr können fremde Menschen dich anrufen oder dir schreiben."
       },
       "standard": {
-        "question": "Du schreibst einen öffentlichen Beitrag auf Facebook. Was davon ist privat?",
+        "question": "Du schreibst einen öffentlichen Beitrag im sozialen Netzwerk. Was davon ist privat?",
         "hinweis": "Was gehört nur zu dir?",
         "answers": [
           "Ein Gruß an alle.",
@@ -13131,12 +13180,12 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Alle im Internet können ihn sehen.",
           "Nur meine Freunde können ihn sehen.",
-          "Nur Facebook selbst kann ihn sehen."
+          "Nur das soziale Netzwerk selbst kann ihn sehen."
         ],
         "feedbackWrong": [
           null,
           "Öffentlich gilt nicht nur für Freunde, sondern für alle.",
-          "Nicht nur Facebook sieht den Beitrag. Öffentlich heißt, dass alle im Internet ihn sehen können."
+          "Nicht nur das soziale Netzwerk sieht den Beitrag. Öffentlich heißt, dass alle im Internet ihn sehen können."
         ],
         "feedbackCorrect": "Öffentlich heißt: Alle können den Beitrag sehen, auch Menschen, die du nicht kennst."
       },
@@ -13146,19 +13195,19 @@ const AUFGABEN_VERSIONS = {
         "answers": [
           "Alle im Internet können ihn sehen.",
           "Nur meine Freunde sehen ihn.",
-          "Nur Facebook selbst sieht ihn."
+          "Nur das soziale Netzwerk selbst sieht ihn."
         ],
         "feedbackWrong": [
           null,
           "Öffentlich gilt für alle, nicht nur für deine Freunde.",
-          "Nicht nur Facebook: Öffentlich heißt, dass alle im Internet den Beitrag sehen können."
+          "Nicht nur das soziale Netzwerk: Öffentlich heißt, dass alle im Internet den Beitrag sehen können."
         ],
         "feedbackCorrect": "Öffentlich bedeutet: Jede Person kann den Beitrag sehen – auch Fremde."
       }
     },
     "Du hast ein Foto von einer Kollegin. Du willst es posten. Was machst du?": {
       "einfach": {
-        "question": "Du hast ein Foto von deiner Kollegin. Du willst es bei Facebook posten. Was machst du?",
+        "question": "Du hast ein Foto von deiner Kollegin. Du willst es im sozialen Netzwerk posten. Was machst du?",
         "hinweis": "Auf dem Foto ist eine andere Person. Überlege, ob sie mitbestimmen darf.",
         "answers": [
           "Ich poste das Foto einfach.",
@@ -13173,7 +13222,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Du fragst deine Kollegin vorher, denn sie darf mitbestimmen."
       },
       "standard": {
-        "question": "Du hast ein Foto von einer Kollegin und möchtest es auf Facebook posten. Was tust du?",
+        "question": "Du hast ein Foto von einer Kollegin und möchtest es im sozialen Netzwerk posten. Was tust du?",
         "hinweis": "Auf dem Foto ist eine andere Person. Darf sie mitentscheiden?",
         "answers": [
           "Ich poste es einfach.",
@@ -13194,12 +13243,12 @@ const AUFGABEN_VERSIONS = {
         "hinweis": "Überlege, ob ein alter Beitrag wirklich weg ist.",
         "answers": [
           "Ich mache nichts, weil der Beitrag von allein verschwindet.",
-          "Ich warte, weil Facebook alte Beiträge löscht.",
+          "Ich warte, weil das soziale Netzwerk alte Beiträge löscht.",
           "Ich suche den Beitrag und lösche ihn."
         ],
         "feedbackWrong": [
           "Beiträge verschwinden nicht von allein, sondern bleiben sichtbar. Du kannst sie selbst löschen.",
-          "Facebook löscht alte Beiträge nicht, sie bleiben sichtbar. Du kannst sie selbst löschen.",
+          "Das soziale Netzwerk löscht alte Beiträge nicht, sie bleiben sichtbar. Du kannst sie selbst löschen.",
           null
         ],
         "feedbackCorrect": "Alte Beiträge bleiben sichtbar, und andere können sie heute noch sehen. Deshalb löschst du den Beitrag selbst."
@@ -13209,12 +13258,12 @@ const AUFGABEN_VERSIONS = {
         "hinweis": "Verschwindet ein alter Beitrag wirklich von selbst?",
         "answers": [
           "Nichts, der Beitrag verschwindet mit der Zeit von selbst.",
-          "Ich warte, denn Facebook löscht alte Beiträge.",
+          "Ich warte, denn das soziale Netzwerk löscht alte Beiträge.",
           "Ich suche den Beitrag und lösche ihn."
         ],
         "feedbackWrong": [
           "Beiträge verschwinden nicht von selbst, sie bleiben sichtbar. Du kannst sie aber jederzeit selbst löschen.",
-          "Facebook löscht alte Beiträge nicht, sie bleiben sichtbar. Du kannst sie aber jederzeit selbst löschen.",
+          "Das soziale Netzwerk löscht alte Beiträge nicht, sie bleiben sichtbar. Du kannst sie aber jederzeit selbst löschen.",
           null
         ],
         "feedbackCorrect": "Alte Beiträge bleiben sichtbar – andere können sie auch heute noch sehen. Deshalb löschst du den Beitrag selbst."
@@ -13222,7 +13271,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was ist gut im Profil?": {
       "einfach": {
-        "question": "Du füllst dein Facebook-Profil aus. Was trägst du dort ein?",
+        "question": "Du füllst dein Profil im sozialen Netzwerk aus. Was trägst du dort ein?",
         "hinweis": "Überlege, was wirklich in deinem Profil stehen muss.",
         "answers": [
           "Nur Angaben, die wirklich nötig sind.",
@@ -13237,7 +13286,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Viele Menschen können dein Profil sehen. Deshalb trägst du dort nur Angaben ein, die wirklich nötig sind."
       },
       "standard": {
-        "question": "Du füllst dein Facebook-Profil aus. Was gehört hinein?",
+        "question": "Du füllst dein Profil im sozialen Netzwerk aus. Was gehört hinein?",
         "hinweis": "Was muss wirklich in deinem Profil stehen?",
         "answers": [
           "Nur Angaben, die wirklich nötig sind.",
@@ -13254,7 +13303,7 @@ const AUFGABEN_VERSIONS = {
     },
     "Was ist eine gute Regel für Facebook?": {
       "einfach": {
-        "question": "Welche Regel hilft dir bei Facebook?",
+        "question": "Welche Regel hilft dir im sozialen Netzwerk?",
         "hinweis": "Ein Beitrag ist schnell gepostet, aber schwer zurückzuholen.",
         "answers": [
           "Ich teile immer alles sofort.",
@@ -13269,7 +13318,7 @@ const AUFGABEN_VERSIONS = {
         "feedbackCorrect": "Viele Menschen können einen Beitrag sehen. Deshalb prüfst du ihn vorher und postest ihn erst dann."
       },
       "standard": {
-        "question": "Welche Regel ist bei Facebook sinnvoll?",
+        "question": "Welche Regel ist im sozialen Netzwerk sinnvoll?",
         "hinweis": "Ein Beitrag ist schnell veröffentlicht, aber schwer zurückzuholen.",
         "answers": [
           "Immer alles sofort teilen.",
@@ -13295,31 +13344,31 @@ const THEMA_VERSIONS = {
   whatsapp: {
     einfach: {
       desc: "Nachrichten, Links und Gruppen sicher nutzen und Codes geheim halten",
-      learningGoals: ["Was du bei Nachrichten von fremden Nummern tun kannst", "Warum du deinen WhatsApp-Code nicht weitergibst", "Wie du eine Bitte um Geld zuerst prüfst"],
-      transfer: "Schau heute in deine WhatsApp-Chats und überlege, ob du die Personen wirklich kennst.",
-      helpQuestions: ["Kenne ich die Nummer wirklich?", "Setzt mich die Nachricht unter Druck?", "Habe ich den Link geprüft?", "Will jemand Geld oder einen Code von mir?"],
-      memoryRules: ["Unbekannte Links öffne ich erst nach dem Prüfen.", "Meinen WhatsApp-Code gebe ich niemandem weiter.", "Bei fremden Nummern prüfe ich zuerst, wer schreibt.", "An fremde Nummern schicke ich kein Geld.", "Fotos prüfe ich, bevor ich sie sende.", "Wenn mir etwas Stress macht, mache ich eine Pause."]
+      learningGoals: ["Was du bei Nachrichten von fremden Nummern tun kannst", "Warum du deinen Anmelde-Code nicht weitergibst", "Wie du eine Bitte um Geld zuerst prüfst"],
+      transfer: "Schau heute in deine Chats und überlege, ob du die Personen wirklich kennst.",
+      helpQuestions: ["Kenne ich die Nummer wirklich?", "Setzt mich die Nachricht unter Druck?", "Wie kann ich die Nachricht ohne den Link prüfen?", "Will jemand Geld oder einen Code von mir?"],
+      memoryRules: ["Fremde Links öffne ich nicht. Ich prüfe die Nachricht auf einem anderen Weg. Bei einer verdächtigen Paket-Nachricht öffne ich die Paket-App selbst.", "Meinen Anmelde-Code gebe ich niemandem weiter.", "Bei fremden Nummern prüfe ich zuerst, wer schreibt.", "An fremde Nummern schicke ich kein Geld.", "Fotos prüfe ich, bevor ich sie sende.", "Wenn mir etwas Stress macht, mache ich eine Pause."]
     },
     standard: {
       desc: "Mit Nachrichten, Links und Gruppen sicher umgehen und Zugangscodes schützen",
-      learningGoals: ["Nachrichten von unbekannten Nummern prüfen", "Den WhatsApp-Code für dich behalten", "Geldbitten vor einer Zahlung überprüfen"],
-      transfer: "Geh heute deine WhatsApp-Chats durch: Kennst du die Personen hinter den Nummern tatsächlich?",
-      helpQuestions: ["Weiß ich, wer hinter dieser Nummer steckt?", "Drängt mich die Nachricht zu einer schnellen Entscheidung?", "Habe ich den Link vor dem Öffnen geprüft?", "Geht es um Geld oder einen Zugangscode?"],
-      memoryRules: ["Ich öffne unbekannte Links erst, nachdem ich sie geprüft habe.", "Mein WhatsApp-Code bleibt bei mir.", "Bei unbekannten Nummern prüfe ich die Person dahinter.", "Ich überweise kein Geld an unbekannte Nummern.", "Vor dem Senden schaue ich Fotos genau an.", "Bei Stress nehme ich mir eine Pause."]
+      learningGoals: ["Nachrichten von unbekannten Nummern prüfen", "Den Anmelde-Code für dich behalten", "Geldbitten vor einer Zahlung überprüfen"],
+      transfer: "Geh heute deine Chats durch: Kennst du die Personen hinter den Nummern tatsächlich?",
+      helpQuestions: ["Weiß ich, wer hinter dieser Nummer steckt?", "Drängt mich die Nachricht zu einer schnellen Entscheidung?", "Über welchen bekannten Weg kann ich die Nachricht prüfen?", "Geht es um Geld oder einen Zugangscode?"],
+      memoryRules: ["Links aus verdächtigen Nachrichten öffne ich nicht. Ich prüfe die Nachricht direkt in der App oder über einen bekannten Kontakt.", "Mein Anmelde-Code bleibt bei mir.", "Bei unbekannten Nummern prüfe ich die Person dahinter.", "Ich überweise kein Geld an unbekannte Nummern.", "Vor dem Senden schaue ich Fotos genau an.", "Bei Stress nehme ich mir eine Pause."]
     }
   },
   facebook: {
     einfach: {
       desc: "Prüfen, wer Beiträge und Profilangaben sieht, und Kontakte bewusst auswählen",
       learningGoals: ["Wie du einstellst, wer einzelne Profilangaben sehen darf", "Was du bei Anfragen von unbekannten Personen tun kannst", "Welche privaten Daten du nicht öffentlich teilst"],
-      transfer: "Prüfe heute bei einem Facebook-Beitrag, wer ihn sehen kann.",
+      transfer: "Prüfe heute bei einem Beitrag im Netzwerk, wer ihn sehen kann.",
       helpQuestions: ["Wer kann diesen Beitrag oder diese Angabe sehen?", "Kenne ich die Person wirklich?", "Ist mein Kommentar respektvoll?", "Brauche ich Hilfe dabei?"],
       memoryRules: ["Ich teile nicht alle Beiträge öffentlich.", "Freundschafts-Anfragen prüfe ich, bevor ich sie annehme.", "Ich schreibe so, dass ich andere respektiere.", "Wenn ich beleidigt werde, darf ich mir Hilfe holen."]
     },
     standard: {
       desc: "Sichtbarkeit von Beiträgen und Profilangaben prüfen und Kontakte bewusst wählen",
       learningGoals: ["Die Sichtbarkeit einzelner Profilangaben einstellen", "Mit Kontaktanfragen unbekannter Personen umgehen", "Private Angaben vor einer öffentlichen Veröffentlichung schützen"],
-      transfer: "Sieh dir heute bei einem Facebook-Beitrag an, für wen er sichtbar ist.",
+      transfer: "Sieh dir heute bei einem Beitrag im Netzwerk an, für wen er sichtbar ist.",
       helpQuestions: ["Für wen ist dieser Beitrag oder diese Angabe sichtbar?", "Weiß ich, wer hinter dem Profil steckt?", "Schreibe ich respektvoll?", "Möchte ich Unterstützung dabei?"],
       memoryRules: ["Ich veröffentliche nicht jeden Beitrag für alle.", "Ich prüfe eine Kontaktanfrage, bevor ich sie annehme.", "Ich gehe in meinen Kommentaren respektvoll mit anderen um.", "Bei Beleidigungen kann ich Unterstützung holen."]
     }
@@ -13328,14 +13377,14 @@ const THEMA_VERSIONS = {
     einfach: {
       desc: "Fotos vor dem Teilen prüfen und mit Standortangaben und Nachrichten bewusst umgehen",
       learningGoals: ["Was du vor dem Teilen eines Fotos prüfst", "Warum du deinen Standort nicht allen zeigen musst", "Was gefälschte Profile sind und wie du sie prüfen kannst"],
-      transfer: "Schau heute in den Instagram-Einstellungen nach, ob dein Konto privat ist.",
+      transfer: "Schau heute in den Einstellungen der Foto-App nach, ob dein Konto privat ist.",
       helpQuestions: ["Was ist auf dem Foto auch im Hintergrund zu sehen?", "Zeige ich damit meinen Standort?", "Kenne ich die Person hinter dem Profil?", "Macht mir ein Kommentar Druck oder Angst?"],
       memoryRules: ["Ich prüfe Fotos, bevor ich sie teile.", "Ich schütze die Angaben zu meinem Standort.", "Fremden Personen schicke ich keine privaten Fotos.", "Bei verletzenden Kommentaren darf ich Hilfe holen."]
     },
     standard: {
       desc: "Fotos, Standortangaben und Nachrichten vor dem Teilen oder Antworten prüfen",
       learningGoals: ["Fotos vor dem Veröffentlichen prüfen", "Den eigenen Standort bewusst schützen", "Gefälschte Profile erkennen und überprüfen"],
-      transfer: "Sieh heute in deinen Instagram-Einstellungen nach, ob dein Konto auf privat steht.",
+      transfer: "Sieh heute in den Einstellungen deiner Foto-App nach, ob dein Konto auf privat steht.",
       helpQuestions: ["Welche Informationen zeigt das Foto, auch im Hintergrund?", "Ist mein Standort erkennbar?", "Weiß ich, wer hinter diesem Profil steckt?", "Setzt mich ein Kommentar unter Druck oder macht er mir Angst?"],
       memoryRules: ["Vor dem Posten prüfe ich den gesamten Bildinhalt.", "Ich schütze Informationen über meinen Standort.", "Ich sende unbekannten Personen keine privaten Fotos.", "Bei verletzenden Kommentaren hole ich mir bei Bedarf Unterstützung."]
     }
@@ -13344,14 +13393,14 @@ const THEMA_VERSIONS = {
     einfach: {
       desc: "Videos und Werbung prüfen und die eigenen Pausen bestimmen",
       learningGoals: ["Wie du prüfst, ob die Aussage in einem Video stimmt", "Wie du Werbung in Videos erkennst", "Wie du Pausen machst und auf dich achtest"],
-      transfer: "Achte heute bei einem YouTube-Video darauf, ob es Werbung ist oder Werbung enthält.",
+      transfer: "Achte heute bei einem Video darauf, ob es Werbung ist oder Werbung enthält.",
       helpQuestions: ["Ist das Video Werbung oder enthält es Werbung?", "Habe ich geprüft, ob die Aussage stimmt?", "Tut mir das Video gut?", "Möchte ich jetzt eine Pause machen?"],
       memoryRules: ["Ich glaube eine Aussage nicht sofort.", "Nach einem Video kaufe ich nicht sofort etwas.", "Gefährliche Dinge aus Videos mache ich nicht nach.", "Ich darf ein Video jederzeit stoppen."]
     },
     standard: {
       desc: "Videoaussagen und Werbung prüfen und Pausen selbst bestimmen",
-      learningGoals: ["Aussagen in Videos mit anderen Quellen überprüfen", "Werbung bei YouTube erkennen", "Pausen einlegen und auf das eigene Wohlbefinden achten"],
-      transfer: "Schau heute bei einem YouTube-Video genauer hin: Enthält es Werbung?",
+      learningGoals: ["Aussagen in Videos mit anderen Quellen überprüfen", "Werbung in Videos erkennen", "Pausen einlegen und auf das eigene Wohlbefinden achten"],
+      transfer: "Schau heute bei einem Video genauer hin: Enthält es Werbung?",
       helpQuestions: ["Wird hier für etwas geworben?", "Stimmt die Aussage auch nach dem Überprüfen?", "Wie geht es mir mit diesem Video?", "Brauche ich gerade eine Pause?"],
       memoryRules: ["Ich prüfe Aussagen, bevor ich sie glaube.", "Ich kaufe nach einer Empfehlung im Video nicht vorschnell.", "Gefährliche Aktionen aus Videos mache ich nicht nach.", "Ich entscheide, wann ich ein Video stoppe."]
     }
@@ -13359,15 +13408,15 @@ const THEMA_VERSIONS = {
   snapchat: {
     einfach: {
       desc: "Mit Bildern und Standortangaben bewusst umgehen und bei Druck selbst entscheiden",
-      learningGoals: ["Warum andere auch einen verschwundenen Snap gespeichert haben können", "Wie du deinen Standort schützt", "Was du tun kannst, wenn jemand Druck macht"],
-      transfer: "Schau heute in Snapchat nach, wer deinen Standort auf der Karte sehen kann.",
+      learningGoals: ["Warum andere auch ein verschwundenes Foto gespeichert haben können", "Wie du deinen Standort schützt", "Was du tun kannst, wenn jemand Druck macht"],
+      transfer: "Schau heute im Bild-Chat nach, wer deinen Standort auf der Karte sehen kann.",
       helpQuestions: ["Kann die andere Person das Bild speichern?", "Will ich meinen Standort wirklich zeigen?", "Setzt mich jemand unter Druck?", "Kenne ich die Person wirklich?"],
       memoryRules: ["Andere können Bilder speichern, auch wenn sie später verschwinden.", "Ich schütze die Angaben zu meinem Standort.", "Ich prüfe, wen ich als Kontakt annehme.", "Wenn mir jemand Druck macht, darf ich Nein sagen."]
     },
     standard: {
       desc: "Bilder und Standort bewusst teilen und mit Druck umgehen",
-      learningGoals: ["Verstehen, dass empfangene Snaps gespeichert sein können", "Den eigenen Standort bewusst schützen", "Bei Druck selbst entscheiden und Unterstützung finden"],
-      transfer: "Prüfe heute auf der Snapchat-Karte, für wen dein Standort sichtbar ist.",
+      learningGoals: ["Verstehen, dass empfangene kurze Foto-Nachrichten gespeichert sein können", "Den eigenen Standort bewusst schützen", "Bei Druck selbst entscheiden und Unterstützung finden"],
+      transfer: "Prüfe heute auf der Bild-Chat-Karte, für wen dein Standort sichtbar ist.",
       helpQuestions: ["Kann jemand eine Kopie dieses Bildes behalten?", "Möchte ich meinen Standort teilen?", "Drängt mich jemand zu etwas?", "Weiß ich, mit wem ich Kontakt habe?"],
       memoryRules: ["Auch vorübergehend sichtbare Bilder lassen sich speichern.", "Ich schütze Informationen über meinen Standort.", "Ich wähle meine Kontakte bewusst aus.", "Auch unter Druck darf ich Nein sagen."]
     }
@@ -13375,15 +13424,15 @@ const THEMA_VERSIONS = {
   tiktok: {
     einfach: {
       desc: "Videos und Trends prüfen, private Daten schützen und Pausen machen",
-      learningGoals: ["Warum TikTok dir bestimmte Videos zeigt", "Was du bei Nachrichten und Kontakten prüfst", "Wie du Pausen machst und auf dich achtest"],
-      transfer: "Achte heute darauf, wie lange du TikTok-Videos schaust. Mach danach eine Pause.",
+      learningGoals: ["Warum die Video-App dir bestimmte Videos zeigt", "Was du bei Nachrichten und Kontakten prüfst", "Wie du Pausen machst und auf dich achtest"],
+      transfer: "Achte heute darauf, wie lange du kurze Videos schaust. Mach danach eine Pause.",
       helpQuestions: ["Ist es sicher, bei diesem Trend mitzumachen?", "Tut mir das Video gut?", "Will jemand private Daten von mir?", "Möchte ich jetzt eine Pause machen?"],
       memoryRules: ["Bei gefährlichen Trends mache ich nicht mit.", "Ich nehme mir Pausen vom Schauen.", "Meine privaten Daten schütze ich.", "Ich prüfe ein Video, bevor ich es poste.", "Auch ein Video kann etwas Falsches zeigen."]
     },
     standard: {
       desc: "Mit Videos, Trends und Nachrichten bewusst umgehen und Pausen selbst bestimmen",
-      learningGoals: ["Verstehen, warum TikTok ähnliche Videos empfiehlt", "Nachrichten und Kontakte vor einer Antwort prüfen", "TikTok so nutzen, dass du auf dein Wohlbefinden achtest"],
-      transfer: "Behalte heute im Blick, wie lange du TikTok-Videos anschaust, und leg anschließend eine Pause ein.",
+      learningGoals: ["Verstehen, warum die Video-App ähnliche Videos empfiehlt", "Nachrichten und Kontakte vor einer Antwort prüfen", "Die Video-App so nutzen, dass du auf dein Wohlbefinden achtest"],
+      transfer: "Behalte heute im Blick, wie lange du kurze Videos anschaust, und leg anschließend eine Pause ein.",
       helpQuestions: ["Kann ich bei diesem Trend sicher mitmachen?", "Wie geht es mir beim Anschauen?", "Fragt jemand nach persönlichen Angaben?", "Ist jetzt Zeit für meine Pause?"],
       memoryRules: ["Gefährliche Trends lasse ich aus.", "Ich unterbreche das Schauen für eine Pause.", "Ich gehe mit meinen privaten Daten bewusst um.", "Vor dem Veröffentlichen prüfe ich den Inhalt des Videos.", "Videos sind nicht automatisch echt."]
     }
@@ -13504,7 +13553,7 @@ const THEMA_VERSIONS = {
      allen Stufen wortgleich und stehen deshalb nur in topics.js. */
   hilfe: {
     "einfach": {
-      "desc": "Selbst lösen, erst stoppen und die passende Hilfe holen",
+      "desc": "Erst stoppen und nachsehen, was du selbst tun kannst. Bei Bedarf passende Hilfe holen.",
       "transfer": "Überlege heute, wer dir bei einem Problem mit dem Handy hilft und wer dir bei Angst oder Druck hilft. Das kann auch dieselbe Person sein. Du kannst die Nummern in deinem Handy speichern.",
       "learningGoals": [
         "Erkennen, was für ein Problem du hast.",
@@ -13522,7 +13571,7 @@ const THEMA_VERSIONS = {
       ]
     },
     "standard": {
-      "desc": "Selbst lösen, erst stoppen, passende Hilfe holen",
+      "desc": "Bei einem Problem innehalten, mögliche Ursachen prüfen und bei Bedarf gezielt Hilfe holen.",
       "transfer": "Überleg heute, wer dir bei einem Handy-Problem helfen kann – und wer bei Angst oder Druck. Das kann auch dieselbe Person sein. Wenn du magst, speicherst du die Nummern im Handy.",
       "learningGoals": [
         "Erkennen, um welche Art von Problem es geht.",
@@ -13551,158 +13600,164 @@ const ANWENDEN_ERGAENZUNGEN = {
   "betrug": {
     "neueSituation": {
       "einstieg": {
-        "leicht": "Du leihst gern Bücher. Du nutzt die App von deiner Bücherei. Dann kommt diese E-Mail.",
-        "einfach": "Du leihst gern Bücher und nutzt die App von deiner Bücherei. Jetzt bekommst du diese E-Mail.",
-        "standard": "Du nutzt regelmäßig deine Bücherei und hast ihre App eingerichtet. Dann erhältst du diese E-Mail."
+        "leicht": "Du hörst gern Musik. Du nutzt eine Musik-App. Dafür bezahlst du jeden Monat. Dann kommt diese SMS.",
+        "einfach": "Du hörst gern Musik und bezahlst jeden Monat für eine Musik-App. Jetzt bekommst du diese SMS.",
+        "standard": "Du hörst regelmäßig Musik und hast dafür ein Abo bei einer Musik-App. Dann erhältst du diese SMS."
       },
       "kanal": {
-        "leicht": "E-Mail",
-        "einfach": "E-Mail",
-        "standard": "E-Mail"
+        "leicht": "SMS",
+        "einfach": "SMS",
+        "standard": "SMS"
       },
       "inhalt": [
         {
           "typ": "nachricht",
           "von": {
-            "leicht": "Bücherei-Service",
-            "einfach": "Bücherei-Service",
-            "standard": "Bücherei-Service"
+            "leicht": "Musik-Service",
+            "einfach": "Musik-Service",
+            "standard": "Musik-Service"
           },
           "text": {
-            "leicht": "Dein Konto muss heute bestätigt werden. Sonst kannst du keine Bücher mehr ausleihen. Gib hier deine Bank-Daten ein: Konto bestätigen.",
-            "einfach": "Bestätige dein Konto bitte bis heute Abend. Sonst kannst du keine Bücher mehr ausleihen. Gib deine Bank-Daten über den Link Konto bestätigen ein.",
-            "standard": "Bitte bestätige dein Konto bis heute Abend, damit du weiter Bücher ausleihen kannst. Gib dazu deine Bankdaten über den Link Konto bestätigen ein."
+            "leicht": "Ihr Abo endet heute. Dann wird Ihre Musik gelöscht. Geben Sie hier Ihre Karten-Nummer ein: Abo verlängern.",
+            "einfach": "Ihr Abo endet heute. Dann werden Ihre Musik-Listen gelöscht. Geben Sie Ihre Karten-Nummer über den Link Abo verlängern ein.",
+            "standard": "Ihr Abo endet heute, und Ihre Musiklisten werden gelöscht. Verlängern Sie es, indem Sie Ihre Kartennummer über den Link Abo verlängern eingeben."
           }
         },
         {
           "typ": "hinweis",
           "text": {
-            "leicht": "Du hast diese E-Mail nicht erwartet. In der App hast du noch nicht nachgesehen.",
-            "einfach": "Die E-Mail kommt unerwartet. In deiner Bücherei-App hast du noch nicht nachgesehen.",
-            "standard": "Die Aufforderung kommt unerwartet. Du hast dein Konto in der Bücherei-App noch nicht geprüft."
+            "leicht": "Du hast diese SMS nicht erwartet. In der App hast du noch nicht nachgesehen.",
+            "einfach": "Die SMS kommt unerwartet. In deiner Musik-App hast du noch nicht nachgesehen.",
+            "standard": "Die Nachricht kommt unerwartet. Du hast dein Abo in der Musik-App noch nicht geprüft."
           }
         }
       ],
       "fragen": [
         {
-          "id": "betrug/neu/buecherei-forderung",
-          "question": "Die E-Mail macht dir Druck. Du sollst Bank-Daten eingeben. Wie prüfst du die Forderung?",
+          "id": "betrug/neu/musik-abo",
+          "question": "Die SMS macht dir Druck. Du sollst deine Karten-Nummer eingeben. Wie prüfst du das?",
           "answers": [
-            "Ich rufe die Bücherei über meine bekannte Nummer an.",
-            "Ich gebe die Bank-Daten über den Link ein. Dann ist es erledigt.",
-            "Ich öffne die Bücherei-App selbst. Ich prüfe mein Konto."
+            "Ich gebe die Karten-Nummer ein. Dann läuft die Musik weiter.",
+            "Ich öffne die Musik-App selbst. Ich prüfe mein Abo.",
+            "Ich lösche die SMS. Ich tippe nicht auf den Link."
           ],
-          "feedbackCorrect": "Du nutzt deine eigene Bücherei-App. Du prüfst dort die Meldung. Den Link aus der E-Mail brauchst du nicht.",
+          "feedbackCorrect": "Du öffnest deine eigene Musik-App. Dort siehst du dein Abo. Den Link aus der SMS brauchst du nicht.",
           "feedbackWrong": [
+            "Der Link kann zu einer falschen Seite führen. Dann bekommen Betrüger deine Karten-Nummer. Prüfe in deiner eigenen App.",
             null,
-            "Der Link kann zu einer falschen Seite führen. Prüfe über deine eigene App oder die bekannte Nummer.",
             null
           ],
-          "hinweis": "Wie erreichst du die Bücherei ohne den Link aus der E-Mail?",
+          "hinweis": "Wie siehst du dein Abo ohne den Link aus der SMS?",
           "remember": "Ich öffne die App selbst. Oder ich rufe eine bekannte Nummer an.",
           "feedbackAuch": [
-            "Du nutzt die bekannte Nummer. So prüfst du direkt bei der Bücherei.",
             null,
-            null
+            null,
+            "So bekommt niemand deine Daten. In deiner App siehst du auch: Endet dein Abo wirklich?"
           ],
-          "correctIndex": 2,
+          "correctIndex": 1,
           "nachFehler": true,
           "auchMoeglich": [
-            0
+            2
           ]
         },
         {
-          "id": "betrug/neu/buecherei-passwort",
-          "question": "Stell dir vor: Du hast dein Passwort über den Link eingegeben. Die Bücherei hat die E-Mail nicht geschickt. Was machst du jetzt?",
+          "id": "betrug/neu/musik-passwort",
+          "question": "Stell dir vor: Du hast dein Passwort über den Link eingegeben. Die SMS war nicht von der Musik-App. Was machst du jetzt?",
           "answers": [
-            "Ich ändere mein Passwort in der echten App. Bei Bedarf hole ich Hilfe.",
-            "Ich warte erst ein paar Tage. Vielleicht passiert mit meinem Konto nichts."
+            "Ich lösche die SMS. Dann ist alles erledigt.",
+            "Ich warte ein paar Tage. Vielleicht passiert nichts.",
+            "Ich ändere mein Passwort in der echten App."
           ],
-          "feedbackCorrect": "Du änderst dein Passwort über die echte App. Bei Fragen hilft dir die Bücherei. Du musst dich nicht schämen.",
+          "feedbackCorrect": "Du änderst dein Passwort in der echten App. Nutzt du das Passwort auch woanders? Dann ändere es auch dort. Du musst dich nicht schämen.",
           "feedbackWrong": [
-            null,
-            "Jemand kann dein Passwort benutzen. Warte nicht unnötig. Ändere es über die echte App. Du darfst dir helfen lassen."
+            "Die falsche Seite hat dein Passwort schon. Das Löschen der SMS ändert daran nichts. Ändere das Passwort in der echten App.",
+            "Jemand kann dein Passwort sofort benutzen. Ändere es in der echten App. Du darfst dir helfen lassen.",
+            null
           ],
-          "hinweis": "Du hast ein Passwort auf einer falschen Seite eingegeben. Wie schützt du dein Konto jetzt?",
+          "hinweis": "Dein Passwort steht jetzt auf einer falschen Seite. Wie schützt du dein Konto?",
           "remember": "Betrug ist nicht meine Schuld. Ich hole mir Hilfe.",
-          "correctIndex": 0,
+          "correctIndex": 2,
           "nachFehler": true
         }
       ],
       "segmentiert": true
     },
     "aufgabenVersionen": {
-      "betrug/neu/buecherei-forderung": {
+      "betrug/neu/musik-abo": {
         "einfach": {
-          "question": "Die unerwartete E-Mail setzt dich unter Druck und verlangt Bank-Daten. Wie prüfst du die Forderung?",
+          "question": "Die unerwartete SMS setzt dich unter Druck und will deine Karten-Nummer. Wie prüfst du das?",
           "answers": [
-            "Ich rufe die Bücherei unter der Nummer an, die ich schon kenne.",
-            "Ich gebe meine Bank-Daten über den Link ein, damit es schnell erledigt ist.",
-            "Ich öffne meine Bücherei-App selbst und prüfe mein Konto."
+            "Ich gebe meine Karten-Nummer über den Link ein, damit die Musik weiterläuft.",
+            "Ich öffne meine Musik-App selbst und prüfe dort mein Abo.",
+            "Ich lösche die SMS und tippe nicht auf den Link."
           ],
-          "feedbackCorrect": "Du prüfst die Forderung in deiner selbst geöffneten Bücherei-App. So musst du dem Link aus der E-Mail nicht vertrauen.",
+          "feedbackCorrect": "Du prüfst dein Abo in der App, die du selbst geöffnet hast. So musst du dem Link aus der SMS nicht vertrauen.",
           "feedbackWrong": [
+            "Der Link kann auf eine falsche Seite führen, die deine Karten-Nummer abfragt. Prüfe über die eigene App.",
             null,
-            "Der Link kann auf eine falsche Seite führen. Prüfe über die eigene App oder eine bekannte Nummer.",
             null
           ],
-          "hinweis": "Überlege, wie du die Bücherei unabhängig von der E-Mail erreichen kannst.",
+          "hinweis": "Überlege, wo du dein Abo ohne die SMS ansehen kannst.",
           "remember": "Ich öffne die App selbst oder rufe eine schon bekannte Nummer an.",
           "feedbackAuch": [
-            "Du rufst unter einer unabhängig bekannten Nummer an und klärst die Forderung direkt mit der Bücherei.",
             null,
-            null
+            null,
+            "So gelangen deine Daten nicht an Fremde. In deiner App kannst du außerdem sehen, ob dein Abo wirklich endet."
           ]
         },
         "standard": {
-          "question": "Eine unerwartete E-Mail verlangt unter Zeitdruck deine Bankdaten. Wie überprüfst du die Aufforderung?",
+          "question": "Eine unerwartete SMS verlangt unter Zeitdruck deine Kartennummer. Wie überprüfst du die Aufforderung?",
           "answers": [
-            "Ich rufe die Bücherei über eine bereits bekannte Telefonnummer an.",
-            "Ich gebe die Bankdaten über den Link ein, um die Forderung schnell zu erledigen.",
-            "Ich starte die eingerichtete Bücherei-App selbst und prüfe mein Konto."
+            "Ich gebe die Kartennummer über den Link ein, damit mein Abo weiterläuft.",
+            "Ich öffne die eingerichtete Musik-App selbst und prüfe mein Abo.",
+            "Ich lösche die SMS, ohne den Link anzutippen."
           ],
-          "feedbackCorrect": "Du wählst einen unabhängigen Zugang zur Bücherei. Den fraglichen Link brauchst du dafür nicht zu öffnen.",
+          "feedbackCorrect": "Du nutzt einen Zugang, der nicht aus der Nachricht stammt. Dort siehst du, ob mit deinem Abo wirklich etwas nicht stimmt.",
           "feedbackWrong": [
+            "Hinter dem Link kann eine gefälschte Seite stehen, die deine Kartendaten abgreift. Prüfe die Aufforderung unabhängig davon.",
             null,
-            "Eine unerwartete Mail kann auf eine gefälschte Seite führen. Prüfe die Aufforderung unabhängig.",
             null
           ],
-          "hinweis": "Welcher Kontaktweg stammt nicht aus der fraglichen E-Mail?",
+          "hinweis": "Welcher Weg zu deinem Abo stammt nicht aus der fraglichen SMS?",
           "remember": "Ich öffne die App selbst oder rufe eine Nummer an, die ich schon kenne.",
           "feedbackAuch": [
-            "Auch der Anruf über eine bereits bekannte Nummer ist eine unabhängige Prüfung bei der Bücherei.",
             null,
-            null
+            null,
+            "So gelangen keine Daten auf die verlinkte Seite. Ob dein Abo wirklich endet, zeigt dir die App."
           ]
         }
       },
-      "betrug/neu/buecherei-passwort": {
+      "betrug/neu/musik-passwort": {
         "einfach": {
-          "question": "Stell dir vor, du hast dein Passwort über den Link eingegeben. Die Bücherei bestätigt, dass sie die E-Mail nicht geschickt hat. Was tust du jetzt?",
+          "question": "Stell dir vor, du hast dein Passwort über den Link eingegeben. Die SMS war nicht von der Musik-App. Was tust du jetzt?",
           "answers": [
-            "Ich ändere mein Passwort in der echten App und hole bei Bedarf Hilfe.",
-            "Ich warte ein paar Tage, weil vielleicht nichts mit dem Konto passiert."
+            "Ich lösche die SMS, weil die Sache damit für mich erledigt ist.",
+            "Ich warte ein paar Tage, weil vielleicht gar nichts passiert.",
+            "Ich ändere mein Passwort gleich in der echten App."
           ],
-          "feedbackCorrect": "Du änderst dein Passwort über den echten Zugang. Wenn du Hilfe brauchst, fragst du bei der Bücherei nach. Betrug kann jedem passieren.",
+          "feedbackCorrect": "Du änderst dein Passwort über den echten Zugang. Wenn du dasselbe Passwort woanders nutzt, änderst du es auch dort. Betrug kann jedem passieren.",
           "feedbackWrong": [
-            null,
-            "Jemand kann das eingegebene Passwort benutzen. Ändere es zeitnah über die echte App und hol dir bei Bedarf Hilfe."
+            "Dein Passwort ist schon eingegeben. Daran ändert das Löschen der SMS nichts. Ändere das Passwort in der echten App.",
+            "Das Passwort kann schnell benutzt werden. Ändere es gleich über die echte App und hol dir bei Bedarf Hilfe.",
+            null
           ],
-          "hinweis": "Was kannst du jetzt tun, damit das verratene Passwort nicht weiter benutzt wird?",
+          "hinweis": "Was kannst du jetzt tun, damit niemand das eingegebene Passwort weiter benutzt?",
           "remember": "Nach einem Betrug hole ich mir passende Hilfe."
         },
         "standard": {
-          "question": "Angenommen, du hast dein Passwort auf der verlinkten Seite eingegeben. Die Bücherei bestätigt, dass die Mail gefälscht ist. Wie reagierst du?",
+          "question": "Angenommen, du hast dein Passwort auf der verlinkten Seite eingegeben. Die SMS stammt nicht vom Musikdienst. Wie reagierst du?",
           "answers": [
-            "Ich ändere das Passwort über die echte App und hole nötigenfalls Hilfe.",
-            "Ich warte einige Tage ab; vielleicht wird mein Konto nicht benutzt."
+            "Ich lösche die SMS, damit ist der Vorfall für mich abgeschlossen.",
+            "Ich warte einige Tage ab; vielleicht wird mein Konto nicht benutzt.",
+            "Ich ändere das Passwort umgehend über die echte App."
           ],
-          "feedbackCorrect": "Du änderst das offengelegte Passwort über einen echten Zugang. Bei Problemen unterstützt dich die Bücherei. Du musst dich dafür nicht schämen.",
+          "feedbackCorrect": "Mit dem neuen Passwort ist das offengelegte wertlos. Nutzt du es auch bei anderen Diensten, änderst du es dort ebenfalls. Du musst dich dafür nicht schämen.",
           "feedbackWrong": [
-            null,
-            "Mit dem Passwort kann ein fremder Zugriff möglich sein. Reagiere zeitnah und ändere es über den echten Zugang."
+            "Die Eingabe ist bereits auf der falschen Seite angekommen. Das Löschen der SMS macht das nicht rückgängig.",
+            "Mit dem Passwort ist ein fremder Zugriff jederzeit möglich. Reagiere sofort und ändere es über den echten Zugang.",
+            null
           ],
-          "hinweis": "Wie verhinderst du, dass das offengelegte Passwort weiter zum Anmelden genutzt wird?",
+          "hinweis": "Wie verhinderst du, dass sich jemand mit dem offengelegten Passwort anmeldet?",
           "remember": "Nach einem Betrug hole ich mir passende Unterstützung."
         }
       }
@@ -13848,8 +13903,8 @@ const ANWENDEN_ERGAENZUNGEN = {
     "neueSituation": {
       "einstieg": {
         "leicht": "Du hast ein Bücher-Regal gebaut. Du willst deinen Freunden ein Foto zeigen.",
-        "einfach": "Du hast ein Bücherregal gebaut und möchtest deinen Freunden auf Facebook ein Foto davon zeigen.",
-        "standard": "Dein selbst gebautes Bücherregal ist fertig. Du möchtest ein Foto mit deinen Facebook-Freunden teilen."
+        "einfach": "Du hast ein Bücherregal gebaut und möchtest deinen Freunden im sozialen Netzwerk ein Foto davon zeigen.",
+        "standard": "Dein selbst gebautes Bücherregal ist fertig. Du möchtest ein Foto mit deinen bestätigten Kontakten teilen."
       },
       "kanal": {
         "leicht": "Beitrag und Nachricht",
@@ -13896,7 +13951,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "question": "Du willst das Regal deinen Freunden zeigen. Wie teilst du das Foto?",
           "answers": [
             "Ich teile es öffentlich. Alle können es sehen.",
-            "Ich teile es nur mit meinen Facebook-Freunden.",
+            "Ich teile es nur mit meinen Freunden.",
             "Ich teile dieses Foto nicht. Es bleibt bei mir."
           ],
           "feedbackCorrect": "Du wählst deine Freunde aus. Das Foto ist nicht öffentlich.",
@@ -13945,10 +14000,10 @@ const ANWENDEN_ERGAENZUNGEN = {
           "question": "Du möchtest das Foto deines Regals mit deinen Freunden teilen. Welche Sichtbarkeit wählst du?",
           "answers": [
             "Ich mache es öffentlich und damit auch für fremde Menschen sichtbar.",
-            "Ich teile es mit meinen Facebook-Freunden.",
+            "Ich teile es nur mit meinen Freunden.",
             "Ich poste das Foto nicht und behalte es für mich."
           ],
-          "feedbackCorrect": "Du begrenzt die Sichtbarkeit auf deine Facebook-Freunde. So ist der Beitrag nicht öffentlich.",
+          "feedbackCorrect": "Du begrenzt die Sichtbarkeit auf deine bestätigten Kontakte. So ist der Beitrag nicht öffentlich.",
           "feedbackWrong": [
             "Für deinen Freundeskreis musst du das Foto nicht öffentlich machen. Prüfe vorher, wer es sehen kann.",
             null,
@@ -13956,13 +14011,13 @@ const ANWENDEN_ERGAENZUNGEN = {
           ],
           "hinweis": "Wem möchtest du das Foto zeigen? Danach richtet sich deine Auswahl.",
           "remember": "Ich prüfe, wer meinen Beitrag sehen kann.",
-          "feedbackAuch": "Du darfst dich gegen das Posten entscheiden. Deine Freunde müssen das Foto nicht auf Facebook sehen."
+          "feedbackAuch": "Du darfst dich gegen das Posten entscheiden. Deine Freunde müssen das Foto nicht im sozialen Netzwerk sehen."
         },
         "standard": {
           "question": "Du willst deinen Freunden dein selbst gebautes Regal zeigen. Wie entscheidest du über die Sichtbarkeit?",
           "answers": [
             "Ich veröffentliche es für alle, auch außerhalb meines Freundeskreises.",
-            "Ich teile es mit meinen Facebook-Freunden.",
+            "Ich teile es nur mit meinen Freunden.",
             "Ich veröffentliche es nicht und behalte das Foto für mich."
           ],
           "feedbackCorrect": "Du beschränkst diesen Beitrag auf deinen Freundeskreis. Dafür musst du das Foto nicht öffentlich machen.",
@@ -14068,12 +14123,14 @@ const ANWENDEN_ERGAENZUNGEN = {
           "question": "Du brauchst morgen die Bus-Linie 42. Du weißt nicht: Stimmt die Meldung? Was machst du zuerst?",
           "answers": [
             "Ich sage meine Fahrt ab. Im Haus-Chat steht es so.",
-            "Ich prüfe die Meldung auf der Seite vom Bus-Betrieb."
+            "Ich prüfe die Meldung auf der Seite vom Bus-Betrieb.",
+            "Ich frage Nora: Stimmt das?"
           ],
           "feedbackCorrect": "Du prüfst beim Bus-Betrieb. Dort suchst du die aktuelle Auskunft für deine Bus-Linie.",
           "feedbackWrong": [
             "Die Meldung kann alt oder falsch sein. Prüfe zuerst beim Bus-Betrieb.",
-            null
+            null,
+            "Nora weiß es selbst nicht. Sie fragt ja. Die Antwort hat der Bus-Betrieb."
           ],
           "hinweis": "Wo gibt der Bus-Betrieb selbst die aktuellen Fahrten bekannt?",
           "remember": "Erst prüfen. Dann teilen.",
@@ -14106,12 +14163,14 @@ const ANWENDEN_ERGAENZUNGEN = {
           "question": "Du brauchst morgen die Buslinie 42, weißt aber nicht, ob die Meldung stimmt. Was machst du zuerst?",
           "answers": [
             "Ich sage meine Fahrt ab, weil die Meldung im Hauschat steht.",
-            "Ich prüfe die aktuelle Auskunft auf der Seite vom Busbetrieb."
+            "Ich prüfe die aktuelle Auskunft auf der Seite vom Busbetrieb.",
+            "Ich frage Nora, ob die Meldung wirklich stimmt."
           ],
           "feedbackCorrect": "Du suchst die aktuelle Auskunft bei der Stelle, die den Bus betreibt. So verlässt du dich nicht allein auf das geteilte Bild.",
           "feedbackWrong": [
             "Auch eine Nachricht von einem Bekannten kann alt oder falsch sein. Prüfe zuerst beim Busbetrieb.",
-            null
+            null,
+            "Nora weiß es selbst nicht, denn sie fragt im Hauschat. Verlässlich ist die Auskunft vom Busbetrieb."
           ],
           "hinweis": "Überlege, wo der Busbetrieb selbst seine aktuellen Fahrten bekannt gibt.",
           "remember": "Ich prüfe zuerst und entscheide dann über das Teilen."
@@ -14120,12 +14179,14 @@ const ANWENDEN_ERGAENZUNGEN = {
           "question": "Du brauchst morgen die Buslinie 42. Wie klärst du, ob die Meldung zutrifft?",
           "answers": [
             "Ich sage meine Fahrt ab, denn die Meldung wurde im Hauschat geteilt.",
-            "Ich prüfe die aktuelle Auskunft auf der offiziellen Seite vom Busbetrieb."
+            "Ich prüfe die aktuelle Auskunft auf der offiziellen Seite vom Busbetrieb.",
+            "Ich frage Nora, ob die Meldung zutrifft."
           ],
           "feedbackCorrect": "Du prüfst die Angaben beim zuständigen Busbetrieb. Ein weitergeleitetes Bild ohne Datum und Quelle reicht für deine Entscheidung nicht aus.",
           "feedbackWrong": [
             "Der Hauschat bestätigt die Meldung nicht. Das Bild kann veraltet oder falsch sein.",
-            null
+            null,
+            "Nora kennt die Antwort selbst nicht. Die aktuelle Auskunft bekommst du beim Busbetrieb."
           ],
           "hinweis": "Wo veröffentlicht der Busbetrieb selbst aktuelle Informationen zu seiner Linie?",
           "remember": "Vor dem Teilen prüfe ich Inhalt und Quelle."
@@ -14166,9 +14227,9 @@ const ANWENDEN_ERGAENZUNGEN = {
   "instagram": {
     "neueSituation": {
       "einstieg": {
-        "leicht": "Du warst mit Freunden im Park. Du hast ein Gruppen-Foto gemacht. Du willst es auf Instagram zeigen.",
-        "einfach": "Nach einem Treffen mit Freunden im Park möchtest du ein gemeinsames Foto auf Instagram teilen.",
-        "standard": "Nach einem Treffen im Park möchtest du ein gemeinsames Gruppenfoto auf Instagram veröffentlichen."
+        "leicht": "Du warst mit Freunden im Park. Du hast ein Gruppen-Foto gemacht. Du willst es in der Foto-App zeigen.",
+        "einfach": "Nach einem Treffen mit Freunden im Park möchtest du ein gemeinsames Foto in der Foto-App teilen.",
+        "standard": "Nach einem Treffen im Park möchtest du ein gemeinsames Gruppenfoto in der Foto-App veröffentlichen."
       },
       "kanal": {
         "leicht": "Gespräch und Nachricht",
@@ -14214,10 +14275,11 @@ const ANWENDEN_ERGAENZUNGEN = {
       "fragen": [
         {
           "id": "instagram/neu/gruppenfoto-nein",
+          "schluessel": "Dana will nicht auf Instagram zu sehen sein. Was machst du?",
           "pictogram": "pikto-photo",
           "correctIndex": 0,
           "nachFehler": true,
-          "question": "Dana will nicht auf Instagram zu sehen sein. Was machst du?",
+          "question": "Dana will nicht in der Foto-App zu sehen sein. Was machst du?",
           "answers": [
             "Ich nehme das Foto vom Park.",
             "Ich poste das Foto nur für Freunde.",
@@ -14226,7 +14288,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "feedbackCorrect": "Du nimmst ein Foto ohne Dana. So beachtest du ihre Entscheidung.",
           "feedbackWrong": [
             null,
-            "Auch deine Freunde können Dana sehen. Dana will das Foto nicht auf Instagram.",
+            "Auch deine Freunde können Dana sehen. Dana will das Foto nicht in der Foto-App.",
             null
           ],
           "hinweis": "Dana hat Nein gesagt. Wer kann sie auf dem Foto erkennen?",
@@ -14717,9 +14779,9 @@ const ANWENDEN_ERGAENZUNGEN = {
   "tiktok": {
     "neueSituation": {
       "einstieg": {
-        "leicht": "Du suchst auf TikTok ein Rezept. Danach willst du kochen.",
-        "einfach": "Du suchst bei TikTok eine Idee fürs Abendessen. Danach möchtest du selbst kochen.",
-        "standard": "Du suchst bei TikTok ein Rezept fürs Abendessen. Anschließend willst du kochen."
+        "leicht": "Du suchst in der Video-App ein Rezept. Danach willst du kochen.",
+        "einfach": "Du suchst in der Video-App eine Idee fürs Abendessen. Danach möchtest du selbst kochen.",
+        "standard": "Du suchst in der Video-App ein Rezept fürs Abendessen. Anschließend willst du kochen."
       },
       "kanal": {
         "leicht": "Videos und eine Nachricht",
@@ -14764,7 +14826,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "answers": [
             "Ich schaue noch so lange Videos, bis keine mehr kommen.",
             "Ich schalte nur den Timer aus. Ich schaue weiter.",
-            "Ich schließe TikTok. Ich fange mit dem Kochen an."
+            "Ich schließe die Video-App. Ich fange mit dem Kochen an."
           ],
           "correctIndex": 2,
           "feedbackCorrect": "Du nutzt die Erinnerung. Du hörst auf und machst das, was du vorhattest.",
@@ -14774,7 +14836,7 @@ const ANWENDEN_ERGAENZUNGEN = {
             null
           ],
           "hinweis": "Du hast dein Rezept. Was wolltest du danach machen?",
-          "remember": "Ich stelle einen Timer.",
+          "remember": "Ich entscheide: Mein Timer erinnert mich an meine Pause.",
           "nachFehler": true
         },
         {
@@ -14814,7 +14876,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "answers": [
             "Ich schaue Videos, bis die App keine mehr zeigt.",
             "Ich schalte den Timer aus und schaue weiter.",
-            "Ich schließe TikTok und fange mit dem Kochen an."
+            "Ich schließe die App und fange an zu kochen."
           ],
           "feedbackCorrect": "Du nutzt den Timer als Erinnerung und machst jetzt das, was du dir vorgenommen hast.",
           "feedbackWrong": [
@@ -14823,14 +14885,14 @@ const ANWENDEN_ERGAENZUNGEN = {
             null
           ],
           "hinweis": "Du hast ein Rezept gefunden. Überlege, was du danach vorhattest.",
-          "remember": "Ich stelle einen Timer, der mich an meine Pause erinnert."
+          "remember": "Ich entscheide selbst: Mein Timer erinnert mich an meine Pause."
         },
         "standard": {
           "question": "Der Timer klingelt. Du möchtest jetzt kochen. Wie gehst du vor?",
           "answers": [
             "Ich schaue, bis keine Videos mehr kommen.",
             "Ich stelle den Timer ab und schaue weiter.",
-            "Ich schließe TikTok und beginne zu kochen."
+            "Ich schließe die App und koche."
           ],
           "feedbackCorrect": "Du folgst deiner eigenen Erinnerung und gehst deinem Plan nach.",
           "feedbackWrong": [
@@ -14839,7 +14901,7 @@ const ANWENDEN_ERGAENZUNGEN = {
             null
           ],
           "hinweis": "Dein Rezept hast du gefunden. Was hast du dir danach vorgenommen?",
-          "remember": "Ich stelle mir einen Timer."
+          "remember": "Ich entscheide selbst: Mein Timer erinnert mich an meine Pause."
         }
       },
       "tiktok/neu/rezept-adresse": {
@@ -14925,7 +14987,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "id": "whatsapp/neu/ausflug-rueckzahlung",
           "question": "Du wartest auf Nachrichten zum Ausflug. Diese Nachricht kommt von einer fremden Nummer. Was machst du?",
           "answers": [
-            "Ich frage eine vertraute Person. Den Link lasse ich zu.",
+            "Ich öffne den Link nicht. Ich hole mir Hilfe.",
             "Ich rufe beim Freizeit-Treff an. Ich nutze die bekannte Nummer.",
             "Ich tippe auf den Link. Ich will mein Geld schnell zurück."
           ],
@@ -14933,14 +14995,14 @@ const ANWENDEN_ERGAENZUNGEN = {
           "auchMoeglich": [
             0
           ],
-          "feedbackCorrect": "Du prüfst beim Freizeit-Treff. Du nutzt dafür die bekannte Nummer. Der Link in der fremden Nachricht bleibt zu.",
+          "feedbackCorrect": "Du prüfst beim Freizeit-Treff. Du nutzt dafür die bekannte Nummer. Du öffnest den Link aus der Nachricht nicht.",
           "feedbackWrong": [
             null,
             null,
-            "Du weißt noch nicht: Wer schreibt dir? Prüfe erst beim Freizeit-Treff."
+            "Die Nummer ist fremd. Öffne den Link nicht. Ruf den Freizeit-Treff über die bekannte Nummer an."
           ],
           "feedbackAuch": [
-            "Du öffnest den Link nicht. Eine vertraute Person kann mit dir beim Freizeit-Treff prüfen.",
+            "Du öffnest den Link nicht. Prüfe mit einer vertrauten Person beim Freizeit-Treff.",
             null,
             null
           ],
@@ -14950,7 +15012,8 @@ const ANWENDEN_ERGAENZUNGEN = {
         },
         {
           "id": "whatsapp/neu/ausflug-code",
-          "question": "Jetzt kommt eine SMS mit deinem WhatsApp-Code. Die fremde Nummer will den Code für die Rückzahlung. Was machst du?",
+          "schluessel": "Jetzt kommt eine SMS mit deinem WhatsApp-Code. Die fremde Nummer will den Code für die Rückzahlung. Was machst du?",
+          "question": "Jetzt kommt eine SMS mit deinem Anmelde-Code. Die fremde Nummer will den Code für die Rückzahlung. Was machst du?",
           "answers": [
             "Ich sende den Code. Dann bekomme ich das Geld zurück.",
             "Ich sende nichts. Ich zeige es einer vertrauten Person.",
@@ -14960,9 +15023,9 @@ const ANWENDEN_ERGAENZUNGEN = {
           "auchMoeglich": [
             1
           ],
-          "feedbackCorrect": "Der Code gehört zu deinem WhatsApp-Konto. Für eine Rückzahlung braucht ihn niemand. Du gibst ihn nicht weiter.",
+          "feedbackCorrect": "Der Code gehört zu deinem Chat-Konto. Für eine Rückzahlung braucht ihn niemand. Du gibst ihn nicht weiter.",
           "feedbackWrong": [
-            "Mit dem Code kann jemand dein WhatsApp-Konto übernehmen. Schicke ihn nicht.",
+            "Mit dem Code kann jemand dein Chat-Konto übernehmen. Schicke ihn nicht.",
             null,
             null
           ],
@@ -14971,7 +15034,7 @@ const ANWENDEN_ERGAENZUNGEN = {
             "Du gibst den Code nicht weiter. Du holst dir Hilfe für diese Nachricht.",
             null
           ],
-          "hinweis": "Es ist dein WhatsApp-Code. Wozu gehört er?",
+          "hinweis": "Es ist dein Anmelde-Code. Wozu gehört er?",
           "remember": "Ich gebe keine Passwörter oder geheimen Codes weiter.",
           "nachFehler": true
         }
@@ -14983,7 +15046,7 @@ const ANWENDEN_ERGAENZUNGEN = {
         "einfach": {
           "question": "Du erwartest Informationen zum Ausflug. Die Nachricht kommt aber von einer unbekannten Nummer. Was machst du?",
           "answers": [
-            "Ich lasse den Link geschlossen und prüfe mit einer vertrauten Person.",
+            "Ich öffne den Link nicht und prüfe mit einer vertrauten Person.",
             "Ich rufe den Freizeit-Treff unter seiner bekannten Nummer an.",
             "Ich öffne den Link, weil ich die Rückzahlung schnell haben möchte."
           ],
@@ -14991,10 +15054,10 @@ const ANWENDEN_ERGAENZUNGEN = {
           "feedbackWrong": [
             null,
             null,
-            "Die unbekannte Nummer ist noch nicht geprüft. Frage beim Freizeit-Treff nach, bevor du einen Link öffnest."
+            "Du weißt nicht, wer dir schreibt. Öffne den Link nicht und frage über die bekannte Nummer beim Freizeit-Treff nach."
           ],
           "feedbackAuch": [
-            "Du öffnest den Link nicht. Eine vertraute Person kann dir beim Prüfen helfen.",
+            "Du öffnest den Link nicht und prüfst die Nachricht mit einer vertrauten Person beim Freizeit-Treff.",
             null,
             null
           ],
@@ -15004,7 +15067,7 @@ const ANWENDEN_ERGAENZUNGEN = {
         "standard": {
           "question": "Du erwartest Informationen zum Ausflug, doch diese Nachricht kommt von einer unbekannten Nummer. Wie prüfst du sie?",
           "answers": [
-            "Ich lasse den Link zu und hole eine vertraute Person zum Prüfen dazu.",
+            "Ich öffne den Link nicht und prüfe die Nachricht mit einer vertrauten Person.",
             "Ich rufe den Freizeit-Treff über die bekannte Nummer an.",
             "Ich öffne den Link, damit ich mein Geld möglichst schnell zurückbekomme."
           ],
@@ -15012,10 +15075,10 @@ const ANWENDEN_ERGAENZUNGEN = {
           "feedbackWrong": [
             null,
             null,
-            "Der Absender ist noch nicht geprüft. Frage über den bekannten Kontakt nach, bevor du einen Link öffnest."
+            "Der Absender ist unbekannt. Öffne den Link nicht und frage beim Freizeit-Treff über den bekannten Kontakt nach."
           ],
           "feedbackAuch": [
-            "Mit einer vertrauten Person zu prüfen ist ebenso sicher. Der unbekannte Link bleibt geschlossen.",
+            "Du öffnest den Link nicht. Mit einer vertrauten Person kannst du über den bekannten Kontakt beim Freizeit-Treff nachfragen.",
             null,
             null
           ],
@@ -15025,15 +15088,15 @@ const ANWENDEN_ERGAENZUNGEN = {
       },
       "whatsapp/neu/ausflug-code": {
         "einfach": {
-          "question": "Du bekommst nun eine SMS mit deinem WhatsApp-Code. Die unbekannte Nummer will den Code für die Rückzahlung. Wie reagierst du?",
+          "question": "Du bekommst nun eine SMS mit deinem Anmelde-Code. Die unbekannte Nummer will den Code für die Rückzahlung. Wie reagierst du?",
           "answers": [
             "Ich schicke den Code, damit das Geld schnell auf mein Konto kommt.",
             "Ich sende nichts und zeige die Nachricht einer vertrauten Person.",
-            "Ich gebe den WhatsApp-Code nicht weiter und beende den Chat."
+            "Ich gebe den Anmelde-Code nicht weiter und beende den Chat."
           ],
-          "feedbackCorrect": "Der Code gehört zu deinem WhatsApp-Konto. Für eine Rückzahlung ist er nicht nötig. Du gibst ihn nicht weiter.",
+          "feedbackCorrect": "Der Code gehört zu deinem Chat-Konto. Für eine Rückzahlung ist er nicht nötig. Du gibst ihn nicht weiter.",
           "feedbackWrong": [
-            "Jemand kann mit deinem Code das WhatsApp-Konto übernehmen. Gib den Code nicht weiter.",
+            "Jemand kann mit deinem Code das Chat-Konto übernehmen. Gib den Code nicht weiter.",
             null,
             null
           ],
@@ -15046,15 +15109,15 @@ const ANWENDEN_ERGAENZUNGEN = {
           "remember": "Ich gebe keine Passwörter oder geheimen Codes weiter."
         },
         "standard": {
-          "question": "Eine SMS mit deinem WhatsApp-Code kommt an. Die fremde Nummer verlangt ihn für die Rückzahlung. Was tust du?",
+          "question": "Eine SMS mit deinem Anmelde-Code kommt an. Die fremde Nummer verlangt ihn für die Rückzahlung. Was tust du?",
           "answers": [
             "Ich schicke den Code, damit die Rückzahlung endlich bearbeitet wird.",
             "Ich sende nichts und bespreche die Nachricht mit einer vertrauten Person.",
-            "Ich behalte den WhatsApp-Code für mich und beende den Chat."
+            "Ich behalte den Anmelde-Code für mich und beende den Chat."
           ],
-          "feedbackCorrect": "Dein WhatsApp-Code wird für die Anmeldung an deinem Konto gebraucht. Eine Rückzahlung benötigt ihn nicht. Du gibst ihn nicht weiter.",
+          "feedbackCorrect": "Der Code dient zur Anmeldung in deinem Chat-Konto. Eine Rückzahlung benötigt ihn nicht. Du gibst ihn nicht weiter.",
           "feedbackWrong": [
-            "Mit deinem Code könnte jemand dein WhatsApp-Konto übernehmen. Schicke ihn nicht weiter.",
+            "Mit deinem Code könnte jemand dein Chat-Konto übernehmen. Schicke ihn nicht weiter.",
             null,
             null
           ],
@@ -15072,9 +15135,9 @@ const ANWENDEN_ERGAENZUNGEN = {
   "youtube": {
     "neueSituation": {
       "einstieg": {
-        "leicht": "Du willst deine Zimmer-Pflanze pflegen. Du suchst einen Tipp auf YouTube.",
-        "einfach": "Du suchst auf YouTube nach einem Tipp für die Pflege deiner Zimmerpflanze.",
-        "standard": "Du möchtest deine Zimmerpflanze pflegen und suchst auf YouTube nach einem passenden Tipp."
+        "leicht": "Du willst deine Zimmer-Pflanze pflegen. Du suchst einen Tipp in der Video-App.",
+        "einfach": "Du suchst in der Video-App nach einem Tipp für die Pflege deiner Zimmerpflanze.",
+        "standard": "Du möchtest deine Zimmerpflanze pflegen und suchst in der Video-App nach einem passenden Tipp."
       },
       "kanal": {
         "leicht": "Video und nächstes Video",
@@ -15146,7 +15209,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "answers": [
             "Ich schaue das neue Video erst noch zu Ende.",
             "Ich stoppe das Video. Dann gehe ich spazieren.",
-            "Ich schließe YouTube. Dann gehe ich spazieren."
+            "Ich schließe die Video-App. Dann gehe ich spazieren."
           ],
           "feedbackCorrect": "Du stoppst das Video. Du entscheidest über deine Zeit.",
           "feedbackWrong": [
@@ -15156,7 +15219,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           ],
           "hinweis": "Du musst das neue Video nicht fertig schauen. Was willst du jetzt machen?",
           "remember": "Ich darf Videos stoppen.",
-          "feedbackAuch": "Du kannst YouTube schließen. So machst du auch eine Pause vom Bildschirm.",
+          "feedbackAuch": "Du kannst die Video-App schließen. So machst du auch eine Pause vom Bildschirm.",
           "auchMoeglich": [
             2
           ]
@@ -15207,7 +15270,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "answers": [
             "Ich schaue das neue Video zuerst vollständig an.",
             "Ich stoppe das Video und gehe spazieren.",
-            "Ich schließe YouTube und gehe spazieren."
+            "Ich schließe die Video-App und gehe spazieren."
           ],
           "feedbackCorrect": "Du darfst die Wiedergabe beenden. Auch ein automatisch gestartetes Video verpflichtet dich zu nichts.",
           "feedbackWrong": [
@@ -15224,7 +15287,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           "answers": [
             "Ich schaue das nächste Video noch vollständig an und verschiebe die Pause.",
             "Ich stoppe die Wiedergabe und beginne meinen Spaziergang.",
-            "Ich schließe YouTube und beginne meinen Spaziergang."
+            "Ich schließe die Video-App und beginne meinen Spaziergang."
           ],
           "feedbackCorrect": "Du beendest die Wiedergabe und setzt deine eigene Absicht um. Autoplay verpflichtet dich nicht zum Weiterschauen.",
           "feedbackWrong": [
@@ -15234,7 +15297,7 @@ const ANWENDEN_ERGAENZUNGEN = {
           ],
           "hinweis": "Welche Handlung führt jetzt zu der Pause, die du selbst möchtest?",
           "remember": "Ich entscheide selbst, wann ich Videos stoppe.",
-          "feedbackAuch": "Auch das Schließen von YouTube beendet die Wiedergabe und ermöglicht deine gewünschte Pause."
+          "feedbackAuch": "Auch das Schließen der Video-App beendet die Wiedergabe und ermöglicht deine gewünschte Pause."
         }
       }
     }
@@ -15323,12 +15386,12 @@ const ZUSATZ_LEKTIONEN = {
     "Nicht jedes Video ist echt"
   ],
   "whatsapp": [
-    "WhatsApp nutzen",
+    "Im Chat schreiben",
     "Geld und Betrug",
     "Gruppen",
     "Fotos senden",
     "Stress und Eile",
-    "Die KI in WhatsApp"
+    "KI im Chat"
   ],
   "youtube": [
     "Werbung erkennen",
@@ -15369,7 +15432,7 @@ function aufgabenFassungenAnhaengen(topic) {
     topic.quizQuestions || [], ns.aufgaben || [], ns.fragen || [])
     .forEach((q) => {
       if (!q || !q.question || q.versions) return;
-      const v = (q.id && av[q.id]) || av[q.question];
+      const v = (q.id && av[q.id]) || av[q.question] || av[q.schluessel];
       if (v) { q.versions = v; q.schluessel = q.schluessel || q.question; }
     });
 }
@@ -15415,61 +15478,61 @@ const SELF_ASSESSMENT_VERSIONS = {
   },
   whatsapp: {
     einfach: {
-      question: "Wie gut kennst du dich mit den Sicherheits-Einstellungen bei WhatsApp aus?",
+      question: "Wie gut kennst du dich mit den Sicherheits-Einstellungen in deiner Chat-App aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie sicher fühlst du dich im Umgang mit deinen Daten und Einstellungen bei WhatsApp?",
+      question: "Wie sicher fühlst du dich im Umgang mit deinen Daten und Einstellungen in deiner Chat-App?",
       options: ["Eher unsicher", "Mittel", "Ziemlich sicher"]
     }
   },
   facebook: {
     einfach: {
-      question: "Wie gut kennst du dich mit den Einstellungen bei Facebook aus?",
+      question: "Wie gut kennst du dich mit den Einstellungen im sozialen Netzwerk aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre auf Facebook?",
+      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre im sozialen Netzwerk?",
       options: ["Eher unsicher", "Mittel", "Ziemlich sicher"]
     }
   },
   instagram: {
     einfach: {
-      question: "Wie gut kennst du dich mit den Einstellungen bei Instagram aus?",
+      question: "Wie gut kennst du dich mit den Einstellungen in der Foto-App aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre auf Instagram?",
+      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre in der Foto-App?",
       options: ["Eher unsicher", "Mittel", "Ziemlich sicher"]
     }
   },
   youtube: {
     einfach: {
-      question: "Wie gut kennst du dich beim sicheren Schauen auf YouTube aus?",
+      question: "Wie gut kennst du dich beim sicheren Schauen in der Video-App aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie sicher fühlst du dich im Umgang mit Videos und Einstellungen auf YouTube?",
+      question: "Wie sicher fühlst du dich im Umgang mit Videos und Einstellungen in der Video-App?",
       options: ["Eher unsicher", "Mittel", "Ziemlich sicher"]
     }
   },
   snapchat: {
     einfach: {
-      question: "Wie gut kennst du dich mit Snapchat aus?",
+      question: "Wie gut kennst du dich mit dem Bild-Chat aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie schätzt du dein Wissen über die sichere Nutzung von Snapchat ein?",
+      question: "Wie schätzt du dein Wissen über die sichere Nutzung vom Bild-Chat ein?",
       options: ["Eher gering", "Mittel", "Ziemlich gut"]
     }
   },
   tiktok: {
     einfach: {
-      question: "Wie gut kennst du dich mit den Einstellungen bei TikTok aus?",
+      question: "Wie gut kennst du dich mit den Einstellungen in der Video-App aus?",
       options: ["Noch nicht so gut", "Ein bisschen", "Schon ganz gut"]
     },
     standard: {
-      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre bei TikTok?",
+      question: "Wie sicher fühlst du dich im Umgang mit deiner Privatsphäre in der Video-App?",
       options: ["Eher unsicher", "Mittel", "Ziemlich sicher"]
     }
   },

@@ -1,55 +1,7 @@
-/* ERZEUGT: themenbezogener Auszug aus dem Materialkatalog. */
+/* ERZEUGT: Materialangebote je Thema. Nicht von Hand ändern. */
 window.MATERIAL_INDEX = {
  "datenschutz": {
   "titel": "Datenschutz",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "datenschutz"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-datenschutz"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",
@@ -65,54 +17,6 @@ window.MATERIAL_INDEX = {
  },
  "whatsapp": {
   "titel": "WhatsApp",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "whatsapp"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-whatsapp"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung WhatsApp",
@@ -133,54 +37,6 @@ window.MATERIAL_INDEX = {
  },
  "facebook": {
   "titel": "Facebook",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "facebook"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-facebook"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung Facebook",
@@ -203,61 +59,12 @@ window.MATERIAL_INDEX = {
    "titel": "Facebook",
    "href": "workshop.html#facebook/durchfuehren/1",
    "zuordnung": {
-    "status": "bestätigt",
-    "beleg": "Umsetzungsauftrag 02.11.2026"
+    "status": "bestätigt"
    }
   }
  },
  "instagram": {
   "titel": "Instagram",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "instagram"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-instagram"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung Instagram",
@@ -280,61 +87,12 @@ window.MATERIAL_INDEX = {
    "titel": "Instagram",
    "href": "workshop.html#instagram/durchfuehren/1",
    "zuordnung": {
-    "status": "bestätigt",
-    "beleg": "Umsetzungsauftrag 02.11.2026"
+    "status": "bestätigt"
    }
   }
  },
  "youtube": {
   "titel": "YouTube",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "youtube"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-youtube"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung YouTube",
@@ -355,54 +113,6 @@ window.MATERIAL_INDEX = {
  },
  "snapchat": {
   "titel": "Snapchat",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "snapchat"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-snapchat"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung Snapchat",
@@ -425,61 +135,12 @@ window.MATERIAL_INDEX = {
    "titel": "Snapchat",
    "href": "workshop.html#snapchat/durchfuehren/1",
    "zuordnung": {
-    "status": "bestätigt",
-    "beleg": "Umsetzungsauftrag 02.11.2026"
+    "status": "bestätigt"
    }
   }
  },
  "tiktok": {
   "titel": "TikTok",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "tiktok"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-tiktok"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Klick-Anleitung TikTok",
@@ -502,61 +163,12 @@ window.MATERIAL_INDEX = {
    "titel": "TikTok",
    "href": "workshop.html#tiktok/durchfuehren/1",
    "zuordnung": {
-    "status": "bestätigt",
-    "beleg": "Umsetzungsauftrag 02.11.2026"
+    "status": "bestätigt"
    }
   }
  },
  "hilfe": {
   "titel": "Hilfe bei Problemen",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "hilfe"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-hilfe"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",
@@ -574,61 +186,12 @@ window.MATERIAL_INDEX = {
    "titel": "Cybermobbing",
    "href": "workshop.html#cybermobbing/durchfuehren/1",
    "zuordnung": {
-    "status": "vorläufig",
-    "beleg": "Umsetzungsauftrag 02.11.2026"
+    "status": "vorläufig"
    }
   }
  },
  "ki": {
   "titel": "KI und Chatbots",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "ki"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-ki"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",
@@ -644,54 +207,6 @@ window.MATERIAL_INDEX = {
  },
  "fakes": {
   "titel": "Fake News und KI-Fakes",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "fakes"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-fakes"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",
@@ -707,54 +222,6 @@ window.MATERIAL_INDEX = {
  },
  "betrug": {
   "titel": "Online-Betrug und Abzocke",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "betrug"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-betrug"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",
@@ -770,54 +237,6 @@ window.MATERIAL_INDEX = {
  },
  "einkaufen": {
   "titel": "Online-Einkaufen und Bezahlen",
-  "metadaten": {
-   "thema": {
-    "wert": [
-     "einkaufen"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "materialart": {
-    "wert": "Lernthema (digitale Lerneinheit mit Lektionen, Quiz, Merksätzen)",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/topics.js"
-   },
-   "zielgruppe": {
-    "wert": "Erwachsene mit und ohne kognitive Behinderung, allein oder mit selbst gewählter Begleitperson",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/LERNWEGE.md"
-   },
-   "sprachstufe": {
-    "wert": [
-     "Leichte Sprache",
-     "Einfache Sprache",
-     "Alltagssprache"
-    ],
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/content-de.js (CONTENT_VERSIONS)"
-   },
-   "nutzungsrechte": {
-    "wert": "Urheberrecht der Seitenbetreiber; Vervielfältigung, Bearbeitung und Verbreitung nur mit schriftlicher Zustimmung; Downloads und Kopien nur für privaten, nicht kommerziellen Gebrauch",
-    "status": "bestätigt",
-    "beleg": "Alex-und-Tilda/04_Lernplattform/lernplattform-live/docs/impressum.html (Abschnitt Urheberrecht)"
-   },
-   "freigabestatus": {
-    "wert": "Lokaler Arbeitsstand der Plattform (docs/); Abgleich mit veröffentlichter Fassung nicht geprüft",
-    "status": "offen",
-    "beleg": "Abgleich gesperrt"
-   }
-  },
-  "quelle": {
-   "wert": "Bestehende Lernplattform, Inhaltsmodule",
-   "status": "bestätigt",
-   "beleg": "Materialkatalog PLT-THEMA-einkaufen"
-  },
-  "version": {
-   "wert": "Lokaler Inhaltsstand; keine gesonderte Materialversion angegeben",
-   "status": "offen",
-   "beleg": "Katalog enthält kein Versionsfeld"
-  },
   "angebote": [
    {
     "titel": "Merk-Karte ansehen und drucken",

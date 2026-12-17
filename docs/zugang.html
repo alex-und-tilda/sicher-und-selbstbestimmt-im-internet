@@ -1,120 +1,22 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0D4855">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Alex &amp; Tilda – Startseite</title>
+  <title>Alex und Tilda – Startseite</title>
+  <!-- REST-3 (29.11.2026): Es gibt nur noch eine Startseite: index.html#start (Texte und Kacheln in app.js).
+       Diese Adresse bleibt für Lesezeichen, Schulungsseiten und installierte Apps erhalten und leitet dorthin. -->
+  <script src="zugang.js"></script>
   <link rel="stylesheet" href="designsystem.css">
-  <link rel="stylesheet" href="lernhandy/so-lerne-ich.css">
   <link rel="stylesheet" href="zugang.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Direkt zum Inhalt</a>
-  <div id="a11y-live" class="sr-only" role="status" aria-live="polite"></div>
-
-  <div class="start-shell" id="start-shell">
-    <header class="start-header">
-      <div class="start-brand">
-        <img src="assets/figures/alex-tilda-themen.webp" alt="" width="43" height="43">
-        <span>Alex &amp; Tilda</span>
-      </div>
-      <div class="start-controls">
-        <button type="button" id="start-read-btn" class="ctrl-pill" data-action="toggle-read" aria-pressed="false">
-          <img src="assets/pictograms/vorlesen.svg" alt="" width="19" height="19">
-          <span data-read-label>Vorlesen</span>
-        </button>
-        <button type="button" id="start-lang-btn" class="ctrl-pill" data-action="open-lang" aria-haspopup="dialog">
-          <span>Sprache: <span data-lang-short>Leicht</span></span>
-        </button>
-        <a id="start-help-btn" class="ctrl-pill" href="index.html#hilfe" data-track-focus="start-help-btn">
-          <img src="assets/pictograms/help.svg" alt="" width="19" height="19">
-          <span>Hilfe zur Seite</span>
-        </a>
-      </div>
-    </header>
-
-    <main id="main-content" class="start-main" tabindex="-1">
-      <section class="welcome" aria-labelledby="hero-heading">
-        <div class="welcome-copy">
-          <h1 id="hero-heading" tabindex="-1" data-bind="question" data-read-step>Was möchtest du machen?</h1>
-          <p id="intro-guide" class="guide" data-bind="guide" data-read-step hidden>Wähle unten aus, was du machen möchtest. Du kannst gleich anfangen.</p>
-          <button type="button" id="intro-toggle" class="intro-btn" aria-expanded="false" aria-controls="intro-guide">Seite zeigen lassen</button>
-        </div>
-        <div class="welcome-fig">
-          <img src="assets/figures/alex-tilda-themen.webp" alt="Alex und Tilda" width="98" height="94">
-        </div>
-      </section>
-
-      <div class="tiles" role="region" aria-label="Bereiche auswählen">
-        <a class="tile" id="k-lernen" href="index.html#themen" aria-labelledby="t-lernen" aria-describedby="d-lernen" data-read-step>
-          <span class="icon" aria-hidden="true"><img src="assets/pictograms/handy.svg" alt="" width="26" height="26"></span>
-          <strong class="tile-title" id="t-lernen">Lernen und ausprobieren</strong>
-          <span class="copy" id="d-lernen" data-tile-desc="lernen">Wähle ein Thema. Probiere selbst etwas aus.</span>
-          <span class="arr" aria-hidden="true">›</span>
-        </a>
-
-        <a class="tile" id="k-gruppe" href="workshop.html" aria-labelledby="t-gruppe" aria-describedby="d-gruppe" data-read-step>
-          <span class="icon" aria-hidden="true"><img src="assets/pictograms/people.svg" alt="" width="26" height="26"></span>
-          <strong class="tile-title" id="t-gruppe">Gemeinsam lernen</strong>
-          <span class="copy" id="d-gruppe" data-tile-desc="gruppe">Hier findest du Workshops und Lernkreise.</span>
-          <span class="arr" aria-hidden="true">›</span>
-        </a>
-
-        <a class="tile" id="k-handyhilfe" href="testfassung.html#digital-begleiter" aria-labelledby="t-handyhilfe" aria-describedby="d-handyhilfe" data-read-step>
-          <span class="icon" aria-hidden="true"><img src="assets/pictograms/ask.svg" alt="" width="26" height="26"></span>
-          <strong class="tile-title" id="t-handyhilfe">Hilfe rund ums Handy</strong>
-          <span class="copy" id="d-handyhilfe" data-tile-desc="handyhilfe">Brauchst du Hilfe am Handy? Oder möchtest du anderen am Handy helfen?</span>
-          <span class="arr" aria-hidden="true">›</span>
-        </a>
-
-        <a class="tile" id="k-material" href="testfassung.html#begleiten" aria-labelledby="t-material" aria-describedby="d-material" data-read-step>
-          <span class="icon" aria-hidden="true"><img src="assets/pictograms/lesen.svg" alt="" width="26" height="26"></span>
-          <strong class="tile-title" id="t-material">Material zum Begleiten</strong>
-          <span class="copy" id="d-material" data-tile-desc="material">Du hilfst anderen beim Lernen? Hier findest du Karten und Anleitungen.</span>
-          <span class="arr" aria-hidden="true">›</span>
-        </a>
-      </div>
-    </main>
-
-    <nav class="start-nav" aria-label="Hauptnavigation">
-      <a class="start-nav-item" id="nav-start" href="zugang.html" aria-current="page" data-track-focus="nav-start">
-        <img src="assets/pictograms/home.svg" alt="" width="21" height="21">
-        <span>Start</span>
-      </a>
-      <a class="start-nav-item" id="nav-themen" href="index.html#themen" data-track-focus="nav-themen">
-        <img src="assets/pictograms/themen.svg" alt="" width="21" height="21">
-        <span>Themen</span>
-      </a>
-      <a class="start-nav-item" id="nav-lernweg" href="index.html#lernweg" data-track-focus="nav-lernweg">
-        <img src="assets/pictograms/lernweg.svg" alt="" width="21" height="21">
-        <span>Mein Lernweg</span>
-      </a>
-      <a class="start-nav-item" id="nav-hilfe" href="index.html#hilfe" data-track-focus="nav-hilfe">
-        <img src="assets/pictograms/help.svg" alt="" width="21" height="21">
-        <span>Hilfe zur Seite</span>
-      </a>
-      <a class="start-nav-item" id="nav-einstellungen" href="index.html#einstellungen" data-track-focus="nav-einstellungen">
-        <img src="assets/pictograms/einstellungen.svg" alt="" width="21" height="21">
-        <span>Einstellungen</span>
-      </a>
-    </nav>
-  </div>
-
-  <footer class="site-footer">
-    <span>Alex &amp; Tilda · Sicher und selbstbestimmt im Internet</span>
-    <div class="footer-links">
-      <a href="ueber-alex-und-tilda.html">Über Alex &amp; Tilda</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="barrierefreiheit.html">Barrierefreiheit</a>
-      <a href="sprachstufen.html">Die Sprachstufen</a>
-    </div>
-  </footer>
-
-  <script src="profil-kern.js"></script>
-  <script src="lernhandy/so-lerne-ich.js"></script>
-  <script src="zugang.js"></script>
+  <main class="weiterleitung">
+    <h1>Alex und Tilda</h1>
+    <p><a href="index.html#start">Zur Startseite</a></p>
+  </main>
 </body>
 </html>

@@ -34,6 +34,22 @@ let quizKorrigiert = 0;
 let quizAnsweredCorrect = new Set();
 let soundEnabled = false;
 let motionEnabled = true;
+const MOTION_TEMPOS = {
+  standard: 240,
+  ruhig: 0,
+  schneller: 1800,
+  sanft: 3000,
+  langsam: 4400,
+  "sehr-langsam": 5800
+};
+let motionSpeed = "standard";
+let lastActiveMotionSpeed = "standard";
+
+function normMotionValue(raw) {
+  if (raw === "ruhig" || raw === "off") return "ruhig";
+  if (raw === "normal" || raw === "on") return "sehr-langsam";
+  return Object.prototype.hasOwnProperty.call(MOTION_TEMPOS, raw) ? raw : "standard";
+}
 let simpleMode = false;
 
 /* Sprachstufe: 'leicht' (Leichte Sprache), 'einfach' (Einfache Sprache),
@@ -46,6 +62,7 @@ const LANGUAGE_LABEL = {
   einfach: "Einfache Sprache",
   standard: "Alltagssprache"
 };
+const LANGUAGE_KURZ = { leicht: "Leicht", einfach: "Einfach", standard: "Alltag" };
 const LANGUAGE_DESC = {
   leicht: "Kurze Sätze. Mit Bildern.",
   einfach: "Etwas mehr Text. Mit Beispielen.",
@@ -76,39 +93,43 @@ const SAMPLE_ROUNDS = [
   }
 ];
 
-const SLI_TAB_PREFIX = "AT_SLI_V1:";
 const SLI_FONT_STEPS = ["normal", "gross", "sehr-gross"];
 const SLI_LERNFORMEN = ["allein", "gemeinsam", "unterstuetzung"];
+const SLI_UMGEBUNG_TEXT = {
+  gefuehrt: "Zeig mir jeden Schritt.",
+  unterstuetzt: "Gib mir Hilfen dazu.",
+  frei: "Ich probiere selbst."
+};
+
+function wirksameDs1Umgebung(vorwahl = readSliSessionState()?.voreinstellung) {
+  return Object.hasOwn(SLI_UMGEBUNG_TEXT, vorwahl) ? vorwahl : "unterstuetzt";
+}
+
+const DS1_HINWEIS = "Du übst mit einer Foto-App. Die App fragt nach deinen Kontakten.";
 let sliLernform = null;
 
 /* Dreistufige Oberflächentexte für die integrierten Bereiche (P1-4). */
 const STUFEN_UI_TEXT = {
   leicht: {
     direktTitel: "Frei üben: Erste Schritte, Geschichte und E-Mail-Postfach",
-    direktText: "Die Übungen zu einem Thema findest du direkt beim Thema.",
-    koennenHinweis: "Du wählst bis zu 3 eigene Ziele. Du füllst dein Lernprofil aus und druckst es.",
+    koennenHinweis: "Du kannst bis zu 3 Ziele wählen. Du kannst dein Lernprofil ausfüllen und drucken.",
     koennenKnopf: "Mein Lernprofil öffnen",
-    hilfeUnterstuetzungText: "Hier findest du Hilfe bei Betrug. Du findest auch Tipps zum Begleiten und die Schulung.",
     farbenText: "Wähle helle oder dunkle Farben für die Seite.",
     lernformErklaerung: "Wie möchtest du lernen? Du kannst das später ändern.",
     themaUebenTitel: "Üben zu diesem Thema"
   },
   einfach: {
     direktTitel: "Frei üben: Erste Schritte, Geschichte und E-Mail-Postfach",
-    direktText: "Die passenden Handy- und Postfach-Übungen findest du direkt bei jedem Thema.",
     koennenHinweis: "Du kannst hier bis zu drei eigene Ziele wählen, dein Lernprofil ausfüllen und für zu Hause ausdrucken.",
     koennenKnopf: "Mein Lernprofil öffnen",
-    hilfeUnterstuetzungText: "Hier findest du ruhige Schritte bei Betrug, den Kompass für Lern-Begleitung und die Schulung für Digital-Begleiter*innen.",
     farbenText: "Wähle helle oder dunkle Farben für die Plattform.",
     lernformErklaerung: "Such dir deine Lernform aus. Du kannst sie später ändern.",
     themaUebenTitel: "Üben zu diesem Thema"
   },
   standard: {
     direktTitel: "Frei üben: Erste Schritte, Geschichte und E-Mail-Postfach",
-    direktText: "Die passenden Handy- und Postfach-Übungen findest du direkt auf der jeweiligen Themenseite.",
     koennenHinweis: "Hier kannst du bis zu drei eigene Ziele wählen, dein Lernprofil ausfüllen und für zu Hause ausdrucken.",
     koennenKnopf: "Mein Lernprofil öffnen",
-    hilfeUnterstuetzungText: "Hier findest du ruhige Schritte bei Betrug, den Kompass für die Lernbegleitung und die Schulung für Digital-Begleiter*innen.",
     farbenText: "Wähle helle oder dunkle Farben für die Plattform.",
     lernformErklaerung: "Wähle deine Lernform. Du kannst sie später ändern.",
     themaUebenTitel: "Üben zu diesem Thema"
@@ -169,15 +190,151 @@ function setSliVoreinstellung(env) {
     frei: { menge: "mehr", vorbild: "aus", tippSichtbar: false }
   };
   syncSliSessionState(Object.assign({ voreinstellung: env }, presets[env]), ["voreinstellung"]);
+  if (window.SoLerneIch && typeof window.SoLerneIch.setField === "function") {
+    window.SoLerneIch.setField("voreinstellung", env, true);
+  }
   if (activeTab === "einstellungen") renderSettingsPage();
+  else lernwegNeuZeigen();
 }
 
 function toggleSliZweiTap() {
   const cur = readSliSessionState();
   const next = !(cur && cur.zweiTap === true);
   syncSliSessionState({ zweiTap: next }, ["zweiTap"]);
-  announce(next ? "Erst hören, dann nehmen ist an." : "Erst hören, dann nehmen ist aus.");
+  if (window.SoLerneIch && typeof window.SoLerneIch.setField === "function") {
+    window.SoLerneIch.setField("zweiTap", next, true);
+  }
+  announce(next ? "Erst hören, dann wählen ist an." : "Erst hören, dann wählen ist aus.");
   if (activeTab === "einstellungen") renderSettingsPage();
+}
+
+/* „Ein Satz pro Seite“ (06.12.2026): Darstellung der Lern-Handy-Wege. Bedien-Einstellung wie „Erst hören. Dann wählen.“,
+   kein Lernstand (§14a). Standard ist die bisherige Darstellung. */
+function satzProSeiteAn() {
+  const s = readSliSessionState();
+  return !!(s && s.satzProSeite === true);
+}
+function lernwegNeuZeigen() {
+  /* Läuft gerade ein Lernweg im Handy (Hub oder eingebettete Lektion), kommt er an derselben Stelle in der gewählten Darstellung zurück (ohne neue Wertung). */
+  if (typeof content !== "undefined" && content.querySelector) {
+    if (content.querySelector(".handy-hub-lauf")) { const w = gemerkteStelle(); if (w) w(); return; }
+    if (content.querySelector(".handy-teil") && typeof lernhandyAktiv !== "undefined" && lernhandyAktiv) {
+      const sicherung = typeof lernhandyAktiv.sicherungsZustand === "function" ? lernhandyAktiv.sicherungsZustand() : null;
+      if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
+      if (sicherung && typeof renderLessonHandy === "function") { renderLessonHandy(false, sicherung); return; }
+      const w = gemerkteStelle();
+      if (w) w();
+    }
+  }
+}
+function toggleSliSatzProSeite() {
+  const next = !satzProSeiteAn();
+  syncSliSessionState({ satzProSeite: next }, ["satzProSeite"]);
+  if (window.SoLerneIch && typeof window.SoLerneIch.setField === "function") {
+    window.SoLerneIch.setField("satzProSeite", next, true);
+  }
+  announce(next ? "Ein Satz pro Seite ist an." : "Ein Satz pro Seite ist aus.");
+  if (activeTab === "einstellungen") renderSettingsPage();
+  else lernwegNeuZeigen();
+}
+
+function toggleSliScreenreader() {
+  const cur = readSliSessionState();
+  const next = !(cur && cur.screenreader === true);
+  syncSliSessionState({ screenreader: next }, ["screenreader"]);
+  if (next) stopReading();
+  if (window.SoLerneIch && typeof window.SoLerneIch.setField === "function") {
+    window.SoLerneIch.setField("screenreader", next, true);
+  }
+  announce(next ? "Vorlese-Programm-Modus ist an. Die App liest nicht zusätzlich vor." : "Vorlese-Programm-Modus ist aus.");
+  if (activeTab === "einstellungen") renderSettingsPage();
+}
+
+let _sliBridgeBound = false;
+let _sliSyncing = false;
+
+function bindSliAppBridge() {
+  if (_sliBridgeBound || !window.SoLerneIch || typeof window.SoLerneIch.onChange !== "function") return;
+  _sliBridgeBound = true;
+  window.SoLerneIch.onChange((s, felder = []) => {
+    if (_sliSyncing || !s) return;
+    _sliSyncing = true;
+    try {
+      const appLang = s.sprache === "alltag" ? "standard" : s.sprache;
+      if (felder.includes("sprache") && ["leicht", "einfach", "standard"].includes(appLang) && appLang !== languageLevel) {
+        setLanguageLevel(appLang);
+      }
+      if (felder.includes("thema") && (s.thema === "dark" || s.thema === "light") && s.thema !== appTheme) {
+        setAppTheme(s.thema);
+      }
+      if (felder.includes("lernform") && ["allein", "gemeinsam", "unterstuetzung"].includes(s.lernform) && s.lernform !== wirksameLernform()) {
+        lernformUebernehmen(s.lernform);
+      }
+      const schriftStufe = SLI_FONT_STEPS.indexOf(s.schrift);
+      if (felder.includes("schrift") && schriftStufe >= 0 && (schriftStufe !== fontSizeStep || !document.documentElement.style.fontSize)) {
+        fontSizeStep = schriftStufe;
+        applyFontSize();
+      }
+      if (felder.includes("bewegung") && s.bewegung) {
+        const norm = normMotionValue(s.bewegung);
+        motionSpeed = norm;
+        motionEnabled = norm !== "ruhig";
+        if (norm !== "ruhig") lastActiveMotionSpeed = norm;
+        applyMotion();
+        updateMotionButton();
+      }
+      if (s.screenreader) stopReading();
+      if (felder.includes("satzProSeite") || felder.includes("voreinstellung")) lernwegNeuZeigen();
+      const umgebung = content.querySelector("[data-ds1-umgebung]");
+      if (umgebung) umgebung.textContent = SLI_UMGEBUNG_TEXT[wirksameDs1Umgebung(s.voreinstellung)];
+      if (activeTab === "einstellungen") renderSettingsPage();
+      else if (activeTab === "lernweg") renderMyPath({ fokus: false });
+      else if (felder.includes("sprache") && content.querySelector(".start-portal-view")) renderIntro(startIntroOffen, { fokus: false });
+      else if (felder.includes("sprache") && content.querySelector(".start-bereich")) { const w = gemerkteStelle(); if (w) w(); }
+    } finally {
+      _sliSyncing = false;
+    }
+  });
+}
+
+function oeffneSoLerneIchDialog(ausloeser) {
+  const starte = () => {
+    if (!window.SoLerneIch || typeof window.SoLerneIch.oeffnen !== "function") return;
+    _sliSyncing = true;
+    try {
+      const appLang = languageLevel === "standard" ? "alltag" : languageLevel;
+      window.SoLerneIch.setField("sprache", appLang, true);
+      window.SoLerneIch.setField("thema", appTheme === "dark" ? "dark" : "light", true);
+      window.SoLerneIch.setField("lernform", wirksameLernform(), true);
+      window.SoLerneIch.setField("schrift", SLI_FONT_STEPS[fontSizeStep] || "normal", true);
+      window.SoLerneIch.setField("bewegung", motionEnabled ? motionSpeed : "ruhig", true, { eigeneWahl: false });
+      applyFontSize();
+    } finally {
+      _sliSyncing = false;
+    }
+    bindSliAppBridge();
+    window.SoLerneIch.oeffnen(ausloeser);
+  };
+  if (!document.querySelector('link[href="lernhandy/so-lerne-ich.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "lernhandy/so-lerne-ich.css";
+    document.head.appendChild(css);
+  }
+  if (window.SoLerneIch && typeof window.SoLerneIch.oeffnen === "function") {
+    starte();
+    return;
+  }
+  const existing = document.querySelector('script[data-sli-lazy="1"]');
+  if (existing) {
+    existing.addEventListener("load", starte, { once: true });
+    return;
+  }
+  const scr = document.createElement("script");
+  scr.src = "lernhandy/so-lerne-ich.js";
+  scr.dataset.sliLazy = "1";
+  scr.onload = starte;
+  document.body.appendChild(scr);
 }
 
 const APP_THEME_KEY = "app-thema";
@@ -210,12 +367,8 @@ function setAppTheme(theme) {
 }
 
 function readSliSessionState() {
-  if (typeof window === "undefined" || typeof window.name !== "string") return null;
-  if (!window.name.startsWith(SLI_TAB_PREFIX)) return null;
-  try {
-    const parsed = JSON.parse(window.name.slice(SLI_TAB_PREFIX.length));
-    return parsed && typeof parsed === "object" ? parsed : null;
-  } catch (e) { return null; }
+  const tab = window.PK?.tabLesen?.();
+  return tab && Object.keys(tab).length ? tab : null;
 }
 
 function syncSliSessionState(patch, explicitKeys) {
@@ -228,12 +381,13 @@ function syncSliSessionState(patch, explicitKeys) {
       schrift: "normal",
       menge: "mehr",
       lernform: "allein",
-      bewegung: "normal",
+      bewegung: "standard",
       thema: "light",
       vorbild: "wunsch",
       tippSichtbar: false,
       screenreader: false,
       zweiTap: false,
+      satzProSeite: false,
       meinLernweg: { companion: "beide", goals: [], checked: {}, custom: [], ausprobiert: [] },
       nutzerFelder: {}
     };
@@ -246,8 +400,35 @@ function syncSliSessionState(patch, explicitKeys) {
       });
       next.nutzerFelder = nf;
     }
-    window.name = SLI_TAB_PREFIX + JSON.stringify(next);
+    window.PK?.tabSchreiben?.(next);
   } catch (e) { /* nichts tun */ }
+}
+
+/* V205-S (V204S-01): Persönliche Lern-Einstellungen eines Tabs gehören zur
+   gebundenen Person. Bei einer anderen Person und bei jeder Sperre gelten die
+   Grundwerte; ein schon geladener Dialog „So lerne ich“ übernimmt sie, ohne
+   alte Werte zurückzuschreiben. Sprache, Schrift, Bewegung, Farben und
+   Lernform setzt danach loadActiveProfileSettings() aus dem Profil. */
+function sliTabNeutralSetzen() {
+  syncSliSessionState({
+    voreinstellung: "unterstuetzt",
+    zugang: "beides",
+    menge: "mehr",
+    lernform: "allein",
+    vorbild: "wunsch",
+    tippSichtbar: false,
+    screenreader: false,
+    zweiTap: false,
+    satzProSeite: false,
+    startFokus: "",
+    nutzerFelder: {}
+  });
+}
+
+function sliDialogAbgleichen(schliessen) {
+  if (window.SoLerneIch && typeof window.SoLerneIch.uebernehmeTab === "function") {
+    window.SoLerneIch.uebernehmeTab({ schliessen: schliessen === true });
+  }
 }
 
 function ermittleSliProfilToken() {
@@ -339,6 +520,11 @@ function loadLanguageLevel() {
   return false;
 }
 
+/* Flüchtige Sprachwahl für öffentliche Orientierungsseiten auf geteilten
+   Geräten ohne aktive Profilsitzung (nur im Arbeitsspeicher, kein Speicherschlüssel).
+   Wird bei jedem Profilwechsel und jeder Sitzungssperre sofort geleert. */
+let gastOrientierungSprache = null;
+
 function setLanguageLevel(level) {
   if (level !== "leicht" && level !== "einfach" && level !== "standard") return;
   languageLevel = level;
@@ -346,6 +532,9 @@ function setLanguageLevel(level) {
   pSet(LANGUAGE_KEY, level);
   try { entwurfStorage.removeItem("alex_tilda_stufe"); } catch (e) {}
   sprachstufeAnwenden();
+  if (typeof pDarfSchreiben === "function" && !pDarfSchreiben() && typeof gastOrientierungSprache !== "undefined") {
+    gastOrientierungSprache = level;
+  }
   if (typeof syncSliSessionState === "function") syncSliSessionState({ sprache: level === "standard" ? "alltag" : level }, ["sprache"]);
 }
 
@@ -464,6 +653,10 @@ function resolveSelfAssessment(topic, level) {
     if (v && Array.isArray(v.options) && v.options.length) return Object.assign({}, topic.selfAssessment, v);
   }
   return topic.selfAssessment;
+}
+
+function sichtbarerLektionstitel(lektion) {
+  return lektion?.anzeigeTitel || lektion?.title || "";
 }
 
 function resolveLessonContent(lesson, level) {
@@ -590,7 +783,13 @@ let lernhandyHubAktiv = null;                     /* Aktiver Lernweg im integrie
 let sessionHandyDone = {};                     /* Abgeschlossene Lern-Handy-Wege dieser Sitzung, nur Arbeitsspeicher (§14) */
 let sessionPostfachDone = {};                  /* Abgeschlossene E-Mail-Postfach-Übungen dieser Sitzung, nur Arbeitsspeicher (§14) */
 function applyFontSize() {
-  document.documentElement.style.fontSize = FONT_SIZES[fontSizeStep] + "px";
+  const root = document.documentElement;
+  root.style.fontSize = FONT_SIZES[fontSizeStep] + "px";
+  const scale = (typeof SLI_FONT_STEPS !== "undefined" && SLI_FONT_STEPS[fontSizeStep]) || "normal";
+  root.setAttribute("data-font-scale", scale);
+  if (scale === "sehr-gross") root.setAttribute("data-text-size", "xl");
+  else if (scale === "gross") root.setAttribute("data-text-size", "lg");
+  else root.removeAttribute("data-text-size");
   if (lernhandyAktiv && lernhandyOrt && lernhandyOrt.wurzel.isConnected) lernhandyAktiv.neuAufbauen();   /* Handy-Größe folgt der Schrift */
   if (lernhandyHubAktiv && lernhandyHubAktiv.wurzel && lernhandyHubAktiv.wurzel.isConnected) lernhandyHubAktiv.instanz.neuAufbauen();
   if (typeof lernNavHoeheMessen === "function") lernNavHoeheMessen();
@@ -621,7 +820,7 @@ function changeFontSize(direction) {
    Profile: mehrere Personen an einem Gerät – ohne Login, ohne Namen.
    Jede Person wählt ein Bild (Avatar). Sprache, Schrift, Lernweg und
    Lernstand werden PRO Profil getrennt gespeichert. Alles bleibt lokal
-   auf dem Gerät (KDG-konform §14): kein Name nötig, kein Konto, kein Server.
+   auf dem Gerät (siehe §14): kein Name nötig, kein Konto, kein Server.
    ============================================================ */
 let profiles = [];          /* [{ id, avatar }] */
 let activeProfileId = null;
@@ -681,12 +880,18 @@ const SIGN_COLORS = [
 ];
 
 /* Zeichen als HTML anzeigen. Neu = Symbol+Farbe+Zahl; alt = Emoji (Rückfall). */
+/* V205-S (V204S-09): Farbe eines Zeichens nur aus der festen Auswahl oder als
+   #rrggbb; sonst die Grundfarbe. Schützt Stil-Angaben vor manipulierten Daten. */
+function sichereZeichenFarbe(farbe, ersatz) {
+  return (typeof farbe === "string" && /^#[0-9a-fA-F]{6}$/.test(farbe)) ? farbe : ersatz;
+}
+
 function signHtml(profile, cls) {
   if (!profile) return "";
   const extra = cls ? " " + cls : "";
   if (profile.icon) {
     const ic = SIGN_ICONS.find(s => s.key === profile.icon);
-    const color = profile.color || "#00528f";
+    const color = sichereZeichenFarbe(profile.color, "#00528f");
     const num = (profile.number !== undefined && profile.number !== null)
       ? `<span class="profile-sign-num">${escapeHtml(String(profile.number))}</span>` : "";
     return `<span class="profile-sign${extra}" style="background:${color}" aria-hidden="true"><svg viewBox="0 0 100 100">${ic ? ic.svg : ""}</svg>${num}</span>`;
@@ -717,8 +922,8 @@ function signLabel(profile) {
    Zahlen und benutzt die Bildsprache, die die Person beim Zeichen
    schon gelernt hat.
 
-   Ehrliche Einordnung: Der Code liegt im localStorage des Geräts
-   und ist dort lesbar. Er schützt zuverlässig vor Verwechslung –
+   Ehrliche Einordnung: Der Code liegt in der Datenbank des Browsers
+   (IndexedDB) auf diesem Gerät und ist dort lesbar. Er schützt zuverlässig vor Verwechslung –
    nicht vor Absicht. Genau dafür ist er gedacht.
 
    Feste Regeln (§3 Došen, §9 COGA):
@@ -858,6 +1063,7 @@ function getActiveProfile() {
 
 /* Einstellungen des aktiven Profils frisch in den Speicher laden. */
 function loadActiveProfileSettings(fromProfileSwitch) {
+  gastOrientierungSprache = null;
   languageChosen = false;
   languageLevel = "leicht";
   learnMode = null;
@@ -888,8 +1094,11 @@ function loadActiveProfileSettings(fromProfileSwitch) {
       fontSizeStep = sliStep;
       applyFontSize();
     }
-    if ((sli.bewegung === "ruhig" || sli.bewegung === "normal") && (nf.bewegung || (pGet(MOTION_KEY) === null && sli.bewegung === "ruhig"))) {
-      motionEnabled = sli.bewegung !== "ruhig";
+    if (sli.bewegung && (nf.bewegung || (pGet(MOTION_KEY) === null && sli.bewegung === "ruhig"))) {
+      const norm = normMotionValue(sli.bewegung);
+      motionSpeed = norm;
+      motionEnabled = norm !== "ruhig";
+      if (norm !== "ruhig") lastActiveMotionSpeed = norm;
       applyMotion();
       updateMotionButton();
     }
@@ -920,11 +1129,15 @@ function loadActiveProfileSettings(fromProfileSwitch) {
     const syncPatch = {
       sprache: languageLevel === "standard" ? "alltag" : languageLevel,
       schrift: SLI_FONT_STEPS[fontSizeStep] || "normal",
-      bewegung: motionEnabled ? "normal" : "ruhig",
+      bewegung: motionEnabled ? motionSpeed : "ruhig",
       thema: appTheme
     };
     if (sliLernform && SLI_LERNFORMEN.includes(sliLernform)) {
       syncPatch.lernform = sliLernform;
+    } else if (fromProfileSwitch) {
+      /* V205-S (V204S-01c): Ohne eigene Wahl gilt die Lernform dieses Profils,
+         nie die der vorherigen Person im Tab. */
+      syncPatch.lernform = wirksameLernform();
     }
     syncSliSessionState(syncPatch, fromProfileSwitch ? [
       languageChosen ? "sprache" : "!sprache",
@@ -934,6 +1147,7 @@ function loadActiveProfileSettings(fromProfileSwitch) {
       sliLernform ? "lernform" : "!lernform"
     ] : gemerkteWahlFelder());
   }
+  sliDialogAbgleichen(false);
 }
 
 /* ============================================================
@@ -959,7 +1173,21 @@ function saveProgress(progress, einwilligung) {
   return PK.lernstandSchreiben(activeProfileId || null, progress, { einwilligung: einwilligung === true });
 }
 
+const persoenlicheDruckfenster = new Set();
+
+function persoenlichesDruckfensterOeffnen() {
+  if (!PK_BEREIT || !PK.imAusdruckFreigegeben()) return null;
+  for (const fenster of persoenlicheDruckfenster) {
+    if (fenster.closed) persoenlicheDruckfenster.delete(fenster);
+  }
+  const fenster = window.open("", "_blank");
+  if (fenster) persoenlicheDruckfenster.add(fenster);
+  return fenster;
+}
+
 function sitzungsDatenLeeren() {
+  for (const fenster of persoenlicheDruckfenster) fenster.close();
+  persoenlicheDruckfenster.clear();
   pauseBewertungLoeschen();
   finishedTopicThisSession = false;
   sessionDoneTopics = new Set();
@@ -987,7 +1215,12 @@ async function setProgressEnabled(enabled) {
   const ctx = lastLessonContext && lastLessonContext.pause ? pauseCursorPruefen(lastLessonContext) : null;
   const stand = ctx && pauseStandPruefen(pauseSitzung, ctx);
   if (stand) progress.pause = stand;
-  return saveProgress(progress, true);
+  const profil = activeProfileId;
+  const gespeichert = await saveProgress(progress, true);
+  if (gespeichert && activeProfileId === profil && lastLessonContext?.hub) {
+    await hubWiedereinstiegSpeichern(lastLessonContext);
+  }
+  return gespeichert;
 }
 
 function lernstandWiderrufenMitTicket(ticket) {
@@ -995,6 +1228,7 @@ function lernstandWiderrufenMitTicket(ticket) {
   return PK.lernstandWiderrufen(ticket).then(erg => {
     if (erg.ok || erg.grund === "speicher" || erg.endzustand === "teilweise") {
       sitzungsDatenLeeren();
+      if (lastLessonContext?.hub) lastLessonContext = null;
       resetSliMeinLernweg(true);
     }
     return erg;
@@ -1003,7 +1237,7 @@ function lernstandWiderrufenMitTicket(ticket) {
 
 /* Sitzungs-Gedächtnis für Erfolge: erkennt „geschafft" auch OHNE
    gespeicherten Lernstand (Bandura: Erfolg muss sofort sichtbar sein).
-   Nur im Arbeitsspeicher – verschwindet beim Schließen (KDG-konform §14). */
+   Nur im Arbeitsspeicher – verschwindet beim Schließen (siehe §14). */
 let sessionDoneTopics = new Set();
 /* Erreichte Runde je Thema im Uebungs-Handy. Nur Arbeitsspeicher,
    genau wie sessionDoneTopics – ohne Einwilligung wird nichts gespeichert. */
@@ -1227,6 +1461,10 @@ async function clearResumeData(ticket) {
   }
   lastLessonContext = null;
   pauseSitzung = null;
+  pauseStelle = null;
+  pauseKnoten = null;
+  pauseTeilrunde = null;
+  neueSituationAuswahl = null;
   pRemove(LAST_LESSON_KEY);
   clearTopicAmounts();
   pRemove(KETTEN_KEY);
@@ -1246,7 +1484,7 @@ async function clearResumeData(ticket) {
 /* Gibt es überhaupt etwas zu löschen? Sonst steht dort ein Knopf ohne
    Wirkung – das verunsichert mehr, als es hilft (§9 COGA). */
 function hasResumeData() {
-  return Boolean(pGet(LAST_LESSON_KEY) || pGet(TOPIC_AMOUNT_KEY) || pGet(KETTEN_KEY) || (PK_BEREIT && PK.hatHandyWiedereinstieg(activeProfileId)));
+  return Boolean(lastLessonContext?.hub || pGet(LAST_LESSON_KEY) || pGet(TOPIC_AMOUNT_KEY) || pGet(KETTEN_KEY) || (PK_BEREIT && PK.hatHandyWiedereinstieg(activeProfileId)));
 }
 
 /* Rückfrage vor dem Löschen (Auftrag 24.10.2026, Bericht 96; WCAG 3.3.4):
@@ -1307,7 +1545,27 @@ async function enableProgressInline(button) {
   if (!await setProgressEnabled(true)) return;
   if (!bereitsAktiv) sitzungsFortschrittInLernstandUebernehmen();
   const box = button.closest(".progress-consent");
-  if (box) box.innerHTML = `<p class="progress-consent-title">✓ Ich merke mir deinen Lernstand. Nur auf diesem Gerät. Ohne Namen.</p><p class="progress-consent-note">Auch Antworten und Treffer einer unterbrochenen Runde werden gemerkt.</p>`;
+  if (!box || !box.isConnected) return;
+  const themaAbschluss = box.matches(".completion-page--alltag .progress-consent");
+  box.innerHTML = `<p class="progress-consent-title"${themaAbschluss ? ' id="abschluss-einwilligung" tabindex="-1"' : ""}>✓ Ich merke mir deinen Lernstand. Nur auf diesem Gerät. Ohne Namen.</p><p class="progress-consent-note">Auch deine Stelle in einer einzelnen Übung wird gemerkt. Die App merkt sich auch deine Antworten und Treffer bei einer unterbrochenen Runde.</p>`;
+  if (themaAbschluss) box.querySelector("#abschluss-einwilligung").focus();
+}
+
+/* V221 E1: Freiwilliges Angebot, sichtbar auf dem Themenabschluss. Gleiche
+   Einwilligung und gleicher Speicherumfang wie bisher; nichts ist vorausgewählt,
+   Weiterlernen und Aufhören gehen ohne Antwort. */
+function lernstandAngebotHtml() {
+  if (isProgressEnabled()) return "";
+  return `
+    <div class="progress-consent" role="group" aria-labelledby="abschluss-einwilligung">
+      <p class="progress-consent-title" id="abschluss-einwilligung">Soll ich mir merken, welche Themen du geschafft hast?</p>
+      <p class="progress-consent-note">${escapeHtml(WIEDERHOLEN_TEXT.einwilligung)}</p>
+      <p class="progress-consent-note">Beim nächsten Mal siehst du auch: Diese Themen hast du geschafft. So kannst du gut weiterlernen.</p>
+      <p class="progress-consent-note">Das wird nur auf diesem Gerät gespeichert. Ohne Namen. Du kannst es jederzeit löschen.</p>
+      <p class="progress-consent-note">Auch deine Stelle in einer einzelnen Übung wird gemerkt. Die App merkt sich auch deine Antworten und Treffer bei einer unterbrochenen Runde.</p>
+      <p class="progress-consent-note">Du kannst auch ohne Speichern weiterlernen oder aufhören.</p>
+      <button type="button" class="utility-button" onclick="enableProgressInline(this)">Ja, Lernstand merken</button>
+    </div>`;
 }
 
 /* Gemeinsame Fortschrittsverwaltung für Lern-App und Übungs-Handy (§14 / §14a).
@@ -1422,8 +1680,8 @@ function hatPostfachWegGeschafft(szId) {
 const GLOSSAR = {
   "internet":               "Das Internet ist ein riesiges Netz aus vielen Computern. So kann man Internetseiten besuchen und Nachrichten schicken.",
   "selbstbestimmt":         "Selbstbestimmt heißt: Du entscheidest selbst. Du wählst, wie und was du lernst.",
-  "app":                    "Eine App ist ein Programm auf dem Handy oder Tablet. Apps kann man im App Store oder Play Store herunterladen.",
-  "browser":                "Ein Browser ist ein Programm zum Öffnen von Internetseiten. Zum Beispiel Safari, Chrome oder Firefox.",
+  "app":                    "Eine App ist ein Programm auf dem Handy oder Tablet. Neue Apps findest du im App-Laden deines Geräts.",
+  "browser":                "Ein Browser ist ein Programm, mit dem du Internetseiten öffnest.",
   "passwort":               "Ein Passwort ist ein geheimes Wort oder eine geheime Zahlenfolge. Es schützt dein Konto.",
   "pin":                    "Eine PIN ist eine geheime Zahl, die du eingibst. Sie schützt zum Beispiel dein Handy oder deine Bankkarte.",
   "konto":                  "Ein Konto ist dein persönlicher Bereich bei einer App oder Webseite. Du loggst dich mit Benutzername und Passwort ein.",
@@ -1436,7 +1694,7 @@ const GLOSSAR = {
   "link":                   "Ein Link ist ein Wort oder Bild zum Antippen. Es führt dich zu einer anderen Seite oder Datei.",
   "qr-code":                "Ein QR-Code ist ein schwarzweißes Quadrat mit Muster. Du scannst es mit der Kamera deines Handys.",
   "update":                 "Ein Update ist eine neue Version eines Programms. Es repariert Fehler und macht das Gerät sicherer.",
-  "ki":                     "KI steht für Künstliche Intelligenz. Das ist ein Computer-Programm. Es lernt. Und es löst selbst Aufgaben. Zum Beispiel ChatGPT.",
+  "ki":                     "KI steht für Künstliche Intelligenz. Das ist ein Computer-Programm. Es lernt. Und es löst selbst Aufgaben. Du kannst manche Programme etwas fragen.",
   "chatbot":                "Ein Chatbot ist ein Programm, das mit dir schreibt oder spricht. Es beantwortet Fragen automatisch.",
   "deepfake":               "Ein Deepfake ist ein gefälschtes Bild oder Video. Es sieht echt aus, wurde aber vom Computer erstellt.",
   "algorithmus":            "Ein Algorithmus ist eine Regel, nach der ein Computer entscheidet. Zum Beispiel, welche Videos oder Beiträge dir angezeigt werden.",
@@ -1476,7 +1734,7 @@ const GLOSSAR = {
   "quishing":               "Quishing ist Betrug mit falschen QR-Codes. Betrüger kleben falsche Codes über echte. Prüfe erst: Woher kommt der Code?",
   /* Beta-Version (06.10.2026): Kopf und Fußzeile nennen die Plattform
      „Beta-Version“. Leichte Sprache, ein Wort für beides (§5). */
-  "beta-version":           "Beta 5 ist die fünfte Test-Version dieser Lern-Plattform. Eine Beta-Version ist eine Test-Version. Das Programm ist noch nicht ganz fertig. Manches ändert sich noch. Manches klappt vielleicht noch nicht. Du kannst uns helfen. Sag uns: Was ist gut? Was ist schwer?",
+  "beta-version":           "Diese Lern-Plattform ist eine Test-Version. Eine Beta-Version ist eine Test-Version. Das Programm ist noch nicht ganz fertig. Manches ändert sich noch. Manches klappt vielleicht noch nicht. Du kannst uns helfen. Sag uns: Was ist gut? Was ist schwer?",
   "version":                "Eine Version ist ein Stand von einem Programm. Kommt etwas Neues dazu? Dann gibt es eine neue Version.",
   /* Wörter-Hilfe (08.10.2026, Bericht 32): schwere Wörter aus den Lerntexten.
      Leichte Sprache (§5). Die Erklärung sagt, was das Wort bedeutet – nicht,
@@ -1485,11 +1743,12 @@ const GLOSSAR = {
      nicht (z. B. Fake-Shop, Anzeige). */
   "tan":                    "Eine TAN ist eine geheime Zahl von deiner Bank. Zum Beispiel: Du schickst im Internet Geld an jemanden. Dann bestätigst du das mit einer TAN. Jede TAN gilt nur für einen Auftrag.",
   "sms":                    "Eine SMS ist eine kurze Text-Nachricht auf dem Handy. Sie geht an eine Telefon-Nummer. Dafür brauchst du kein Internet.",
-  "chat":                   "Ein Chat ist ein Gespräch mit Nachrichten. Ihr schreibt euch zum Beispiel bei WhatsApp.",
-  "status":                 "Der Status ist ein Bereich bei WhatsApp. Dort zeigst du ein Foto, ein Video oder einen Text. Deine Kontakte können den Status sehen. Nach 24 Stunden ist er wieder weg.",
-  "story":                  "Eine Story ist ein Foto oder ein Video in einer App. Zum Beispiel bei Instagram. Andere sehen die Story nur kurze Zeit. Meistens 24 Stunden lang.",
-  "snap":                   "Ein Snap ist ein Foto oder ein Video bei Snapchat. Du schickst es an andere Personen. Snapchat zeigt den Snap nur kurze Zeit an.",
-  "snap map":               "Die Snap Map ist eine Karte in Snapchat. Auf der Karte kann Snapchat deinen Standort zeigen. Dann sehen andere: Hier bist du gerade.",
+  "anmelde-code":           "Ein Anmelde-Code besteht oft aus Zahlen. Die App schickt ihn dir zum Anmelden.",
+  "chat":                   "Ein Chat ist ein Gespräch mit Nachrichten. Ihr könnt einzeln oder in einer Gruppe schreiben.",
+  "status":                 "Ein Status ist ein Beitrag in manchen Chat-Apps. Du kannst dort Fotos, Videos oder Text zeigen. Die App zeigt dir, wer den Beitrag sehen kann und wie lange er sichtbar ist. Andere können ihn speichern.",
+  "story":                  "Eine Story ist ein Foto oder ein Video in einer App. Zum Beispiel in der Foto-App. Andere sehen die Story nur kurze Zeit. Meistens 24 Stunden lang.",
+  "snap":                   "Fotos oder Videos in privaten Chats können nach kurzer Zeit aus der Ansicht verschwinden. Andere können sie trotzdem speichern.",
+  "snap map":               "Die Karte für den Standort ist eine Karte im Bild-Chat. Auf der Karte kann der Bild-Chat deinen Standort zeigen. Dann sehen andere: Hier bist du gerade.",
   "beitrag":                "Ein Beitrag ist ein Foto, ein Video oder ein Text im Internet. Jemand hat ihn gepostet. Andere können ihn sehen.",
   "like":                   "Ein Like ist ein Zeichen. Es heißt: Das gefällt mir. Du tippst zum Beispiel auf ein Herz. Oder auf einen Daumen nach oben.",
   "follower":               "Follower sind Menschen in einer App. Sie folgen dir. Das heißt: Sie sehen deine neuen Beiträge.",
@@ -1501,15 +1760,15 @@ const GLOSSAR = {
   "autoplay":               "Autoplay heißt: Das nächste Video startet von selbst. Du musst dafür nichts antippen.",
   "privatsphäre":           "Privatsphäre heißt: Manche Dinge gehören nur dir. Zum Beispiel deine Fotos oder deine Adresse. Du bestimmst: Wer darf das sehen?",
   "privatsphäre-einstellungen": "Privatsphäre-Einstellungen sind ein Bereich in einer App. Dort bestimmst du: Wer darf was von dir sehen?",
-  "freundschaftsanfrage":   "Bei einer Freundschafts-Anfrage fragt dich jemand bei Facebook: Wollen wir Freunde sein? Du kannst Ja sagen. Oder Nein.",
+  "freundschaftsanfrage":   "Bei einer Freundschafts-Anfrage fragt dich jemand im sozialen Netzwerk: Wollen wir Freunde sein? Du kannst Ja sagen. Oder Nein.",
   "berechtigung":           "Eine Berechtigung ist eine Erlaubnis für eine App. Zum Beispiel: Die App darf deine Fotos sehen. Oder deinen Standort.",
   "zugangsdaten":           "Zugangsdaten sind die Daten für dein Konto. Zum Beispiel dein Benutzer-Name und dein Passwort.",
   "fernwartung":            "Bei einer Fernwartung steuert eine andere Person dein Gerät. Die Person ist nicht bei dir. Sie steuert dein Gerät über das Internet.",
   "fake":                   "Fake ist Englisch. Es heißt: falsch oder gefälscht. Etwas sieht echt aus. Aber es ist nicht echt.",
   "quelle":                 "Die Quelle sagt dir: Woher kommt eine Nachricht? Wer hat sie zuerst gemeldet? Zum Beispiel eine Zeitung. Oder die Polizei.",
   "countdown":              "Ein Countdown zählt die Zeit rückwärts. Zum Beispiel: Noch 2 Minuten. Noch 1 Minute. Dann ist die Zeit um.",
-  "paypal":                 "PayPal ist eine Firma. Mit PayPal kannst du im Internet bezahlen.",
-  "käufer-schutz":          "Käufer-Schutz heißt: Du hast im Internet bezahlt. Aber die Ware kommt nicht. Dann kannst du dein Geld zurück-fordern. Manche Bezahl-Dienste bieten das an. Zum Beispiel PayPal.",
+  "bezahl-dienst":          "Ein Bezahl-Dienst hilft dir, online Geld an einen Shop zu schicken.",
+  "käufer-schutz":          "Käufer-Schutz kann dir helfen, wenn du bezahlt hast und die Ware nicht kommt. Ob du Geld zurück-bekommst, hängt von den Bedingungen ab.",
   "widerruf":               "Widerruf heißt: Du gibst etwas zurück. Du hast es im Internet gekauft. Bei vielen Online-Käufen geht das 14 Tage lang.",
   "schockanruf":            "Bei einem Schockanruf ruft dich jemand an. Die Person macht dir große Angst. Sie sagt zum Beispiel: Jemand aus deiner Familie hatte einen Unfall. Dann will die Person schnell Geld. Das ist ein Trick von Betrügern.",
   "liebes-betrug":          "Liebes-Betrug ist ein Trick von Betrügern. Eine Person schreibt dir lange Zeit sehr nette Nachrichten. Sie sagt: Ich liebe dich. Später will die Person Geld von dir."
@@ -1567,7 +1826,7 @@ const GLOSSAR_SIEHE = {
   "beta-version": { wort: "version", frage: "Was ist eine Version?" },
   "update":       { wort: "version", frage: "Was ist eine Version?" },
   /* Wörter-Hilfe (08.10.2026, Bericht 32) */
-  "käufer-schutz":   { wort: "paypal", frage: "Was ist PayPal?", anzeige: "PayPal" },
+  "käufer-schutz":   { wort: "bezahl-dienst", frage: "Was ist ein Bezahl-Dienst?", anzeige: "Bezahl-Dienst" },
   "follower":        { wort: "beitrag", frage: "Was ist ein Beitrag?" },
   "privatsphäre-einstellungen": { wort: "privatsphäre", frage: "Was ist Privatsphäre?" }
 };
@@ -1728,7 +1987,7 @@ function initGlossarEvents() {
       showGlossar(e.target.dataset.term, glossarAnzeige(e.target.textContent));
     }
   });
-  /* Beta-Version (06.10.2026): Knöpfe außerhalb des Inhalts (Kopf, Fußzeile)
+  /* Beta-Version (06.10.2026): Knöpfe außerhalb des Inhalts (Kopf)
      und in der Erklärung selbst tragen das Wort in data-glossar. */
   document.addEventListener("click", (e) => {
     const knopf = e.target.closest("[data-glossar]");
@@ -1851,12 +2110,12 @@ function escapeHtml(value) {
 /* Helle Farben für Light-Mode */
 const TOPIC_COLORS = {
   datenschutz: ["#00285A", "rgba(0, 40, 90, 0.24)",    "rgba(0, 40, 90, 0.08)",    "#EAF1F8"],
-  whatsapp:    ["#1DA855", "rgba(37, 211, 102, 0.30)",  "rgba(37, 211, 102, 0.12)", "#E9FBEF"],
+  whatsapp:    ["#195B5D", "rgba(25, 91, 93, 0.24)", "rgba(25, 91, 93, 0.09)", "#E8F0EE"],
   facebook:    ["#1877F2", "rgba(24, 119, 242, 0.28)",  "rgba(24, 119, 242, 0.10)", "#EAF3FF"],
   instagram:   ["#C13584", "rgba(193, 53, 132, 0.28)",  "rgba(193, 53, 132, 0.10)", "#FBEAF4"],
-  youtube:     ["#CC0000", "rgba(255, 0, 0, 0.24)",     "rgba(255, 0, 0, 0.09)",    "#FFECEC"],
+  youtube:     ["#824355", "rgba(130, 67, 85, 0.24)", "rgba(130, 67, 85, 0.09)", "#F7EBEE"],
   snapchat:    ["#A88A00", "rgba(255, 252, 0, 0.42)",   "rgba(255, 252, 0, 0.18)",  "#FFFBD1"],
-  tiktok:      ["#111111", "rgba(37, 244, 238, 0.34)",  "rgba(37, 244, 238, 0.12)", "#E8FFFF"],
+  tiktok:      ["#355E50", "rgba(53, 94, 80, 0.24)", "rgba(53, 94, 80, 0.09)", "#EBF1EA"],
   /* Hilfe war #C9541C – nur ΔE 9 von der Warnfarbe --warn entfernt. Ausgerechnet
      das Hilfe-Thema sah damit nach Warnung aus. Jetzt ruhiges Petrol
      (ΔE 40 zum naechsten Ton), 5,4:1 auf Weiss. */
@@ -1876,10 +2135,7 @@ const TOPIC_COLORS = {
 /* Hellere Farben für Dark-Mode (auf dunkelm Hintergrund besser lesbar) */
 const TOPIC_COLORS_DARK = {
   datenschutz: ["#58a8e0", "rgba(88,168,224,0.30)",  "rgba(88,168,224,0.12)",  "rgba(88,168,224,0.15)"],
-  /* war #4ade80 = exakt --good. Ein gruenes WhatsApp-Thema sah aus wie eine
-     Richtig-Rueckmeldung. Jetzt Teal-Gruen (ΔE 32 zu --good), 7,1:1 auf
-     --surface – und naeher an WhatsApps heutiger Markenfarbe #00A884. */
-  whatsapp:    ["#00c9a7", "rgba(0,201,167,0.30)",   "rgba(0,201,167,0.12)",   "rgba(0,201,167,0.15)"],
+  whatsapp:    ["#C0D7D4", "rgba(192, 215, 212, 0.30)", "rgba(192, 215, 212, 0.12)", "rgba(192, 215, 212, 0.15)"],
   facebook:    ["#60a5fa", "rgba(96,165,250,0.30)",  "rgba(96,165,250,0.12)",  "rgba(96,165,250,0.15)"],
   instagram:   ["#f472b6", "rgba(244,114,182,0.30)", "rgba(244,114,182,0.12)", "rgba(244,114,182,0.15)"],
   /* war #f87171 = exakt --bad. Jetzt Koralle (ΔE 22 zu --bad), 7,5:1 auf
@@ -1900,14 +2156,19 @@ const TOPIC_COLORS_DARK = {
 };
 
 function isDarkMode() {
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (typeof document !== "undefined" && document.documentElement) {
+    const th = document.documentElement.getAttribute("data-theme");
+    if (th === "dark") return true;
+    if (th === "light") return false;
+  }
+  return Boolean(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
 }
 
 /* Dunklere Text-Varianten für Marken-Farben, die als SCHRIFT auf Weiß
    zu hell sind (Urkunde, Druck-Merk-Karte). AA: mindestens 4,5:1.
    Im Dark Mode sind alle Themen-Farben hell genug (>= 5,4:1). */
 const TOPIC_TEXT_LIGHT = {
-  whatsapp: "#178643",
+  whatsapp: "#195B5D",
   facebook: "#166fe3",
   snapchat: "#897100",
   hilfe:    "#c0501a"
@@ -1951,7 +2212,7 @@ const PICTO_RULES = [
   [/\bbank\b|sparkasse/i, "pikto-bank"],
   [/geld|euro|bezahl|gekauft|kostet|\bpreis\b|abzock|gebühr|\bzahl(?:e|en|st|t)\b/i, "pikto-money"],
   [/\bpakete?\b/i, "pikto-paket"],
-  [/alexa|\bsiri\b/i, "pikto-ki"],
+  [/programme, die auf gesprochene fragen antworten|alexa|\bsiri\b/i, "pikto-ki"],
   [/wo du bist/i, "pikto-location"],
   [/adresse vom shop/i, "pikto-search"],
   [/kreditkarte|bezahl-?karte|bank-?karte/i, "pikto-card"],
@@ -2040,7 +2301,7 @@ const ROLE_FIGURES = {
   erfolg:     { file: "alex-tilda-erfolg.webp",     alt: "Alex und Tilda freuen sich mit dir.", altFile: "alex-tilda-erfolg.webp" },
   nachdenken: { file: "alex-tilda-nachdenken.webp", alt: "Alex und Tilda überlegen. Was weißt du schon?", altFile: "alex-tilda-nachdenken.webp" },
   winken:         { file: "alex-tilda-winken.webp",         alt: "Alex und Tilda winken dir zu. Hier beginnt alles.", altFile: "alex-tilda-winken.webp" },
-  themen:         { file: "alex-tilda-themen.webp",         alt: "Tilda zeigt auf die Themen. Such dir etwas aus.", altFile: "alex-tilda-themen.webp" },
+  themen:         { file: "alex-tilda-themen.webp",         alt: "Alex und Tilda schauen zusammen auf ein Tablet.", altFile: "alex-tilda-themen.webp" },
   lernweg:        { file: "alex-tilda-lernweg.webp",        alt: "Tilda hat ein Buch in der Hand. Das ist dein Lern-Weg.", altFile: "alex-tilda-lernweg.webp" },
   einstellungen:  { file: "alex-tilda-einstellungen.webp",  alt: "Tilda zeigt auf die Schalter. Stell es dir passend ein.", altFile: "alex-tilda-einstellungen.webp" },
   ruhig:          { file: "alex-tilda-ruhig.webp",          alt: "Alex und Tilda sitzen ganz ruhig. Das macht nichts.", altFile: "alex-tilda-ruhig.webp" }
@@ -2070,6 +2331,10 @@ function setBottomNavVisible(isVisible) {
 function setHeader(title, module, step, level, percent) {
   /* Orientierungssatz zurücksetzen – Seiten setzen ihn danach passend neu */
   setOrientation("");
+  const kopfOrient = document.getElementById("kopfOrientierung");
+  if (kopfOrient) { kopfOrient.textContent = ""; kopfOrient.hidden = true; }
+  const rueckSlot = document.getElementById("kopfRueckwegSlot");
+  if (rueckSlot) { rueckSlot.innerHTML = ""; rueckSlot.hidden = true; }
   /* Kompakter Kopf gilt nur auf Lernschritten; renderLesson setzt ihn neu. */
   document.body.classList.remove("lesson-view");
   /* Kopf (§10a): Die Marke „Alex und Tilda" steht immer darüber, die
@@ -2163,9 +2428,29 @@ function setPageTopicColor(topicId) {
   app.style.setProperty("--topic-color", p[0]);
 }
 
-function setOrientation(text) {
+function setzeKopfOrientierung(text) {
+  const kopfOrient = document.getElementById("kopfOrientierung");
+  if (!kopfOrient) return;
+  if (text) {
+    kopfOrient.textContent = text;
+    kopfOrient.hidden = false;
+  } else {
+    kopfOrient.textContent = "";
+    kopfOrient.hidden = true;
+  }
+}
+
+function setOrientation(text, bereichSymbol = "", bereichFarbe = "") {
   if (!orientLine) return;
+  /* Nennt der Satz nur noch einmal den Seitentitel, steht er nicht ein zweites Mal sichtbar da
+     (01.12.2026). Vorlese-Programme und „Vorlesen“ bekommen ihn weiter. Bild-Anker und
+     Themenfarbe stehen dann am Titel. */
+  const seitentitel = appTitle ? appTitle.textContent.trim() : "";
+  const wiederholtTitel = !!text && !!seitentitel && text.includes(seitentitel);
+  const anker = document.getElementById("titelAnker");
   orientLine.classList.toggle("is-hidden", !text);
+  orientLine.classList.toggle("orient-line--still", wiederholtTitel);
+  if (anker) { anker.hidden = true; anker.innerHTML = ""; }
   if (!text) {
     orientLine.textContent = "";
     orientLine.style.borderLeftColor = "";
@@ -2187,6 +2472,11 @@ function setOrientation(text) {
   }
   orientLine.innerHTML = `${iconHtml}<span class="orient-text">${escapeHtml(text)}</span>`;
   orientLine.style.borderLeftColor = color;
+  if (anker && ((wiederholtTitel && iconHtml) || bereichSymbol)) {
+    anker.innerHTML = bereichSymbol ? pictoHtml(bereichSymbol) : iconHtml;
+    anker.parentElement.style.setProperty("--titel-farbe", color || bereichFarbe || (bereichSymbol ? "var(--area-1)" : "var(--accent)"));
+    anker.hidden = false;
+  }
   /* Dieselbe Farbe an Kopfzeile und Fortschritts-Balken. */
   setPageTopicColor(color ? currentTopicId : null);
 }
@@ -2202,29 +2492,32 @@ function rememberRoute(route) {
   try {
     /* Beim allerersten Aufruf (noch kein Hash) keinen zusätzlichen
        Verlaufs-Eintrag anlegen, sonst führt „Zurück" ins Leere. */
-    if (!window.location.hash) history.replaceState(null, "", target);
-    else history.pushState(null, "", target);
+    if (!window.location.hash) history.replaceState(history.state, "", target);
+    else history.pushState(history.state, "", target);
   } catch (e) { /* nichts tun */ }
 }
 
 /* Klick auf einen Hauptmenü-Punkt */
-/* Navigation 20.11.2026 (Auftrag der Projektleitung): „Start“ und „Zur Startseite“ führen
-   immer zur Portal-Startseite zugang.html, wie die Taste „Start“ im Menü unten. */
+/* Paket 1: „Start“ und „Zur Startseite“ wechseln innerhalb der App-Hülle ohne Neuladen nach #start. */
 function zurPortalStartseite() {
   stopReading();
-  window.location.href = "zugang.html";
+  navigateTab("start");
 }
 
 function navigateTab(name) {
   stopReading();
+  clearAppHerkunft();
+  if (name === "start") {
+    onboarding = false;
+    return renderIntro();
+  }
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
   /* Wer während der Einweisung ins Menü wechselt, hat sich für den
      freien Weg entschieden – die geführte Einweisung endet dann sauber
      (Selbstbestimmung; verhindert spätere Überraschungs-Sprünge). */
   onboarding = false;
-  if (name === "start") return renderIntro();
   if (name === "themen") return renderMenu();
-  if (name === "lernweg") return renderMyPath();
+  if (name === "lernweg") return renderMyPath({ ansicht: "" });
   if (name === "hilfe") return renderHelpPage();
   if (name === "einstellungen") return renderSettingsPage();
 }
@@ -2236,12 +2529,117 @@ function announce(text) {
   if (text) setTimeout(() => { liveRegion.textContent = text; }, 50);
 }
 
-function focusContent() {
+function aktualisiereStandortKopf(weg = []) {
+  const kopf = document.getElementById("standortKopf");
+  const pfad = document.getElementById("standortPfad");
+  if (!kopf) return;
+  const route = location.hash.slice(1);
+  const verborgen = !route || route === "start" || route === "start:intro"
+    || !weg.length || profilAnsichtOffen() || document.body.classList.contains("lesson-view");
+  kopf.hidden = verborgen;
+  if (verborgen || !pfad) {
+    if (pfad) { pfad.textContent = ""; pfad.hidden = true; }
+    return;
+  }
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const stufe = (typeof orientierungSprachstufe === "function") ? orientierungSprachstufe(sitzungGueltig) : "leicht";
+  const etikett = kopf.querySelector(".standort-etikett");
+  if (stufe === "einfach") {
+    const eltern = weg.slice(1, -1);
+    pfad.textContent = eltern.length ? eltern.join(" › ") + " ›" : "";
+    pfad.hidden = !eltern.length;
+  } else if (stufe === "standard") {
+    const vorher = weg.slice(0, -1);
+    pfad.textContent = vorher.length ? vorher.join(" › ") + " ›" : "";
+    pfad.hidden = !vorher.length;
+  } else {
+    pfad.textContent = "";
+    pfad.hidden = true;
+  }
+  if (etikett) etikett.textContent = pfad.hidden ? "Du bist hier" : "Du bist hier:";
+}
+
+function aktualisiereLernkompass() {
+  const kompass = document.getElementById("lernkompass");
+  const route = location.hash.slice(1);
+  const thema = getTopicById(route.startsWith("thema-") ? route.slice(6) : "");
+  const hauptbereiche = {
+    "selbstlern-app": "Selbstlern-App",
+    themen: "Themen",
+    gemeinsam: "Lern-Treffs",
+    "digital-begleiter": "Digital-Begleiter*innen",
+    "gemeinsam-ueben": "Gemeinsam üben",
+    "hilfe-bekommen": "Hilfe bekommen",
+    begleiten: "Lernen begleiten",
+    materialien: "Materialien und Unterlagen",
+    uebersicht: "Was gibt es hier alles?",
+    lernweg: "Mein Lernweg",
+    hilfe: "Hilfe",
+    einstellungen: "Einstellungen"
+  };
+  const hauptbereich = Object.hasOwn(hauptbereiche, route) ? hauptbereiche[route] : "";
+  let elternBereich = "";
+  if (["postfach-angebote", "nachschlagen", "alltagssituationen"].includes(route)) {
+    elternBereich = "Selbstlern-App";
+  } else if (route.startsWith("nachschlagen:")
+    || (content.querySelector(".memory-page, .all-memory-page") && content.querySelector('.seitenkopf-rueckweg[href^="#nachschlagen"]'))) {
+    elternBereich = "Nachschlagen";
+  } else if (route === "meine-karte" || route.startsWith("lernweg:")) {
+    elternBereich = "Mein Lernweg";
+  } else if (route === "handy" || route === "postfach" || route === "postfach:schreiben"
+    || (route.startsWith("kompetenz:") && !route.endsWith(":gemeinsam") && !route.endsWith(":begleiten"))) {
+    elternBereich = "Praktisch üben";
+  } else if (route === "gemeinsam-ueben" || route === "gruppenworkshops" || route === "lern-treffs-vorbereiten"
+    || route.endsWith(":gemeinsam") || route.startsWith("workshop-weiter:")) {
+    elternBereich = "Lern-Treffs";
+  } else if (route === "digital-begleiter:was-ist" || route === "unterstuetzersystem"
+    || route === "digitalrolle" || route === "digitalpraxis" || route.startsWith("digitalpraxis:")) {
+    elternBereich = "Digital-Begleiter*innen";
+  } else if (route === "handyhilfe" || route === "anderen-helfen" || route.startsWith("anderen-helfen:situationen")) {
+    elternBereich = "Hilfe bekommen";
+  } else if (route === "anleitungen" || route.startsWith("situationen")
+    || route === "begleit-kompetenzen" || route.endsWith(":begleiten")) {
+    elternBereich = "Lernen begleiten";
+  } else {
+    elternBereich = {
+      "1": "Lernen und ausprobieren",
+      "2": "Gemeinsam lernen",
+      "3": "Hilfe bekommen",
+      "4": "Lernen begleiten"
+    }[content.querySelector("[data-mineral-area]")?.dataset.mineralArea] || "";
+  }
+  const titel = content.querySelector(".seitenkopf-titel")?.textContent.trim()
+    || (appTitle && appTitle.textContent.trim()) || "";
+  const orte = thema ? ["Themen", thema.title]
+    : hauptbereich ? [hauptbereich] : [elternBereich, titel].filter(Boolean);
+  const weg = ["Startseite", ...new Set(orte)];
+  aktualisiereStandortKopf(weg);
+  const ebene1MitTabbar = Boolean(hauptbereich) && route !== "uebersicht" && !(route === "hilfe" && typeof appHerkunft !== "undefined" && appHerkunft);
+  if (!kompass) return;
+  kompass.hidden = !route || route === "start" || route === "start:intro" || !orte.length || ebene1MitTabbar || profilAnsichtOffen() || document.body.classList.contains("lesson-view");
+  const schluessel = weg.join("|");
+  if (kompass.hidden || kompass.dataset.weg === schluessel) return;
+  kompass.open = false;
+  kompass.dataset.weg = schluessel;
+  kompass.querySelector("ol").replaceChildren(...weg.map((ort, index) => {
+    const eintrag = document.createElement("li");
+    eintrag.textContent = ort;
+    if (index === weg.length - 1) eintrag.setAttribute("aria-current", "location");
+    return eintrag;
+  }));
+}
+
+/* fokus: false = stilles Neuzeichnen, die Person bleibt auf der Seite (Lernstand oder
+   Einstellung hat sich geändert). Die Seite wird genauso aufbereitet; nur Fokus,
+   automatisches Vorlesen und Scrollen entfallen. */
+function focusContent({ fokus = true } = {}) {
   /* Doppelte Überschrift (§10a): Nennt die erste Überschrift der Seite
      dasselbe wie der Kopf, bleibt sie für Vorlese-Programme da, wird aber
      nicht noch einmal groß gezeigt. */
   const firstH2 = content.querySelector("h2");
-  if (firstH2 && appTitle && firstH2.textContent.trim() === appTitle.textContent.trim()) {
+  /* V154-Nachtrag: Im Datenschutz-Lernweg steht der Aufgabentitel mit Piktogramm sichtbar im Inhalt
+     (kompakte Lernleiste, siehe buildLernLeiste); er wird dort nicht als Doppelung ausgeblendet. */
+  if (firstH2 && !firstH2.closest(".ds1-kopf, .handy-hub-titel:not(.sr-only)") && appTitle && firstH2.textContent.trim() === appTitle.textContent.trim()) {
     firstH2.classList.add("sr-only");
     const line = firstH2.closest(".topic-intro-line");
     if (line) line.classList.add("is-duplicate");
@@ -2250,21 +2648,58 @@ function focusContent() {
     const symbolKopf = firstH2.closest(".symbol-heading");
     if (symbolKopf) symbolKopf.classList.add("is-duplicate");
   }
+  const seite = content.firstElementChild;
+  const werkzeuge = seite?.querySelector(":scope > .tool-row");
+  const rueckweg = seite?.querySelector(":scope > .seitenkopf .seitenkopf-rueckweg, :scope > .seitenkopf-rueckweg");
+  if (werkzeuge && rueckweg && !document.body.classList.contains("lesson-view")) {
+    rueckweg.after(werkzeuge);
+  }
+  if (seite?.dataset?.mineralArea && !currentTopicId) {
+    const anker = document.getElementById("titelAnker");
+    if (anker && !anker.hidden) {
+      anker.parentElement.style.setProperty("--titel-farbe", `var(--area-${seite.dataset.mineralArea})`);
+    }
+  }
+  if (seite?.matches(".start-bereich")) {
+    if (activeTab === "start") {
+      const start = document.querySelector('.main-tabbar [data-tab="start"]');
+      start?.removeAttribute("aria-current");
+      start?.classList.remove("is-active");
+    }
+    const symbol = seite.querySelector(".seitenkopf-symbol");
+    const anker = document.getElementById("titelAnker");
+    if (symbol && anker) {
+      anker.replaceChildren(...symbol.childNodes);
+      anker.parentElement.style.setProperty("--titel-farbe", `var(--area-${seite.dataset.mineralArea || "1"})`);
+      anker.hidden = false;
+      symbol.hidden = true;
+    }
+  }
+  aktualisiereLernkompass();
   /* D13: Hauptknopf der Seite unten in die Leiste spiegeln (vor dem Fokus,
      damit die Seite gleich richtig dasteht). */
   leisteSpiegeln();
-  content.focus();
-  /* Hör-Modus („Mit Hilfe der App"): jede Seite liest sich selbst vor –
-     sanft verzögert, jederzeit mit Stopp abbrechbar (Angebot, kein Zwang).
-     Ausnahme: ein stiller Neuaufbau nach einer kleinen Wahl. */
-  const leise = stillerNeuaufbau;
-  stillerNeuaufbau = false;
-  if (!leise && typeof autoRead !== "undefined" && autoRead && supportsSpeech()) {
-    const generation = _readGen;
-    window.setTimeout(() => { if (autoRead && generation === _readGen) readStart(); }, 450);
+  if (fokus) {
+    const kachelWechsel = document.documentElement.dataset.kachelWechsel === "anstehend"
+      && !document.body.classList.contains("lesson-view");
+    const kachelRueckkehr = document.documentElement.dataset.kachelRueckkehr === "anstehend"
+      && !document.body.classList.contains("lesson-view");
+    if (!kachelRueckkehr) content.focus({ preventScroll: kachelWechsel });
+    /* Hör-Modus („Mit Hilfe der App"): jede Seite liest sich selbst vor –
+       sanft verzögert, jederzeit mit Stopp abbrechbar (Angebot, kein Zwang).
+       Ausnahme: ein stiller Neuaufbau nach einer kleinen Wahl. */
+    const leise = stillerNeuaufbau;
+    stillerNeuaufbau = false;
+    const sliFocus = (typeof readSliSessionState === "function") ? readSliSessionState() : null;
+    if (!leise && typeof autoRead !== "undefined" && autoRead && supportsSpeech() && !(sliFocus && sliFocus.screenreader) && !(content.querySelector("#lernhandyHubWurzel") && sliFocus && sliFocus.zugang === "hoeren")) {
+      const generation = _readGen;
+      window.setTimeout(() => { if (autoRead && generation === _readGen) readStart(); }, 450);
+    }
+    const reduceMotion = !motionEnabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!kachelRueckkehr) {
+      window.scrollTo({ top: 0, behavior: kachelWechsel || reduceMotion ? "auto" : "smooth" });
+    }
   }
-  const reduceMotion = !motionEnabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   applyGlossar();
   lesehilfenAnwenden(content);
 }
@@ -2303,7 +2738,15 @@ function toggleSound() {
    ============================================================ */
 
 function applyMotion() {
-  document.documentElement.classList.toggle("no-motion", !motionEnabled);
+  const root = document.documentElement;
+  const reduziert = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.toggle("no-motion", !motionEnabled);
+  root.setAttribute("data-motion", motionEnabled ? motionSpeed : "ruhig");
+  const urlRaw = typeof location !== "undefined" ? new URLSearchParams(location.search).get("uebergang") : null;
+  const urlMs = urlRaw !== null ? Number(urlRaw) : NaN;
+  const hatUrlMs = urlRaw !== null && [0, 240, 450, 700, 1200, 1800, 2000, 2800, 3000, 3800, 4400, 5000, 5800].includes(urlMs);
+  const ms = (motionEnabled && !reduziert) ? (hatUrlMs ? urlMs : (MOTION_TEMPOS[motionSpeed] ?? 240)) : 0;
+  root.style.setProperty("--kachel-wechsel-dauer", ms + "ms");
 }
 
 function updateMotionButton() {
@@ -2318,24 +2761,50 @@ function updateMotionButton() {
       motionEnabled ? "Bewegungen sind an. Tippen zum Ausschalten." : "Bewegungen sind aus. Tippen zum Einschalten."
     );
   });
+  document.querySelectorAll("[data-motion-tempo]").forEach((button) => {
+    const aktiv = (motionEnabled ? motionSpeed : "ruhig") === button.dataset.motionTempo;
+    button.setAttribute("aria-pressed", aktiv ? "true" : "false");
+  });
 }
 
 function loadMotion() {
   const saved = pGet(MOTION_KEY);
-  if (saved === "on") motionEnabled = true;
-  else if (saved === "off") motionEnabled = false;
-  else motionEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (saved !== null) {
+    const norm = normMotionValue(saved);
+    motionSpeed = norm;
+    motionEnabled = norm !== "ruhig";
+    if (norm !== "ruhig") lastActiveMotionSpeed = norm;
+  } else {
+    motionSpeed = "standard";
+    motionEnabled = true;
+  }
   applyMotion();
   updateMotionButton();
 }
 
-function toggleMotion() {
-  motionEnabled = !motionEnabled;
-  pSet(MOTION_KEY, motionEnabled ? "on" : "off");
+function setMotionTempo(tempo) {
+  const norm = normMotionValue(tempo);
+  motionSpeed = norm;
+  motionEnabled = norm !== "ruhig";
+  if (norm !== "ruhig") lastActiveMotionSpeed = norm;
+  pSet(MOTION_KEY, norm);
   applyMotion();
   updateMotionButton();
-  if (typeof syncSliSessionState === "function") syncSliSessionState({ bewegung: motionEnabled ? "normal" : "ruhig" }, ["bewegung"]);
-  announce(motionEnabled ? "Bewegungen sind eingeschaltet." : "Bewegungen sind ausgeschaltet.");
+  if (typeof syncSliSessionState === "function") syncSliSessionState({ bewegung: norm }, ["bewegung"]);
+  const namen = {
+    standard: "Standard",
+    ruhig: "Ohne Bewegung",
+    schneller: "Etwas schneller",
+    sanft: "Sanft",
+    langsam: "Langsam",
+    "sehr-langsam": "Sehr langsam"
+  };
+  announce(`Bewegungstempo: ${namen[norm]}.`);
+}
+
+function toggleMotion() {
+  const ziel = motionEnabled ? "ruhig" : (lastActiveMotionSpeed && lastActiveMotionSpeed !== "ruhig" ? lastActiveMotionSpeed : "standard");
+  setMotionTempo(ziel);
 }
 
 function getAudioContext() {
@@ -2455,12 +2924,15 @@ let _readIndex = 0;
 let _readRate = 0.85;
 let _readGen = 0;   /* macht alte Vorlese-Abläufe ungültig */
 let _readShort = false;
+let _activeReadButton = null;
+let _activeReadBlock = null;
 
 function clearReadingHighlight() {
   document.querySelectorAll(".reading-highlight").forEach(e => e.classList.remove("reading-highlight"));
 }
 
-function readShortText(text, el) {
+function readShortText(text, el, triggerButton = null) {
+  if (typeof readSliSessionState === "function" && readSliSessionState()?.screenreader) return;
   if (!supportsSpeech()) { updateReadingStatus(VORLESE_HINWEIS.nichtUnterstuetzt, true); return; }
   const cleaned = String(text || "").trim();
   if (!cleaned) return;
@@ -2469,6 +2941,8 @@ function readShortText(text, el) {
   window.speechSynthesis.cancel();
   _readQueue = leseQueueEintraege(el, cleaned);
   _readIndex = 0;
+  _activeReadButton = triggerButton || null;
+  _activeReadBlock = el || null;
   clearReadingHighlight();
   setReadingActive(null);
   _readShort = true;
@@ -2482,6 +2956,7 @@ function readShortText(text, el) {
    Liest den Kasten ohne seine Knöpfe und nennt danach den ersten Knopf,
    wie die Handlungsansage auf ganzen Seiten. */
 function sprichEingefuegteRueckmeldung(kasten) {
+  if (typeof readSliSessionState === "function" && readSliSessionState()?.screenreader) return;
   if (!kasten || typeof autoRead === "undefined" || !autoRead || !supportsSpeech()) return;
   lesehilfenAnwenden(kasten);
   const kopie = kasten.cloneNode(true);
@@ -2526,27 +3001,58 @@ function stopReading() {
   _readQueue = [];
   _readIndex = 0;
   _readShort = false;
+  _activeReadButton = null;
+  _activeReadBlock = null;
   window.speechSynthesis.cancel();
   clearReadingHighlight();
   setReadingActive(null);
   updateReadingStatus("Vorlesen gestoppt.");
 }
 
-/* Vorlesezustand: Beschriftung, Stopp-Piktogramm und sichtbare Hervorhebung. */
+/* Vorlesezustand: Beschriftung, Schallwellen im Kreis und sichtbare Hervorhebung. */
 function setReadingActive(mode) {
+  const on = mode === "normal" || mode === "slow";
   document.querySelectorAll(".reading-button-normal").forEach(n => {
-    const on = mode === "normal" || mode === "slow";
     n.classList.toggle("is-active", on);
     n.setAttribute("aria-pressed", on ? "true" : "false");
-    /* Beschriftung mitschalten, damit der Knopf sagt, was er als Nächstes tut. */
     const label = n.querySelector(".rb-label");
-    /* Paket G: Der aktive Zustand heisst "Liest vor" statt "Stopp".
-       Das Stopp-Quadrat rechts in der Pille sagt, was ein Druck bewirkt
-       (Medien-Konvention); die Schrift sagt, was gerade passiert. */
-    if (label) label.textContent = on ? "Vorlesen stoppen" : "Vorlesen";
-    n.setAttribute("aria-label", on ? "Vorlesen stoppen" : "Vorlesen");
+    const idleLabel = n.dataset.idleLabel || "Vorlesen";
+    if (label) label.textContent = on ? "Vorlesen stoppen" : idleLabel;
+    n.setAttribute("aria-label", on ? "Vorlesen stoppen" : idleLabel);
   });
   document.querySelectorAll(".reading-button-slow").forEach(s => { s.classList.toggle("is-active", mode === "slow"); s.setAttribute("aria-pressed", mode === "slow" ? "true" : "false"); });
+  document.querySelectorAll(".card-read-button.is-active").forEach(btn => {
+    btn.classList.remove("is-active");
+    btn.setAttribute("aria-pressed", "false");
+    const origAria = btn.getAttribute("data-read-aria-orig");
+    if (origAria !== null) btn.setAttribute("aria-label", origAria);
+    const lbl = btn.querySelector(".card-read-label");
+    const origLbl = btn.getAttribute("data-read-label-orig");
+    if (lbl && origLbl !== null) lbl.textContent = origLbl;
+  });
+  document.querySelectorAll(".is-reading-source").forEach(el => el.classList.remove("is-reading-source"));
+
+  if (on && _activeReadButton && _activeReadButton.isConnected) {
+    if (!_activeReadButton.hasAttribute("data-read-aria-orig")) {
+      _activeReadButton.setAttribute("data-read-aria-orig", _activeReadButton.getAttribute("aria-label") || "Vorlesen");
+    }
+    const lbl = _activeReadButton.querySelector(".card-read-label");
+    if (lbl) {
+      if (!_activeReadButton.hasAttribute("data-read-label-orig")) {
+        _activeReadButton.setAttribute("data-read-label-orig", lbl.textContent);
+      }
+      lbl.textContent = "Stoppen";
+    }
+    if (!_activeReadButton.querySelector(".rb-eq")) {
+      _activeReadButton.insertAdjacentHTML("afterbegin", '<span class="rb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>');
+    }
+    _activeReadButton.classList.add("is-active");
+    _activeReadButton.setAttribute("aria-pressed", "true");
+    _activeReadButton.setAttribute("aria-label", "Vorlesen stoppen");
+    if (_activeReadBlock && _activeReadBlock.isConnected) {
+      _activeReadBlock.classList.add("is-reading-source");
+    }
+  }
 }
 
 function updateReadingStatus(text, hinweis = false) {
@@ -2589,11 +3095,11 @@ const READ_CARD_SVG = `${pictoHtml("vorlesen", "rb-ico")} `;
 
 /* Lern-Handy als Übungsteil (Stufe 2): Handlungs-Knöpfe im eingebetteten Handy werden mitgelesen.
    Eigene Zeile, damit AKTION_SELEKTOR und sein Umfeld unverändert bleiben (Pilot-Anpassung 14 in pilot/app-anpassungen.json). */
-const AKTION_SELEKTOR_MIT_HANDY = AKTION_SELEKTOR + ", .lh.eingebettet [data-lh='display'] button[data-tun], .handy-portal-banner-link";
+const AKTION_SELEKTOR_MIT_HANDY = AKTION_SELEKTOR + ", .lh.eingebettet [data-lh='display'] button[data-tun], .ds1-lernweg summary, .thema-lernumgebung, .topic-praxis-group .angebotskachel, .lernweg-ansichten .angebotskachel, .koennen-heft-link-block .angebotskachel, #sli-einstellungen-einstieg, .start-portal-tile, .start-intro-btn, .start-mitmachen a";
 
 function cleanSpeechText(text) {
   return String(text || "")
-    .replace(/[←→➜]/g, "")
+    .replace(/[←→➜›]/g, "")
     .replace(/[✓✕✔✅]/g, "")     /* Haken/Kreuze werden sonst als Zeichen gesprochen */
     .replace(/ℹ️|👋|📵|📖|🎉|🧠/g, "")   /* Bild-Zeichen in Knopf- und Titeltexten */
     .replace(/%/g, " Prozent")
@@ -2604,6 +3110,10 @@ function cleanSpeechText(text) {
 /* Liest die Seite Satz für Satz vor und hebt den aktuellen Satz hervor
    (Mitlesen, §3). Satzweise = zuverlässig auf allen Geräten. */
 function readCurrentPage(rate) {
+  if (typeof readSliSessionState === "function" && readSliSessionState()?.screenreader) {
+    announce("Dein Vorlese-Programm übernimmt das Vorlesen.");
+    return;
+  }
   if (!supportsSpeech()) {
     updateReadingStatus(VORLESE_HINWEIS.nichtUnterstuetzt, true);
     return;
@@ -2614,16 +3124,18 @@ function readCurrentPage(rate) {
   _readQueue = [];
   _readIndex = 0;
   _readShort = false;
+  _activeReadButton = null;
+  _activeReadBlock = null;
   const gen = _readGen;
   window.speechSynthesis.cancel();
   clearReadingHighlight();
 
   const dialogRoot = document.querySelector(".glossar-overlay:not(.is-hidden) .glossar-panel")
-    || document.querySelector("#lernMehr .lern-mehr-innen, #lernEinstellungen .lern-mehr-innen");
+    || document.querySelector("#lernMehr .lern-mehr-innen, #lernEinstellungen .lern-mehr-innen, #v7Sprachwahl .lern-mehr-innen");
   const root = dialogRoot || document.querySelector("[data-readable='true']") || content;
   /* Antwort-Optionen werden MIT vorgelesen (nummeriert) – sonst hört eine
      nicht lesende Person die Frage, aber nie die Antworten. */
-  const OPTION = ".answer-option, .sa-option-btn, .sample-option, .einfach-quiz-btn";
+  const OPTION = ".answer-option, .sa-option-btn, .sample-option";
   /* Auswahl-Karten sind selbst <button>. Ohne diese Ausnahme ueberspringt der
      Filter unten ihren gesamten Text – auf der Themen-Seite hiess das: der
      grosse Vorlesen-Knopf sagte "Wähle ein Thema" und nannte dann KEINES der
@@ -2704,19 +3216,15 @@ function readCurrentPage(rate) {
   const hilfeKnopf = dialogRoot ? null : document.body.classList.contains("lesson-view")
     ? content.querySelector('.lern-leiste button[onclick="lernMehrOeffnen(this)"]')
     : (root ? (root.querySelector(".task-help-button") || (root.classList.contains("alltag-variant") ? document.querySelector(".alltag-v-help-button") : null)) : null)
-      || content.querySelector(".seiten-hilfe, .start-help");
+      || document.getElementById("tabHilfe");
   const hilfeSatz = hilfeKnopf
-    ? " Für Hilfe tippe auf: " + cleanSpeechText(hilfeKnopf.textContent).replace(/\.$/, "") + "."
+    ? (hilfeKnopf.id === "tabHilfe" ? " Für Hilfe tippe im Hauptmenü auf: " : " Für Hilfe tippe auf: ") + cleanSpeechText(hilfeKnopf.textContent).replace(/\.$/, "") + "."
     : "";
   if (hatOptionen) {
     /* Auf reinen Einschätzungs-Seiten die passende Aufforderung – dort gibt es
        kein Richtig und kein Falsch. */
     const nurMeinung = root && root.querySelector(".frage--meinung") && !root.querySelector(".frage:not(.frage--meinung)");
-    /* Kurzquiz-Knöpfe wählen direkt. Sie verwenden nicht die Vorwahl mit
-       „Das nehme ich“ der normalen Antwort-Optionen. */
-    const direkteWahl = root && root.querySelector(".einfach-quiz-btn");
     els.push({ pseudoText: (nurMeinung ? FRAGE_TEXT.meinungAufforderung
-      : direkteWahl ? "Tippe deine Antwort an."
       : (root && root.querySelector(".frage:not(.frage--meinung) .frage-aufforderung")?.textContent || FRAGE_TEXT.aufforderung)) + hilfeSatz });
   } else if (rueckmeldeKnoepfe.length) {
     /* Lernweg-Test (26.09.2026): Der Knopf-Name steht nach einem
@@ -2767,7 +3275,7 @@ function readCurrentPage(rate) {
   _readQueue = els.flatMap(el => {
     if (el.pseudoText) return [el];
     const prefix = el.getAttribute("data-read-prefix") ? el.getAttribute("data-read-prefix") + " " : "";
-    const text = el.matches(KARTEN_SELEKTOR) || el.matches(AKTION_SELEKTOR_MIT_HANDY) || el.querySelector(".answer-num, .card-read-button")
+    const text = el.matches(KARTEN_SELEKTOR) || el.matches(AKTION_SELEKTOR_MIT_HANDY) || el.querySelector(".answer-num, .card-read-button, .auswahlzeile, .angebotskachel")
       ? kartenText(el) : el.textContent;
     return leseQueueEintraege(el, text, prefix);
   });
@@ -2784,7 +3292,7 @@ function readCurrentPage(rate) {
 function kartenText(el) {
   const kopie = el.cloneNode(true);
   kopie.querySelectorAll(".lese-satz, strong.lese-schluesselwort").forEach(n => n.replaceWith(...n.childNodes));
-  kopie.querySelectorAll(".answer-num, .card-read-button").forEach(n => n.remove());
+  kopie.querySelectorAll(".answer-num, .card-read-button, .auswahlzeile-pfeil, .angebotskachel-pfeil").forEach(n => n.remove());
   const teile = [];
   kopie.querySelectorAll("*").forEach(n => {
     if (n.children.length === 0) {
@@ -2804,6 +3312,8 @@ function speakNextSentence(gen) {
   if (_readIndex >= _readQueue.length) {
     const warKurz = _readShort;
     if (_readShort) { _readQueue = []; _readIndex = 0; _readShort = false; }
+    _activeReadButton = null;
+    _activeReadBlock = null;
     setReadingActive(null);
     updateReadingStatus(warKurz ? "Vorlesen beendet." : "Vorlesen fertig.");
     return;
@@ -2819,7 +3329,7 @@ function speakNextSentence(gen) {
     roherText = el.pseudoText;
   } else if (el.matches && (el.matches(KARTEN_SELEKTOR) || el.matches(AKTION_SELEKTOR_MIT_HANDY))) {
     roherText = prefix + kartenText(el);
-  } else if (el.querySelector && el.querySelector(".answer-num, .card-read-button")) {
+  } else if (el.querySelector && el.querySelector(".answer-num, .card-read-button, .auswahlzeile, .angebotskachel")) {
     /* Auch bei Karten: der eingebaute Vorlese-Knopf darf nicht mitgesprochen
        werden (sonst hoert man "… Vorlesen" hinter jedem Kartentext). */
     roherText = prefix + kartenText(el);
@@ -2835,7 +3345,7 @@ function speakNextSentence(gen) {
   if (!istPseudo) {
     const reduce = !motionEnabled || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const r = el.getBoundingClientRect();
-    if (r.top < 90 || r.bottom > window.innerHeight - 90) {
+    if (r.height < window.innerHeight && (r.top < 90 || r.bottom > window.innerHeight - 90)) {
       try { el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } catch (e) { /* nichts */ }
     }
   }
@@ -2850,7 +3360,7 @@ function speakNextSentence(gen) {
   u.onstart = () => {
     if (gen !== _readGen) return;
     setReadingActive(slow ? "slow" : "normal");
-    updateReadingStatus(slow ? "Langsam vorlesen läuft." : "Vorlesen läuft.");
+    updateReadingStatus(slow ? "Wird langsam vorgelesen." : "Wird vorgelesen.");
   };
   u.onend = () => { if (gen !== _readGen) return; _readIndex++; speakNextSentence(gen); };
   u.onerror = (event) => {
@@ -2868,6 +3378,10 @@ function speakNextSentence(gen) {
    Seiten wie Hilfe und Einstellungen. Gleiches Hervorheben wie sonst. */
 function readSectionFrom(button) {
   if (!supportsSpeech()) { updateReadingStatus(VORLESE_HINWEIS.nichtUnterstuetzt, true); return; }
+  if (button && button === _activeReadButton && button.classList.contains("is-active")) {
+    stopReading();
+    return;
+  }
   const section = button.closest(".settings-page-section, .support-help-card, .intro-offer");
   if (!section) return;
   _readGen++;
@@ -2888,6 +3402,8 @@ function readSectionFrom(button) {
     el.getAttribute("aria-pressed")==="true" ? "Ausgewählt. " : ""));
   _readIndex = 0;
   _readShort = false;
+  _activeReadButton = button || null;
+  _activeReadBlock = section;
   _readRate = (typeof readTempo !== "undefined" && readTempo === "langsam") ? 0.5 : 0.85;
   speakNextSentence(gen);
 }
@@ -2947,7 +3463,7 @@ function readStart() {
   if (readTempo === "langsam") readSlow(); else readNormal();
 }
 
-function buildReadingToolbar(statusId = "readingStatus") {
+function buildReadingToolbar(statusId = "readingStatus", idleLabel = "Vorlesen") {
   if (!supportsSpeech()) {
     return `
       <div class="reading-toolbar" role="group" aria-label="Vorlesen">
@@ -2964,14 +3480,17 @@ function buildReadingToolbar(statusId = "readingStatus") {
      reine Darstellungssache und die Vorlese-Logik unberuehrt. Der Wrapper
      .reading-toolbar MUSS bleiben: readCurrentPage() schliesst genau ihn vom
      Vorlesen aus, sonst liest sich die Bedien-Zeile selbst mit vor. */
+  const labelAttr = idleLabel && idleLabel !== "Vorlesen" ? ` data-idle-label="${escapeHtml(idleLabel)}"` : "";
+  const labelText = escapeHtml(idleLabel || "Vorlesen");
   return `
     <div class="reading-toolbar" role="group" aria-label="Vorlesen">
-      <button type="button" class="reading-button reading-button-normal" aria-pressed="false" onclick="toggleReading()">
+      <button type="button" class="reading-button reading-button-normal" aria-pressed="false" aria-label="${labelText}"${labelAttr} onclick="toggleReading()">
         <span class="rb-coin" aria-hidden="true">
           ${pictoHtml("vorlesen", "rb-ico rb-ico-speak")}
           ${pictoHtml("stop", "rb-ico rb-ico-stop")}
+          <span class="rb-eq"><i></i><i></i><i></i><i></i></span>
         </span>
-        <span class="rb-caption"><span class="rb-label">Vorlesen</span><span class="rb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        <span class="rb-caption"><span class="rb-label">${labelText}</span><span class="rb-state" aria-hidden="true">Wird vorgelesen</span></span>
       </button>
       <p id="${statusId}" class="reading-status" aria-live="polite"></p>
     </div>
@@ -3091,18 +3610,14 @@ function closeCalmOverlay() {
    zweite. Das spart eine ganze Zeile, ohne etwas zu verstecken.
    §1 Pause-Funktion, §2 "Sprache jederzeit umstellbar". */
 function buildUtilityBar() {
-  /* Paket G: leise Sekundaeraktionen als Chip-Kapsel neben der Vorlese-Pille.
-     Sichtbar steht am Sprach-Chip nur der Stufenname; das Wort "Sprache:"
-     lebt im aria-label, damit der zugaengliche Name den sichtbaren Text
-     enthaelt (WCAG 2.2 SC 2.5.3 Label in Name). */
   return `
     <div class="utility-bar" role="group" aria-label="Pause und Sprache">
       <button type="button" class="utility-chip pause-button" onclick="showPauseOverlay()">
         ${pictoHtml("pause")}
         <span>Pause</span>
       </button>
-      <button type="button" class="utility-chip language-switch-button" onclick="openLanguageFromTools()" aria-label="Sprache: ${escapeHtml(LANGUAGE_LABEL[languageLevel])}">
-        <span>${escapeHtml(LANGUAGE_LABEL[languageLevel])}</span>
+      <button type="button" class="utility-chip language-switch-button" onclick="openLanguageFromTools()">
+        <span>Sprache: ${escapeHtml(LANGUAGE_LABEL[languageLevel])}</span>
       </button>
     </div>
   `;
@@ -3171,13 +3686,13 @@ const KERN_SATZ_PIKTOGRAMME = {
         }
       }
     ],
-    "Dein WhatsApp-Code": [
+    "Dein Anmelde-Code": [
       {
         "piktogramm": "code",
         "saetze": {
-          "leicht": "WhatsApp schickt dir manchmal einen Code.",
-          "einfach": "Manchmal schickt dir WhatsApp einen Code per SMS.",
-          "standard": "WhatsApp schickt dir manchmal einen Bestätigungscode per SMS. Diesen Code gibst du niemals weiter – auch nicht an Freunde. Wer ihn hat, kann damit dein Konto übernehmen."
+          "leicht": "Zum Anmelden in der Chat-App brauchst du manchmal einen Code.",
+          "einfach": "Beim Anmelden in einer Chat-App bekommst du manchmal einen Code per SMS.",
+          "standard": "Beim Anmelden in einer Chat-App kannst du einen Bestätigungscode per SMS bekommen. Diesen Code gibst du niemals weiter – auch nicht an Freunde. Wer ihn hat, kann damit dein Konto übernehmen."
         }
       }
     ]
@@ -3219,9 +3734,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "photo",
         "saetze": {
-          "leicht": "Du postest Fotos auf Instagram.",
-          "einfach": "Wenn du Fotos auf Instagram postest, können andere Menschen sie sehen.",
-          "standard": "Fotos, die du auf Instagram postest, sind für andere sichtbar. Stellst du dein Konto auf privat, sehen nur noch die Menschen deine Fotos, die du selbst bestätigt hast."
+          "leicht": "Du postest Fotos in der Foto-App.",
+          "einfach": "Wenn du Fotos in der Foto-App postest, können andere Menschen sie sehen.",
+          "standard": "Fotos, die du in der Foto-App postest, sind für andere sichtbar. Stellst du dein Konto auf privat, sehen nur noch die Menschen deine Fotos, die du selbst bestätigt hast."
         }
       }
     ],
@@ -3251,9 +3766,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "Du schaust Videos auf YouTube.",
-          "einfach": "Manche Videos auf YouTube erzählen Dinge, die nicht stimmen.",
-          "standard": "Nicht jedes Video auf YouTube erzählt die Wahrheit. Frag dich deshalb, ob stimmt, was du siehst: Vergleiche mit anderen Kanälen oder sprich mit einer Person, der du vertraust."
+          "leicht": "Du schaust Videos in der Video-App.",
+          "einfach": "Manche Videos in der Video-App erzählen Dinge, die nicht stimmen.",
+          "standard": "Nicht jedes Video in der Video-App erzählt die Wahrheit. Frag dich deshalb, ob stimmt, was du siehst: Vergleiche mit anderen Kanälen oder sprich mit einer Person, der du vertraust."
         }
       }
     ],
@@ -3271,9 +3786,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "pause",
         "saetze": {
-          "leicht": "Du machst nach einer Stunde Pause.",
-          "einfach": "Mach deshalb nach einer Stunde eine Pause.",
-          "standard": "Lange Videos am Stück sind anstrengend. Mach spätestens nach einer Stunde eine Pause – geh an die frische Luft oder beweg dich. Das tut Körper und Kopf gut."
+          "leicht": "Du entscheidest selbst: Wann machst du Pause?",
+          "einfach": "Du kannst Autoplay ausschalten. Und du entscheidest selbst, wann du eine Pause machst. Vielleicht bist du müde, oder du hast etwas anderes vor.",
+          "standard": "In manchen Video-Apps startet das nächste Video meist automatisch, solange die Autoplay-Einstellung aktiviert ist. Wann du eine Pause machst, entscheidest du selbst – etwa wenn du müde wirst oder etwas anderes vorhast."
         }
       }
     ]
@@ -3283,9 +3798,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "photo",
         "saetze": {
-          "leicht": "Du sendest ein Bild auf Snapchat.",
-          "einfach": "Auf Snapchat verschwindet ein Bild nach kurzer Zeit wieder.",
-          "standard": "Auf Snapchat verschwinden Bilder nach kurzer Zeit – aber nur scheinbar. Andere können sie vorher mit einem Screenshot speichern, und dann bleiben sie dauerhaft erhalten. Schick deshalb nur Bilder, die jeder sehen darf."
+          "leicht": "Du sendest ein Bild im Bild-Chat.",
+          "einfach": "Im Bild-Chat verschwindet ein Bild nach kurzer Zeit wieder.",
+          "standard": "Im Bild-Chat verschwinden Bilder nach kurzer Zeit – aber nur scheinbar. Andere können sie vorher mit einem Screenshot speichern, und dann bleiben sie dauerhaft erhalten. Schick deshalb nur Bilder, die jeder sehen darf."
         }
       }
     ],
@@ -3293,9 +3808,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "location",
         "saetze": {
-          "leicht": "Snapchat kann deinen Standort zeigen.",
-          "einfach": "Snapchat kann anderen zeigen, wo du gerade bist. Das nennt man Standort.",
-          "standard": "Snapchat kann deinen Standort auf einer Karte anzeigen – dann sehen andere, wo du gerade bist. Das kann gefährlich werden. Schalte die Standort-Freigabe deshalb aus. Wenn du möchtest, gehst du die Einstellung mit jemandem zusammen durch."
+          "leicht": "Die App kann deinen Standort zeigen.",
+          "einfach": "Die App kann anderen zeigen, wo du gerade bist. Das nennt man Standort.",
+          "standard": "Die App kann deinen Standort auf einer Karte anzeigen – dann sehen andere, wo du gerade bist. Das kann gefährlich werden. Schalte die Standort-Freigabe deshalb aus. Wenn du möchtest, gehst du die Einstellung mit jemandem zusammen durch."
         }
       }
     ],
@@ -3315,9 +3830,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "TikTok zeigt dir viele Videos.",
-          "einfach": "TikTok zeigt dir sehr viele Videos. Dabei merkt sich die App, was dir gefällt.",
-          "standard": "TikTok merkt sich, welche Videos dir gefallen, und zeigt dir immer mehr davon. So entsteht schnell ein einseitiges Bild. Schau deshalb bewusst auch andere Kanäle und Meinungen an. Manche Videos zeigen gefährliche Trends oder Mutproben – mitmachen musst du nicht, auch wenn es alle tun."
+          "leicht": "Die Video-App zeigt dir viele Videos.",
+          "einfach": "Die Video-App zeigt dir sehr viele Videos. Dabei merkt sich die App, was dir gefällt.",
+          "standard": "Viele Video-Apps können aus angesehenen Videos ableiten, welche Themen dich interessieren. Dann schlagen sie oft ähnliche Videos vor. So entsteht schnell ein einseitiges Bild. Schau deshalb bewusst auch andere Kanäle und Meinungen an. Manche Videos zeigen gefährliche Trends oder Mutproben – mitmachen musst du nicht, auch wenn es alle tun."
         }
       }
     ],
@@ -3326,8 +3841,8 @@ const KERN_SATZ_PIKTOGRAMME = {
         "piktogramm": "message",
         "saetze": {
           "leicht": "Jemand schreibt dir eine Nachricht.",
-          "einfach": "Manchmal schreibt dir auf TikTok eine Person, die du nicht kennst.",
-          "standard": "Schreibt dir auf TikTok jemand, den du nicht kennst, musst du nicht antworten. Prüfe zuerst, wer dir schreibt und was die Person von dir möchte, und entscheide dann selbst. Du kannst die Nachricht ignorieren oder das Profil blockieren – und wenn du möchtest, sprichst du vorher mit jemandem darüber."
+          "einfach": "Manchmal schreibt dir in der Video-App eine Person, die du nicht kennst.",
+          "standard": "Schreibt dir in der Video-App jemand, den du nicht kennst, musst du nicht antworten. Prüfe zuerst, wer dir schreibt und was die Person von dir möchte, und entscheide dann selbst. Du kannst die Nachricht ignorieren oder das Profil blockieren – und wenn du möchtest, sprichst du vorher mit jemandem darüber."
         }
       }
     ],
@@ -3335,9 +3850,9 @@ const KERN_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "clock",
         "saetze": {
-          "leicht": "Du stellst einen Timer.",
-          "einfach": "Stell dir deshalb einen Timer, zum Beispiel auf eine Stunde.",
-          "standard": "TikTok ist darauf ausgelegt, dich möglichst lange in der App zu halten. Stell dir deshalb einen Timer, etwa auf eine Stunde, und mach eine Pause, sobald er klingelt."
+          "leicht": "Ein Timer kann dir helfen. Du musst ihn nicht benutzen.",
+          "einfach": "Ein Timer kann dir dabei helfen. Du musst ihn aber nicht benutzen.",
+          "standard": "Wann du aufhörst, entscheidest du selbst. Du kannst dir ein eigenes Ziel setzen, zum Beispiel 30 Minuten, und einen Timer als Unterstützung nutzen – oder darauf verzichten."
         }
       }
     ]
@@ -3497,7 +4012,7 @@ const KERN_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Du gibst deine Kreditkarte nicht überall ein.",
           "einfach": "Deine Kreditkarte gibst du nicht auf jeder Seite ein.",
-          "standard": "Sicherer bezahlst du auf Rechnung – dann zahlst du erst, wenn die Ware da ist – oder über PayPal mit Käuferschutz. Deine Kreditkartendaten gibst du nicht auf jeder Seite ein. Gibt es Probleme, schreib zuerst dem Shop – und hol dir dabei Hilfe, wenn du möchtest."
+          "standard": "Sicherer bezahlst du auf Rechnung – dann zahlst du erst, wenn die Ware da ist – oder über einen Dienst mit Käuferschutz, sofern er für den Kauf gilt. Deine Kreditkartendaten gibst du nicht auf jeder Seite ein. Gibt es Probleme, schreib zuerst dem Shop – und hol dir dabei Hilfe, wenn du möchtest."
         }
       }
     ]
@@ -3697,18 +4212,18 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "stranger",
         "saetze": {
           "leicht": "Stell dir vor: Eine fremde Nummer schreibt dir.",
-          "einfach": "Stell dir vor: Eine fremde Nummer schreibt dir bei WhatsApp, und in der Nachricht ist ein Link. Was machst du? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Eine unbekannte Nummer schreibt dir bei WhatsApp und schickt einen Link. Wie reagierst du? In diesem Kapitel geht es um den sicheren Umgang mit WhatsApp. Du erfährst, wie du fremde Nachrichten einschätzt, Betrugsversuche erkennst und mit Codes, Gruppen und Fotos vorsichtig umgehst."
+          "einfach": "Stell dir vor: Eine fremde Nummer schreibt dir in deiner Chat-App, und in der Nachricht ist ein Link. Was machst du? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: Eine unbekannte Nummer schreibt dir in deiner Chat-App und schickt einen Link. Wie reagierst du? Hier übst du, im Chat sicher zu handeln. Du erfährst, wie du fremde Nachrichten einschätzt, Betrugsversuche erkennst und mit Codes, Gruppen und Fotos vorsichtig umgehst."
         }
       }
     ],
-    "WhatsApp nutzen": [
+    "Im Chat schreiben": [
       {
         "piktogramm": "message",
         "saetze": {
-          "leicht": "Mit WhatsApp kannst du Nachrichten schreiben.",
-          "einfach": "Mit WhatsApp kannst du Nachrichten, Bilder und Sprach-Nachrichten verschicken und auch in Gruppen schreiben.",
-          "standard": "Mit WhatsApp kannst du Textnachrichten, Fotos und Sprachnachrichten verschicken und in Gruppen schreiben. Du bestimmst dabei selbst, mit wem du Kontakt hast und wem du antwortest."
+          "leicht": "In einem Chat kannst du Nachrichten schreiben.",
+          "einfach": "In einer Chat-App kannst du Nachrichten, Bilder und Sprach-Nachrichten verschicken. Du kannst auch in Gruppen schreiben.",
+          "standard": "In einer Chat-App kannst du Textnachrichten, Fotos und Sprachnachrichten verschicken und in Gruppen schreiben. Du bestimmst dabei selbst, mit wem du Kontakt hast und wem du antwortest."
         }
       }
     ],
@@ -3761,13 +4276,13 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         }
       }
     ],
-    "WhatsApp-Code": [
+    "Code zum Anmelden": [
       {
         "piktogramm": "code",
         "saetze": {
           "leicht": "Du bekommst manchmal einen Code per SMS.",
-          "einfach": "Manchmal bekommst du einen Code per SMS, der dein WhatsApp schützt.",
-          "standard": "Gelegentlich erhältst du einen Bestätigungscode per SMS. Dieser Code schützt dein WhatsApp-Konto vor fremdem Zugriff. Gib ihn niemals weiter – wer dich danach fragt, will dein Konto übernehmen."
+          "einfach": "Beim Anmelden in einer Chat-App kannst du einen Code per SMS bekommen.",
+          "standard": "Gelegentlich erhältst du einen Bestätigungscode per SMS. Dieser Code schützt dein Chat-Konto vor fremdem Zugriff. Gib ihn niemals weiter – wer dich danach fragt, will dein Konto übernehmen."
         }
       }
     ],
@@ -3807,13 +4322,13 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         }
       }
     ],
-    "Die KI in WhatsApp": [
+    "KI im Chat": [
       {
         "piktogramm": "ki",
         "saetze": {
-          "leicht": "In WhatsApp gibt es jetzt eine KI. Sie heißt Meta AI.",
-          "einfach": "In WhatsApp gibt es eine KI mit dem Namen Meta AI, die du an einem blauen Kreis erkennst.",
-          "standard": "In WhatsApp ist eine künstliche Intelligenz namens Meta AI eingebaut, erkennbar an einem blauen Kreis. Sie ist kein Mensch, sondern ein Computerprogramm: Sie kann Fragen beantworten, macht aber auch Fehler. Du musst sie nicht nutzen – und persönliche oder vertrauliche Dinge solltest du ihr nicht anvertrauen."
+          "leicht": "In manchen Chat-Apps gibt es einen Chat mit KI.",
+          "einfach": "Manche Chat-Apps bieten einen Chat mit einer KI an. Schau auf den Namen: Dort kann zum Beispiel „KI-Assistent“ stehen.",
+          "standard": "Manche Chat-Apps bieten einen Chat mit künstlicher Intelligenz an. Schau auf die Bezeichnung, etwa „KI-Assistent“. Farben und Symbole können sich je nach App unterscheiden. Dahinter steckt ein Computerprogramm. Es kann Fragen beantworten und Fehler machen. Du kannst den Chat ignorieren und behältst persönliche Daten für dich."
         }
       }
     ],
@@ -3861,7 +4376,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         }
       }
     ],
-    "Dein WhatsApp-Code": [
+    "Dein Anmelde-Code": [
       {
         "piktogramm": "lock",
         "saetze": {
@@ -3876,9 +4391,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "stranger",
         "saetze": {
-          "leicht": "Stell dir vor: Eine fremde Person will bei Facebook dein Freund sein.",
-          "einfach": "Stell dir vor: Eine Person, die du nicht kennst, schickt dir bei Facebook eine Freundschafts-Anfrage. Was machst du? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Jemand, den du nicht kennst, schickt dir bei Facebook eine Freundschaftsanfrage. Nimmst du sie an? In diesem Kapitel geht es um den sicheren Umgang mit Facebook. Du erfährst, wie du dein Profil schützt, Beiträge und Freundschaftsanfragen einschätzt und respektvoll mit anderen umgehst."
+          "leicht": "Stell dir vor: Eine fremde Person will im sozialen Netzwerk dein Freund sein.",
+          "einfach": "Stell dir vor: Eine Person, die du nicht kennst, schickt dir im sozialen Netzwerk eine Freundschafts-Anfrage. Was machst du? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: Jemand, den du nicht kennst, schickt dir im sozialen Netzwerk eine Freundschaftsanfrage. Nimmst du sie an? In diesem Kapitel geht es um den sicheren Umgang mit sozialen Netzwerken. Du erfährst, wie du dein Profil schützt, Beiträge und Freundschaftsanfragen einschätzt und respektvoll mit anderen umgehst."
         }
       }
     ],
@@ -3907,8 +4422,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "understand",
         "saetze": {
           "leicht": "Du kannst einstellen, wer einen Beitrag sehen darf.",
-          "einfach": "Du kannst bei Facebook einstellen, wer deine Beiträge sehen darf – das nennt man Privatsphäre-Einstellungen.",
-          "standard": "Facebook bietet Einstellungen, mit denen du festlegst, wer deine Beiträge sehen darf – zum Beispiel nur Freunde statt aller Nutzer. Diese Privatsphäre-Einstellungen lohnen sich. Wenn sie unübersichtlich sind, lass dir ruhig dabei helfen."
+          "einfach": "Du kannst im sozialen Netzwerk einstellen, wer deine Beiträge sehen darf – das nennt man Privatsphäre-Einstellungen.",
+          "standard": "Das soziale Netzwerk bietet Einstellungen, mit denen du festlegst, wer deine Beiträge sehen darf – zum Beispiel nur Freunde statt aller Nutzer. Diese Privatsphäre-Einstellungen lohnen sich. Wenn sie unübersichtlich sind, lass dir ruhig dabei helfen."
         }
       }
     ],
@@ -3938,7 +4453,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Blockieren.",
           "einfach": "Die Person blockieren.",
-          "standard": "Auch auf Facebook kommt es zu Streit und Beleidigungen. Du musst dich darauf nicht einlassen und nicht zurückbeleidigen. Stattdessen kannst du die Nachricht aufbewahren, die Person blockieren, den Beitrag melden und dir Unterstützung holen."
+          "standard": "Auch im sozialen Netzwerk kommt es zu Streit und Beleidigungen. Du musst dich darauf nicht einlassen und nicht zurückbeleidigen. Stattdessen kannst du die Nachricht aufbewahren, die Person blockieren, den Beitrag melden und dir Unterstützung holen."
         }
       },
       {
@@ -3982,7 +4497,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Zum Beispiel ist eine Person gemein zu dir.",
           "einfach": "Du kannst die Person blockieren und den Beitrag melden. Und du kannst es einer Person sagen, der du vertraust.",
-          "standard": "Wenn dich auf Facebook etwas belastet oder jemand verletzend ist, musst du das nicht alleine tragen. Du kannst die Person blockieren, den Beitrag oder Kommentar melden und dir Unterstützung holen – sprich am besten mit jemandem, dem du vertraust. Wichtig: Es ist nicht deine Schuld."
+          "standard": "Wenn dich im sozialen Netzwerk etwas belastet oder jemand verletzend ist, musst du das nicht alleine tragen. Du kannst die Person blockieren, den Beitrag oder Kommentar melden und dir Unterstützung holen – sprich am besten mit jemandem, dem du vertraust. Wichtig: Es ist nicht deine Schuld."
         }
       },
       {
@@ -4015,7 +4530,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "understand",
         "saetze": {
           "leicht": "Andere sehen dein Profil.",
-          "einfach": "Auf Facebook hast du ein Profil, das andere Menschen sehen können."
+          "einfach": "Im sozialen Netzwerk hast du ein Profil, das andere Menschen sehen können."
         }
       },
       {
@@ -4071,9 +4586,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "photo",
         "saetze": {
-          "leicht": "Stell dir vor: Du willst ein Foto bei Instagram posten.",
-          "einfach": "Stell dir vor: Du willst ein Foto bei Instagram posten, auf dem auch deine Freundin zu sehen ist. Was machst du? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Du möchtest ein Foto auf Instagram posten – deine Freundin ist mit drauf. Was tust du vorher? In diesem Kapitel geht es um den sicheren Umgang mit Instagram. Du erfährst, worauf du beim Posten von Fotos und Videos achtest, wie du deinen Standort schützt und fremde Nachrichten einschätzt."
+          "leicht": "Stell dir vor: Du willst ein Foto in der Foto-App posten.",
+          "einfach": "Stell dir vor: Du willst ein Foto in der Foto-App posten, auf dem auch deine Freundin zu sehen ist. Was machst du? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: Du möchtest ein Foto in der Foto-App posten – deine Freundin ist mit drauf. Was tust du vorher? In diesem Kapitel geht es um den sicheren Umgang mit Fotos und Beiträgen. Du erfährst, worauf du beim Posten von Fotos und Videos achtest, wie du deinen Standort schützt und fremde Nachrichten einschätzt."
         }
       }
     ],
@@ -4178,8 +4693,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "photo",
         "saetze": {
           "leicht": "Bilder können bearbeitet sein.",
-          "einfach": "Auf Instagram wirkt vieles perfekt, doch viele Bilder sind bearbeitet oder mit Filtern verändert.",
-          "standard": "Vieles auf Instagram wirkt makellos – doch zahlreiche Bilder sind nachbearbeitet oder mit Filtern verändert. Mach dir bewusst: Das Gezeigte entspricht oft nicht der Wirklichkeit, und du musst dich damit nicht vergleichen."
+          "einfach": "In der Foto-App wirkt vieles perfekt, doch viele Bilder sind bearbeitet oder mit Filtern verändert.",
+          "standard": "Vieles in der Foto-App wirkt makellos – doch zahlreiche Bilder sind nachbearbeitet oder mit Filtern verändert. Mach dir bewusst: Das Gezeigte entspricht oft nicht der Wirklichkeit, und du musst dich damit nicht vergleichen."
         }
       }
     ],
@@ -4251,9 +4766,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "Stell dir vor: Ein Video bei YouTube erzählt etwas sehr Überraschendes.",
-          "einfach": "Stell dir vor: Ein Video bei YouTube erzählt etwas sehr Überraschendes. Stimmt das wirklich? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Ein YouTube-Video behauptet etwas sehr Überraschendes. Wie findest du heraus, ob es stimmt? In diesem Kapitel geht es um den sicheren Umgang mit YouTube. Du erfährst, wie du Videos und Werbung einschätzt, Pausen machst und mit beängstigenden oder gefälschten Inhalten umgehst."
+          "leicht": "Stell dir vor: Ein Video in einer Video-App erzählt etwas sehr Überraschendes.",
+          "einfach": "Stell dir vor: Ein Video in einer Video-App erzählt etwas sehr Überraschendes. Stimmt das wirklich? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: Ein Video behauptet etwas sehr Überraschendes. Wie findest du heraus, ob es stimmt? In diesem Kapitel geht es um den sicheren Umgang mit Videos. Du erfährst, wie du Videos und Werbung einschätzt, Pausen machst und mit beängstigenden oder gefälschten Inhalten umgehst."
         }
       }
     ],
@@ -4308,9 +4823,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "YouTube spielt oft automatisch das nächste Video ab.",
-          "einfach": "YouTube spielt automatisch das nächste Video ab, sodass man schnell sehr lange schaut.",
-          "standard": "YouTube startet automatisch das nächste Video, sodass man schnell viel Zeit verliert. Achte darauf, wie lange du schon schaust, und mach bewusst Pausen. Du darfst jederzeit stoppen."
+          "leicht": "Die Video-App spielt oft automatisch das nächste Video ab.",
+          "einfach": "Wenn Autoplay eingeschaltet ist, spielt die Video-App oft automatisch das nächste Video ab, sodass man schnell sehr lange schaut.",
+          "standard": "Solange Autoplay aktiviert ist, startet die Video-App meist automatisch das nächste Video, sodass man schnell viel Zeit verliert. Achte darauf, wie lange du schon schaust, und mach bewusst Pausen. Du darfst jederzeit stoppen."
         }
       },
       {
@@ -4362,7 +4877,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Manche Videos sind mit KI gemacht.",
           "einfach": "Manche Videos sind mit KI gemacht und sehen echt aus, sind aber gefälscht.",
-          "standard": "Manche Videos werden mit künstlicher Intelligenz erzeugt. Sie wirken echt, sind aber gefälscht – mitunter werden sogar bekannte Personen täuschend echt nachgebildet. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“."
+          "standard": "Manche Videos werden mit künstlicher Intelligenz erzeugt. Sie wirken echt, sind aber gefälscht – mitunter werden sogar bekannte Personen täuschend echt nachgebildet. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“."
         }
       }
     ],
@@ -4406,9 +4921,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "photo",
         "saetze": {
-          "leicht": "Stell dir vor: Jemand bei Snapchat will ein Foto von dir.",
-          "einfach": "Stell dir vor: Jemand bei Snapchat will unbedingt ein Foto von dir, aber du willst das nicht. Was machst du? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Jemand drängt dich bei Snapchat, ein Foto von dir zu schicken – du willst das aber nicht. Was machst du? In diesem Kapitel geht es um den sicheren Umgang mit Snapchat. Du erfährst, warum Bilder trotz „Verschwinden“ gespeichert werden können, wie du deinen Standort schützt und Stress erkennst."
+          "leicht": "Stell dir vor: Jemand im Bild-Chat will ein Foto von dir.",
+          "einfach": "Stell dir vor: Jemand im Bild-Chat will unbedingt ein Foto von dir, aber du willst das nicht. Was machst du? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: Jemand drängt dich im Bild-Chat, ein Foto von dir zu schicken – du willst das aber nicht. Was machst du? In diesem Kapitel geht es um den sicheren Umgang mit privaten Bildern und Nachrichten. Du erfährst, warum Bilder trotz „Verschwinden“ gespeichert werden können, wie du deinen Standort schützt und Stress erkennst."
         }
       }
     ],
@@ -4417,8 +4932,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "photo",
         "saetze": {
           "leicht": "Du sendest ein Bild.",
-          "einfach": "Bei Snapchat ist ein Bild oft nur kurz zu sehen.",
-          "standard": "Bei Snapchat sind Bilder oft nur kurz sichtbar. Das bedeutet aber nicht, dass sie wirklich verschwunden sind: Der Empfänger kann sie speichern oder abfotografieren. Sende deshalb nur Bilder, die auch dauerhaft sichtbar sein dürften."
+          "einfach": "Im Bild-Chat ist ein Bild oft nur kurz zu sehen.",
+          "standard": "Im Bild-Chat sind Bilder oft nur kurz sichtbar. Das bedeutet aber nicht, dass sie wirklich verschwunden sind: Der Empfänger kann sie speichern oder abfotografieren. Sende deshalb nur Bilder, die auch dauerhaft sichtbar sein dürften."
         }
       }
     ],
@@ -4452,9 +4967,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "location",
         "saetze": {
-          "leicht": "Snapchat kann zeigen, wo du bist.",
-          "einfach": "Snapchat kann anderen zeigen, wo du gerade bist.",
-          "standard": "Snapchat kann über die „Snap Map“ deinen Standort anzeigen. Dann sehen andere, wo du dich aufhältst – das kann unsicher sein. Schalte die Standortfreigabe aus oder nutze den „Geistmodus“, wenn du das nicht möchtest."
+          "leicht": "Eine Standort-Karte kann zeigen, wo du bist.",
+          "einfach": "Die App kann anderen zeigen, wo du gerade bist.",
+          "standard": "Die App kann über die „Karte für den Standort“ deinen Standort anzeigen. Dann sehen andere, wo du dich aufhältst – das kann unsicher sein. Schalte die Standortfreigabe aus oder nutze den „Geistmodus“, wenn du das nicht möchtest."
         }
       },
       {
@@ -4570,9 +5085,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "tiktok",
         "saetze": {
-          "leicht": "Stell dir vor: Bei TikTok machen viele einen gefährlichen Trend nach.",
-          "einfach": "Stell dir vor: Bei TikTok machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? Darum geht es in diesem Thema.",
-          "standard": "Stell dir vor: Auf TikTok machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? In diesem Kapitel geht es um den sicheren Umgang mit TikTok. Du erfährst, wie du gefährliche Trends erkennst, deine Daten schützt, Pausen machst und gefälschte Videos einordnest."
+          "leicht": "Stell dir vor: In der App für kurze Videos machen viele einen gefährlichen Trend nach.",
+          "einfach": "Stell dir vor: In der App für kurze Videos machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? Darum geht es in diesem Thema.",
+          "standard": "Stell dir vor: In der App für kurze Videos machen gerade viele einen gefährlichen Trend nach. Musst du mitmachen? In diesem Kapitel geht es um den sicheren Umgang mit kurzen Videos. Du erfährst, wie du gefährliche Trends erkennst, deine Daten schützt, Pausen machst und gefälschte Videos einordnest."
         }
       }
     ],
@@ -4581,8 +5096,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "people",
         "saetze": {
           "leicht": "Viele Menschen machen bei Trends mit.",
-          "einfach": "Auf TikTok machen viele Menschen bei Trends mit, und manche Trends sind lustig.",
-          "standard": "Auf TikTok verbreiten sich Trends sehr schnell. Viele sind harmlos und lustig, manche aber gefährlich. Du entscheidest selbst, ob du mitmachst – und musst es nicht."
+          "einfach": "In der App für kurze Videos machen viele Menschen bei Trends mit, und manche Trends sind lustig.",
+          "standard": "In der App für kurze Videos verbreiten sich Trends sehr schnell. Viele sind harmlos und lustig, manche aber gefährlich. Du entscheidest selbst, ob du mitmachst – und musst es nicht."
         }
       }
     ],
@@ -4600,9 +5115,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "Dann zeigt TikTok ähnliche Videos.",
-          "einfach": "TikTok merkt sich, was du anschaust, und zeigt dir immer mehr vom Gleichen.",
-          "standard": "TikTok beobachtet, welche Videos du ansiehst, und zeigt dir immer mehr vom Gleichen. Dieser Sog führt dazu, dass man schnell sehr lange schaut. Mach dir das bewusst und leg bewusst Pausen ein."
+          "leicht": "Dann kann die App dir ähnliche Videos vorschlagen.",
+          "einfach": "Die Video-App merkt sich, was du anschaust, und zeigt dir immer mehr vom Gleichen.",
+          "standard": "Viele Video-Apps berücksichtigen, welche Videos du ansiehst. Deshalb können sich Vorschläge für ein Thema häufen. Dieser Sog führt dazu, dass man schnell sehr lange schaut. Mach dir das bewusst und leg bewusst Pausen ein."
         }
       }
     ],
@@ -4611,8 +5126,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "stranger",
         "saetze": {
           "leicht": "Fremde Personen können dir schreiben.",
-          "einfach": "Auch auf TikTok können dir Fremde schreiben und nach Adresse, Fotos oder anderen Daten fragen.",
-          "standard": "Auch auf TikTok können dir Fremde private Nachrichten schicken und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Informationen nicht weiter und blockiere den Kontakt im Zweifel."
+          "einfach": "Auch in der Video-App können dir Fremde schreiben und nach Adresse, Fotos oder anderen Daten fragen.",
+          "standard": "Auch in der Video-App können dir Fremde private Nachrichten schicken und nach Adresse, Fotos oder anderen Daten fragen. Gib solche Informationen nicht weiter und blockiere den Kontakt im Zweifel."
         }
       },
       {
@@ -4654,7 +5169,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "pause",
         "saetze": {
-          "einfach": "Du darfst TikTok jederzeit schließen und eine Pause machen."
+          "einfach": "Du darfst die Video-App jederzeit schließen und eine Pause machen."
         }
       },
       {
@@ -4668,9 +5183,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "video",
         "saetze": {
-          "leicht": "Viele Videos auf TikTok sind mit KI gemacht.",
-          "einfach": "Viele Videos auf TikTok sind mit KI gemacht und sehen echt aus, sind aber gefälscht.",
-          "standard": "Viele TikTok-Videos werden mit künstlicher Intelligenz erstellt. Sie wirken echt, sind aber gefälscht – sogar Stimmen und Gesichter lassen sich täuschend echt nachbilden. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“."
+          "leicht": "Manche Videos sind mit KI gemacht.",
+          "einfach": "Manche Videos sind mit KI gemacht. Sie können echt aussehen, obwohl sie etwas Erfundenes zeigen.",
+          "standard": "Viele kurze Videos werden mit künstlicher Intelligenz erstellt. Sie wirken echt, sind aber gefälscht – sogar Stimmen und Gesichter lassen sich täuschend echt nachbilden. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“."
         }
       }
     ],
@@ -4712,8 +5227,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "pause",
         "saetze": {
-          "leicht": "Du machst nach einer Stunde Pause.",
-          "einfach": "Wenn der Timer klingelt, machst du Pause."
+          "leicht": "Du entscheidest selbst, wann du aufhörst.",
+          "einfach": "Du entscheidest selbst, wann du aufhörst. Du kannst dir ein eigenes Ziel setzen, zum Beispiel 30 Minuten."
         }
       }
     ],
@@ -4943,7 +5458,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "KI ist heute in vielen Apps.",
           "einfach": "KI steckt heute in vielen Apps, oft ohne dass du es sofort merkst.",
-          "standard": "Künstliche Intelligenz steckt heute in vielen Programmen und Apps, oft ohne dass man es sofort merkt – etwa in Chatbots wie ChatGPT, in Sprachassistenten wie Alexa oder Siri, in WhatsApp und Instagram sowie in KI-erzeugten Bildern und Videos."
+          "standard": "Künstliche Intelligenz steckt heute in vielen Programmen und Apps, oft ohne dass man es sofort merkt – etwa in Chatbots, in Sprachassistenten, in Chat- und Foto-Apps sowie in KI-erzeugten Bildern und Videos."
         }
       }
     ],
@@ -5051,7 +5566,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "KI kann Bilder machen. Die Bilder sehen echt aus.",
           "einfach": "KI kann Bilder erstellen, die echt aussehen, und sogar Stimmen nachmachen.",
-          "standard": "Mit KI lassen sich Bilder erzeugen und Stimmen nachahmen, die täuschend echt wirken. Betrüger nutzen das aus, etwa für gefälschte Anrufe oder Sprachnachrichten. Bist du unsicher, prüfst du selbst nach – zum Beispiel mit einem Rückruf bei der echten Person über eine Nummer, die du schon kennst. Auch eine Rückfrage bei einer Person, der du vertraust, ist ein guter Weg. Mehr dazu erfährst du im Thema „Fake News und KI-Fakes“."
+          "standard": "Mit KI lassen sich Bilder erzeugen und Stimmen nachahmen, die täuschend echt wirken. Betrüger nutzen das aus, etwa für gefälschte Anrufe oder Sprachnachrichten. Bist du unsicher, prüfst du selbst nach – zum Beispiel mit einem Rückruf bei der echten Person über eine Nummer, die du schon kennst. Auch eine Rückfrage bei einer Person, der du vertraust, ist ein guter Weg. Mehr dazu erfährst du im Thema „Informationen und Bilder prüfen“."
         }
       },
       {
@@ -5337,9 +5852,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
       {
         "piktogramm": "message",
         "saetze": {
-          "leicht": "Eine WhatsApp-Nachricht sagt: Hallo Mama, hallo Papa.",
-          "einfach": "Eine WhatsApp-Nachricht sagt: „Hallo Mama, ich habe eine neue Nummer und brauche schnell Geld.“",
-          "standard": "Beim „Hallo-Mama-Trick“ geben sich Betrüger über WhatsApp als Sohn oder Tochter mit neuer Nummer aus und bitten dringend um Geld. Überweise nichts, sondern ruf die echte Person unter ihrer bekannten Nummer an."
+          "leicht": "In einer Chat-Nachricht steht: Hallo Mama, hallo Papa.",
+          "einfach": "In einer Chat-Nachricht steht: „Hallo Mama, ich habe eine neue Nummer und brauche schnell Geld.“",
+          "standard": "Beim „Hallo-Mama-Trick“ geben sich Betrüger in einem Chat als Sohn oder Tochter mit neuer Nummer aus und bitten dringend um Geld. Überweise nichts, sondern ruf die echte Person unter ihrer bekannten Nummer an."
         }
       }
     ],
@@ -5349,7 +5864,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Ein Anruf macht dir große Angst.",
           "einfach": "Bei einem Schockanruf macht dir jemand große Angst. Die Person sagt zum Beispiel: „Ihr Kind hatte einen Unfall, wir brauchen Geld.“",
-          "standard": "Bei Schockanrufen erzeugen Betrüger gezielt Angst – etwa mit der Behauptung, ein Angehöriger hatte einen Unfall und brauche sofort Geld. Mit KI kann die Stimme sogar vertraut klingen, und manche geben sich als Polizei aus. Der Notfall ist erfunden: Leg auf und ruf die echte Person oder Stelle selbst an, unter der Nummer, die du kennst. Sprich danach mit jemandem darüber – solche Anrufe wirken nach."
+          "standard": "Bei Schockanrufen erzeugen Betrüger gezielt Angst – etwa mit der Behauptung, ein Angehöriger habe einen Unfall gehabt und brauche sofort Geld. Mit KI kann die Stimme sogar vertraut klingen, und manche geben sich als Polizei aus. Der Notfall ist erfunden: Leg auf und ruf die echte Person oder Stelle selbst an, unter der Nummer, die du kennst. Sprich danach mit jemandem darüber – solche Anrufe wirken nach."
         }
       }
     ],
@@ -5403,7 +5918,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Ganz unten steht kleingedruckt: Danach kostet es jeden Monat Geld.",
           "einfach": "Ein Angebot lockt mit „Kostenlos testen!“, doch im Kleingedruckten steht, dass es danach jeden Monat Geld kostet.",
-          "standard": "Bei Abo-Fallen lockt ein „kostenloser Test“, doch im Kleingedruckten verbirgt sich eine monatliche Zahlung. Lies vor jeder Bestellung genau nach: Gibt es einen monatlichen Preis, wie lange läuft der Vertrag? Im Zweifel frag jemanden, bevor du bestellst."
+          "standard": "Bei Abo-Fallen lockt ein „kostenloser Test“, doch im Kleingedruckten verbirgt sich eine monatliche Zahlung. Lies vor jeder Bestellung genau nach: Gibt es einen monatlichen Preis, wie lange läuft der Vertrag? Bestell erst, wenn du beides weißt. Du kannst dafür auch jemanden fragen."
         }
       },
       {
@@ -5419,9 +5934,9 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         }
       },
       {
-        "piktogramm": "ask",
+        "piktogramm": "search",
         "saetze": {
-          "einfach": "Frag eine Person, bevor du bestellst."
+          "einfach": "Prüf Preis und Laufzeit, dann entscheidest du."
         }
       }
     ],
@@ -5430,8 +5945,8 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "code",
         "saetze": {
           "leicht": "Manchmal bekommst du einen Code per SMS.",
-          "einfach": "Manchmal bekommst du einen Code per SMS, zum Beispiel von der Bank oder von WhatsApp.",
-          "standard": "Bestätigungscodes per SMS – etwa von der Bank oder von WhatsApp – sind nur für dich bestimmt. Betrüger versuchen, an sie zu gelangen, um dein Konto zu übernehmen. Gib einen solchen Code niemals weiter. Häufig kommt so ein Versuch per Anruf: Jemand gibt sich als Bank-Mitarbeiterin oder als technischer Kundenservice aus und will den Code oder Zugriff auf deinen Computer. Seriöse Unternehmen fragen so etwas nie."
+          "einfach": "Manchmal bekommst du einen Code per SMS, zum Beispiel von der Bank oder zum Anmelden in einer Chat-App.",
+          "standard": "Bestätigungscodes per SMS – etwa von der Bank oder zum Anmelden in einer Chat-App – sind nur für dich bestimmt. Betrüger versuchen, an sie zu gelangen, um dein Konto zu übernehmen. Gib einen solchen Code niemals weiter. Häufig kommt so ein Versuch per Anruf: Jemand gibt sich als Bank-Mitarbeiterin oder als technischer Kundenservice aus und will den Code oder Zugriff auf deinen Computer. Seriöse Unternehmen fragen so etwas nie."
         }
       }
     ],
@@ -5450,7 +5965,7 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "piktogramm": "plan",
         "saetze": {
           "leicht": "Dann hilft dir dein Plan.",
-          "einfach": "Ein fester Plan hilft dir, ruhig zu bleiben. Denn wer ruhig bleibt, macht keinen Fehler.",
+          "einfach": "Ein fester Plan hilft dir, ruhig zu bleiben.",
           "standard": "Betrugsmaschen funktionieren über Eile: Wer sofort handeln soll, denkt nicht nach. Ein eingeübter Ablauf nimmt diesem Stress seine Wirkung, weil er die Entscheidung aus dem Moment herausnimmt. Er wirkt auch dann, wenn die Masche neu ist und du sie noch nie gehört hast."
         }
       },
@@ -5641,14 +6156,14 @@ const ERGAENZTE_SATZ_PIKTOGRAMME = {
         "saetze": {
           "leicht": "Es gibt verschiedene Arten zu bezahlen.",
           "einfach": "Es gibt verschiedene Arten zu bezahlen, und manche sind sicherer als andere.",
-          "standard": "Beim Bezahlen gibt es sicherere und riskantere Wege. Der Kauf auf Rechnung ist sicher, weil du erst nach Erhalt der Ware zahlst. Dienste wie PayPal bieten einen Käuferschutz. Vorkasse an Unbekannte ist dagegen riskant – das Geld ist im Betrugsfall meist verloren. Bei privaten Kleinanzeigen zahlst du am besten erst bei der Übergabe, und nie über die Funktion „Geld an Freunde senden“: Dort greift der Käuferschutz nicht."
+          "standard": "Beim Bezahlen gibt es sicherere und riskantere Wege. Der Kauf auf Rechnung ist sicher, weil du erst nach Erhalt der Ware zahlst. Manche Zahlungsdienste bieten für bestimmte Einkäufe einen Käuferschutz. Vorkasse an Unbekannte ist dagegen riskant – das Geld ist im Betrugsfall meist verloren. Bei privaten Kleinanzeigen zahlst du am besten erst bei der Übergabe, und nie über die Funktion „Geld an Freunde senden“: Dort greift der Käuferschutz nicht."
         }
       },
       {
         "piktogramm": "money",
         "saetze": {
           "leicht": "Oder du bezahlst auf Rechnung.",
-          "einfach": "PayPal und der Kauf auf Rechnung sind sicherer als andere Bezahl-Arten. Bei Rechnung bekommst du zuerst die Ware und zahlst danach."
+          "einfach": "Bei einer Rechnung zahlst du später. Bei einem Bezahl-Dienst prüfst du zuerst den Käufer-Schutz. Bei Rechnung bekommst du zuerst die Ware und zahlst danach."
         }
       },
       {
@@ -5808,15 +6323,16 @@ function satzPiktoBild(item, gezeigt) {
   return `<img class="ls-sentence-pikto" src="${src}" alt="" width="56" height="56" aria-hidden="true" loading="lazy">`;
 }
 
-/* V1 (23.10.2026, Bericht 90): Außerhalb des Lernmodus stehen „Hilfe“ oben und
-   „Hilfe“ im Menü unten auf derselben Seite. Beide öffnen jetzt dasselbe: die
-   Hilfe-Seite (gleicher Aufruf wie der Menüpunkt). Dort steht der Notfall-Satz
-   zuerst, und Pause machen ist dort erreichbar. Im Lernmodus öffnet „Hilfe“
-   weiter das Blatt mit dem Tipp zur Aufgabe (Lernleiste, Menü dort aus). */
-function buildToolRow(ohneHilfe) {
-  return `<div class="tool-row">${buildReadingToolbar()}${ohneHilfe ? "" : `
-    <button type="button" class="utility-chip bedien-pikto seiten-hilfe" onclick="navigateTab('hilfe')">${pictoHtml("help")}<span>Hilfe</span></button>`}
-  </div>`;
+/* Die allgemeine Bedienhilfe liegt im Hauptmenü (Variante B, 30.11.2026). */
+function buildSliHauptzugang(id) {
+  return `<button type="button" class="angebotskachel" id="${id}" aria-haspopup="dialog" onclick="oeffneSoLerneIchDialog(this)">
+    <span class="angebotskachel-symbol" aria-hidden="true">${pictoHtml("einstellungen")}</span>
+    <span class="angebotskachel-text-block"><strong class="angebotskachel-titel">So lerne ich</strong></span>
+  </button>`;
+}
+
+function buildToolRow(zusatz = "", idleLabel = "Vorlesen") {
+  return `<div class="tool-row">${buildReadingToolbar("readingStatus", idleLabel)}${zusatz}</div>`;
 }
 
 /* ============================================================
@@ -5854,25 +6370,31 @@ let lernBeendenZiel = null;
    Vorlesen | Mehr. Kopf mit Figur, Ort-Satz und eigener Fortschritts-Zeile
    blendet design.css im Lernmodus aus; #orientLine bleibt für Vorlese-
    Programme und das Vorlesen erhalten (nur unsichtbar). */
-function buildLernLeiste(schritt, von) {
+function buildLernLeiste(schritt, von, uebungsname = "", umgebung = "", ohneKompakt = false, optionen = {}) {
   lernBeendenZiel = null;
   const titelEl = document.getElementById("appTitle");
   const topic = (typeof getCurrentTopic === "function") ? getCurrentTopic() : null;
-  const titel = (topic && topic.title) || (titelEl ? titelEl.textContent : "");
-  const mitSchritt = Number.isInteger(schritt) && Number.isInteger(von) && von > 1;
+  const titel = uebungsname || (topic && topic.title) || (titelEl ? titelEl.textContent : "");
+  const themenname = topic && topic.title !== titel && !optionen.frage ? topic.title : "";
+  const mitSchritt = Number.isInteger(schritt) && Number.isInteger(von) && von >= (optionen.frage ? 1 : 2);
   const prozent = mitSchritt ? Math.round((schritt / von) * 100) : 0;
+  /* V166 Konsolidierung: Einheitliche kompakte Lernleiste über alle Themen,
+     Handy-Lernwege, Postfach, Quizformen und Abschlüsse (bisher nur Datenschutz). */
+  const kompakt = !ohneKompakt;
   /* Im Lernmodus ist der Kopf ausgeblendet (D10) und mit ihm die Hauptüberschrift.
      Für Vorlese-Programme steht das Thema deshalb hier als unsichtbare h1;
      „Vorlesen“ liest sie nicht mit (der Ort-Satz nennt das Thema schon). */
-  return `<h1 class="sr-only">${escapeHtml(titel)}</h1>
-  <div class="tool-row lern-leiste">
-    <button type="button" class="lern-knopf" onclick="lernmodusBeenden()">
+  return `<h1 class="sr-only">${escapeHtml(themenname ? themenname + " – " + titel : titel)}</h1>
+  <div class="tool-row lern-leiste${umgebung ? " lern-leiste--ds1" : ""}${kompakt ? " lern-leiste--kompakt" : ""}">
+    <button type="button" class="lern-knopf"${optionen.zurGeschichte ? " data-geschichte-beenden" : ""} onclick="lernmodusBeenden()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>Beenden</span>
     </button>
     <div class="lern-ort" aria-hidden="true">
-      <span class="lern-ort-titel">${escapeHtml(titel)}</span>
-      ${mitSchritt ? `<span class="lern-ort-schritt">Schritt ${schritt} von ${von}</span>
+      ${themenname && !kompakt ? `<span class="lern-ort-thema">${escapeHtml(themenname)}</span>` : ""}
+      <span class="lern-ort-titel">${escapeHtml(kompakt && themenname ? themenname : titel)}</span>
+      ${umgebung ? `<span class="lern-ort-umgebung">${escapeHtml(umgebung)}</span>` : ""}
+      ${mitSchritt ? `<span class="lern-ort-schritt">${optionen.frage ? "Frage" : "Schritt"} ${schritt} von ${von}</span>
       <span class="lern-ort-balken"><i style="width:${prozent}%"></i></span>` : ""}
     </div>
     ${buildReadingToolbar()}
@@ -5902,12 +6424,108 @@ function lektionenNachlesen(topicId) {
    Abschluss und Quiz zeigen dieselbe Leiste wie die Lektion (Beenden –
    Vorlesen – Mehr) und kein Menü unten. Wird im Seiten-Text aufgerufen,
    also nach setHeader() (das die Klasse wieder entfernt). */
-function lernRahmenLeiste(ziel) {
+function lernRahmenLeiste(ziel, frage) {
   document.body.classList.add("lesson-view");
   aufUebungsSeite = false;
-  const html = buildLernLeiste();
+  const html = frage ? buildLernLeiste(frage.nummer, frage.anzahl, frage.titel, "", false, { frage: true }) : buildLernLeiste();
   lernBeendenZiel = ziel || null;
   return html;
+}
+
+/* REST-3 (29.11.2026): Rückweg zum Ausgangsbereich innerhalb der App. Wer auf einer Bereichsseite einen Link zu
+   Hilfe, Thema, Übungs-Handy oder Postfach antippt, kommt von dort wieder zum selben Bereich.
+   Nur im Arbeitsspeicher, nur feste Ziele aus rueckweg.js. Die Profil-Auswahl leert den Wert. */
+let appHerkunftStack = [];
+let appHerkunft = null;
+function syncAppHerkunft() {
+  appHerkunft = appHerkunftStack.length ? appHerkunftStack[appHerkunftStack.length - 1] : null;
+}
+function clearAppHerkunft() {
+  appHerkunftStack = [];
+  appHerkunft = null;
+}
+function herkunftOrtAufbereiten(von) {
+  if (von && typeof von === "object" && typeof von.hash === "string" && von.hash.startsWith("#") && typeof von.text === "string" && von.text.trim()) {
+    return { hash: von.hash, text: von.text.trim(), von: von.von || von.hash.replace(/^#/, "") };
+  }
+  return window.AtRueckweg ? window.AtRueckweg.ort(von) : null;
+}
+const HERKUNFT_ZIELE = /^(?:hilfe|thema-[a-z]+|kompetenz:[^:]+|merk:[a-z]+|handy(?::[^:]+)?|postfach(?::.+)?|gemeinsam-ueben|digitalrolle)$/;
+function herkunftZiel(hash) {
+  if (istMerkKartenAdresse(hash)) return "";
+  return String(hash || "").replace(/^#/, "").replace(/^hilfe:meinung$/, "hilfe").replace(/^(thema-[a-z]+):.*$/, "$1");
+}
+document.addEventListener("click", (e) => {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !window.AtRueckweg) return;
+  const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!link || link.classList.contains("seitenkopf-rueckweg")) return;
+  const ziel = herkunftZiel(link.getAttribute("href"));
+  if (location.hash === "#nachschlagen" && ziel === "hilfe-bekommen") {
+    merkeHerkunft(ziel, "nachschlagen");
+    return;
+  }
+  if (["#alltagssituationen", "#postfach-angebote"].includes(location.hash) && ["grosses-quiz", "training"].includes(ziel)) {
+    merkeHerkunft(ziel === "grosses-quiz" ? "quiz" : ziel, window.AtRueckweg.aktuell());
+    return;
+  }
+  if (!HERKUNFT_ZIELE.test(ziel)) return;
+  const ort = window.AtRueckweg.aktuell();
+  if (ort && ort.hash !== "#" + ziel) {
+    merkeHerkunft(ziel, ort);
+  }
+}, true);
+/* Mehrstufiger Rückkehr-Stapel (V168): erhält frühere Einstiege wie Kontakt → WhatsApp → Paket-Mail → Zurück → WhatsApp → Kontakt. */
+function merkeHerkunft(ziel, von) {
+  if (!ziel) return;
+  const ort = herkunftOrtAufbereiten(von);
+  if (!ort || ort.hash === "#" + ziel) return;
+  const idx = appHerkunftStack.findIndex((e) => e.ziel === ziel);
+  if (idx !== -1) appHerkunftStack = appHerkunftStack.slice(0, idx);
+  if (appHerkunftStack.length >= 6) appHerkunftStack = appHerkunftStack.slice(-5);
+  appHerkunftStack.push({ ziel, ort });
+  syncAppHerkunft();
+}
+/* Gibt die passende Herkunft für `route` zurück und baut höhere Ebenen beim Zurückkehren sauber ab. */
+function herkunftFuer(route) {
+  if (!appHerkunftStack.length) return null;
+  for (let i = appHerkunftStack.length - 1; i >= 0; i--) {
+    if (appHerkunftStack[i].ziel === route) {
+      appHerkunftStack = appHerkunftStack.slice(0, i + 1);
+      syncAppHerkunft();
+      return appHerkunftStack[i].ort;
+    }
+  }
+  const top = appHerkunftStack[appHerkunftStack.length - 1];
+  if (top && route.startsWith(top.ziel + ":")) return null;
+  clearAppHerkunft();
+  return null;
+}
+function zurHerkunft(ort) {
+  stopReading();
+  if (appHerkunftStack.length) {
+    const zielHash = ort && ort.hash ? ort.hash : "";
+    const zielRoute = zielHash.replace(/^#/, "");
+    const idx = appHerkunftStack.findIndex((e) => e.ziel === zielRoute);
+    if (idx !== -1) appHerkunftStack = appHerkunftStack.slice(0, idx + 1);
+    else appHerkunftStack.pop();
+    syncAppHerkunft();
+  }
+  if (!ort || !ort.hash) return renderMenu();
+  const geschichte = samstagHerkunft(ort);
+  if (geschichte) {
+    const href = geschichte.geschichtsPfad;
+    if (typeof PK_BEREIT !== "undefined" && PK_BEREIT) {
+      return PK.navigationVorbereiten(href).then(() => window.location.assign(href));
+    }
+    return window.location.assign(href);
+  }
+  if (window.location.hash === ort.hash) handleHash();
+  else window.location.hash = ort.hash;
+}
+/* Rückweg über dem Seitentitel: zur Herkunft, sonst zum festen Bereich. Ohne festen Bereich entfällt er. */
+function rueckwegHtml(ort, standardHash = "", standardText = "") {
+  if (!ort && !standardHash) return "";
+  return `<a class="seitenkopf-rueckweg start-bereich-zurueck" href="${escapeHtml(ort ? ort.hash : standardHash)}"><span aria-hidden="true">←</span> ${escapeHtml(ort ? ort.text : standardText)}</a>`;
 }
 
 function lernmodusBeenden() {
@@ -5915,15 +6533,54 @@ function lernmodusBeenden() {
   pauseMerken();
   aufUebungsSeite = false;
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
+  if (lernBeendenZiel && lernBeendenZiel.ort) {
+    const ort = lernBeendenZiel.ort;
+    lernBeendenZiel = null;
+    return zurHerkunft(ort);
+  }
   if (typeof lernBeendenZiel === "string" && lernBeendenZiel.startsWith("thema:")) {
     const tid = lernBeendenZiel.slice(6);
     lernBeendenZiel = null;
     return renderTopicChoice(tid);
   }
   if (lernBeendenZiel === "renderMyPath") { lernBeendenZiel = null; return renderMyPath(); }
-  if (lernBeendenZiel === "renderHandyHub") { lernBeendenZiel = null; return renderHandyHub(); }
+  if (lernBeendenZiel?.handyGruppe) {
+    const offeneGruppe = lernBeendenZiel.handyGruppe;
+    lernBeendenZiel = null;
+    return renderHandyHub({ offeneGruppe });
+  }
+  if (lernBeendenZiel === MAIL_SCHREIBEN_ROUTE) {
+    lernBeendenZiel = null;
+    return renderMailPostfach(null, { sammlung: true });
+  }
   if (lernBeendenZiel === "renderMailPostfach") { lernBeendenZiel = null; return renderMailPostfach(); }
   renderMenu();   /* Navigation 20.11.2026: Rückfall ist die Themenübersicht, nicht die alte Startseite */
+}
+
+/* V154b-Nachtrag (03.12.2026): Direkter Pausenweg im Datenschutz-Lernschritt.
+   „Pause machen“ merkt den aktuellen Stand, öffnet direkt die Themenübersicht beim
+   vorherigen Themenabschnitt und hält „Weiter lernen“ sofort sichtbar.
+   „Beenden“ (lernmodusBeenden) und showPauseOverlay() außerhalb bleiben unverändert. */
+/* V154b-Stabilisierung (03.12.2026): Der direkte Pausenweg gilt nur im aktiven
+   Datenschutz-Lernschritt (Lektion, Übung, Lern-Handy der Lektion, Abschlussschritte).
+   Eigenständige Handy-/Postfach-Übungen (Hub-Lernwege wie DS2) behalten ihre bisherige
+   Pause („Atempause“) – auch wenn sie von der Datenschutz-Themenseite gestartet wurden. */
+function datenschutzPauseWegGilt() {
+  if (!document.body.classList.contains("lesson-view") || currentTopicId !== "datenschutz") return false;
+  if (typeof lernhandyHubAktiv !== "undefined" && lernhandyHubAktiv) return false;
+  if (content && content.querySelector("#lernhandyHubWurzel, .handy-hub-lauf")) return false;
+  return true;
+}
+function datenschutzLernschrittPausieren() {
+  stopReading();
+  pauseMerken();
+  if (lastLessonContext) saveLastLesson();
+  aufUebungsSeite = false;
+  if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
+  lernBeendenZiel = null;
+  const gruppeIdx = TOPIC_GROUPS.findIndex(g => g.ids.includes("datenschutz"));
+  renderMenu();
+  if (gruppeIdx >= 0) themenGruppeAnzeigen(gruppeIdx);
 }
 
 /* D11 (02.10.2026): „Hilfe“ oben und „Hilfe zur Aufgabe“ an der Aufgabe
@@ -5950,7 +6607,7 @@ function lernMehrOeffnen(ausloeser) {
   const blatt = document.createElement("div");
   blatt.id = "lernMehr";
   blatt.className = "lern-mehr";
-  const aufLektion = !!content.querySelector(".lesson-card");
+  const aufLektion = !!content.querySelector(".lesson-card") && !lernhandyOrt?.ds1;
   const zurueck = backButton && !backButton.disabled;
   const extra = `<div class="lern-hilfe-wege" data-hilfe-extra="true">
     ${aufLektion ? `<button type="button" class="bedien-pikto lern-mehr-knopf" data-aktion="nachlesen">${pictoHtml("lesen")}<span>Lektion nochmal lesen</span></button>` : ""}
@@ -5965,6 +6622,7 @@ function lernMehrOeffnen(ausloeser) {
     ${lernDialogVorlesen()}
     <div class="lern-hilfe-inhalt"></div>
     ${panel ? "" : `<p>Du kannst den Text vorlesen lassen. Oder noch einmal lesen. Du kannst auch eine Person fragen.</p>
+      ${typeof Zeigekarten !== "undefined" ? Zeigekarten.html("assets/pictograms/") : ""}
       <details class="lern-hilfe-mehr"><summary>${RUHIG_TEXT.mehrHilfe}</summary>${buildSupportHelpContent()}${extra}</details>`}
     <button type="button" class="bedien-pikto lern-mehr-knopf" data-aktion="einstellungen">${pictoHtml("einstellungen")}<span>${RUHIG_TEXT.einstellungen}</span></button>
     <button type="button" class="lern-mehr-knopf lern-mehr-zu" data-aktion="zu">Schließen</button>
@@ -5979,6 +6637,7 @@ function lernMehrOeffnen(ausloeser) {
     stopReading();
     if (panel && parent && content.contains(parent)) {
       panel.querySelectorAll("[data-hilfe-extra]").forEach(el => el.remove());
+      if (typeof Zeigekarten !== "undefined") Zeigekarten.schliessen(panel);
       panel.hidden = vorherHidden;
       parent.appendChild(panel);
     }
@@ -5996,12 +6655,26 @@ function lernMehrOeffnen(ausloeser) {
     if (e.target === blatt) return schliessen();
     const wort = e.target.closest(".glossar-term");
     if (wort) { const key = wort.dataset.term, anzeige = glossarAnzeige(wort.textContent); schliessen(); showGlossar(key, anzeige); return; }
+    const frBtn = e.target.closest('[data-tun="e65Freiwillig"]');
+    if (frBtn) {
+      const sid = frBtn.dataset.schrittId, kat = frBtn.dataset.kat;
+      schliessen();
+      const inst = (lernhandyHubAktiv && lernhandyHubAktiv.instanz) || lernhandyAktiv;
+      if (inst && typeof inst.oeffneFreiwillig === "function") inst.oeffneFreiwillig(sid, kat);
+      return;
+    }
     const k = e.target.closest("[data-aktion]");
     if (!k) return;
     const aktion = k.dataset.aktion;
     schliessen();
     if (aktion === "einstellungen") lernEinstellungenOeffnen(ausloeser);
-    else if (aktion === "pause") showPauseOverlay();
+    else if (aktion === "pause") {
+      if (datenschutzPauseWegGilt()) {
+        datenschutzLernschrittPausieren();
+      } else {
+        showPauseOverlay();
+      }
+    }
     else if (aktion === "hilfe") navigateTab("hilfe");
     else if (aktion === "beenden") lernmodusBeenden();
     else if (aktion === "zurueck") goBack();
@@ -6029,7 +6702,9 @@ function lernEinstellungenOeffnen(ausloeser) {
      „Voreinstellung: Allein“ (D6/K5). Zeichen wie dort (K2, D5). */
   const lernformJetzt = wirksameLernform();
   const lernformVor = lernformIstVoreinstellung();
+  const umgebungJetzt = (readSliSessionState() && readSliSessionState().voreinstellung) || "unterstuetzt";
   const lernformKnopf = (form, zeichen, text) => `<button type="button" class="${zeichen ? "bedien-pikto " : ""}lern-mehr-knopf" data-aktion="lernform" data-lernform="${form}" aria-pressed="${lernformJetzt === form ? "true" : "false"}"${voreinstellungBezug(lernformVor && form === "allein", "lernDialogVorLernform")}>${zeichen ? pictoHtml(zeichen) + "<span>" + text + "</span>" : text}</button>`;
+  const umgebungKnopf = (env, text) => `<button type="button" class="lern-mehr-knopf" data-aktion="umgebung" data-umgebung="${env}" aria-pressed="${umgebungJetzt === env ? "true" : "false"}">${text}</button>`;
   const blatt = document.createElement("div");
   blatt.id = "lernEinstellungen";
   blatt.className = "lern-mehr lern-einstellungen";
@@ -6040,6 +6715,10 @@ function lernEinstellungenOeffnen(ausloeser) {
     <div class="lern-mehr-reihe"><button type="button" class="lern-mehr-knopf" data-aktion="kleiner">A– kleiner</button><button type="button" class="lern-mehr-knopf" data-aktion="groesser">A+ größer</button></div>
     ${buildLesehilfenSettings(true)}
     <button type="button" class="lern-mehr-knopf" data-aktion="sofort" aria-pressed="${sofortWaehlen ? "true" : "false"}">Antwort sofort wählen: ${sofortWaehlen ? "an" : "aus"}</button>
+    <div class="lern-mehr-lernform" role="group" aria-labelledby="lernDialogUmgebung">
+      <p class="lern-mehr-gruppe" id="lernDialogUmgebung">Wie ich lerne</p>
+      ${umgebungKnopf("gefuehrt", "Zeig mir jeden Schritt.")}${umgebungKnopf("unterstuetzt", "Gib mir Hilfen dazu.")}${umgebungKnopf("frei", "Ich probiere selbst.")}
+    </div>
     <div class="lern-mehr-lernform" role="group" aria-labelledby="lernDialogLernform">
       <p class="lern-mehr-gruppe" id="lernDialogLernform">Lernform</p>
       ${lernformKnopf("allein", "person", "Allein")}${lernformKnopf("gemeinsam", "people", "Gemeinsam lernen")}${lernformKnopf("unterstuetzung", "", "Mit Unterstützung")}
@@ -6055,6 +6734,14 @@ function lernEinstellungenOeffnen(ausloeser) {
     const a = k.dataset.aktion;
     if (a === "groesser" || a === "kleiner") { changeFontSize(a === "groesser" ? 1 : -1); return; }
     if (a === "sofort") { sofortWaehlen = !sofortWaehlen; k.setAttribute("aria-pressed", String(sofortWaehlen)); k.textContent = "Antwort sofort wählen: " + (sofortWaehlen ? "an" : "aus"); return; }
+    if (a === "umgebung") {
+      const env = k.dataset.umgebung;
+      if (!["gefuehrt", "unterstuetzt", "frei"].includes(env)) return;
+      schliessen();
+      setSliVoreinstellung(env);
+      announce("So lerne ich: " + (SLI_UMGEBUNG_TEXT[env] || env));
+      return;
+    }
     if (a === "lernform") {
       const form = k.dataset.lernform;
       if (!lernformUebernehmen(form)) return;
@@ -6101,7 +6788,9 @@ function hoerKlick(event) {
 }
 
 function antwortVorwahl(event) {
-  if (sofortWaehlen || nehmenFreigabe) return;
+  const sli = (typeof readSliSessionState === "function") ? readSliSessionState() : null;
+  if (sli && sli.screenreader) return;
+  if ((sofortWaehlen && !(sli && (sli.zweiTap || sli.zugang === "hoeren"))) || nehmenFreigabe) return;
   const opt = event.target.closest(".answer-option");
   if (!opt || opt.tagName !== "BUTTON" || opt.disabled || !content || !content.contains(opt)) return;
   event.preventDefault();
@@ -6376,15 +7065,16 @@ function renderLegalFooter() {
   if (old) old.remove();
 
   /* Kein zweites <footer>: Für Vorlese-Programme gibt es EINEN Fußbereich
-     (.app-footer in index.html). Die Hinweise stehen darin unter den Logos. */
+     (.app-footer in index.html). Er zeigt nur drei Links (01.12.2026).
+     Alles Weitere steht gebündelt auf ueber-alex-und-tilda.html. */
   const footer = document.createElement("div");
   footer.className = "small-footer-notice";
   footer.innerHTML = `
-    <p class="test-hinweis"><strong><button type="button" class="glossar-knopf" data-glossar="beta-version" data-glossar-wort="Beta 5" aria-label="Erklärung: Beta 5">Beta 5 – Testversion</button>.</strong> Diese Bildungsplattform befindet sich in der Entwicklung und Erprobung. Die abschließende institutionelle und datenschutzrechtliche Freigabe steht noch aus.<br />
-    <button type="button" class="link-action test-meinung" onclick="zurMeinung()">Sag uns deine Meinung</button></p>
-    <p>Dies ist ein unabhängiges Bildungsangebot. Es ist kein offizielles Angebot von WhatsApp, Facebook, Instagram, YouTube, Snapchat, TikTok oder anderen Firmen.</p>
-    <p>Es wird kein Name gespeichert. Der Lernstand wird nur gespeichert, wenn du das möchtest.<br />
-    <a href="ersteller.html">Ersteller</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="barrierefreiheit.html">Barrierefreiheit</a> · <a href="sprachstufen.html">Die Sprachstufen</a></p>
+    <ul class="fuss-links">
+      <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
   `;
   const appRoot = document.querySelector(".app-footer") || document.querySelector(".app") || document.body;
   appRoot.appendChild(footer);
@@ -6407,6 +7097,15 @@ function chooseLanguage(level) {
      Einstellungen, das gerade offene Thema, sonst die Themenübersicht. */
   if (onboarding) { onboarding = false; return renderMenu(); }
   if (activeTab === "einstellungen") return renderSettingsPage();
+  if (activeTab === "start") {
+    const startRoute = (typeof window !== "undefined" && window.location)
+      ? leseRoutenHash()
+      : "";
+    if (typeof istOeffentlicheOrientierung === "function" && istOeffentlicheOrientierung(startRoute) && startRoute !== "start" && startRoute !== "start:intro") {
+      return handleHash();
+    }
+    return renderIntro();
+  }
   if (currentTopicId && getTopicById(currentTopicId)) return renderTopicChoice(currentTopicId);
   renderMenu();
 }
@@ -6419,6 +7118,46 @@ function chooseLanguage(level) {
 let languageReturn = null;
 
 function openLanguageFromTools() {
+  if (typeof lernhandyHubAktiv !== "undefined" && lernhandyHubAktiv && lernhandyHubAktiv.wurzel && lernhandyHubAktiv.wurzel.isConnected && lernhandyHubAktiv.wurzel.dataset.learnEnv) {
+    stopReading();
+    const hub = lernhandyHubAktiv;
+    const trigger = document.activeElement;
+    const sheet = document.createElement("div");
+    sheet.className = "lern-mehr";
+    sheet.id = "v7Sprachwahl";
+    sheet.innerHTML = `<div class="lern-mehr-innen" role="dialog" aria-modal="true" aria-labelledby="v7Sprachtitel"><h2 id="v7Sprachtitel">Wie möchtest du lesen?</h2>` +
+      ["leicht", "einfach", "standard"].map((l) => `<button type="button" class="lern-mehr-knopf" data-stufe="${l}" aria-pressed="${languageLevel === l}">${escapeHtml(LANGUAGE_LABEL[l])}</button>`).join("") +
+      `<button type="button" class="lern-mehr-knopf" data-zu>Schließen</button></div>`;
+    const close = () => {
+      stopReading();
+      sheet.remove();
+      dialogSchliessen(sheet);
+      if (trigger && trigger.isConnected && typeof trigger.focus === "function") trigger.focus();
+    };
+    sheet._schliessen = close;
+    sheet.addEventListener("click", (e) => {
+      const k = e.target.closest("[data-stufe]");
+      if (k && hub === lernhandyHubAktiv && hub.wurzel.isConnected) {
+        setLanguageLevel(k.dataset.stufe);
+        hub.instanz.stufe(k.dataset.stufe);
+        close();
+      } else if (e.target === sheet || e.target.closest("[data-zu]")) {
+        close();
+      }
+    });
+    sheet.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+    document.body.appendChild(sheet);
+    dialogOeffnen(sheet);
+    const firstBtn = sheet.querySelector("button");
+    if (firstBtn) firstBtn.focus();
+    return;
+  }
   languageReturn = merkeStelle();
   renderLanguageChoice();
 }
@@ -6679,6 +7418,7 @@ async function switchProfile(id, code) {
   bootRouteDone = true;
   activeProfileId = id;
   resetSliMeinLernweg(false, true);
+  if (!erg.gleichePerson) sliTabNeutralSetzen();
   loadActiveProfileSettings(true);
   /* Dieselbe Person (gleicher Stempel: kein Neubeginn, kein Widerruf) behält
      ihre Erfolge aus dieser Sitzung. Eine andere Person übernimmt nichts. */
@@ -6687,8 +7427,18 @@ async function switchProfile(id, code) {
      die der vorherigen (der Speicher ist ohnehin je Profil getrennt). */
   loadLastLesson();
   loadTopicAmounts();
-  if (languageChosen) renderMenu();
-  else renderStart();
+  const routeNachWahl = leseRoutenHash();
+  const profilwahlZiel = zielNachProfilwahl(routeNachWahl);
+  if (profilwahlZiel) {
+    window.location.hash = "#" + profilwahlZiel;
+    if (istOeffentlicheOrientierung(profilwahlZiel) || languageChosen) return handleHash();
+  }
+  if (languageChosen) {
+    /* KP-1A: Der gewählte Bereich bleibt nach der Zeichenwahl das Ziel. */
+    if (istOeffentlicheOrientierung(routeNachWahl) || routeNachWahl === "hilfe:meinung") return handleHash();
+    return renderMenu();
+  }
+  renderStart();
 }
 
 /* Aus der Personen-Liste gewählt. Mit Bild-Code wird zuerst gefragt,
@@ -6763,6 +7513,16 @@ function codeTap(key) {
    dass es diesen Code überhaupt geben darf (§1 Teilhabe). Der Preis ist
    ehrlich: Wer den Code wegnimmt, kommt hinein. Das Schloss schützt vor
    Verwechslung, nicht vor Absicht. */
+function bildCodeHinweisText(stufe = languageLevel) {
+  if (stufe === "standard") {
+    return "Der Bild-Code dient der Wiedererkennung und dem Verwechslungsschutz. Er ist kein Passwort und stellt keinen zuverlässigen Schutz persönlicher Daten dar – gib hier keine sensiblen oder privaten Informationen ein. Bei vergessenem Code kannst du mit einem anderen Zeichen oder ohne eigenes gespeichertes Profil weiterlernen.";
+  }
+  if (stufe === "einfach") {
+    return "Der Bild-Code hilft beim Wiedererkennen und schützt vor Verwechslungen. Er ist kein Passwort und bietet keinen sicheren Schutz für persönliche Daten. Gib hier keine sensiblen oder privaten Infos ein. Wenn du deinen Code vergessen hast, kannst du mit einem anderen Zeichen oder ohne eigenes gespeichertes Profil weiterlernen.";
+  }
+  return "Der Bild-Code hilft dir, dein Zeichen wiederzufinden und nicht zu verwechseln. Er ist kein Passwort. Er schützt persönliche Daten nicht sicher. Gib hier keine geheimen oder privaten Daten ein. Code vergessen? Wähle zum Weiterlernen ein anderes Zeichen oder lerne ohne eigenes gespeichertes Profil weiter.";
+}
+
 function codeForgot() {
   syncProfilesFromStorage();
   const p = profiles.find(x => x && x.id === codeTargetId);
@@ -6775,29 +7535,16 @@ function codeForgot() {
     ${buildReadingToolbar()}
     <section class="profile-code" data-readable="true">
       <h2 class="profile-picker-title">Du weißt deinen Code nicht mehr</h2>
-      <p>Das ist nicht schlimm. Dein Lernstand ist noch da. Es geht nichts verloren.</p>
-      <p>Du kannst den Code jetzt wegnehmen. Dann kommst du wieder zu deinem Zeichen.</p>
-      <p>Einen neuen Code kannst du dir später aussuchen. Am besten zusammen mit einer Person, der du vertraust.</p>
+      <p>${escapeHtml(bildCodeHinweisText())}</p>
+      <p>Dein Lernstand bleibt erhalten. Wenn dieses Zeichen gerade nicht für dich offen ist, kannst du den Code hier nicht entfernen. Du kannst ein anderes Zeichen wählen.</p>
       <div class="feedback-actions">
         <button type="button" class="bedien-pikto utility-button" onclick="renderCodeAsk()">${pictoHtml("wiederholen")}<span>Nochmal versuchen</span></button>
-        <button type="button" class="utility-button danger-button" onclick="dropCodeAndEnter()">Code wegnehmen</button>
+        <button type="button" class="utility-button" onclick="renderProfilePicker()">Anderes Zeichen wählen</button>
       </div>
     </section>
   `;
   focusContent();
   renderLegalFooter();
-}
-
-function dropCodeAndEnter() {
-  syncProfilesFromStorage();
-  const id = codeTargetId;
-  const p = profiles.find(x => x && x.id === id);
-  if (!p) return renderProfilePicker();
-  codeTargetId = null; codeEntry = []; codeError = false;
-  PK.bildCodeEntfernen(id, p.code).then(erg => {
-    announce(erg.ok ? "Der Code ist weg. Du kannst dir später einen neuen aussuchen." : PK.meldung(erg, "aendern"));
-    switchProfile(id);
-  });
 }
 
 /* Code aussuchen oder ändern (aus der Profil-Verwaltung). */
@@ -6827,6 +7574,7 @@ function renderCodeSet() {
     <section class="profile-code" data-readable="true">
       <h2 class="profile-picker-title"><span class="profile-manage-sign">${signHtml(p)}</span> Bild-Code aussuchen</h2>
       <p class="profile-picker-intro">Such dir 3 Bilder aus. Merk dir die Reihenfolge. Beim Anmelden tippst du sie wieder an.</p>
+      <p class="profile-manage-note">${escapeHtml(bildCodeHinweisText())}</p>
       <p class="profile-manage-note">Ein Code ist freiwillig. Du kannst ihn jederzeit wieder wegnehmen. Dein Lernstand geht dabei nie verloren.</p>
       ${codeDots(codeDraft)}
       <div class="sign-icon-grid">${codeIconGrid("codeDraftTap")}</div>
@@ -6875,6 +7623,7 @@ function removeCode(id) {
 }
 
 function renderProfilePicker() {
+  clearAppHerkunft();
   syncProfilesFromStorage();
   /* PS1: keine stille Umstellung auf ein anderes Profil. */
   bindungUebernehmen();
@@ -7018,7 +7767,7 @@ async function chooseDevice(shared) {
 /* Vorschau des Zeichens, das gerade gebaut wird. */
 function signPreviewHtml() {
   const icon = signDraft.icon || "star";
-  const color = signDraft.color || "#c6c7c8";
+  const color = sichereZeichenFarbe(signDraft.color, "#c6c7c8");
   const number = (signDraft.number !== null && signDraft.number !== undefined) ? signDraft.number : "";
   return signHtml({ icon, color, number }, "profile-sign--big");
 }
@@ -7079,9 +7828,9 @@ function pickSignNumber(n, editId) { signDraft.number = n; finishSign(editId); }
 
 /* Ausdruckbare „Das bin ich"-Karte mit dem eigenen Zeichen. */
 function printSignCard(id) {
-  const p = profiles.find(x => x.id === id);
+  const p = PK_BEREIT && PK.profilId() === id ? PK.profil(id) : null;
   if (!p) return;
-  const color = p.icon ? (p.color || "#00528f") : "#D8EAF2";
+  const color = p.icon ? sichereZeichenFarbe(p.color, "#00528f") : "#D8EAF2";
   const ic = p.icon ? SIGN_ICONS.find(s => s.key === p.icon) : null;
   const inner = ic ? `<svg viewBox="0 0 100 100">${ic.svg}</svg>`
     : `<span style="font-size:90px">${escapeHtml(p.avatar || "🙂")}</span>`;
@@ -7095,12 +7844,12 @@ function printSignCard(id) {
     `.num{position:absolute;right:-12px;bottom:-12px;background:#fff;color:#142231;border:4px solid ${color};border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;}` +
     `h1{font-size:24px;margin:0 0 8px;}p{font-size:18px;line-height:1.55;}.parts{font-weight:bold;}` +
     `.foot{margin-top:24px;color:#555;font-size:13px;}</style></head><body>` +
-    `<div class="card"><div class="sign">${inner}${num !== "" ? `<span class="num">${num}</span>` : ""}</div>` +
+    `<div class="card"><div class="sign">${inner}${num !== "" ? `<span class="num">${escapeHtml(String(num))}</span>` : ""}</div>` +
     `<h1>Das ist mein Zeichen.</h1>` +
     `<p>So finde ich mich wieder.<br>Ich tippe auf mein Zeichen.</p>` +
     `<p class="parts">${escapeHtml(label)}</p>` +
     `<p class="foot">Sicher und selbstbestimmt im Internet · Es wird kein Name gespeichert.</p></div></body></html>`;
-  const w = window.open("", "_blank");
+  const w = persoenlichesDruckfensterOeffnen();
   if (!w) return;
   w.document.write(html);
   w.document.close();
@@ -7196,7 +7945,8 @@ function renderProfileManage(id) {
       <h3 class="profile-manage-sub">Dein Bild-Code</h3>
       <p class="profile-manage-note">${hasCode(p)
         ? "Du hast einen Bild-Code. Vor dem Lernen tippst du deine 3 Bilder an."
-        : "Du kannst dein Zeichen mit 3 Bildern schützen. Dann kommt niemand aus Versehen in deinen Lernstand. Das ist freiwillig."}</p>
+        : "Du kannst dein Zeichen mit 3 Bildern merken. Dann kommt niemand aus Versehen in deinen Lernstand. Das ist freiwillig."}</p>
+      <p class="profile-manage-note">${escapeHtml(bildCodeHinweisText())}</p>
       <div class="settings-toggle-row">
         <button type="button" class="utility-button" onclick="startCodeSet('${escapeHtml(id)}')">${hasCode(p) ? "Code ändern" : "Bild-Code aussuchen"}</button>
         ${hasCode(p) ? `<button type="button" class="utility-button" onclick="removeCode('${escapeHtml(id)}')">Code wegnehmen</button>` : ""}
@@ -7479,14 +8229,17 @@ function renderLanguageChoice(recommended) {
   setOrientation("Du bist auf der Seite: Lesen wählen.");
   showNav(false, false);
 
-  const card = (level, icon) => `
-    <button type="button" class="language-card${recommended === level ? " is-rec" : ""}" onclick="chooseLanguage('${level}')">
+  const card = (level, icon) => {
+    const aktiv = Boolean(languageChosen && languageLevel === level);
+    return `
+    <button type="button" class="language-card${recommended === level ? " is-rec" : ""}" aria-pressed="${aktiv ? "true" : "false"}" onclick="chooseLanguage('${level}')">
       ${recommended === level ? `<span class="language-rec">Vorschlag</span>` : ""}
       <span class="language-icon" aria-hidden="true">${getIconHtml(icon)}</span>
       <span class="language-name">${escapeHtml(LANGUAGE_LABEL[level])}</span>
       <span class="language-desc">${escapeHtml(LANGUAGE_DESC[level])}</span>
       <span class="language-example"><span class="language-example-label">So liest es sich:</span> „${escapeHtml(LANGUAGE_EXAMPLE[level])}"</span>
     </button>`;
+  };
 
   content.innerHTML = `
     ${buildReadingToolbar()}
@@ -7851,20 +8604,111 @@ function pauseFortsetzen(raw) {
 
 /* END T24-PAUSE-HELPERS */
 
+/* Eigenständige Übungen: Sitzung im Arbeitsspeicher, mit Einwilligung im Handy-Bestand des Profilkerns. */
+function hubCursorPruefen(raw) {
+  if (!raw || typeof raw !== "object" || !raw.hub || typeof raw.hub !== "object") return null;
+  const h = raw.hub;
+  if (!["handy", "postfach"].includes(h.typ) || typeof h.id !== "string" || !h.id.trim()) return null;
+  const id = h.id.trim();
+  if (h.typ === "handy" && !Object.hasOwn(KURZWEGE, id)) return null;
+  if (h.typ === "postfach") {
+    const bekannt = (typeof POSTFACH_UEBUNGEN_META !== "undefined" && Object.hasOwn(POSTFACH_UEBUNGEN_META, id))
+      || (typeof MAILBOX_SZENARIEN !== "undefined" && MAILBOX_SZENARIEN && Object.hasOwn(MAILBOX_SZENARIEN, id));
+    if (!bekannt) return null;
+  }
+  const schritt = Number(h.schritt);
+  const gesamt = Number(h.gesamt);
+  if (!Number.isInteger(schritt) || schritt < 0) return null;
+  const gueltigGesamt = Number.isInteger(gesamt) && gesamt > 0 ? gesamt : schritt + 1;
+  if (schritt >= gueltigGesamt) return null;
+  const ansicht = Number.isInteger(Number(h.ansicht)) && Number(h.ansicht) >= 0 ? Number(h.ansicht) : 0;
+  const titel = typeof h.titel === "string" && h.titel.trim()
+    ? h.titel.trim()
+    : (h.typ === "handy" && KURZWEGE[id] ? KURZWEGE[id].name : id);
+  const topicId = typeof raw.topicId === "string" && getTopicById(raw.topicId)
+    ? raw.topicId
+    : (h.typ === "handy" && KURZWEGE[id] && KURZWEGE[id].thema && getTopicById(KURZWEGE[id].thema) ? KURZWEGE[id].thema : null);
+  const vonThema = typeof h.vonThema === "string" && getTopicById(h.vonThema) ? h.vonThema : null;
+  const herkunft = h.herkunft && typeof h.herkunft === "object"
+    && typeof h.herkunft.hash === "string" && h.herkunft.hash.startsWith("#")
+    && typeof h.herkunft.text === "string" && h.herkunft.text.trim()
+    ? { hash: h.herkunft.hash, text: h.herkunft.text.trim() } : null;
+  const sicht = gueltigeHubSchrittanzeige(h.sicht);
+  return {
+    hub: { typ: h.typ, id, titel, schritt, ansicht, gesamt: gueltigGesamt, sammlung: h.sammlung === true, vonThema, herkunft, ...(sicht ? { sicht } : {}) },
+    topicId
+  };
+}
+
+function gueltigeHubSchrittanzeige(sicht) {
+  if (!sicht || !["gefuehrt", "unterstuetzt", "frei"].includes(sicht.umgebung)) return null;
+  const { index, gesamt, umgebung } = sicht;
+  if (!Number.isInteger(gesamt) || !Number.isInteger(index) || index < 0 || index >= gesamt) return null;
+  return { index, gesamt, umgebung };
+}
+
+function aktuelleHubLernumgebung() {
+  return readSliSessionState()?.voreinstellung || "unterstuetzt";
+}
+
+function hubSchrittanzeige(hub) {
+  const sicht = gueltigeHubSchrittanzeige(hub.sicht);
+  if (!sicht || sicht.umgebung !== aktuelleHubLernumgebung()) return "";
+  return `Schritt ${sicht.index + 1} von ${sicht.gesamt}`;
+}
+
+function hubSpeicherKey(typ, id) {
+  return `app:${typ}:${id}`;
+}
+
+function hubWiedereinstiegSpeichern(raw) {
+  if (!PK_BEREIT || !isProgressEnabled()) return Promise.resolve(false);
+  const ctx = hubCursorPruefen(raw);
+  if (!ctx) return Promise.resolve(false);
+  const key = hubSpeicherKey(ctx.hub.typ, ctx.hub.id);
+  return PK.handySchreiben(activeProfileId, key, {
+    i: ctx.hub.schritt, v: ctx.hub.ansicht, cursor: ctx, zeit: Date.now()
+  });
+}
+
+function hubWiedereinstieg(typ, id) {
+  const aktiv = lastLessonContext?.hub;
+  if (aktiv?.typ === typ && aktiv.id === id) return aktiv;
+  if (!PK_BEREIT) return null;
+  return hubCursorPruefen(PK.handyLesen(activeProfileId, hubSpeicherKey(typ, id))?.cursor)?.hub || null;
+}
+
 function saveLastLesson() {
   if (!lastLessonContext) { pRemove(LAST_LESSON_KEY); return; }
+  if (lastLessonContext.hub) {
+    hubWiedereinstiegSpeichern(lastLessonContext);
+    return;
+  }
   const ctx = lastLessonContext.pause ? pauseCursorPruefen(lastLessonContext) : lastLessonContext;
   if (!ctx) { clearLastLesson(); return; }
-  try { pSet(LAST_LESSON_KEY, JSON.stringify(ctx)); } catch (e) { /* nichts tun */ }
+  try { pSet(LAST_LESSON_KEY, JSON.stringify({ ...ctx, zeit: Date.now() })); } catch (e) { /* nichts tun */ }
 }
 
 function loadLastLesson() {
   lastLessonContext = null;
+  let ctx;
   try {
-    const raw = pGet(LAST_LESSON_KEY);
-    if (!raw) return;
-    const ctx = JSON.parse(raw);
-    if (!ctx || typeof ctx.topicId !== "string") return;
+    ctx = JSON.parse(pGet(LAST_LESSON_KEY));
+    if (ctx?.hub) {
+      // V168 hat diesen Stand auch ohne Einwilligung geschrieben. Keine Übernahme.
+      pRemove(LAST_LESSON_KEY);
+      ctx = null;
+    }
+  } catch (e) { /* Ein unlesbarer Bedien-Anker sperrt den Lernstand nicht. */ }
+  const handy = typeof PK_BEREIT !== "undefined" && PK_BEREIT && PK.handyAppLetzter(activeProfileId);
+  const hub = handy && hubCursorPruefen(handy.cursor);
+  if (hub && (handy.zeit > (ctx?.zeit || 0))) {
+    lastLessonContext = hub;
+    return;
+  }
+  try {
+    if (!ctx || typeof ctx !== "object") return;
+    if (typeof ctx.topicId !== "string") return;
     if (ctx.pause) { lastLessonContext = pauseCursorPruefen(ctx); return; }
     const topic = getTopicById(ctx.topicId);
     if (!topic) return;
@@ -7891,12 +8735,18 @@ function loadLastLesson() {
     lastLessonContext = { topicId: topic.id, step, mode, titel: titelJetzt };
     /* D8: War die Person schon auf der Übungs-Seite, geht es dort weiter. */
     if (ctx.uebung === true && lektionen[step] && lektionen[step].practice) lastLessonContext.uebung = true;
+    else if (ctx.teil === "handy" && lernhandyWeg(topic, lektionen[step], mode)) lastLessonContext.teil = "handy";
     else if (ctx.teil === "beispiele" && lessonHasExamples(topic, lektionen[step], lektionen)) lastLessonContext.teil = "beispiele";
   } catch (e) { /* nichts tun */ }
 }
 
 function clearLastLesson() {
+  const hub = lastLessonContext?.hub;
   lastLessonContext = null;
+  if (hub) {
+    if (PK_BEREIT && isProgressEnabled()) PK.handySchreiben(activeProfileId, hubSpeicherKey(hub.typ, hub.id), null);
+    return;
+  }
   pRemove(LAST_LESSON_KEY);
   pauseDatenLoeschen();
   pauseStelle = null; pauseKnoten = null; pauseTeilrunde = null;
@@ -7929,8 +8779,6 @@ const FUEHRUNG_TEXT = {
   spaeterNurMerk:   "Für später: Merk-Karte",
   oderAuf:          "Oder: anders weitermachen",
   geschafftAuf:     "Das hast du geschafft",
-  offenAuf:         "Das ist noch offen",
-  uebenAuf:         "Zusätzlich üben: Quiz, Übungs-Handy und Merk-Karten",
   appHilfeStill:    "App-Hilfe ist an. Die Schrift ist größer. Du kannst dir die Texte vorlesen lassen.",
   appHilfeLaut:     "App-Hilfe ist an. Die Schrift ist größer. Jede Seite wird dir vorgelesen."
 };
@@ -7942,16 +8790,58 @@ function spaeterTitel(hatQuiz, hatUebung) {
   return hatUebung ? FUEHRUNG_TEXT.spaeterOhneQuiz : FUEHRUNG_TEXT.spaeterNurMerk;
 }
 
+function wiedereinstiegOrt(ctx, topic) {
+  if (ctx.pause) return pauseResumeText(ctx);
+  if (ctx.hub) {
+    return [ctx.hub.titel, hubSchrittanzeige(ctx.hub)].filter(Boolean).join(" · ");
+  }
+  const w = lernhandyWeg(topic, getLessonsForMode(topic, ctx.mode)[ctx.step], ctx.mode);
+  if ((ctx.teil === "handy" || w === "ds1") && KURZWEGE[w]) return KURZWEGE[w].name;
+  return "Schritt " + (ctx.step + 1);
+}
+
+/* V154-Nachtrag (03.12.2026): Der Wiedereinstieg nennt Thema, den tatsächlichen Schritt
+   und seine Stelle im Weg: „Datenschutz, Darf die App meine Kontakte sehen?, Schritt 3 von 7“.
+   Der Titel folgt der gewählten Sprachstufe; bei einer unterbrochenen Runde steht, wie
+   bisher, die Stelle der Runde (pauseResumeText). Es wird nichts Neues gespeichert. */
+function wiedereinstiegEintrag(ctx, topic) {
+  if (ctx.pause) return { titel: pauseResumeText(ctx), position: "" };
+  if (ctx.hub) {
+    return {
+      titel: ctx.hub.titel,
+      position: hubSchrittanzeige(ctx.hub)
+    };
+  }
+  const lektionen = getLessonsForMode(topic, ctx.mode);
+  const roh = lektionen[ctx.step];
+  const w = roh ? lernhandyWeg(topic, roh, ctx.mode) : null;
+  let titel = "";
+  if (w && (ctx.teil === "handy" || w === "ds1") && KURZWEGE[w]) titel = KURZWEGE[w].name;
+  else if (roh) { const l = resolveLessonContent(roh, languageLevel); titel = sichtbarerLektionstitel(l || roh); }
+  const position = lektionen.length > 1 ? `Schritt ${ctx.step + 1} von ${lektionen.length}` : "";
+  return { titel, position };
+}
+
 function buildResumeLessonChip() {
-  const ctx = lastLessonContext;
-  if (!ctx) return "";
-  const topic = getTopicById(ctx.topicId);
-  if (!topic) return "";
+  const fort = (typeof gueltigeSelbstlernFortsetzung === "function")
+    ? gueltigeSelbstlernFortsetzung(true)
+    : (() => {
+        const ctx = lastLessonContext;
+        if (!ctx) return null;
+        const topic = getTopicById(ctx.topicId);
+        if (!topic) return null;
+        const e = wiedereinstiegEintrag(ctx, topic);
+        return { ctx, topic, ort: [topic.title, e.titel, e.position].filter(Boolean).join(", ") };
+      })();
+  if (!fort) return "";
+  const { ctx, topic } = fort;
+  const e = wiedereinstiegEintrag(ctx, topic);
+  const ort = [topic.title, e.titel, e.position].filter(Boolean).join(", ");
   return `
     <p class="resume-lesson-wrap">
       <button type="button" class="review-chip resume-lesson-chip" style="${getTopicColorStyle(topic.id)}" onclick="resumeLastLesson()">
         <span aria-hidden="true">${getIconHtml(topic.icon || "start")}</span>
-        <span>${FUEHRUNG_TEXT.weiterLernen}: ${escapeHtml(topic.title)}, ${ctx.pause ? escapeHtml(pauseResumeText(ctx)) : "Schritt " + (ctx.step + 1)}</span>
+        <span class="resume-text"><span class="resume-kopf">${FUEHRUNG_TEXT.weiterLernen}:</span> <span class="resume-ort">${escapeHtml(ort)}</span></span>
       </button>
     </p>`;
 }
@@ -7963,23 +8853,51 @@ function buildResumeLessonChip() {
 function buildResumeLessonButton() {
   const ctx = lastLessonContext;
   if (!ctx) return "";
-  const topic = getTopicById(ctx.topicId);
-  if (!topic) return "";
+  const topic = ctx.topicId ? getTopicById(ctx.topicId) : null;
+  if (!topic && !ctx.hub) return "";
+  const ort = wiedereinstiegOrt(ctx, topic);
+  const weg = !ctx.pause && !ctx.hub && topic ? lernhandyWeg(topic, getLessonsForMode(topic, ctx.mode)[ctx.step], ctx.mode) : null;
+  const handy = ctx.hub ? (ctx.hub.typ === "handy") : (weg && (ctx.teil === "handy" || weg === "ds1"));
+  const symbol = ctx.hub
+    ? (ctx.hub.typ === "postfach" ? "mail" : (THEMA_UEBUNGSZEICHEN[ctx.hub.id] || "handy"))
+    : handy ? (THEMA_UEBUNGSZEICHEN[weg] || "handy")
+      : ctx.pause ? (ctx.pause.art === "formular" ? "exercise" : "quiz")
+        : (topic.icon || "themen");
+  const kopfTitel = topic ? topic.title : (ctx.hub && ctx.hub.typ === "postfach" ? "E-Mails lesen und beantworten" : "Übungs-Handy");
+  const farbe = topic ? ` style="${getTopicColorStyle(topic.id)}"` : "";
   return `
-    <button type="button" class="intro-start-button intro-resume-button bedien-pikto" onclick="resumeLastLesson()">
-      ${pictoHtml("lernweg")}<span>${FUEHRUNG_TEXT.weiterLernen}: ${escapeHtml(topic.title)}, ${ctx.pause ? escapeHtml(pauseResumeText(ctx)) : "Schritt " + (ctx.step + 1)}</span>
-    </button>`;
+    <li class="start-resume-item">
+      <button type="button" class="angebotskachel angebotskachel--thema intro-resume-button"${farbe} onclick="resumeLastLesson()">
+        <span class="angebotskachel-symbol" aria-hidden="true">${pictoHtml(symbol)}</span>
+        <span class="angebotskachel-text-block">
+          <strong class="angebotskachel-titel">Weiterlernen</strong>
+          <span class="angebotskachel-text">Hier kannst du weiterlernen: ${escapeHtml(kopfTitel)} · ${escapeHtml(ort)}</span>
+        </span>
+      </button>
+    </li>`;
 }
 
 function resumeLastLesson() {
+  if (istProfilwahlErforderlich()) return renderProfilePicker();
   const ctx = lastLessonContext;
-  if (!ctx || !getTopicById(ctx.topicId)) return renderMenu();
+  if (!ctx) return renderMenu();
+  if (ctx.hub) {
+    const h = hubCursorPruefen(ctx)?.hub;
+    if (!h) { clearLastLesson(); return renderMenu(); }
+    if (h.herkunft) merkeHerkunft(`${h.typ}:${h.id}`, h.herkunft);
+    if (h.typ === "handy") {
+      return startHandyWeg(h.id, { schritt: h.schritt, ansicht: h.ansicht, vonThema: h.vonThema || null, herkunft: h.herkunft || null });
+    }
+    return renderMailPostfach(h.id, { schritt: h.schritt, ansicht: h.ansicht, sammlung: h.sammlung === true, vonThema: h.vonThema || null, herkunft: h.herkunft || null });
+  }
+  if (!getTopicById(ctx.topicId)) return renderMenu();
   if (ctx.pause) return pauseFortsetzen(ctx);
   currentTopicId = ctx.topicId;
   currentMode = ctx.mode;
   currentStep = ctx.step;
   /* D8 (01.10.2026): zurück zur Übung, wenn sie schon offen war (Befund B14). */
   if (ctx.uebung) return renderPracticePage();
+  if (ctx.teil === "handy") return renderLessonHandy(true);
   renderLesson(ctx.teil);
 }
 
@@ -8116,9 +9034,7 @@ function buildEinstiegHinweis(topic, ersteFrage = false) {
 }
 
 function buildEinstiegTools() {
-  return `<div class="start-tools">${buildReadingToolbar()}
-    <button type="button" class="start-help" onclick="navigateTab('hilfe')">${getIconHtml("help")}<span>Hilfe</span></button>
-  </div>`;
+  return `<div class="start-tools">${buildReadingToolbar()}</div>`;
 }
 function buildEinstiegOptionen(optionen) {
   const bilder = { nachrichten: "message", passwort: "lock", teilen: "photo",
@@ -8127,38 +9043,1811 @@ function buildEinstiegOptionen(optionen) {
     `<button type="button" class="einstieg-option" onclick="renderEinstieg('${o.id}')">${pictoHtml(bilder[o.id] || "ask", "einstieg-piktogramm")}<span class="einstieg-option-text">${escapeHtml(o.text)}</span><span aria-hidden="true">→</span></button>`
   ).join("")}</div>`;
 }
-function renderIntro() {
+const ORIENTIERUNG_TEXTE = {
+  leicht: {
+    lernen: "Du kannst Themen entdecken und Dinge ausprobieren.",
+    gruppe: "Du kannst mit anderen Menschen zusammen lernen.",
+    digitalBegleiter: "Du kannst lernen, andere Menschen zu unterstützen.",
+    hilfe: "Hier findest du Hilfe bei Fragen.",
+    begleiten: "Hier findest du Anregungen zum Begleiten.",
+    materialien: "Hier findest du Materialien zum Lernen und Üben.",
+    lernweg: "Hier siehst du, was du schon gemacht hast.",
+    einstellungen: "Hier stellst du Sprache, Schrift, Farben und Bewegung so ein, wie es für dich gut passt.",
+    hilfeAllgemein: "Hier findest du Hilfe bei der Bedienung, beim Verstehen und im Notfall."
+  },
+  einfach: {
+    lernen: "Entdecke Themen rund um Handy und Internet und probiere Übungen aus.",
+    gruppe: "Hier findest du gemeinsame Übungen, Gruppenangebote und Workshops.",
+    digitalBegleiter: "Hier erfährst du, wie du Digital-Begleiter*in wirst und andere Menschen sicher unterstützt.",
+    hilfe: "Hier findest du Schritt-für-Schritt-Hilfe bei Fragen und Problemen am Handy.",
+    begleiten: "Hier findest du Tipps, Begleit-Karten und Anregungen zum Lernen begleiten.",
+    materialien: "Hier findest du Lernmaterialien, Druckkarten und Workshop-Unterlagen.",
+    lernweg: "Hier siehst du deinen Lernstand und kannst weitermachen.",
+    einstellungen: "Hier kannst du Sprache, Darstellung, Vorlesen und Bewegung nach deinen Bedürfnissen einstellen.",
+    hilfeAllgemein: "Hier bekommst du Unterstützung bei Bedienung, Texten, Fragen im Alltag und im Notfall."
+  },
+  standard: {
+    lernen: "Themen rund um Smartphone und Internet entdecken und direkt praktisch ausprobieren.",
+    gruppe: "Gemeinsame Übungen, Gruppenangebote und Workshops für das Lernen in der Gruppe.",
+    digitalBegleiter: "Informationen und Einstieg zur Qualifizierung als Digital-Begleiter*in im Unterstützer*innen-System.",
+    hilfe: "Schnelle Orientierung und Schritt-für-Schritt-Unterstützung bei Fragen oder Problemen am Smartphone.",
+    begleiten: "Praxistipps, Begleit-Karten und Methoden zur Unterstützung beim gemeinsamen Lernen.",
+    materialien: "Übersicht über Lernmaterialien, Druckvorlagen, Workshop-Dateien und Begleitunterlagen.",
+    lernweg: "Dein Lernstand, deine Ziele und deine Wiederholungen.",
+    einstellungen: "Persönliche Anpassung von Sprachstufe, Darstellung, Vorlesefunktion und Bewegungsgeschwindigkeit.",
+    hilfeAllgemein: "Unterstützung zur Bedienung der Plattform, zu Verständnishilfen und zum Verhalten im Notfall."
+  }
+};
+
+function orientierungText(key) {
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const satz = ORIENTIERUNG_TEXTE[stufe] || ORIENTIERUNG_TEXTE.leicht;
+  return satz[key] || ORIENTIERUNG_TEXTE.leicht[key] || "";
+}
+
+const START_PORTAL_TEXTE = {
+  leicht: {
+    question: "Was möchtest du machen?",
+    gruppen: ["Lernen", "Hilfe und Unterlagen"],
+    intro: "Bei Alex und Tilda lernst du sicher mit Handy und Internet. Du kannst allein üben, gemeinsam lernen oder anderen helfen.",
+    guide: "Die sechs Kacheln oben führen zu den wichtigsten Angeboten. Unter „Was gibt es hier alles?“ siehst du alle Themen, Übungen, Workshops, die Schulung und Materialien auf einen Blick.",
+    guideLink: "Zur Übersicht: Was gibt es hier alles?",
+    tiles: {
+      lernen: "Handy, Internet und Apps kennenlernen. Allein üben und ausprobieren.",
+      gruppe: "Übt gemeinsam am Handy. Oder lernt in einem Workshop vor Ort.",
+      digitalBegleiter: "Selbst Digital-Begleiter*in im Unterstützer*innen-System werden.",
+      hilfe: "Hilfe am Handy bekommen, Schritt für Schritt und im Notfall.",
+      begleiten: "Tipps, Begleit-Karten und Unterstützung beim Lernen begleiten.",
+      materialien: "Lernmaterial, Workshop-Dateien, Druckkarten und Schulungsunterlagen."
+    },
+    extra: {
+      uebersicht: "Alle Themen, Übungen, Workshops, Schulung und Materialien auf einen Blick.",
+      mitmachen: "Deine Ideen helfen uns. Sag uns deine Meinung zur Plattform."
+    }
+  },
+  einfach: {
+    question: "Was möchtest du heute machen?",
+    gruppen: ["Lernen", "Hilfe und Materialien"],
+    intro: "Bei Alex und Tilda findest du Angebote zum selbstständigen Lernen, zum gemeinsamen Üben in Gruppen und zur Unterstützung anderer Menschen.",
+    guide: "Die sechs Hauptkacheln führen direkt zu den Einstiegen der Plattform. Über „Was gibt es hier alles?“ erreichst du alle Themen, Übungen, Workshops, Schulungsunterlagen und Materialien direkt.",
+    guideLink: "Zur Übersicht: Was gibt es hier alles?",
+    tiles: {
+      lernen: "Handy, Internet und Apps verstehen und selbstständig in deinem Tempo üben.",
+      gruppe: "Übt gemeinsam am Übungs-Handy oder besucht einen Workshop in der Gruppe.",
+      digitalBegleiter: "Aufgaben, Übungen und Schulung für Digital-Begleiter*innen.",
+      hilfe: "Unterstützung bei Problemen, erste Schritte am Handy und Notfall-Hilfe.",
+      begleiten: "Anleitungen, Gesprächsfragen und Hilfen für die Lernbegleitung.",
+      materialien: "Lernmaterialien, Workshop-Dateien, Druckvorlagen und Schulungsunterlagen."
+    },
+    extra: {
+      uebersicht: "Alle Themen, Übungs-Handys, Workshops, Schulungsunterlagen und Materialien im Überblick.",
+      mitmachen: "Deine Ideen und Erfahrungen helfen uns, Alex und Tilda weiterzuentwickeln."
+    }
+  },
+  standard: {
+    question: "Was möchtest du heute tun?",
+    gruppen: ["Lernen", "Unterstützung und Materialien"],
+    intro: "Alex und Tilda ist die Bildungsplattform für sicheres und selbstbestimmtes Handeln im Internet – zum selbstständigen Lernen, gemeinsamen Üben und Unterstützen anderer Menschen.",
+    guide: "Wähle direkt einen der sechs Hauptzugänge oder öffne „Was gibt es hier alles?“ für den unmittelbaren Überblick über alle Themen, Übungen, Workshops, Schulungsunterlagen und Materialien.",
+    guideLink: "Zur Übersicht: Was gibt es hier alles?",
+    tiles: {
+      lernen: "Handy, Internet und Apps entdecken und passende Übungen selbstständig ausprobieren.",
+      gruppe: "Digitale Übungen zu zweit oder in der Gruppe und Workshops vor Ort.",
+      digitalBegleiter: "Qualifizierung, Rolle, Übungen und Unterlagen im Unterstützer*innen-System.",
+      hilfe: "Hilfe bei Problemen, erste Schritte am Handy, App-Einstellungen und Notfall-Hilfe.",
+      begleiten: "Methodische Tipps, Situations-Kompass und Anleitungen für die Lernbegleitung.",
+      materialien: "Lernmaterialien, Workshop-Unterlagen, Druckkarten und Schulungsmaterial."
+    },
+    extra: {
+      uebersicht: "Alle Themen, Übungs-Handys, Workshops, Schulungsunterlagen und Begleitmaterialien auf einen Blick.",
+      mitmachen: "Bring deine Ideen, Hinweise oder Rückmeldungen zur Plattform ein."
+    }
+  }
+};
+
+let startIntroOffen = false;
+function toggleStartGuide() {
+  stopReading();
+  startIntroOffen = !startIntroOffen;
+  const guideEl = document.getElementById("intro-guide");
+  const toggleBtn = document.getElementById("intro-toggle");
+  if (guideEl) guideEl.hidden = !startIntroOffen;
+  /* Schmale Ansicht: Die Beschreibungen auf den Kacheln erscheinen zusammen mit der Einführung. */
+  guideEl?.closest(".start-portal-view")?.classList.toggle("zeigt-hinweise", startIntroOffen);
+  if (toggleBtn) {
+    toggleBtn.querySelector("span").textContent = startIntroOffen ? "Einführung beenden" : "Seite erklären";
+    toggleBtn.setAttribute("aria-expanded", startIntroOffen ? "true" : "false");
+  }
+  if (startIntroOffen && guideEl) announce(guideEl.textContent);
+}
+
+function orientierungSprachstufe(sitzungGueltig) {
+  if (sitzungGueltig && START_PORTAL_TEXTE[languageLevel]) return languageLevel;
+  if (deviceShared) {
+    return (gastOrientierungSprache && START_PORTAL_TEXTE[gastOrientierungSprache])
+      ? gastOrientierungSprache
+      : "leicht";
+  }
+  return START_PORTAL_TEXTE[languageLevel] ? languageLevel : "leicht";
+}
+
+const START_HAUPTANGEBOTE = [
+  ["lernen", "lernen", "Selbstlern-App", "#selbstlern-app", "handy", 1],
+  ["gruppe", "gruppe", "Lern-Treffs", "#gemeinsam", "people", 2],
+  ["digitalBegleiter", "digital-begleiter", "Digital-Begleiter*innen", "#digital-begleiter", "understand", 3],
+  ["hilfe", "handyhilfe", "Hilfe bekommen", "#hilfe-bekommen", "help", 3],
+  ["begleiten", "material", "Lernen begleiten", "#begleiten", "lesen", 4],
+  ["materialien", "unterlagen", "Materialien und Unterlagen", "#materialien", "paket", 4],
+  ["gemeinsamUeben", "gemeinsam-ueben", "Gemeinsam üben", "#gemeinsam-ueben", "handy", 2]
+];
+
+function startHauptkachelHtml([schluessel, id, titel, ziel, symbol, bereich], texte, gross = false) {
+  const motiv = { gruppe: "gemeinsam", hilfe: "handyhilfe", digitalBegleiter: "digital-begleiter", gemeinsamUeben: "gemeinsam-ueben" }[schluessel] || schluessel;
+  const hinweis = gross ? texte[schluessel] : "";
+  const titelHtml = escapeHtml(titel)
+    .replace("Digital-Begleiter*innen", "Digital-<wbr>Begleiter*innen")
+    .replace("Materialien und Unterlagen", "Materialien und <wbr>Unterlagen");
+  return `<div class="start-kachelplatz"><a class="start-portal-tile bereichskachel bereichskachel--bild start-portal-tile--area-${bereich} ${gross ? "start-kompakt-gross" : "start-kompakt-klein"}"
+      id="k-${id}" href="${escapeHtml(ziel)}" onkeydown="if(event.key===' '){event.preventDefault();this.click();}"
+      aria-labelledby="t-${id}" ${hinweis ? 'aria-describedby="d-'+id+'"' : ''}
+      data-orientierung-text="${escapeHtml(schluessel === "gemeinsamUeben" ? "Übt gemeinsam am Übungs-Handy." : orientierungText(schluessel))}">
+    ${kachelMotiv("bereich", motiv, pictoHtml(symbol))}
+    <span class="bereichskachel-text-block">
+      <strong class="start-tile-title bereichskachel-titel" id="t-${id}">
+        <span class="start-tile-icon bereichskachel-symbol" aria-hidden="true">${pictoHtml(symbol)}</span>
+        <span class="start-kacheltitel-text">${titelHtml}</span>
+      </strong>
+      ${hinweis ? '<span class="start-tile-copy bereichskachel-text" id="d-'+id+'">'+escapeHtml(hinweis)+'</span>' : ''}
+    </span>
+  </a></div>`;
+}
+
+const START_KOMPAKT_TEXTE = {
+  leicht: { lernen: "Allein lernen und ausprobieren.", gruppe: "Mit anderen Menschen vor Ort lernen.", digitalBegleiter: "Lerne, wie du anderen helfen kannst." },
+  einfach: { lernen: "Allein lernen und ausprobieren.", gruppe: "Mit anderen Menschen vor Ort lernen.", digitalBegleiter: "Lerne, wie du andere unterstützen kannst." },
+  standard: { lernen: "Selbstständig lernen und ausprobieren.", gruppe: "Mit anderen Menschen vor Ort lernen.", digitalBegleiter: "Lernen, wie du andere unterstützen kannst." }
+};
+
+function renderIntro(introOffen, { fokus = true } = {}) {
+  clearAppHerkunft();
   stopReading();
   einstiegAuswahl = null;
   currentTopicId = null;
+  if (typeof introOffen === "boolean") startIntroOffen = introOffen;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
   setProgressVisible(false);
   setBottomNavVisible(false);
   setHeader("Sicher und selbstbestimmt im Internet", "Willkommen", "Willkommen", "Start", 0);
-  setActiveTab("themen");   /* Navigation 20.11.2026: „Start“ ist nur die Portal-Startseite */
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
   setOrientation("Du bist auf der Seite: Start.");
   rememberRoute("start");
   showNav(false, false);
-  const resume = buildResumeLessonButton();
-  const daily = buildDailyQuestionCard();
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = START_PORTAL_TEXTE[stufe];
+  const resume = sitzungGueltig ? buildResumeLessonButton() : "";
   content.innerHTML = `
-    ${buildEinstiegTools()}
-    <section class="intro-page einstieg-start" data-readable="true">
-      <div class="intro-welcome">
-        ${roleFigure("winken", "intro-welcome-figure")}
-        <div class="intro-welcome-text"><h2>Willkommen!</h2><p>Alex und Tilda begleiten dich.</p></div>
+    <section class="intro-page entwurf-startseite start-portal-view start-kompakt${startIntroOffen ? " zeigt-hinweise" : ""}" data-readable="true">
+      <div class="start-welcome">
+        <div class="start-welcome-copy">
+          <h1 id="hero-heading" tabindex="-1">Eine gemeinsame Bildungsplattform</h1>
+          <p class="start-einfuehrung" id="start-einfuehrung">Selbst entscheiden. Gemeinsam lernen. Mitgestalten.</p>
+        </div>
       </div>
-      <div class="einstieg-resume">${resume || `<button type="button" class="bedien-pikto intro-start-button" onclick="renderEinstiegAuswahl()">${pictoHtml("start")}<span>${RUHIG_TEXT.starten}</span></button>`}</div>
-      <button type="button" class="bedien-pikto intro-quickstart-link" onclick="renderMenu()">${pictoHtml("themen")}<span>${RUHIG_TEXT.themen}</span></button>
-      ${resume ? `<button type="button" class="bedien-pikto intro-quickstart-link" onclick="renderEinstiegAuswahl()">${pictoHtml("themen")}<span>Ein anderes Thema finden</span></button>` : ""}
-      ${daily ? `<details class="einstieg-extra"><summary>Deine Frage für heute</summary>${daily}</details>` : ""}
-      <details class="einstieg-extra"><summary>Sprache und Einrichtung</summary>
-        <p>Du kannst die Sprache jederzeit ändern.</p>
-        <button type="button" class="intro-quickstart-link" onclick="openLanguageFromTools()">Sprache: ${escapeHtml(LANGUAGE_LABEL[languageLevel])}</button>
-        <button type="button" class="bedien-pikto intro-quickstart-link" onclick="introStart()">${pictoHtml("einstellungen")}<span>App einrichten</span></button>
+      ${resume ? '<ul class="kachel-raster kachel-raster--angebote start-resume-raster" aria-label="Weiterlernen">'+resume+'</ul>' : ''}
+      <h2 class="start-kompakt-frage">${escapeHtml(t.question)}</h2>
+      <section class="start-kompakt-bildung" aria-label="Bildungsangebote">
+        ${START_HAUPTANGEBOTE.slice(0,3).map(angebot => startHauptkachelHtml(angebot, START_KOMPAKT_TEXTE[stufe], true)).join("")}
+      </section>
+      <section class="start-kompakt-angebote" aria-label="Übergreifende Angebote">
+        <h2 class="start-kompakt-uebergreifend">Übergreifende Angebote</h2>
+        <div class="start-kompakt-raster">
+          ${[3,4,6,5].map(i => startHauptkachelHtml(START_HAUPTANGEBOTE[i], {}, false)).join("")}
+        </div>
+      </section>
+      ${window.BildMedien?.uebersicht || ""}
+      <div class="start-top-strip">${buildToolRow()}</div>
+      <ul class="kachel-raster kachel-raster--angebote start-zusatz-kacheln" aria-label="Weitere Angebote">
+        ${angebotsKachelHtml("Was gibt es hier alles?", "plan", "#uebersicht", { id: "k-uebersicht", darstellung: "zeile" })}
+      </ul>
+      <div class="start-guide-bereich">
+        <button type="button" id="intro-toggle" class="start-intro-btn" aria-expanded="${startIntroOffen ? "true" : "false"}" aria-controls="intro-guide" onclick="toggleStartGuide()">${pictoHtml("help")}<span>${startIntroOffen ? "Einführung beenden" : "Seite erklären"}</span></button>
+        <p id="intro-guide" class="start-guide"${startIntroOffen ? "" : " hidden"}>Wähle ein Angebot. Du siehst dann, was du dort machen kannst. Mit Start findest du hierher zurück. <a class="start-guide-link" href="#uebersicht">${escapeHtml(t.guideLink)}</a></p>
+      </div>
+      <section aria-labelledby="start-mitmachen-titel">
+        <h2 id="start-mitmachen-titel">Du möchtest mitmachen?</h2>
+        <p>Deine Ideen helfen uns.</p>
+        <ul class="kachel-raster kachel-raster--angebote start-zusatz-kacheln">
+          ${angebotsKachelHtml("Mitmachen", "message", "#hilfe:meinung", { id: "k-mitmachen", darstellung: "zeile" })}
+        </ul>
+      </section>
+    </section>`;
+  stelleMerken(() => renderIntro());
+  if (fokus) focusContent();
+  else entwurfDekorieren();
+  renderLegalFooter();
+}
+
+/* KP-1A: Die vier Einstiege verbinden die vorhandenen Angebote über dieselbe
+   App-Navigation (FG-2 / D7: breite Auswahlzeilen für vergleichbare Angebote).
+   Feste Bedien- und Bereichsnamen bleiben in allen drei Stufen gleich (§2 A1);
+   die kurzen Bereichshinweise sind erklärende Hinweise in drei Stufen (§2 A2). */
+const BEREICH_HINWEISE = {
+  leicht: {
+    gemeinsam: ORIENTIERUNG_TEXTE.leicht.gruppe,
+    handyhilfe: "Hilfe am Handy bekommen, anderen helfen oder Digital-Begleiter*in im Unterstützer*innen-System werden.",
+    "hilfe-bekommen": ORIENTIERUNG_TEXTE.leicht.hilfe,
+    "anderen-helfen": "Hier übst du, wie du anderen ruhig am Handy hilfst.",
+    begleiten: ORIENTIERUNG_TEXTE.leicht.begleiten,
+    anleitungen: "Hier findest du Abläufe für Workshops und Anleitungen für Apps.",
+    situationen: "Wähle ein Thema. Du siehst Tipps und Fragen zum Begleiten."
+  },
+  einfach: {
+    gemeinsam: ORIENTIERUNG_TEXTE.einfach.gruppe,
+    handyhilfe: "Hier findest du Hilfe am Handy, Tipps zum Helfen und Infos zu den Digital-Begleiter*innen im Unterstützer*innen-System.",
+    "hilfe-bekommen": ORIENTIERUNG_TEXTE.einfach.hilfe,
+    "anderen-helfen": "Hier kannst du das Begleiten am Handy üben und dich zur Schulung informieren.",
+    begleiten: ORIENTIERUNG_TEXTE.einfach.begleiten,
+    anleitungen: "Hier findest du Leitfäden für Workshops und Schritt-für-Schritt-Anleitungen für Apps.",
+    situationen: "Wähle ein Thema aus, um praktische Tipps, Fragen und Hinweise für die Lernbegleitung zu lesen."
+  },
+  standard: {
+    gemeinsam: ORIENTIERUNG_TEXTE.standard.gruppe,
+    handyhilfe: "Wähle deinen Einstieg: Unterstützung am eigenen Handy, anderen helfen oder Qualifizierung als Digital-Begleiter*innen im Unterstützer*innen-System.",
+    "hilfe-bekommen": ORIENTIERUNG_TEXTE.standard.hilfe,
+    "anderen-helfen": "Erprobe Situationen aus der Begleitung am Handy oder öffne die Übersicht zur Schulung.",
+    begleiten: ORIENTIERUNG_TEXTE.standard.begleiten,
+    anleitungen: "Öffne Leitfäden zur Workshop-Durchführung, Schritt-für-Schritt-Anleitungen für Apps und Arbeitsmaterial.",
+    situationen: "Wähle eines der zwölf Themen, um praktische Hinweise, Gesprächsfragen und Druckvorlagen für die Begleitung anzuzeigen."
+  }
+};
+
+// V224: dieselben Ziele in der Praxis und im vollständigen Inhaltsverzeichnis.
+const PRAXIS_LINKS = {
+  start: [["Erste Schritte am Handy", "lernkreis/index.html?ex=es_handy", "handy"]],
+  nachrichten: [
+    ["E-Mails schreiben", "#postfach:schreiben", "mail"],
+    ["E-Mails lesen und beantworten", "#postfach", "mail"],
+    ["Nachrichten prüfen üben", "#training", "search"]
+  ],
+  weitere: [
+    ["Alle Übungen im Übungs-Handy", "#handy", "handy"],
+    ["Tildas Samstag", "lernkreis/index.html?ex=tildas_samstag", "person"],
+    ["Quiz aus allen Themen", "#grosses-quiz", "quiz"]
+  ]
+};
+const DRUCK_LINK = ["Alle Merk-Karten drucken", "#merk-alle", "drucken"];
+const HILFE_LINK = ["Hilfe bei einem Problem bekommen", "#hilfe-bekommen", "help"];
+/* Gleichwertige Angebote als Kacheln (V224/V225). */
+function selbstlernTueren(angebote, label) {
+  return `<ul class="kachel-raster kachel-raster--angebote selbstlern-eingang-tueren" aria-label="${escapeHtml(label)}">${angebote.map(([titel, ziel, icon, text = ""]) =>
+    angebotsKachelHtml(titel, icon, ziel, { text })).join("")}</ul>`;
+}
+
+function selbstlernZeilen(links) {
+  return `<ul class="auswahlliste selbstlern-zeilen">${links.map(([titel, ziel, icon]) =>
+    angebotsKachelHtml(titel, icon, ziel, { darstellung: "zeile" })).join("")}</ul>`;
+}
+
+const START_BEREICHE = {
+  "selbstlern-app": {
+    titel: "Selbstlern-App",
+    links: [
+      ["Ein Thema lernen", "#themen", "themen"],
+      ["Praktisch üben", "#alltagssituationen", "example"],
+      ["Nachschlagen", "#nachschlagen", "remember"],
+      ["Mein Lernweg", "#lernweg", "lernweg"]
+    ]
+  },
+  "postfach-angebote": {
+    titel: "Postfach",
+    zurueck: ["Zurück zur Selbstlern-App", "#selbstlern-app"],
+    links: PRAXIS_LINKS.nachrichten,
+    darstellung: "zeile"
+  },
+  gemeinsam: {
+    titel: "Lern-Treffs",
+    links: [
+      ["Lern-Treffs zu Alltagsthemen", "gruppenworkshop.html", "people"],
+      ["Lern-Treffs zu einzelnen Apps", "workshop.html", "lesen"],
+      ["Gemeinsam üben", "#gemeinsam-ueben", "handy"]
+    ],
+    kursleitung: [
+      ["Vorbereiten und durchführen", "#lern-treffs-vorbereiten", "plan"],
+      ["Materialien für Lern-Treffs", "material/index.html#material-workshops", "paket"]
+    ],
+    weitereLinks: [
+      ["Alltagskompetenzen und kurze Gruppenabläufe", "#gruppenworkshops", "themen"],
+      ["Eigene Ideen einbringen", "#hilfe:meinung", "message"]
+    ]
+  },
+  "lern-treffs-vorbereiten": {
+    titel: "Vorbereiten und durchführen",
+    zurueck: ["Zurück zu den Lern-Treffs", "#gemeinsam"],
+    links: [
+      ["Gruppenworkshops nach Alltagskompetenz", "gruppenworkshop.html", "people"],
+      ["Workshops zu einzelnen Apps", "workshop.html", "lesen"],
+      ["Materialien für Lern-Treffs", "material/index.html#material-workshops", "paket"],
+      ["Alltagskompetenzen und kurze Gruppenabläufe", "#gruppenworkshops", "themen"]
+    ]
+  },
+  handyhilfe: {
+    titel: "Hilfe rund ums Handy",
+    darstellung: "zeile",
+    links: [
+      ["Ich brauche Hilfe", "#hilfe-bekommen", "help"],
+      ["Ich möchte anderen helfen", "#anderen-helfen", "people"],
+      ["Digital-Begleiter*in werden", "#digital-begleiter", "understand"],
+      ["Unser Unterstützer*innen-System", "#unterstuetzersystem", "friend"]
+    ]
+  },
+  "hilfe-bekommen": {
+    titel: "Hilfe bekommen",
+    darstellung: "zeile",
+    zurueck: ["Zur Startseite", "#start"],
+    links: [
+      ["Hilfe bei Problemen", "#thema-hilfe", "help"],
+      ["Erste Schritte am Handy", "lernkreis/index.html?ex=es_handy&mode=unterstuetzung", "handy"],
+      ["Apps einstellen", "praxis/index.html", "einstellungen"],
+      ["Schon passiert: Schritt für Schritt handeln", "lernkreis/index.html?ex=be_sp1", "lock"],
+      ["Hilfe im Notfall", "#hilfe", "anruf"]
+    ],
+    weitereLinks: [
+      ["Ich möchte anderen helfen", "#anderen-helfen", "people"],
+      ["Übersicht: Hilfe rund ums Handy", "#handyhilfe", "help"]
+    ]
+  },
+  "anderen-helfen": {
+    titel: "Ich möchte anderen am Handy helfen",
+    darstellung: "zeile",
+    zurueck: ["Zurück zu Hilfe rund ums Handy", "#handyhilfe"],
+    links: [
+      ["Begleiten üben", "lernkreis/index.html?ex=begleiten_ueben", "handy"],
+      ["Bei einer Alltagssituation helfen (8 Bereiche)", "#digitalpraxis", "themen"],
+      ["Meine Rolle und meine Grenzen", "#digitalrolle", "help"],
+      ["Situationen im Alltag (12 Themen)", "#anderen-helfen:situationen", "lesen"],
+      ["Gruppenworkshops mitgestalten", "gruppenworkshop.html?von=anderen-helfen", "people"],
+      ["Material und Begleit-Karte", "druckvorlage.html", "drucken"],
+      /* KP-1A (bewusst vorläufig bis zur gesonderten Entscheidung FG-4):
+         Der bisherige Zugang zur Schulung bleibt unverändert über
+         testfassung.html#digital-begleiter erhalten (keine direkte Neuverlinkung
+         auf schulung/index.html vor FG-4). */
+      ["Schulung für Digital-Begleiter*innen", "testfassung.html#digital-begleiter", "understand"]
+    ]
+  },
+  begleiten: {
+    titel: "Lernen begleiten",
+    darstellung: "zeile",
+    links: [
+      ["Situationen im Alltag", "#situationen", "themen"],
+      ["Material zum Ausdrucken", "material/index.html#arbeitsmaterial", "drucken"],
+      ["Anleitungen für Workshops und Apps", "#anleitungen", "lesen"],
+      ["Kommunikations-Tafel und Begleit-Karte", "druckvorlage.html", "ask"]
+    ],
+    weitereLinks: [
+      ["Begleiten nach Alltagskompetenz (8 Bereiche)", "#begleit-kompetenzen", "people"],
+      ["Mein Alltagsfall ausdrucken", "mein-alltagsfall.html", "drucken"],
+      ["Eigene Ideen einbringen", "#hilfe:meinung", "message"]
+    ]
+  },
+  anleitungen: {
+    titel: "Anleitungen für Workshops und Apps",
+    darstellung: "zeile",
+    zurueck: ["Zurück zu Lernen begleiten", "#begleiten"],
+    links: [
+      ["Gruppenworkshops nach Alltagskompetenz (8 Themen)", "gruppenworkshop.html?von=anleitungen", "people"],
+      ["Workshops und Leitfäden nach App (5 Module)", "workshop.html", "lesen"],
+      ["Apps einstellen", "praxis/index.html", "einstellungen"],
+      ["Material zum Ausdrucken", "material/index.html#arbeitsmaterial", "drucken"]
+    ]
+  }
+};
+
+/* Gestaltungssystem 27.11.2026: Kurze Beschreibung unter jedem Angebot der Bereichsseiten.
+   Erklärende Hinweise (§2 A2), einheitlich in Leichter Sprache gehalten, in allen Stufen gleich.
+   Schlüssel ist die feste Angebotsbezeichnung. Neue Texte: für die gebündelte Prüfgruppe vormerken (§13). */
+/* Bildflächen der Kacheln (Gestaltungssystem 27.11.2026): Eine Fläche je Kachel, überall gleich aufgebaut.
+   KACHEL_MOTIVE nimmt später die freigegebenen, freigestellten Inhaltsmotive auf, ohne dass Markup oder CSS
+   angefasst werden: art = "bereich" | "thema", id = Bereichs- bzw. Themenkennung, Wert = { src, breite, hoehe }.
+   Eintragen nur auf Einbauauftrag und nur für Motive mit Status freigegeben (PROJEKTREGELN §11).
+   Bis dahin steht in der Fläche das Bedienpiktogramm. data-bildbedarf nennt die Stelle der Bedarfsliste. */
+const KACHEL_MOTIVE = {
+  bereich: {
+    lernen: { src: "assets/scenes/start-selbstlern-app-v1.webp", ausschnitt: [294, 53, 650] },
+    gemeinsam: { src: "assets/scenes/start-lern-treffs-v1.webp" },
+    "digital-begleiter": { src: "assets/scenes/start-digital-begleiter-v1.webp" },
+    handyhilfe: { src: "assets/scenes/start-hilfe-bekommen-v4.webp", ausschnitt: [228, 59, 790] },
+    begleiten: { src: "assets/scenes/start-lernen-begleiten-v3.webp", ausschnitt: [175, 54, 900] },
+    "gemeinsam-ueben": { src: "assets/scenes/start-gemeinsam-ueben-v2.webp", ausschnitt: [207, 55, 830] },
+    materialien: { src: "assets/scenes/start-materialien-und-unterlagen-v1.webp" }
+  },
+  thema: {
+    datenschutz: { src: "assets/scenes/datenschutz-private-daten.webp" },
+    hilfe: { src: "assets/scenes/hilfe-stress.webp" },
+    ki: { src: "assets/scenes/ki-chatbot.webp" },
+    einkaufen: { src: "assets/scenes/bezahlwege-v201.webp" },
+    whatsapp: { src: "assets/scenes/whatsapp-nutzen-entwurf-v3.webp" },
+    facebook: { src: "assets/scenes/szene-kommentare.webp" },
+    instagram: { src: "assets/scenes/szene-fotos.webp" },
+    youtube: { src: "assets/scenes/youtube-pausen-entwurf-v1.webp" },
+    snapchat: { src: "assets/scenes/snapchat-bilder-entwurf-v1.webp" },
+    tiktok: { src: "assets/scenes/trend-video-v201.webp" },
+    fakes: { src: "assets/scenes/fakes-pruefen.webp" },
+    betrug: { src: "assets/scenes/betrug-qr-code.webp" },
+  },
+  alltag: {
+    kontakt: { src: "assets/scenes/whatsapp-nutzen-entwurf-v3.webp" },
+    teilen: { src: "assets/scenes/szene-fotos.webp" },
+    information: { src: "assets/scenes/fakes-pruefen.webp" },
+    daten: { src: "assets/scenes/datenschutz-private-daten.webp" },
+    schutz: { src: "assets/scenes/hilfe-stress.webp" },
+    einkaufen: { src: "assets/scenes/shop-ansehen-v201.webp" },
+    ki: { src: "assets/scenes/ki-chatbot.webp" },
+    handy: { src: "assets/scenes/lernhandy-h1-nachricht-haengt-v1.webp" },
+  }
+};
+/* Gemeinsamer Seitenkopf aller Unterseiten der Bereiche (Gestaltungssystem 27.11.2026): Rückweg oben, dann Titel,
+   kurzer Hinweis und das Bereichssymbol. hinweis darf bereits geschützten HTML-Text enthalten. */
+function seitenkopfHtml({ zurueckHref, zurueckText, titel, hinweis = "", bereichNr = "3", symbol = "" }) {
+  const bereichSymbol = symbol || { "1": "themen", "2": "people", "3": "ask", "4": "lesen" }[bereichNr];
+  return `<header class="seitenkopf${hinweis ? "" : " seitenkopf--kurz"}">
+        <a class="seitenkopf-rueckweg start-bereich-zurueck" href="${escapeHtml(zurueckHref)}"><span aria-hidden="true">←</span> ${escapeHtml(zurueckText)}</a>
+        <div class="seitenkopf-zeile">
+          <div>
+            <h2 class="seitenkopf-titel topic-grid-title">${escapeHtml(titel)}</h2>
+            ${hinweis ? `<p class="seitenkopf-hinweis start-bereich-hinweis">${hinweis}</p>` : ""}
+          </div>
+          ${bereichSymbol ? `<span class="seitenkopf-symbol" aria-hidden="true">${pictoHtml(bereichSymbol)}</span>` : ""}
+        </div>
+      </header>`;
+}
+function kachelMotiv(art, id, platzhalterHtml) {
+  const klasse = art === "bereich" ? "bereichskachel-motiv" : "themenkachel-bild";
+  const m = (KACHEL_MOTIVE[art] || {})[id];
+  if (art === "bereich" && m?.src) {
+    // Ausschnittkoordinaten beziehen sich auf die freigegebene 1254-px-Quelle.
+    const [links, oben, seite] = m.ausschnitt || [0, 0, 1254];
+    const prozent = 100 / seite;
+    return `<span class="${klasse} start-kachelbild" data-bildbedarf="bereich-${escapeHtml(id)}" aria-hidden="true">
+      <span class="start-kachelbild-rahmen" style="--motiv-breite:${1254 * prozent}%;--motiv-links:${-links * prozent}%;--motiv-oben:${-oben * prozent}%">
+        <img src="${escapeHtml(m.src)}" alt="" width="500" height="500" decoding="async" onerror="kachelMotivFehlt(this)">
+      </span>
+    </span>`;
+  }
+  if (m?.src) {
+    return `<span class="${klasse} themenkachel-bild--foto" data-bildbedarf="${art}-${escapeHtml(id)}" data-ersatz="${escapeHtml(platzhalterHtml)}" aria-hidden="true">
+      <img class="kachel-foto" src="${escapeHtml(m.src)}" alt="" width="154" height="124" loading="lazy" onerror="kachelMotivFehlt(this)">
+      <span class="bildkachel-symbol">${platzhalterHtml}</span>
+    </span>`;
+  }
+  return `<span class="${klasse} ${klasse}--platzhalter" data-bildbedarf="${art}-${escapeHtml(id)}" aria-hidden="true">${platzhalterHtml}</span>`;
+}
+function kachelMotivFehlt(img) {
+  const startBild = img?.closest(".start-kachelbild");
+  if (startBild) {
+    startBild.classList.add("bereichskachel-motiv--platzhalter");
+    return;
+  }
+  const flaeche = img && img.parentElement;
+  if (!flaeche || !flaeche.dataset || !flaeche.dataset.ersatz) return;
+  const klasse = flaeche.classList.contains("bereichskachel-motiv") ? "bereichskachel-motiv" : "themenkachel-bild";
+  flaeche.classList.remove("themenkachel-bild--foto");
+  flaeche.classList.add(klasse + "--platzhalter");
+  flaeche.innerHTML = flaeche.dataset.ersatz;
+  delete flaeche.dataset.ersatz;
+}
+
+const START_ANGEBOT_TEXTE = {
+  "Gruppenworkshops nach Alltagskompetenz": "Ein Workshop vor Ort. Ihr übt zu einem Thema aus dem Alltag und besprecht eure Erfahrungen.",
+  "Alltagskompetenzen und kurze Gruppenabläufe": "Wähle eine Alltagskompetenz. Du siehst einen kurzen Ablauf für die Gruppe.",
+  "Workshops zu einzelnen Apps": "Ein Workshop vor Ort zu einer App. Hier findest du Ablauf, Präsentation und vorhandene Aufgaben.",
+  "Gemeinsam üben am Übungs-Handy": "Probiert eine Situation direkt am Übungs-Handy aus. Sprecht über eure Entscheidungen.",
+  "Eigene Ideen einbringen": "Bring eine Frage oder Erfahrung aus deinem Alltag mit.",
+  "Ich brauche Hilfe": "Hilfe bei Problemen, erste Schritte, Apps einstellen oder Notfall-Hilfe.",
+  "Ich möchte anderen helfen": "Begleiten üben, Rolle und Grenzen kennenlernen und Alltagssituationen begleiten.",
+  "Digital-Begleiter*in werden": "Informationen für angehende Digital-Begleiter*innen, Kursleitungen und zur Schulung.",
+  "Unser Unterstützer*innen-System": "Wie Digital-Begleiter*innen, Lernende und Fachkräfte zusammenarbeiten.",
+  "Ich brauche Hilfe am Handy": "Schau nach, was du jetzt tun kannst.",
+  "Ich möchte anderen am Handy helfen": "Hier findest du Tipps, wie du anderen helfen kannst.",
+  "Hilfe bei Problemen": "Du lernst: Was kann ich selbst tun? Wann hole ich Hilfe?",
+  "Erste Schritte am Handy": "Du übst die ersten Schritte am Handy.",
+  "Apps einstellen": "Hier stehen Anleitungen für Einstellungen in den Apps.",
+  "Schon passiert: Schritt für Schritt handeln": "Es ist schon etwas passiert? Hier lernst du, was du jetzt tun kannst.",
+  "Hilfe im Notfall": "Hier steht, was du im Notfall tust.",
+  "Begleiten üben": "Du übst, wie du ruhig am Handy hilfst.",
+  "Bei einer Alltagssituation helfen (8 Bereiche)": "Wähle eine Alltagssituation. Ihr übt gemeinsam.",
+  "Meine Rolle und meine Grenzen": "Du erfährst, was du tun darfst. Du erfährst auch, wo deine Grenzen sind.",
+  "Situationen im Alltag (12 Themen)": "Wähle ein Thema. Du siehst Tipps und Fragen zum Begleiten.",
+  "Gruppenworkshops mitgestalten": "Du hilfst mit, einen Workshop zu gestalten.",
+  "Material und Begleit-Karte": "Hier findest du Material zum Ausdrucken.",
+  "Schulung für Digital-Begleiter*innen": "Hier erfährst du mehr über die Schulung.",
+  "Situationen im Alltag": "Greife Fragen aus dem Alltag beim Lernen auf.",
+  "Begleiten nach Alltagskompetenz (8 Bereiche)": "Wähle eine der 8 Alltagskompetenzen. Du findest Hilfen für die Begleitung.",
+  "Material zum Ausdrucken": "Hier findest du Material zum Ausdrucken.",
+  "Anleitungen für Workshops und Apps": "Sieh dir die Schritte für eine konkrete Aufgabe an.",
+  "Kommunikations-Tafel und Begleit-Karte": "Hier findest du Tafel und Karte zum Ausdrucken.",
+  "Workshops und Leitfäden nach App (5 Module)": "Hier findest du die Leitfäden zu den Apps."
+};
+
+function istSituationenRoute(route) {
+  return route === "situationen" || route.startsWith("situationen:") ||
+    route === "anderen-helfen:situationen" || route.startsWith("anderen-helfen:situationen:");
+}
+
+function istKompetenzOrientierungRoute(route) {
+  return route === "alltagssituationen" || route === "gruppenworkshops" || route === "gemeinsam-ueben" ||
+    route === "begleit-kompetenzen" || route === "digitalpraxis" ||
+    route.startsWith("digitalpraxis:") || route === "digitalrolle" ||
+    route.startsWith("kompetenz:") || route.startsWith("workshop-weiter:");
+}
+
+function istOeffentlicheMerkKarte(route) {
+  const m = /^thema-([a-z]+):(?:merk|memory)$/.exec(route);
+  return Boolean(m && getTopicById(m[1]));
+}
+
+function istNachschlagenRoute(route) {
+  return route === "nachschlagen" || route.startsWith("nachschlagen:");
+}
+function istOeffentlicheOrientierung(route) {
+  return route === "start" || route === "start:intro" ||
+    route === "uebersicht" || route === "materialien" ||
+    istNachschlagenRoute(route) || route === "merk-alle" || istOeffentlicheMerkKarte(route) ||
+    route === "digital-begleiter" || route === "digital-begleiter:was-ist" || route === "unterstuetzersystem" ||
+    Object.hasOwn(START_BEREICHE, route) || istSituationenRoute(route) ||
+    istKompetenzOrientierungRoute(route);
+}
+
+function zielNachProfilwahl(route) {
+  if (route === "profilwahl") return "lernweg";
+  if (!route.startsWith("profilwahl:")) return "";
+  const ziel = route.slice("profilwahl:".length);
+  if (istOeffentlicheOrientierung(ziel) || ziel === "lernweg" || ziel === "themen" || ziel === "hilfe") return ziel;
+  return "lernweg";
+}
+
+function holeAlltagskompetenzen() {
+  return (typeof ALLTAGSKOMPETENZEN !== "undefined" && Array.isArray(ALLTAGSKOMPETENZEN)) ? ALLTAGSKOMPETENZEN : [];
+}
+
+function holeDigitalpraxisAuftraege() {
+  return (typeof DIGITALPRAXIS_AUFTRAEGE !== "undefined" && DIGITALPRAXIS_AUFTRAEGE) ? DIGITALPRAXIS_AUFTRAEGE : {};
+}
+
+const KOMPETENZ_GRUPPEN_TITEL = {
+  fb2: "Unbekannte Personen",
+  ds1: "Nötig oder nicht?",
+  be_sp1: "Schon passiert: Daten eingegeben",
+  begleiten_ueben: "Begleiten üben",
+  es_handy: "Erste Schritte am Handy",
+  wa_ruhe: "Ruhe in der Gruppe",
+  "tildas_samstag:1": "Tildas Samstag: Konzertkarte",
+  "tildas_samstag:2": "Tildas Samstag: Fremde Nummer",
+  "tildas_samstag:3": "Tildas Samstag: Foto im Garten",
+  "tildas_samstag:4": "Tildas Samstag: Abendpause"
+};
+
+function kompetenzLernentwicklung(c) {
+  if (!c) return "";
+  const handyMap = gesammelteHandyWege();
+  const postMap = gesammeltePostfachWege();
+  const fort = (typeof gueltigeSelbstlernFortsetzung === "function") ? gueltigeSelbstlernFortsetzung(true) : null;
+  let bearbeitet = 0;
+  let offen = false;
+  (c.themen || []).forEach((tid) => {
+    if (isTopicDone(tid)) bearbeitet++;
+    else if (fort && fort.topic && fort.topic.id === tid) offen = true;
+  });
+  (c.wege || []).forEach((wid) => {
+    if (handyMap[wid] && handyMap[wid].abgeschlossen) bearbeitet++;
+    else if (fort && fort.ctx && fort.ctx.hub && fort.ctx.hub.typ === "handy" && fort.ctx.hub.id === wid) offen = true;
+  });
+  (c.post || []).forEach((pid) => {
+    if (postMap[pid] && postMap[pid].abgeschlossen) bearbeitet++;
+    else if (fort && fort.ctx && fort.ctx.hub && fort.ctx.hub.typ === "postfach" && fort.ctx.hub.id === pid) offen = true;
+  });
+  if (bearbeitet > 0) return `✓ ${bearbeitet} ${bearbeitet === 1 ? "Angebot" : "Angebote"} bearbeitet`;
+  if (offen) return "▶ Begonnen";
+  return "";
+}
+
+const KOMPETENZ_POST_TITEL = {
+  "ek-post1": "E-Mail: Die Bestellung kommt nicht",
+  termin: "E-Mail: Termin absagen und neu verabreden",
+  einladung: "E-Mail: Eine Einladung beantworten",
+  service: "E-Mail: Frage an den Kunden-Service",
+  paket: "E-Mail: Paket-Nachricht prüfen",
+  sicherheit: "E-Mail: Sicherheits-Warnung prüfen",
+  anhang: "E-Mail: Anhang prüfen"
+};
+
+function renderKompetenzUebersicht(kontext) {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const istDigital = kontext === "digitalpraxis";
+  const istBegleit = kontext === "begleiten" || kontext === "begleit-kompetenzen";
+  const istAlltag = kontext === "alltagssituationen";
+  const titel = istDigital
+    ? "Bei einer Alltagssituation helfen"
+    : istBegleit
+      ? "Begleiten nach Alltagskompetenz"
+      : istAlltag
+        ? "Praktisch üben"
+        : "Gemeinsam lernen nach Alltagskompetenz";
+  const bereichNr = istDigital ? "3" : istBegleit ? "4" : istAlltag ? "1" : "2";
+  const zurueckText = istDigital
+    ? "Zurück zu Ich möchte anderen am Handy helfen"
+    : istBegleit
+      ? "Zurück zu Lernen begleiten"
+      : istAlltag
+        ? "Zurück zur Selbstlern-App"
+        : "Zurück zu den Lern-Treffs";
+  const zurueckZiel = istDigital ? "#anderen-helfen" : istBegleit ? "#begleiten" : istAlltag ? "#selbstlern-app" : "#gemeinsam";
+  const hinweis = istDigital
+    ? "Wähle eine Alltagssituation. Ihr entscheidet gemeinsam, wie ihr übt — ohne fremdes Konto und im eigenen Tempo."
+    : istBegleit
+      ? "Acht herstellerunabhängige Alltagskompetenzen mit Gruppenworkshops, Übungen und Begleithilfen."
+      : istAlltag
+        ? "Was möchtest du selbst ausprobieren?"
+        : "Wähle eine der acht Alltagskompetenzen für Gruppenworkshops, kurze Gruppenabläufe und kontofreie Übungen.";
+  const liste = holeAlltagskompetenzen();
+
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab(istAlltag ? "" : "start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute(kontext);
+
+  const zeilen = liste.map((c) => {
+    const href = istDigital
+      ? `#digitalpraxis:${encodeURIComponent(c.id)}`
+      : istBegleit
+        ? `#kompetenz:${encodeURIComponent(c.id)}:begleiten`
+        : istAlltag
+          ? `#kompetenz:${encodeURIComponent(c.id)}`
+          : `#kompetenz:${encodeURIComponent(c.id)}:gemeinsam`;
+    if (istAlltag) {
+      return angebotsKachelHtml(c.titel, c.icon || "themen", href, {
+        motiv: c.id,
+        status: sitzungGueltig ? kompetenzLernentwicklung(c) : ""
+      });
+    }
+    return angebotsKachelHtml(c.titel, c.icon || "themen", href);
+  }).join("");
+
+  const zusatz = !istDigital && !istBegleit && !istAlltag
+    ? `<details class="path-block path-details kompetenz-details">
+         <summary class="path-details-summary">Workshops zu einzelnen Apps (5 bestehende Module)</summary>
+         <ul class="kachel-raster kachel-raster--angebote" style="margin-top:10px;">
+           ${angebotsKachelHtml("Alle 5 App-Workshops & Trainerleitfäden öffnen", "lesen", "workshop.html", { groesse: "voll" })}
+         </ul>
+       </details>`
+    : "";
+
+  /* Gleicher Seitenkopf wie die Bereichsseiten (Gestaltungssystem 27.11.2026): Rückweg oben, Titel, Hinweis, Bereichssymbol. */
+  const kopfSymbol = istAlltag ? "example" : istBegleit ? "people" : "themen";
+  content.innerHTML = `
+    <section class="start-page start-bereich${istAlltag ? " start-bereich--alltagssituationen" : ""}" data-mineral-area="${bereichNr}" data-readable="true">
+      ${buildToolRow()}
+      <header class="seitenkopf">
+        <a class="seitenkopf-rueckweg start-bereich-zurueck" href="${escapeHtml(zurueckZiel)}"><span aria-hidden="true">←</span> ${escapeHtml(zurueckText)}</a>
+        <div class="seitenkopf-zeile">
+          <div>
+            <h2 class="seitenkopf-titel topic-grid-title">${escapeHtml(titel)}</h2>
+            <p class="seitenkopf-hinweis start-bereich-hinweis">${escapeHtml(hinweis)}</p>
+          </div>
+          <span class="seitenkopf-symbol" aria-hidden="true">${pictoHtml(kopfSymbol)}</span>
+        </div>
+      </header>
+      ${istAlltag ? BildMedien.uebersicht + selbstlernZeilen(PRAXIS_LINKS.start) + '<h3 class="topic-grid-title">Was möchtest du tun?</h3>' : ""}
+      <ul class="kachel-raster kachel-raster--angebote kachel-raster--zwei" aria-label="${escapeHtml(titel)}">${zeilen}</ul>
+      ${istAlltag ? `
+        <h3 class="topic-grid-title">Nachrichten und E-Mails</h3>
+        <p class="topic-grid-hint">Du übst mit erfundenen Nachrichten. Du verschickst keine echten E-Mails.</p>
+        ${selbstlernZeilen(PRAXIS_LINKS.nachrichten)}
+        <h3 class="topic-grid-title">Anders üben</h3>
+        ${selbstlernZeilen(PRAXIS_LINKS.weitere)}` : zusatz}
+    </section>`;
+  stelleMerken(() => renderKompetenzUebersicht(kontext));
+  focusContent();
+  renderLegalFooter();
+}
+
+function renderAlltagskompetenz(kompId, kontext = "lernen", planSchritt = null) {
+  const liste = holeAlltagskompetenzen();
+  const c = liste.find((x) => x.id === kompId);
+  if (!c) return kontext === "digitalpraxis" ? renderKompetenzUebersicht("digitalpraxis") : renderMenu();
+
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const istDigital = kontext === "digitalpraxis";
+  const istBegleit = kontext === "begleiten";
+  const istGemeinsam = kontext === "gemeinsam";
+  const bereichNr = istDigital ? "3" : istBegleit ? "4" : istGemeinsam ? "2" : "1";
+  const aktTab = (!istDigital && !istBegleit && !istGemeinsam) ? "themen" : "start";
+  const routeStr = istDigital
+    ? `digitalpraxis:${c.id}`
+    : `kompetenz:${c.id}${istGemeinsam ? ":gemeinsam" : istBegleit ? ":begleiten" : ""}${Number.isInteger(planSchritt) ? ":plan:" + planSchritt : ""}`;
+
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(c.titel, "", c.titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab(aktTab);
+  setOrientation("Du bist auf der Seite: " + c.titel + ".");
+  showNav(false, false);
+  rememberRoute(routeStr);
+
+  if (Number.isInteger(planSchritt)) {
+    const schritte = [
+      ["Erleben", c.situation],
+      ["Verstehen", c.verstehen],
+      ["Ausprobieren", "Ihr könnt das Übungs-Handy nutzen. Oder ihr übt gemeinsam mit Papier-Karten — ganz ohne Konto."],
+      ["Übertragen", c.transfer],
+      ["Selbst entscheiden", "Was möchtest du in deinem Alltag nutzen? Was möchtest du nicht nutzen? Du entscheidest selbst."],
+      ["Wiederholen", "Du kannst später noch einmal üben. Du musst nicht alle Übungen machen."]
+    ];
+    const idx = Math.max(0, Math.min(5, planSchritt));
+    const [sTitel, sText] = schritte[idx];
+    const basisKomp = `#kompetenz:${encodeURIComponent(c.id)}${istBegleit ? ":begleiten" : ":gemeinsam"}`;
+    content.innerHTML = `
+      <section class="start-page start-bereich" data-mineral-area="${bereichNr}" data-readable="true">
+        ${buildToolRow()}
+        ${seitenkopfHtml({ zurueckHref: basisKomp, zurueckText: "Zurück zu " + c.titel, titel: sTitel, hinweis: `<strong>${escapeHtml(c.titel)}</strong> · Schritt ${idx + 1} von 6`, bereichNr })}
+        <div class="kompetenz-ziel-box">
+          <p>${escapeHtml(sText)}</p>
+          ${idx === 2 ? `<p><strong>Ohne Handy (Papier-Übung):</strong> ${escapeHtml(c.papier)}</p>` : ""}
+        </div>
+        <ul class="kachel-raster kachel-raster--angebote kachel-raster--paar">
+          ${idx < 5
+            ? angebotsKachelHtml(`Weiter zu Schritt ${idx + 2}`, "start", `${basisKomp}:plan:${idx + 1}`, { groesse: idx === 0 ? "voll" : "" })
+            : angebotsKachelHtml("Zurück zum Kompetenzbereich", "lernweg", basisKomp, { groesse: "voll" })}
+          ${idx > 0 ? angebotsKachelHtml("Voriger Schritt", "wiederholen", `${basisKomp}:plan:${idx - 1}`) : ""}
+        </ul>
+      </section>`;
+    stelleMerken(() => renderAlltagskompetenz(kompId, kontext, idx));
+    focusContent();
+    renderLegalFooter();
+    return;
+  }
+
+  if (istDigital) {
+    const auftrag = holeDigitalpraxisAuftraege()[c.id] || ["Übt gemeinsam im eigenen Tempo.", "Die lernende Person entscheidet selbst."];
+    const begleitThemen = (c.themen || []).map((tid) => {
+      const t = getTopicById(tid);
+      return t ? angebotsKachelHtml(`Begleithilfe: ${t.title}`, t.icon || "themen", `#anderen-helfen:situationen:${tid}`) : "";
+    }).join("");
+    content.innerHTML = `
+      <section class="start-page start-bereich" data-mineral-area="3" data-readable="true">
+        ${buildToolRow()}
+        ${seitenkopfHtml({ zurueckHref: "#digitalpraxis", zurueckText: "Zurück zu Bei einer Alltagssituation helfen", titel: c.titel, bereichNr, symbol: c.icon || "themen" })}
+        <div class="kompetenz-ziel-box">
+          <h3>Gemeinsam begleiten</h3>
+          <p>${escapeHtml(auftrag[0])}</p>
+          <p><strong>Darauf achte ich:</strong> ${escapeHtml(auftrag[1])}</p>
+        </div>
+        <ul class="kachel-raster kachel-raster--angebote kachel-raster--zwei">
+          ${angebotsKachelHtml("Gemeinsam ausprobieren (Praxis & Papier-Übung)", "handy", `gruppenworkshop.html#${encodeURIComponent(c.id)}/praxis`)}
+          ${angebotsKachelHtml("Arbeitsmaterial & Druckkarten", "drucken", `gruppenworkshop.html#${encodeURIComponent(c.id)}/material`)}
+          ${begleitThemen}
+        </ul>
+      </section>`;
+    stelleMerken(() => renderAlltagskompetenz(kompId, kontext));
+    focusContent();
+    renderLegalFooter();
+    return;
+  }
+
+  const eigeneAngebote = !istGemeinsam && !istBegleit;
+  const geschafftHandy = eigeneAngebote && sitzungGueltig ? gesammelteHandyWege() : {};
+  const geschafftPostfach = eigeneAngebote && sitzungGueltig ? gesammeltePostfachWege() : {};
+  const gemeinsamArr = (c.gemeinsam || []).map((key) => {
+    const [exId, folge] = key.split(":");
+    const href = `lernkreis/index.html?ex=${encodeURIComponent(exId)}${folge ? "&folge=" + encodeURIComponent(folge) : ""}${istGemeinsam ? "&mode=gemeinsam" : ""}`;
+    return angebotsKachelHtml(KOMPETENZ_GRUPPEN_TITEL[key] || exId, "people", href);
+  });
+  const gemeinsamLinks = gemeinsamArr.join("");
+
+  const fortKomp = eigeneAngebote && sitzungGueltig ? gueltigeSelbstlernFortsetzung(true) : null;
+  const uebungsLinks = [
+    ...(c.wege || []).map((wid) => {
+      const name = KURZWEGE[wid]?.name || "Übung im Handy";
+      if (eigeneAngebote) {
+        const offenWeg = fortKomp && fortKomp.ctx && fortKomp.ctx.hub && fortKomp.ctx.hub.typ === "handy" && fortKomp.ctx.hub.id === wid;
+        return angebotsKachelHtml(name, "handy", `merkeHerkunft('handy:${escapeHtml(wid)}', '${escapeHtml(routeStr)}'); startHandyWeg('${escapeHtml(wid)}')`, {
+          aktion: true,
+          status: geschafftHandy[wid]?.abgeschlossen ? "✓ Bearbeitet" : (offenWeg ? "▶ Begonnen" : "")
+        });
+      }
+      return angebotsKachelHtml(name, "handy", `#handy:${wid}`);
+    }),
+    ...(c.post || []).filter((pid) => typeof MAILBOX_SZENARIEN === "undefined" || !MAILBOX_SZENARIEN || MAILBOX_SZENARIEN[pid]).map((pid) => {
+      const name = KOMPETENZ_POST_TITEL[pid] || ("E-Mail: " + pid);
+      if (eigeneAngebote) {
+        const offenPost = fortKomp && fortKomp.ctx && fortKomp.ctx.hub && fortKomp.ctx.hub.typ === "postfach" && fortKomp.ctx.hub.id === pid;
+        return angebotsKachelHtml(name, "mail", `merkeHerkunft('postfach:${escapeHtml(pid)}', '${escapeHtml(routeStr)}'); renderMailPostfach('${escapeHtml(pid)}')`, {
+          aktion: true,
+          status: geschafftPostfach[pid]?.abgeschlossen ? "✓ Bearbeitet" : (offenPost ? "▶ Begonnen" : "")
+        });
+      }
+      return angebotsKachelHtml(name, "mail", `#postfach:${pid}`);
+    })
+  ].join("");
+
+  const themenArr = (c.themen || []).map((tid) => {
+    const t = getTopicById(tid);
+    if (!t) return "";
+    const ziel = istBegleit ? `#situationen:${tid}` : `#thema-${tid}`;
+    const praefix = istBegleit ? "Begleithilfe: " : "Lernthema: ";
+    if (eigeneAngebote) {
+      const stand = sitzungGueltig ? themaLernentwicklung(t.id, true) : { art: "neu", done: false, symbol: "", text: "" };
+      const status = stand.done ? "✓ Geschafft" : stand.art !== "neu" ? `${stand.symbol} ${stand.text}` : "";
+      return angebotsKachelHtml(`${praefix}${t.title}`, t.icon || "themen", `merkeHerkunft('thema-${escapeHtml(t.id)}', '${escapeHtml(routeStr)}'); renderTopicChoice('${escapeHtml(t.id)}')`, {
+        aktion: true,
+        style: getTopicColorStyle(t.id),
+        status
+      });
+    }
+    return angebotsKachelHtml(`${praefix}${t.title}`, t.icon || "themen", ziel, { style: istBegleit ? "" : getTopicColorStyle(t.id) });
+  }).filter(Boolean);
+  const themenLinks = themenArr.join("");
+
+  const wsBeispieleArr = (c.workshops || []).filter(([wid]) => window.WORKSHOP_DATEN && window.WORKSHOP_DATEN[wid]).map(([wid, von, bis]) => {
+    const w = window.WORKSHOP_DATEN[wid];
+    const fTitel = (w.folien && w.folien[von - 1] && w.folien[von - 1].titel) ? " – " + w.folien[von - 1].titel : "";
+    const wsLabel = `${w.name}: Folie ${von}${bis > von ? " bis " + bis : ""}${fTitel}`;
+    return angebotsKachelHtml(wsLabel, wid === "cybermobbing" ? "help" : wid, `workshop.html#${wid}/folien/${von}`);
+  });
+  const wsBeispiele = wsBeispieleArr.join("");
+
+  const wsHref = istBegleit
+    ? `gruppenworkshop.html#${encodeURIComponent(c.id)}/vorbereiten`
+    : `gruppenworkshop.html#${encodeURIComponent(c.id)}/start`;
+  const workshopLink = angebotsKachelHtml(
+    istBegleit ? "Gruppenworkshop vorbereiten (90 Min.)" : "Gruppenworkshop öffnen (Präsentation, Praxis und Karten)",
+    "people",
+    wsHref,
+    eigeneAngebote ? { groesse: "voll" } : {}
+  );
+  const planHref = `#kompetenz:${encodeURIComponent(c.id)}${istBegleit ? ":begleiten" : ":gemeinsam"}:plan:0`;
+  const herkunftKomp = eigeneAngebote ? herkunftFuer(routeStr) : null;
+  const zurueckHref = istBegleit ? "#begleit-kompetenzen" : istGemeinsam ? "#gruppenworkshops" : (herkunftKomp ? herkunftKomp.hash : "#alltagssituationen");
+  const zurueckLabel = istBegleit
+    ? "Zurück zu Begleiten nach Alltagskompetenz"
+    : istGemeinsam
+      ? "Zurück zu Alltagskompetenzen"
+      : (herkunftKomp ? herkunftKomp.text : "Zurück zu Praktisch üben");
+  const hauptAnzahl = (eigeneAngebote ? 0 : 1) + ((istGemeinsam || istBegleit) ? 1 : 0) + gemeinsamArr.length + (!istGemeinsam ? themenArr.length : 0);
+
+  if (eigeneAngebote) {
+    const naechsterWeg = sitzungGueltig ? offenerHandyWeg(c.wege || []) : null;
+    const handyReihenfolge = naechsterWeg ? [naechsterWeg, ...c.wege.filter(wid => wid !== naechsterWeg)] : (c.wege || []);
+    const handyKacheln = handyReihenfolge.map((wid) => {
+      const name = KURZWEGE[wid]?.name || "Übung im Handy";
+      const offenWeg = fortKomp && fortKomp.ctx && fortKomp.ctx.hub && fortKomp.ctx.hub.typ === "handy" && fortKomp.ctx.hub.id === wid;
+      return angebotsKachelHtml(name, THEMA_UEBUNGSZEICHEN[wid] || "handy", `merkeHerkunft('handy:${escapeHtml(wid)}', '${escapeHtml(routeStr)}'); startHandyWeg('${escapeHtml(wid)}')`, {
+        aktion: true,
+        status: geschafftHandy[wid]?.abgeschlossen ? "✓ Bearbeitet" : offenWeg ? "▶ Begonnen" : undefined,
+        text: wid === naechsterWeg ? (offenWeg ? "Hier kannst du weiter üben." : "Hier kannst du anfangen.") : undefined
+      });
+    });
+    const postKacheln = (c.post || []).filter((pid) => typeof MAILBOX_SZENARIEN === "undefined" || !MAILBOX_SZENARIEN || MAILBOX_SZENARIEN[pid]).map((pid) => {
+      const name = KOMPETENZ_POST_TITEL[pid] || ("E-Mail: " + pid);
+      const offenPost = fortKomp && fortKomp.ctx && fortKomp.ctx.hub && fortKomp.ctx.hub.typ === "postfach" && fortKomp.ctx.hub.id === pid;
+      return angebotsKachelHtml(name, "mail", `merkeHerkunft('postfach:${escapeHtml(pid)}', '${escapeHtml(routeStr)}'); renderMailPostfach('${escapeHtml(pid)}')`, {
+        aktion: true,
+        status: geschafftPostfach[pid]?.abgeschlossen ? "✓ Bearbeitet" : (offenPost ? "▶ Begonnen" : "")
+      });
+    });
+    const gruppenBloecke = [];
+    if (handyKacheln.length) {
+      gruppenBloecke.push(`
+        <div class="topic-praxis-group">
+          <h4>Im Übungs-Handy üben</h4>
+          <ul class="${gruppenRasterKlasse(handyKacheln.length)}">${handyKacheln.join("")}</ul>
+        </div>`);
+    }
+    if (postKacheln.length) {
+      gruppenBloecke.push(`
+        <div class="topic-praxis-group">
+          <h4>Im Postfach üben</h4>
+          <ul class="${gruppenRasterKlasse(postKacheln.length)}">${postKacheln.join("")}</ul>
+        </div>`);
+    }
+    if (gemeinsamArr.length) {
+      gruppenBloecke.push(`
+        <div class="topic-praxis-group">
+          <h4>Etwas ausprobieren</h4>
+          <ul class="${gruppenRasterKlasse(gemeinsamArr.length)}">${gemeinsamLinks}</ul>
+        </div>`);
+    }
+    const themenKacheln = (c.themen || []).map((tid) => {
+      const t = getTopicById(tid);
+      if (!t) return "";
+      const stand = sitzungGueltig ? themaLernentwicklung(t.id, true) : { art: "neu", done: false, symbol: "", text: "" };
+      const status = stand.done ? "✓ Geschafft" : stand.art !== "neu" ? `${stand.symbol} ${stand.text}` : "";
+      return angebotsKachelHtml(t.title, t.icon || "themen", `merkeHerkunft('thema-${escapeHtml(t.id)}', '${escapeHtml(routeStr)}'); renderTopicChoice('${escapeHtml(t.id)}')`, {
+        aktion: true,
+        style: getTopicColorStyle(t.id),
+        text: t.desc || "",
+        status
+      });
+    }).filter(Boolean);
+    setActiveTab("");
+    setzeKopfOrientierung(c.ziel || "");
+    content.innerHTML = `
+      <section class="start-page start-bereich kompetenz-selbstlern" data-mineral-area="1" data-readable="true">
+        ${buildToolRow()}
+        ${seitenkopfHtml({ zurueckHref: zurueckHref, zurueckText: zurueckLabel, titel: c.titel, bereichNr: "1", symbol: c.icon || "themen" })}
+        <p class="start-bereich-hinweis thema-orientierung-hinweis">Du brauchst kein eigenes App-Konto und musst keine privaten Daten eingeben.</p>
+        ${gruppenBloecke.length ? `
+        <section class="topic-praxis-panel" aria-label="Üben zu dieser Situation">
+          <h3>Üben zu dieser Situation ${sectionReadChip("Üben zu dieser Situation")}</h3>
+          ${gruppenBloecke.join("")}
+        </section>` : ""}
+        ${themenKacheln.length ? `
+        <section class="kompetenz-themen-abschnitt" aria-label="Passende Themen">
+          <h3 class="topic-grid-title">Passende Themen</h3>
+          <ul class="${gruppenRasterKlasse(themenKacheln.length)} kompetenz-themen-liste">${themenKacheln.join("")}</ul>
+        </section>` : ""}
+        <details class="path-block path-details kompetenz-details">
+          <summary class="path-details-summary">Ohne Handy üben (Papier-Alternative)</summary>
+          <p style="margin:10px 0 0;">${escapeHtml(c.papier)}</p>
+        </details>
+        <details class="path-block path-details kompetenz-details">
+          <summary class="path-details-summary">Gemeinsam in der Gruppe weiterlernen</summary>
+          <ul class="kachel-raster kachel-raster--angebote" style="margin-top:10px;">${workshopLink}</ul>
+        </details>
+        ${wsBeispiele ? `<details class="path-block path-details kompetenz-details"><summary class="path-details-summary">Beispiele aus den 5 App-Workshops</summary><ul class="${gruppenRasterKlasse(wsBeispieleArr.length)}" style="margin-top:10px;">${wsBeispiele}</ul></details>` : ""}
+      </section>`;
+    stelleMerken(() => renderAlltagskompetenz(kompId, kontext));
+    focusContent();
+    renderLegalFooter();
+    return;
+  }
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="${bereichNr}" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: zurueckHref, zurueckText: zurueckLabel, titel: c.titel, bereichNr, symbol: c.icon || "themen" })}
+      <div class="kompetenz-ziel-box">
+        <p><strong>Ziel:</strong> ${escapeHtml(c.ziel)}</p>
+        <p class="quiet" style="margin-bottom:0;">Du brauchst kein eigenes App-Konto und musst keine privaten Daten eingeben.</p>
+      </div>
+      <ul class="${gruppenRasterKlasse(hauptAnzahl)}">
+        ${eigeneAngebote ? "" : workshopLink}
+        ${(istGemeinsam || istBegleit) ? angebotsKachelHtml("Kurzen Gruppenablauf ansehen (6 Schritte)", "lesen", planHref) : ""}
+        ${gemeinsamLinks}
+        ${!istGemeinsam ? themenLinks : ""}
+      </ul>
+      <details class="path-block path-details kompetenz-details"${eigeneAngebote ? " open" : ""}>
+        <summary class="path-details-summary">Übungen am Übungs-Handy und im E-Mail-Postfach</summary>
+        <ul class="kachel-raster kachel-raster--angebote kachel-raster--zwei" style="margin-top:10px;">${uebungsLinks}</ul>
+      </details>
+      ${istGemeinsam ? `<details class="path-block path-details kompetenz-details"><summary class="path-details-summary">Passende Lernthemen</summary><ul class="${gruppenRasterKlasse(themenArr.length)}" style="margin-top:10px;">${themenLinks}</ul></details>` : ""}
+      <details class="path-block path-details kompetenz-details">
+        <summary class="path-details-summary">Ohne Handy üben (Papier-Alternative)</summary>
+        <p style="margin:10px 0 0;">${escapeHtml(c.papier)}</p>
+      </details>
+      ${eigeneAngebote ? `<details class="path-block path-details kompetenz-details"><summary class="path-details-summary">Gemeinsam in der Gruppe weiterlernen</summary><ul class="kachel-raster kachel-raster--angebote" style="margin-top:10px;">${workshopLink}</ul></details>` : ""}
+      ${wsBeispiele ? `<details class="path-block path-details kompetenz-details"><summary class="path-details-summary">Beispiele aus den 5 App-Workshops</summary><ul class="${gruppenRasterKlasse(wsBeispieleArr.length)}" style="margin-top:10px;">${wsBeispiele}</ul></details>` : ""}
+    </section>`;
+  stelleMerken(() => renderAlltagskompetenz(kompId, kontext));
+  focusContent();
+  renderLegalFooter();
+}
+
+function renderGemeinsamUeben() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Gemeinsam üben";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: Gemeinsam üben.", "handy", "var(--area-2)");
+  showNav(false, false);
+  rememberRoute("gemeinsam-ueben");
+
+  const angebote = [
+    ["Ruhe in der Gruppe", "lernkreis/index.html?ex=wa_ruhe&mode=gemeinsam", "whatsapp"],
+    ["Unbekannte Personen", "lernkreis/index.html?ex=fb2&mode=gemeinsam", "facebook"],
+    ["Nötig oder nicht? (App-Rechte)", "lernkreis/index.html?ex=ds1&mode=gemeinsam", "lock"],
+    ["Erste Schritte am Handy", "lernkreis/index.html?ex=es_handy&mode=gemeinsam", "handy"],
+    ["Alltags-Geschichte: Tildas Samstag", "lernkreis/index.html?ex=tildas_samstag&mode=gemeinsam", "person"],
+    ["Begleiten üben", "lernkreis/index.html?ex=begleiten_ueben&mode=gemeinsam", "people"],
+    ["Schon passiert: Schritt für Schritt handeln", "lernkreis/index.html?ex=be_sp1&mode=gemeinsam", "help"]
+  ];
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="2" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: herkunftFuer("gemeinsam-ueben")?.hash || "#start", zurueckText: herkunftFuer("gemeinsam-ueben")?.text || "Zur Startseite", titel, hinweis: "Übt zu zweit oder in der Gruppe an erfundenen Alltagssituationen — ohne eigenes Konto und ohne Speicherung im persönlichen Lernprofil.", bereichNr: "2", symbol: "handy" })}
+      <ul class="kachel-raster kachel-raster--angebote bildungs-kategorien" aria-label="Gemeinsam üben">
+        ${angebote.map(([l, href, ic]) => angebotsKachelHtml(l, ic, href)).join("")}
+      </ul>
+    </section>`;
+  stelleMerken(renderGemeinsamUeben);
+  focusContent();
+  renderLegalFooter();
+}
+
+function renderDigitalRolle() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Meine Rolle und meine Grenzen";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute("digitalrolle");
+  const herkunft = herkunftFuer("digitalrolle");
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="3" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: herkunft?.hash || "#digital-begleiter", zurueckText: herkunft?.text || "Zurück zu Digital-Begleiter*innen", titel, hinweis: "Orientierung für Digital-Begleiter*innen im Unterstützer*innen-System:", bereichNr: "3", symbol: "help" })}
+      <div class="kompetenz-ziel-box">
+        <ul>
+          <li>Ich frage zuerst nach deinem Wunsch.</li>
+          <li>Du entscheidest selbst.</li>
+          <li>Ich zeige dir etwas auf Wunsch — am liebsten zuerst am Übungs-Handy.</li>
+          <li>Dein Handy bleibt in deiner Hand. Nur wenn du mich ausdrücklich darum bittest, helfe ich beim Tippen.</li>
+          <li>Ich schaue keine privaten Chats, Passwörter oder Bankdaten an.</li>
+          <li>Wenn ich unsicher bin, holen wir gemeinsam Unterstützung. Bei Gefahr holen wir sofort Notfall-Hilfe (110 oder 112).</li>
+        </ul>
+      </div>
+      <ul class="auswahlliste bereich-auswahl" aria-label="Nächster Schritt">
+        ${angebotsKachelHtml("Begleiten üben", "handy", "lernkreis/index.html?ex=begleiten_ueben", { darstellung: "zeile" })}
+      </ul>
+      <details class="path-block path-details kompetenz-details">
+        <summary class="path-details-summary">Mehr ansehen</summary>
+        <ul class="auswahlliste bereich-auswahl">
+          ${angebotsKachelHtml("Begleit-Karte & Kommunikations-Tafel drucken", "drucken", "druckvorlage.html", { darstellung: "zeile" })}
+          ${angebotsKachelHtml("Zur Übersicht der Schulung für Digital-Begleiter*innen", "understand", "testfassung.html#digital-begleiter", { darstellung: "zeile" })}
+        </ul>
       </details>
     </section>`;
-  stelleMerken(renderIntro);
+  stelleMerken(renderDigitalRolle);
   focusContent();
+  renderLegalFooter();
+}
+
+function renderWorkshopWeiter(wid) {
+  const w = (window.WORKSHOP_DATEN && Object.prototype.hasOwnProperty.call(window.WORKSHOP_DATEN, wid)) ? window.WORKSHOP_DATEN[wid] : null;
+  if (!w) return renderStartBereich("gemeinsam");
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Nach dem Workshop: " + w.name;
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", "Nach dem Workshop", "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute("workshop-weiter:" + wid);
+
+  const matEintrag = Object.entries(window.MATERIAL_INDEX || {}).find(([, v]) => v && v.workshop && v.workshop.id === wid && v.workshop.zuordnung && v.workshop.zuordnung.status === "bestätigt");
+  const themaId = matEintrag ? matEintrag[0] : null;
+  const matAngebote = (themaId && window.MATERIAL_INDEX[themaId] && Array.isArray(window.MATERIAL_INDEX[themaId].angebote))
+    ? window.MATERIAL_INDEX[themaId].angebote.filter((a) => a.art === "Merk-Karte" || a.art === "Anleitung")
+    : [];
+
+  const links = [];
+  if (themaId) {
+    links.push([`Selbst weiterlernen: Thema ${getTopicById(themaId)?.title || w.name}`, `#thema-${themaId}`, themaId]);
+    matAngebote.forEach((a) => links.push([a.titel, a.href, a.art === "Anleitung" ? "einstellungen" : "lesen"]));
+  } else {
+    links.push(["Hilfe bei Problemen finden", "#thema-hilfe", "help"]);
+  }
+  links.push(["Mein Lernweg", "#lernweg", "lernweg"]);
+  links.push(["Eigene Ideen einbringen", "#hilfe:meinung", "message"]);
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="2" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: `workshop.html#${wid}/teilnehmende`, zurueckText: `Zurück zum Workshop ${w.name}`, titel, hinweis: "Was möchtest du nach dem Workshop machen? Du entscheidest freiwillig.", bereichNr: "2" })}
+      <ul class="kachel-raster kachel-raster--angebote">
+        ${links.map(([label, ziel, icon]) => angebotsKachelHtml(label, icon, ziel)).join("")}
+      </ul>
+    </section>`;
+  stelleMerken(() => renderWorkshopWeiter(wid));
+  focusContent();
+  renderLegalFooter();
+}
+
+/* V224: Vier gleichwertige Zugänge.
+   Türnamen sind feste Bedientexte in allen Sprachstufen; Erklärsätze folgen der gewählten Sprachstufe (§2). */
+const SELBSTLERN_EINGANG_TEXTE = {
+  leicht: {
+    hinweis: "Was möchtest du jetzt tun?",
+    weiterZusatz: "Hier machst du weiter.",
+    "Ein Thema lernen": "Etwas verstehen.",
+    "Praktisch üben": "Etwas ausprobieren.",
+    "Nachschlagen": "Eine Regel finden.",
+    "Mein Lernweg": "Was habe ich geübt?"
+  },
+  einfach: {
+    hinweis: "Wähle, womit du anfangen möchtest.",
+    weiterZusatz: "Du machst da weiter, wo du aufgehört hast.",
+    "Ein Thema lernen": "Übe Schritt für Schritt mit einer App.",
+    "Praktisch üben": "Übe zum Beispiel, ein Foto zu teilen.",
+    "Nachschlagen": "Finde eine Regel oder einen Plan.",
+    "Mein Lernweg": "Sieh nach, was du geübt hast."
+  },
+  standard: {
+    hinweis: "Wähle, womit du jetzt beginnen oder weitermachen möchtest.",
+    weiterZusatz: "Du setzt dort fort, wo du aufgehört hast.",
+    "Ein Thema lernen": "Wähle ein Thema und übe Schritt für Schritt.",
+    "Praktisch üben": "Probiere Alltagssituationen aus.",
+    "Nachschlagen": "Finde Merk-Karten und Handlungspläne.",
+    "Mein Lernweg": "Sieh deinen Lernstand und deine Ziele an."
+  }
+};
+
+function gueltigeSelbstlernFortsetzung(sitzungGueltig) {
+  if (!sitzungGueltig || !lastLessonContext || typeof lastLessonContext !== "object") return null;
+  if (lastLessonContext.hub) {
+    const ctx = hubCursorPruefen(lastLessonContext);
+    if (!ctx) return null;
+    const topic = ctx.topicId ? getTopicById(ctx.topicId) : null;
+    const e = wiedereinstiegEintrag(ctx, topic);
+    const ort = [topic && topic.title, e.titel, e.position].filter(Boolean).join(" · ");
+    return { ctx, topic: topic || { id: "", title: ctx.hub.typ === "postfach" ? "E-Mails lesen und beantworten" : "Übungs-Handy", icon: ctx.hub.typ === "postfach" ? "mail" : "handy" }, ort };
+  }
+  const ctx = lastLessonContext.pause ? pauseCursorPruefen(lastLessonContext) : lastLessonContext;
+  if (!ctx || typeof ctx.topicId !== "string") return null;
+  const topic = getTopicById(ctx.topicId);
+  if (!topic) return null;
+  if (!ctx.pause) {
+    if (!["short", "full", "extra"].includes(ctx.mode)) return null;
+    const lektionen = getLessonsForMode(topic, ctx.mode);
+    if (!Number.isInteger(ctx.step) || ctx.step < 0 || ctx.step >= lektionen.length) return null;
+    const titelJetzt = (lektionen[ctx.step] && lektionen[ctx.step].title) || "";
+    if (typeof ctx.titel === "string" && ctx.titel !== titelJetzt) return null;
+  }
+  const e = wiedereinstiegEintrag(ctx, topic);
+  const ort = [topic.title, e.titel, e.position].filter(Boolean).join(" · ");
+  return { ctx, topic, ort };
+}
+
+/* KONS-5.10 (06.12.2026): Sichtbare Lernentwicklung und persönliche Orientierung
+   innerhalb der Selbstlern-App. Liest ausschließlich bestehende Fortschritts- und
+   Wiedereinstiegsdaten (keine neuen Speicherstrukturen, keine Leistungsbewertung). */
+const POSTFACH_UEBUNGEN_META = {
+  "ek-post1": { thema: "einkaufen", titel: { leicht: "Die Bestellung kommt nicht", einfach: "Die Bestellung kommt nicht", standard: "Die Bestellung kommt nicht" } },
+  paket: { thema: "betrug", titel: { leicht: "Paket-Nachricht prüfen", einfach: "Paket-Nachricht prüfen", standard: "Paket-Nachricht prüfen" } },
+  sicherheit: { thema: "betrug", titel: { leicht: "Sicherheits-Warnung prüfen", einfach: "Sicherheits-Warnung prüfen", standard: "Sicherheits-Warnung prüfen" } },
+  anhang: { thema: "betrug", titel: { leicht: "Anhang prüfen", einfach: "Anhang prüfen", standard: "Anhang prüfen" } },
+  termin: { thema: null, sammlung: true, titel: { leicht: "Termin absagen und neu verabreden", einfach: "Termin per E-Mail absagen und verschieben", standard: "Terminvereinbarung: Absage und Alternativvorschlag" } },
+  einladung: { thema: null, sammlung: true, titel: { leicht: "Eine Einladung beantworten", einfach: "Auf eine Einladung per E-Mail antworten", standard: "Private Einladungen freundlich beantworten" } },
+  service: { thema: null, sammlung: true, titel: { leicht: "Frage an den Kunden-Service", einfach: "Eine Frage zur Rechnung an den Kundenservice schreiben", standard: "Rechnungsprüfung beim Kundenservice" } }
+};
+
+const LERNWEG_ORIENTIERUNG_TEXTE = {
+  leicht: {
+    weiterTitel: "Da bist du gerade",
+    begonnenTitel: "Begonnen",
+    begonnenHinweis: "Hier hast du schon angefangen. Du kannst in Ruhe weitermachen.",
+    bearbeitetTitel: "Bereits bearbeitet",
+    bearbeitetHinweis: "Das hast du hier in der App geübt. Du kannst alles freiwillig noch einmal ansehen.",
+  },
+  einfach: {
+    weiterTitel: "Da bist du gerade",
+    begonnenTitel: "Begonnen",
+    begonnenHinweis: "Diese Themen oder Übungen hast du angefangen und kannst sie jederzeit fortsetzen.",
+    bearbeitetTitel: "Bereits bearbeitet",
+    bearbeitetHinweis: "Hier siehst du, was du in der App bearbeitet und geübt hast. Alles lässt sich freiwillig wiederholen.",
+  },
+  standard: {
+    weiterTitel: "Aktuelle Fortsetzungsstelle",
+    begonnenTitel: "Begonnen",
+    begonnenHinweis: "Diese Themen enthalten bereits bearbeitete Übungen oder einen offenen Lernschritt.",
+    bearbeitetTitel: "Bereits bearbeitet",
+    bearbeitetHinweis: "Übersicht über deine in der App bearbeiteten Inhalte und praktischen Übungen. Alle Angebote lassen sich jederzeit freiwillig wiederholen.",
+  }
+};
+
+function postfachTitelFuerId(szId, stufe = languageLevel) {
+  if (!szId || typeof szId !== "string") return "";
+  if (typeof MAILBOX_SZENARIEN !== "undefined" && Object.prototype.hasOwnProperty.call(MAILBOX_SZENARIEN, szId)) {
+    const t = lernhandyTitelOhneCode(hubLernText(MAILBOX_SZENARIEN[szId].titel));
+    if (t) return t;
+  }
+  if (Object.prototype.hasOwnProperty.call(POSTFACH_UEBUNGEN_META, szId)) {
+    const titel = POSTFACH_UEBUNGEN_META[szId].titel;
+    return titel[stufe] || titel.leicht || "";
+  }
+  return "";
+}
+
+function gueltigeHandyErledigt() {
+  if (typeof KURZWEGE !== "object" || !KURZWEGE) return [];
+  const map = gesammelteHandyWege();
+  return Object.keys(KURZWEGE)
+    .filter((id) => Boolean(map[id] && map[id].abgeschlossen))
+    .map((id) => ({ id, name: KURZWEGE[id].name || id, thema: KURZWEGE[id].thema || null }));
+}
+
+function gueltigePostfachErledigt(stufe = languageLevel) {
+  const map = gesammeltePostfachWege();
+  const bekannteIds = Object.keys(POSTFACH_UEBUNGEN_META);
+  return bekannteIds
+    .filter((id) => Boolean(map[id] && map[id].abgeschlossen))
+    .map((id) => ({
+      id,
+      titel: postfachTitelFuerId(id, stufe) || id,
+      thema: POSTFACH_UEBUNGEN_META[id].thema || null,
+      sammlung: Boolean(POSTFACH_UEBUNGEN_META[id].sammlung)
+    }));
+}
+
+function themaLernentwicklung(topicId, sitzungGueltig = true) {
+  const topic = getTopicById(topicId);
+  if (!topic) return { art: "neu", done: false, fortsetzung: null, handyErledigt: [], postfachErledigt: [], uebungenZahl: 0, symbol: "", text: "", vorlesen: "" };
+  const done = isTopicDone(topic.id);
+  const fort = gueltigeSelbstlernFortsetzung(sitzungGueltig);
+  const fortsetzung = fort && fort.topic.id === topic.id ? fort : null;
+  const handyErledigt = gueltigeHandyErledigt().filter((w) => w.thema === topic.id);
+  const postfachErledigt = gueltigePostfachErledigt().filter((p) => p.thema === topic.id);
+  const uebungenZahl = handyErledigt.length + postfachErledigt.length;
+  if (done) {
+    return { art: "geschafft", done: true, fortsetzung, handyErledigt, postfachErledigt, uebungenZahl, symbol: "✓", text: "Geschafft", vorlesen: "Status: Geschafft." };
+  }
+  if (fortsetzung) {
+    const ort = wiedereinstiegOrt(fortsetzung.ctx, topic);
+    const zusatz = uebungenZahl > 0 ? ` · ${uebungenZahl} ${uebungenZahl === 1 ? "Übung" : "Übungen"}` : "";
+    return { art: "begonnen", done: false, fortsetzung, handyErledigt, postfachErledigt, uebungenZahl, symbol: "▶", text: `Begonnen · ${ort}${zusatz}`, vorlesen: `Status: Begonnen, ${ort}.` };
+  }
+  if (uebungenZahl > 0) {
+    const uebungText = uebungenZahl === 1 ? "1 Übung bearbeitet" : `${uebungenZahl} Übungen bearbeitet`;
+    return { art: "teilweise", done: false, fortsetzung: null, handyErledigt, postfachErledigt, uebungenZahl, symbol: "●", text: `Begonnen · ${uebungText}`, vorlesen: `Status: Begonnen, ${uebungText}.` };
+  }
+  return { art: "neu", done: false, fortsetzung: null, handyErledigt: [], postfachErledigt: [], uebungenZahl: 0, symbol: "", text: "", vorlesen: "" };
+}
+
+function renderStartBereich(route) {
+  const hilfeVon = route === "hilfe-bekommen" ? herkunftFuer(route) : null;
+  if (!hilfeVon) clearAppHerkunft();
+  if (!Object.hasOwn(START_BEREICHE, route)) return renderIntro();
+  const { titel, links, kursleitung = [], weitereLinks = [], darstellung = "kachel", zurueck = ["Zur Startseite", "#start"] } = START_BEREICHE[route];
+  const [zurueckText, zurueckZiel] = hilfeVon ? [hilfeVon.text, hilfeVon.hash] : zurueck;
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const istSelbstlern = route === "selbstlern-app";
+  const slTexte = SELBSTLERN_EINGANG_TEXTE[stufe] || SELBSTLERN_EINGANG_TEXTE.leicht;
+  const hinweis = istSelbstlern
+    ? slTexte.hinweis
+    : ({ gemeinsam: "Hier findest du Kurse vor Ort und Übungen für die Gruppe.", "postfach-angebote": "Du übst mit erfundenen Nachrichten. Du verschickst keine echten E-Mails.", "lern-treffs-vorbereiten": "Hier findest du Abläufe und Unterlagen für die Lern-Treffs." })[route] || (BEREICH_HINWEISE[stufe] && BEREICH_HINWEISE[stufe][route]) || "";
+  const bereichNr = ["selbstlern-app", "postfach-angebote"].includes(route) ? "1" : ["gemeinsam", "lern-treffs-vorbereiten"].includes(route) ? "2" : (route === "begleiten" || route === "anleitungen" ? "4" : "3");
+  const bereichSymbol = { "selbstlern-app": "handy", "postfach-angebote": "mail", "lern-treffs-vorbereiten": "plan", gemeinsam: "people", begleiten: "lesen", "hilfe-bekommen": "help", handyhilfe: "help", "anderen-helfen": "people", anleitungen: "lesen" }[route];
+  const istEbene1 = ["selbstlern-app", "gemeinsam", "hilfe-bekommen", "begleiten"].includes(route);
+  setOrientation("Du bist auf der Seite: " + titel + ".", bereichSymbol, `var(--area-${bereichNr})`);
+  if (istEbene1) setzeKopfOrientierung(hinweis);
+  showNav(false, false);
+  rememberRoute(route);
+
+  const text = (label) => (istSelbstlern && slTexte[label]) || START_ANGEBOT_TEXTE[label] || "";
+  const fortsetzung = istSelbstlern ? gueltigeSelbstlernFortsetzung(sitzungGueltig) : null;
+  const weiterHtml = fortsetzung
+    ? `<li class="selbstlern-weiter">
+        <button type="button" class="angebotskachel angebotskachel--thema selbstlern-weiter-kachel" style="${getTopicColorStyle(fortsetzung.topic.id)}" onclick="resumeLastLesson()">
+          <span class="angebotskachel-symbol" aria-hidden="true">${pictoHtml("lernweg")}</span>
+          <span class="angebotskachel-text-block">
+            <strong class="angebotskachel-titel">Weiter lernen</strong>
+            <span class="angebotskachel-text">${escapeHtml(fortsetzung.ort)}. ${escapeHtml(slTexte.weiterZusatz)}</span>
+          </span>
+        </button>
+      </li>`
+    : "";
+  const rasterKlasse = istSelbstlern
+    ? "kachel-raster kachel-raster--angebote selbstlern-eingang-tueren"
+    : darstellung === "zeile" ? "auswahlliste bereich-auswahl" : bildungsRasterKlasse(links.length);
+  const angebote = `<ul class="${rasterKlasse}" aria-label="${kursleitung.length ? "Teilnehmen und üben" : escapeHtml(titel)}">
+    ${weiterHtml}
+    ${links.map(([label, ziel, icon]) => angebotsKachelHtml(label, icon, ziel, { text: text(label), darstellung })).join("")}
+  </ul>`;
+  const weitereKacheln = weitereLinks.length
+    ? `<ul class="auswahlliste bereich-auswahl" aria-label="Weitere Angebote">
+        ${weitereLinks.map(([label, ziel, icon]) => angebotsKachelHtml(label, icon, ziel, { text: text(label), darstellung: "zeile" })).join("")}
+      </ul>`
+    : "";
+  content.innerHTML = `
+    <section class="start-page start-bereich${istSelbstlern ? " start-bereich--selbstlern" : route === "postfach-angebote" ? " start-bereich--postfach-angebote" : ""}" data-mineral-area="${bereichNr}" data-readable="true">
+      ${buildToolRow()}
+      ${istEbene1 ? rueckwegHtml(null, zurueckZiel, zurueckText) : seitenkopfHtml({
+        zurueckHref: zurueckZiel, zurueckText, titel, hinweis: escapeHtml(hinweis), bereichNr, symbol: bereichSymbol
+      })}
+      ${kursleitung.length ? '<h2 class="bereich-auswahl-titel">Teilnehmen und üben</h2>' : ""}
+      ${angebote}
+      ${istSelbstlern ? selbstlernZeilen([HILFE_LINK]) : ""}
+      ${kursleitung.length ? `<section class="bereich-auswahl-gruppe" aria-labelledby="lern-treff-kursleitung">
+        <h2 class="bereich-auswahl-titel" id="lern-treff-kursleitung">Für Kursleitungen</h2>
+        <ul class="auswahlliste bereich-auswahl">
+          ${kursleitung.map(([label, ziel, icon]) => angebotsKachelHtml(label, icon, ziel, { text: text(label), darstellung: "zeile" })).join("")}
+        </ul>
+      </section>` : ""}
+      ${weitereLinks.length ? `<details class="path-block path-details kompetenz-details">
+        <summary class="path-details-summary">Mehr ansehen</summary>
+        ${weitereKacheln}
+      </details>` : ""}
+    </section>`;
+  if (istSelbstlern) {
+    content.querySelectorAll("a[href^='#']").forEach((a) => {
+      a.addEventListener("click", () => {
+        const ziel = (a.getAttribute("href") || "").slice(1);
+        if (ziel && ziel !== "start") merkeHerkunft(ziel, "selbstlern-app");
+      });
+    });
+  }
+  stelleMerken(() => renderStartBereich(route));
+  focusContent();
+  renderLegalFooter();
+}
+
+const UEBERSICHT_TEXTE = {
+  leicht: {
+    hinweis: "Hier findest du Themen zum Selberlernen, Workshops vor Ort und die Schulung. Du findest auch Hilfe und Unterlagen.",
+    gruppen: ["Selbstlern-App", "Lern-Treffs", "Digital-Begleiter*innen", "Übergreifende Angebote"]
+  },
+  einfach: {
+    hinweis: "Wähle zwischen eigenständigem Lernen, gemeinsamen Übungen, Workshops vor Ort und der Schulung. Hilfe und Materialien findest du darunter.",
+    gruppen: ["Selbstlern-App", "Lern-Treffs", "Digital-Begleiter*innen", "Übergreifende Angebote"]
+  },
+  standard: {
+    hinweis: "Die Übersicht verbindet die Selbstlern-App, Präsenzworkshops und die Qualifizierung. Hilfe, Lernbegleitung und Materialien ergänzen die drei Angebote.",
+    gruppen: ["Selbstlern-App", "Lern-Treffs", "Digital-Begleiter*innen", "Übergreifende Angebote"]
+  }
+};
+
+const UEBERSICHT_ANGEBOTE = [
+  [["Selbstlern-App", "handy", "#selbstlern-app", 1], ...START_BEREICHE["selbstlern-app"].links.map(([label, ziel, icon]) => [label, icon, ziel, 1]), ...[...Object.values(PRAXIS_LINKS).flat(), DRUCK_LINK].map(([label, ziel, icon]) => [label, icon, ziel, 1])],
+  [["Lern-Treffs", "people", "#gemeinsam", 2], ...[...START_BEREICHE.gemeinsam.links, ...START_BEREICHE.gemeinsam.kursleitung].map(([label, ziel, icon]) => [label, icon, ziel, 2])],
+  [["Digital-Begleiter*innen", "understand", "#digital-begleiter", 3], ["Die Schulung ansehen", "understand", "testfassung.html#schulung", 3], ["Unterstützer*innen-System", "friend", "#unterstuetzersystem", 3], ["Begleiten üben", "handy", "lernkreis/index.html?ex=begleiten_ueben", 3], ["Aufgaben und Grenzen", "help", "#digitalrolle", 3], ["Für Kursleitungen", "understand", "testfassung.html#digital-begleiter", 3]],
+  [["Hilfe bekommen", "help", "#hilfe-bekommen", 3], ["Lernen begleiten", "lesen", "#begleiten", 4], ["Gemeinsam üben", "handy", "#gemeinsam-ueben", 2], ["Materialien und Unterlagen", "paket", "#materialien", 4], ["Hilfe rund ums Handy", "help", "#handyhilfe", 3]]
+];
+
+function renderInhaltsuebersicht() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Was gibt es hier alles?";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute("uebersicht");
+
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = UEBERSICHT_TEXTE[stufe] || UEBERSICHT_TEXTE.leicht;
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="1" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: "#start", zurueckText: "Zur Startseite", titel, hinweis: escapeHtml(t.hinweis), bereichNr: "1", symbol: "plan" })}
+      ${UEBERSICHT_ANGEBOTE.map((angebote, i) => `<section class="uebersicht-gruppe" aria-labelledby="ue-grp-${i}">
+        <h3 class="uebersicht-gruppe-titel" id="ue-grp-${i}">${escapeHtml(t.gruppen[i])}</h3>
+        <ul class="${gruppenRasterKlasse(angebote.length)} uebersicht-raster" aria-labelledby="ue-grp-${i}">
+          ${angebote.map(([label, icon, ziel, bereich]) => angebotsKachelHtml(label, icon, ziel, { bereich })).join("")}
+        </ul>
+      </section>`).join("")}
+    </section>`;
+  stelleMerken(renderInhaltsuebersicht);
+  focusContent();
+  renderLegalFooter();
+}
+
+const DIGITAL_BEGLEITER_TEXTE = {
+  leicht: {
+    hinweis: ORIENTIERUNG_TEXTE.leicht.digitalBegleiter,
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    boxText: "Du hilfst anderen am Handy. Die Person behält ihr Handy und entscheidet selbst.",
+    fg4Hinweis: "Die Schulung hat 6 Lernphasen und 18 Einheiten.",
+    grpBegleiter: "Für angehende Digital-Begleiter*innen",
+    grpKursleitung: "Für Kursleitungen und Begleitpersonen"
+  },
+  einfach: {
+    hinweis: ORIENTIERUNG_TEXTE.einfach.digitalBegleiter,
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    boxText: "Digital-Begleiter*innen unterstützen andere Lernende beim sicheren Umgang mit Handy und Internet. Fachkräfte und Kursleitungen stehen bei Rückfragen zur Seite.",
+    fg4Hinweis: "Die Schulung umfasst 6 Lernphasen und 18 Einheiten. Unter „Die Schulung ansehen“ findest du den Aufbau.",
+    grpBegleiter: "Für angehende Digital-Begleiter*innen",
+    grpKursleitung: "Für Kursleitungen und Begleitpersonen"
+  },
+  standard: {
+    hinweis: "Informationen, Übungen und zulässiger Schulungseinstieg für Digital-Begleiter*innen im Unterstützer*innen-System.",
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    boxText: "Digital-Begleiter*innen befähigen andere Menschen auf Augenhöhe zu selbstbestimmtem digitalem Handeln. Aufgaben, Rollen, Grenzen und die Zusammenarbeit im Unterstützer*innen-System greifen dabei Hand in Hand.",
+    fg4Hinweis: "Der Schulungseinstieg zeigt den Aufbau der Qualifizierung mit 6 Lernphasen und 18 Einheiten. Kursleitungen finden ihren Zugang weiter unten.",
+    grpBegleiter: "Für angehende Digital-Begleiter*innen",
+    grpKursleitung: "Für Kursleitungen und Begleitpersonen"
+  }
+};
+
+function renderDigitalBegleiter() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Digital-Begleiter*innen";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  const [beruf, endung] = titel.split("*");
+  appTitle.replaceChildren(beruf + "*", document.createElement("wbr"), endung);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = DIGITAL_BEGLEITER_TEXTE[stufe] || DIGITAL_BEGLEITER_TEXTE.leicht;
+  setOrientation("Du bist auf der Seite: " + titel + ".", "understand", "var(--area-3)");
+  setzeKopfOrientierung(({ leicht: "Du lernst, wie du anderen am Handy helfen kannst.", einfach: "Lerne deine Aufgabe kennen und übe, andere zu unterstützen.", standard: "Schulung und praktische Begleitung im Unterstützer*innen-System." })[stufe]);
+  showNav(false, false);
+  rememberRoute("digital-begleiter");
+
+  content.innerHTML = `
+    <section class="start-page start-bereich digital-begleiter-hub" data-mineral-area="3" data-readable="true">
+      ${buildToolRow()}
+      ${rueckwegHtml(null, "#start", "Zur Startseite")}
+      <section aria-labelledby="db-grp-1">
+        <h2 class="bereich-auswahl-titel" id="db-grp-1">Schulung und Praxis</h2>
+        <ul class="${bildungsRasterKlasse(4)}" aria-labelledby="db-grp-1">
+          ${angebotsKachelHtml("Die Schulung ansehen", "understand", "testfassung.html#schulung", { text: "6 Lernphasen · 18 Einheiten" })}
+          ${angebotsKachelHtml("Unterstützer*innen-System", "friend", "#unterstuetzersystem")}
+          ${angebotsKachelHtml("Begleiten üben", "handy", "lernkreis/index.html?ex=begleiten_ueben")}
+          ${angebotsKachelHtml("Aufgaben und Grenzen", "help", "#digitalrolle")}
+        </ul>
+      </section>
+      <section class="bereich-auswahl-gruppe" aria-label="Für Kursleitungen">
+        <h2 class="bereich-auswahl-titel">Für Kursleitungen</h2>
+        <ul class="auswahlliste bereich-auswahl">
+          ${angebotsKachelHtml("Schulungsunterlagen", "understand", "testfassung.html#digital-begleiter", { darstellung: "zeile" })}
+        </ul>
+      </section>
+      <details class="path-block path-details kompetenz-details">
+        <summary class="path-details-summary">Mehr ansehen</summary>
+      <div class="start-bereich-einleitung">
+        <h3>${escapeHtml(t.boxTitel)}</h3>
+        <p class="start-bereich-hinweis">${escapeHtml(t.boxText)}</p>
+        <p class="start-bereich-hinweis">${escapeHtml(t.fg4Hinweis)}</p>
+      </div>
+
+        <ul class="auswahlliste bereich-auswahl">
+          ${angebotsKachelHtml("Was ist ein Digital-Begleiter?", "person", "#digital-begleiter:was-ist", { darstellung: "zeile" })}
+          ${angebotsKachelHtml("Bei einer Alltagssituation helfen (8 Bereiche)", "themen", "#digitalpraxis", { darstellung: "zeile" })}
+          ${angebotsKachelHtml("Anleitungen für Workshops und Apps", "lesen", "#anleitungen", { darstellung: "zeile" })}
+          ${angebotsKachelHtml("Materialien und Begleit-Karte", "paket", "material/index.html", { darstellung: "zeile" })}
+        </ul>
+      </details>
+    </section>`;
+  stelleMerken(renderDigitalBegleiter);
+  focusContent();
+  renderLegalFooter();
+}
+
+const DIGITAL_BEGLEITER_WAS_IST_TEXTE = {
+  leicht: {
+    hinweis: "Digital-Begleiter*innen im Unterstützer*innen-System helfen anderen Menschen beim Handy und im Internet.",
+    absatz1: "Ein Digital-Begleiter oder eine Digital-Begleiterin ist ein Mensch, der anderen ruhig hilft – auf Augenhöhe.",
+    absatz2: "Die lernende Person behält ihr Handy in der Hand und entscheidet selbst. In der Schulung (6 Lernphasen, 18 Einheiten) lernst du, wie du gut begleitest."
+  },
+  einfach: {
+    hinweis: "Was ein Digital-Begleiter oder eine Digital-Begleiterin im Unterstützer*innen-System macht.",
+    absatz1: "Digital-Begleiter*innen sind selbst Menschen mit Erfahrung im Alltag, die andere Lernende beim sicheren Umgang mit Handy und Internet unterstützen.",
+    absatz2: "Du erklärst in ruhiger Sprache, übst gemeinsam am Übungs-Handy und achtest auf deine Grenzen. Bei Fragen hilft dir das Unterstützer*innen-System."
+  },
+  standard: {
+    hinweis: "Rolle und Selbstverständnis der Digital-Begleiter*innen im Unterstützer*innen-System.",
+    absatz1: "Digital-Begleiter*innen sind qualifizierte Peer-Unterstützer*innen, die andere Menschen auf Augenhöhe zu selbstbestimmtem digitalen Handeln befähigen.",
+    absatz2: "Sie übernehmen keine technischen Eingriffe ohne Einverständnis und prüfen keine privaten Daten, sondern begleiten im Lernprozess im Verbund mit Fachkräften und Kursleitungen."
+  }
+};
+
+function renderDigitalBegleiterInfo() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Was ist ein Digital-Begleiter?";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute("digital-begleiter:was-ist");
+
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = DIGITAL_BEGLEITER_WAS_IST_TEXTE[stufe] || DIGITAL_BEGLEITER_WAS_IST_TEXTE.leicht;
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="3" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: "#digital-begleiter", zurueckText: "Zurück zu Digital-Begleiter*innen", titel, hinweis: escapeHtml(t.hinweis), bereichNr: "3", symbol: "person" })}
+      <div class="kompetenz-ziel-box">
+        <h3>Digital-Begleiter*innen im Unterstützer*innen-System</h3>
+        <p>${escapeHtml(t.absatz1)}</p>
+        <p style="margin-bottom:0;">${escapeHtml(t.absatz2)}</p>
+      </div>
+      <ul class="auswahlliste bereich-auswahl" aria-label="Nächste Schritte">
+        ${angebotsKachelHtml("Aufgaben und Grenzen", "help", "#digitalrolle", { darstellung: "zeile", text: "Was ich als Digital-Begleiter*in mache und wo meine Grenzen sind." })}
+        ${angebotsKachelHtml("Begleiten ausprobieren", "handy", "lernkreis/index.html?ex=begleiten_ueben", { darstellung: "zeile", text: "Ruhig am Handy helfen üben, ohne das Gerät abzunehmen." })}
+        ${angebotsKachelHtml("Das Unterstützer*innen-System", "friend", "#unterstuetzersystem", { darstellung: "zeile", text: "Wie Lernende, Digital-Begleiter*innen und Fachkräfte zusammenarbeiten." })}
+        ${angebotsKachelHtml("Die Schulung", "understand", "testfassung.html#digital-begleiter", { darstellung: "zeile", text: "Unterlagen zur Schulung mit 6 Lernphasen und 18 Einheiten." })}
+      </ul>
+    </section>`;
+  stelleMerken(renderDigitalBegleiterInfo);
+  focusContent();
+  renderLegalFooter();
+}
+
+const UNTERSTUETZERSYSTEM_TEXTE = {
+  leicht: {
+    hinweis: "So arbeiten Lernende, Digital-Begleiter*innen im Unterstützer*innen-System und Fachkräfte zusammen.",
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    punkte: [
+      "Lernende entscheiden selbst, was sie ausprobieren und wie sie lernen wollen.",
+      "Digital-Begleiter*innen helfen ruhig auf Augenhöhe und nehmen kein Handy weg.",
+      "Kursleitungen, Angehörige und Fachkräfte helfen bei schwierigen Fragen und in der Schulung."
+    ]
+  },
+  einfach: {
+    hinweis: "Aufgaben, Rollen und Zusammenarbeit im Unterstützer*innen-System auf einen Blick.",
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    punkte: [
+      "Lernende behalten immer die Entscheidung über ihr Gerät, ihr Tempo und ihre Daten.",
+      "Digital-Begleiter*innen im Unterstützer*innen-System unterstützen im Alltag, kennen ihre Grenzen und arbeiten im Team.",
+      "Kursleitungen und Fachkräfte begleiten die Qualifizierung und unterstützen bei Unsicherheiten oder im Notfall."
+    ]
+  },
+  standard: {
+    hinweis: "Rollenverteilung, Grenzen und Zusammenarbeit der Digital-Begleiter*innen im Unterstützer*innen-System.",
+    boxTitel: "Digital-Begleiter*innen im Unterstützer*innen-System",
+    punkte: [
+      "Lernende stehen im Mittelpunkt und entscheiden selbstbestimmt über Ziele, Tempo und Unterstützungsbedarf.",
+      "Digital-Begleiter*innen im Unterstützer*innen-System begleiten praktisch auf Augenhöhe und beachten klare Rollen- und Datenschutzgrenzen.",
+      "Fachkräfte, Angehörige und Kursleitungen sichern die Einbettung im System, verantworten die Qualifizierung und helfen bei Eskalations- oder Notfällen."
+    ]
+  }
+};
+
+function renderUnterstuetzersystem() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Unser Unterstützer*innen-System";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ".");
+  showNav(false, false);
+  rememberRoute("unterstuetzersystem");
+
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = UNTERSTUETZERSYSTEM_TEXTE[stufe] || UNTERSTUETZERSYSTEM_TEXTE.leicht;
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="3" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: "#digital-begleiter", zurueckText: "Zurück zu Digital-Begleiter*innen", titel, hinweis: escapeHtml(t.hinweis), bereichNr: "3", symbol: "friend" })}
+      <div class="kompetenz-ziel-box">
+        <h3>${escapeHtml(t.boxTitel)}</h3>
+        <ul>
+          ${t.punkte.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+        </ul>
+      </div>
+      <ul class="auswahlliste bereich-auswahl" aria-label="Nächste Schritte">
+        ${angebotsKachelHtml("Aufgaben und Grenzen", "help", "#digitalrolle", { darstellung: "zeile", text: START_ANGEBOT_TEXTE["Meine Rolle und meine Grenzen"] })}
+        ${angebotsKachelHtml("Digital-Begleiter*in werden", "understand", "#digital-begleiter", { darstellung: "zeile", text: START_ANGEBOT_TEXTE["Digital-Begleiter*in werden"] })}
+      </ul>
+      <details class="path-block path-details kompetenz-details">
+        <summary class="path-details-summary">Mehr ansehen</summary>
+        <ul class="auswahlliste bereich-auswahl">
+          ${angebotsKachelHtml("Lernen begleiten", "lesen", "#begleiten", { darstellung: "zeile", text: "Materialien, Anleitungen und Situationen im Alltag." })}
+          ${angebotsKachelHtml("Hilfe rund ums Handy", "help", "#handyhilfe", { darstellung: "zeile", text: "Hilfe bekommen, anderen helfen und Notfall-Hilfe." })}
+        </ul>
+      </details>
+    </section>`;
+  stelleMerken(renderUnterstuetzersystem);
+  focusContent();
+  renderLegalFooter();
+}
+
+const MATERIALIEN_ZUGANG_TEXTE = {
+  leicht: {
+    hinweis: ORIENTIERUNG_TEXTE.leicht.materialien,
+    texte: {
+      lernen: "Alle 12 Themen mit Erklärungen, Merk-Karten und Übungen.",
+      workshops: "PowerPoints, Trainerleitfäden und Quizze für Gruppen.",
+      drucken: "Karten und Plakate zum Ausdrucken und Mitnehmen.",
+      begleitung: "Situationen im Alltag, Kommunikations-Tafel und Begleit-Karte.",
+      schulung: "Unterlagen zur Schulung mit 6 Lernphasen und 18 Einheiten."
+    }
+  },
+  einfach: {
+    hinweis: ORIENTIERUNG_TEXTE.einfach.materialien,
+    texte: {
+      lernen: "Lernmaterialien zu den 12 Themen, Merk-Karten und Alltagssituationen.",
+      workshops: "Workshop-Dateien zum Herunterladen (PowerPoint, Leitfaden, Kahoot).",
+      drucken: "Profil-Karten, Plakate und Arbeitsmaterial direkt zum Ausdrucken.",
+      begleitung: "Anleitungen, Gesprächsfragen, Kommunikations-Tafel und Begleit-Karte.",
+      schulung: "Hier findest du den Einstieg zu den Schulungsunterlagen."
+    }
+  },
+  standard: {
+    hinweis: "Zweckorientierter Einstieg in die vorhandenen Lern-, Workshop-, Druck-, Begleit- und Schulungsmaterialien.",
+    texte: {
+      lernen: "Themenbezogene Lernmaterialien, Merk-Karten und kontofreie Übungen.",
+      workshops: "Präsentationen, Trainerleitfäden und Quizze für die Workshop-Durchführung.",
+      drucken: "Druckfertige Arbeitsmaterialien, Profil-Karten und Themenplakate.",
+      begleitung: "Situations-Kompass, Kommunikations-Tafel, Begleit-Karte und Leitfäden.",
+      schulung: "Einstieg zu den Unterlagen für Lernende und Kursleitungen."
+    }
+  }
+};
+
+function renderMaterialienZugang() {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const titel = "Materialien und Unterlagen";
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const t = MATERIALIEN_ZUGANG_TEXTE[stufe] || MATERIALIEN_ZUGANG_TEXTE.leicht;
+  setOrientation("Du bist auf der Seite: " + titel + ".", "paket", "var(--area-4)");
+  setzeKopfOrientierung(t.hinweis);
+  showNav(false, false);
+  rememberRoute("materialien");
+
+  content.innerHTML = `
+    <section class="start-page start-bereich" data-mineral-area="4" data-readable="true">
+      ${buildToolRow()}
+      ${rueckwegHtml(null, "#start", "Zur Startseite")}
+      <h2 class="bereich-auswahl-titel" id="material-lernen">Zum Lernen und Mitnehmen</h2>
+      <ul class="auswahlliste bereich-auswahl" aria-labelledby="material-lernen">
+        ${angebotsKachelHtml("Lernmaterialien", "handy", "#themen", { text: t.texte.lernen, darstellung: "zeile" })}
+        ${angebotsKachelHtml("Materialien zum Ausdrucken", "drucken", "material/index.html#arbeitsmaterial", { text: t.texte.drucken, darstellung: "zeile" })}
+      </ul>
+      <section class="bereich-auswahl-gruppe" aria-labelledby="material-begleitung">
+        <h2 class="bereich-auswahl-titel" id="material-begleitung">Für Lernbegleitung und Kursleitungen</h2>
+        <ul class="auswahlliste bereich-auswahl">
+          ${angebotsKachelHtml("Unterlagen für Lernbegleitung", "lesen", "#begleiten", { text: t.texte.begleitung, darstellung: "zeile" })}
+          ${angebotsKachelHtml("Materialien für Workshops", "paket", "material/index.html#material-workshops", { text: t.texte.workshops, darstellung: "zeile" })}
+          ${angebotsKachelHtml("Schulungsunterlagen für Digital-Begleiter*innen", "understand", "testfassung.html#digital-begleiter", { text: t.texte.schulung, darstellung: "zeile" })}
+        </ul>
+      </section>
+    </section>`;
+  stelleMerken(renderMaterialienZugang);
+  focusContent();
+  renderLegalFooter();
+}
+
+let begleitSituationenThemaId = "datenschutz";
+
+function waehleBegleitThema(ausAnderenHelfen, themaId) {
+  stillerNeuaufbau = true;
+  renderBegleitSituationen(ausAnderenHelfen, themaId, true);
+}
+
+function renderBegleitSituationen(ausAnderenHelfen = false, themaId = begleitSituationenThemaId, fokusAufChip = false) {
+  stopReading();
+  onboarding = false;
+  einstiegAuswahl = null;
+  currentTopicId = null;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  const gewähltesThema = getTopicById(themaId) || topics[0];
+  if (!gewähltesThema) return renderIntro();
+  begleitSituationenThemaId = gewähltesThema.id;
+
+  const titel = "Situationen im Alltag";
+  const basisRoute = ausAnderenHelfen ? "anderen-helfen:situationen" : "situationen";
+  const zurueckText = ausAnderenHelfen ? "Zurück zu Ich möchte anderen am Handy helfen" : "Zurück zu Lernen begleiten";
+  const zurueckZiel = ausAnderenHelfen ? "#anderen-helfen" : "#begleiten";
+
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setActiveTab("start");
+  setOrientation("Du bist auf der Seite: " + titel + ". Thema: " + gewähltesThema.title + ".");
+  showNav(false, false);
+  rememberRoute(basisRoute);
+
+  const stufe = orientierungSprachstufe(sitzungGueltig);
+  const hinweis = (BEREICH_HINWEISE[stufe] && BEREICH_HINWEISE[stufe].situationen) || "";
+  const c = gewähltesThema.companion;
+  const praxisBlöcke = companionPraxisAbschnitte(c).map(([absTitel, items]) => companionAbschnittHtml(absTitel, items)).join("");
+  const weitereBlöcke = companionWeitereAbschnitte(c).map(([absTitel, items]) => companionAbschnittHtml(absTitel, items)).join("");
+  const chipsHtml = topics.map(t => {
+    const aktiv = t.id === gewähltesThema.id;
+    return `<button type="button" class="begleit-thema-chip" data-begleit-thema="${escapeHtml(t.id)}" aria-pressed="${aktiv ? "true" : "false"}" onclick="waehleBegleitThema(${ausAnderenHelfen ? "true" : "false"}, '${escapeHtml(t.id)}')">${escapeHtml(t.title)}</button>`;
+  }).join("");
+
+  content.innerHTML = `
+    <section class="start-page start-bereich begleit-situationen" data-mineral-area="${ausAnderenHelfen ? "3" : "4"}" data-readable="true">
+      ${buildToolRow()}
+      ${seitenkopfHtml({ zurueckHref: zurueckZiel, zurueckText: zurueckText, titel, hinweis: hinweis ? escapeHtml(hinweis) : "", bereichNr: ausAnderenHelfen ? "3" : "4", symbol: ausAnderenHelfen ? "lesen" : "themen" })}
+      <div class="begleit-themen-wahl" role="group" aria-label="Thema für die Begleitung wählen">
+        ${chipsHtml}
+      </div>
+      <div class="begleit-situationen-inhalt" aria-live="polite">
+        <h3>${escapeHtml(gewähltesThema.title)}</h3>
+        <p class="companion-intro">Für Angehörige, Assistenz, Digital-Begleiter*innen und Fachkräfte. Die lernende Person entscheidet selbst, welche Unterstützung sie möchte.</p>
+        ${praxisBlöcke}
+        <details class="companion-help companion-section">
+          <summary>So kannst du unterstützen</summary>
+          <ol>${COMPANION_HILFE.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>
+        </details>
+        ${weitereBlöcke ? `<details class="companion-more companion-section">
+          <summary>Weitere Tipps zum Thema</summary>
+          ${weitereBlöcke}
+        </details>` : ""}
+        <div class="begleit-situationen-aktionen">
+          <button type="button" class="companion-print" onclick="printCompanion('${escapeHtml(gewähltesThema.id)}')">${pictoHtml("drucken")} Begleithilfe drucken / als PDF speichern</button>
+          <button type="button" class="companion-print" onclick="printQrCards()">${pictoHtml("drucken")} QR-Karten für alle Themen drucken</button>
+        </div>
+      </div>
+      <ul class="kachel-raster kachel-raster--angebote">
+        ${angebotsKachelHtml("Kommunikations-Tafel und Begleit-Karte", "ask", "druckvorlage.html")}
+        ${angebotsKachelHtml("Zum Thema " + gewähltesThema.title + " wechseln", "themen", "#thema-" + gewähltesThema.id)}
+      </ul>
+    </section>`;
+  stelleMerken(() => renderBegleitSituationen(ausAnderenHelfen, gewähltesThema.id));
+  focusContent();
+  if (fokusAufChip) {
+    const aktiverChip = content.querySelector(`.begleit-thema-chip[data-begleit-thema="${CSS.escape(gewähltesThema.id)}"]`);
+    if (aktiverChip) aktiverChip.focus({ preventScroll: true });
+  }
   renderLegalFooter();
 }
 
@@ -8299,7 +10988,7 @@ function renderResume() {
    zuletzt gelehrt, worauf sich alle anderen Themen stützen. */
 const TOPIC_GROUPS = [
   { title: "Wichtig für alle",   hint: "Das hilft dir überall im Internet.", ids: ["datenschutz", "hilfe", "ki", "einkaufen"] },
-  { title: "Apps",               hint: "So nutzt du diese Apps sicher.",     ids: ["whatsapp", "facebook", "instagram", "youtube", "snapchat", "tiktok"] },
+  { title: "Nachrichten, Fotos und Videos", hint: "Du übst sicheres Schreiben, Teilen und Anschauen.",     ids: ["whatsapp", "facebook", "instagram", "youtube", "snapchat", "tiktok"] },
   { title: "Gefahren und Hilfe", hint: "So erkennst du Tricks. So holst du Hilfe.", ids: ["fakes", "betrug"] }
 ];
 
@@ -8315,6 +11004,7 @@ function themenGruppeAnzeigen(index) {
 }
 
 function renderMenu() {
+  clearAppHerkunft();
   stopReading();
   einstiegAuswahl = null;
   currentTopicId = null;
@@ -8332,34 +11022,54 @@ function renderMenu() {
 
   setProgressVisible(false);
   setBottomNavVisible(false);
-  setHeader("Sicher und selbstbestimmt im Internet", "Thema auswählen", "Themenübersicht", "Wähle ein Thema", 0);
+  setHeader("Themen", "", "Themen", "Wähle ein Thema", 0);
   setActiveTab("themen");
   /* Übersicht (06.10.2026): „Wähle ein Thema“ steht schon als Überschrift. */
-  setOrientation("Du bist auf der Seite: Themen.");
+  setOrientation("Du bist auf der Seite: Themen.", "themen", "var(--area-1)");
+  setzeKopfOrientierung("Was möchtest du lernen?");
   rememberRoute("themen");
   showNav(false, false);
 
   const nextSuggestion = getNextTopicSuggestion();
   const anyTopicDone = countDoneTopics() > 0;
+  const weiterLernen = buildResumeLessonChip();
   const cardFor = (topic, isFirstCardOfFirstGroup) => {
-    const done = isTopicDone(topic.id);
+    const stand = themaLernentwicklung(topic.id, true);
+    const done = stand.done;
+    const begonnen = stand.art === "begonnen" || stand.art === "teilweise";
     const ueberarbeitet = !done && themaUeberarbeitet(topic.id);
-    const showFirstBadge = ersterBesuch && isFirstCardOfFirstGroup;
-    const showNextBadge = !ersterBesuch && anyTopicDone && nextSuggestion && topic.id === nextSuggestion.id && !done && !ueberarbeitet;
+    const showFirstBadge = ersterBesuch && isFirstCardOfFirstGroup && !done && !begonnen;
+    const showNextBadge = !ersterBesuch && anyTopicDone && nextSuggestion && topic.id === nextSuggestion.id && !done && !ueberarbeitet && !begonnen;
+    const kachelStatusKlasse = done
+      ? " topic-card--done"
+      : stand.art === "begonnen"
+        ? " topic-card--begonnen"
+        : stand.art === "teilweise"
+          ? " topic-card--teilweise"
+          : "";
+    /* Die Bildfläche erhält das freigegebene Motiv und das Themenpiktogramm. */
+    const bildHtml = kachelMotiv("thema", topic.id, getIconHtml(topic.icon || "start"));
+    const vorleseText = [topic.title + ".", topic.desc || "", stand.vorlesen].filter(Boolean).join(" ");
     return `
-    <div class="card-read-pair card-read-pair--topic">
-      <button type="button" class="topic-card topic-${escapeHtml(topic.id)}${done ? " topic-card--done" : ""}" style="${getTopicColorStyle(topic.id)}" onclick="renderTopicChoice('${escapeHtml(topic.id)}')">
-      ${showFirstBadge ? `<span class="topic-start-badge topic-start-badge--first">Fang hier an</span>` : ""}
-      ${showNextBadge ? `<span class="topic-start-badge">Dein nächstes Thema</span>` : ""}
-      ${ueberarbeitet ? `<span class="topic-start-badge">${escapeHtml(lernwegText("ueberarbeitetKurz"))}</span>` : ""}
+    <div class="card-read-pair card-read-pair--topic themenkachel">
+      <button type="button" class="topic-card topic-${escapeHtml(topic.id)} themenkachel-haupt${kachelStatusKlasse}" style="${getTopicColorStyle(topic.id)}" onclick="renderTopicChoice('${escapeHtml(topic.id)}')">
       ${done ? `<span class="topic-done-corner" aria-label="Geschafft" title="Geschafft">${pictoHtml("geschafft")}</span>` : ""}
-      <span class="topic-icon" aria-hidden="true">${getIconHtml(topic.icon || "start")}</span>
-      <span class="topic-title">${escapeHtml(topic.title)}</span>
-      <span class="topic-desc">${escapeHtml(topic.desc || "")}</span>
-      ${done ? `<span class="topic-done-badge">Geschafft</span>` : ""}
+      ${bildHtml}
+      <span class="themenkachel-koerper">
+        <span class="themenkachel-text-block">
+          ${showFirstBadge ? `<span class="topic-start-badge topic-start-badge--first">Fang hier an</span>` : ""}
+          ${showNextBadge ? `<span class="topic-start-badge">Dein nächstes Thema</span>` : ""}
+          ${ueberarbeitet ? `<span class="topic-start-badge">${escapeHtml(lernwegText("ueberarbeitetKurz"))}</span>` : ""}
+          <span class="topic-title themenkachel-titel">${escapeHtml(topic.title)}</span>
+          <span class="topic-desc themenkachel-text">${escapeHtml(topic.desc || "")}</span>
+          ${begonnen ? `<span class="topic-progress-badge topic-progress-badge--${stand.art}"><span class="lern-status-symbol" aria-hidden="true">${stand.symbol}</span> ${escapeHtml(stand.text)}</span>` : ""}
+          ${done ? `<span class="topic-done-badge"><span class="lern-status-symbol" aria-hidden="true">✓</span><span>Geschafft</span></span>` : ""}
+        </span>
+      </span>
       </button>
-      <button type="button" class="card-read-button" data-read-card-text="${escapeHtml(topic.title)}. ${escapeHtml(topic.desc || "")}" aria-label="Thema ${escapeHtml(topic.title)} vorlesen">
+      <button type="button" class="card-read-button" data-read-card-text="${escapeHtml(vorleseText)}" aria-label="${escapeHtml(topic.title)} vorlesen" title="${escapeHtml(topic.title)} vorlesen" aria-pressed="false">
         ${pictoHtml("vorlesen", "rb-ico")}
+        <span class="card-read-label">Vorlesen</span>
       </button>
     </div>
   `;};
@@ -8367,6 +11077,16 @@ function renderMenu() {
   /* Gruppen aufbauen; Themen ohne Gruppe landen sicherheitshalber am Ende */
   const grouped = new Set(TOPIC_GROUPS.flatMap(g => g.ids));
   const rest = topics.filter(t => !grouped.has(t.id));
+  const direktangebote = `
+      <section class="themen-direktangebote" aria-labelledby="themen-direktangebote-titel">
+        <h3 id="themen-direktangebote-titel">Direkt ausprobieren</h3>
+        <ul class="auswahlliste selbstlern-zeilen">
+          ${angebotsKachelHtml("Erste Schritte am Handy", "handy", "lernkreis/index.html?ex=es_handy", { darstellung: "zeile" })}
+          ${angebotsKachelHtml(MAIL_SCHREIBEN_TITEL, "mail", "#" + MAIL_SCHREIBEN_ROUTE, { darstellung: "zeile" })}
+          ${angebotsKachelHtml("Praktisch üben", "example", "#alltagssituationen", { darstellung: "zeile" })}
+          ${weiterLernen ? "" : angebotsKachelHtml("Dein Einstieg", "start", "renderEinstiegAuswahl()", { aktion: true, darstellung: "zeile" })}
+        </ul>
+      </section>`;
   const groupSections = TOPIC_GROUPS.map((g, gIdx) => {
     const groupTopics = g.ids.map(id => topics.find(t => t.id === id)).filter(Boolean);
     if (!groupTopics.length) return "";
@@ -8380,21 +11100,13 @@ function renderMenu() {
       <section class="topic-group" aria-label="Weitere Themen">
         <h3 class="topic-grid-title">Weitere Themen</h3>
         <div class="topic-grid">${rest.map(t => cardFor(t, false)).join("")}</div>
-      </section>` : "");
+      </section>` : "") + direktangebote;
 
   /* Lernweg-Auswahl: selbstbestimmt, freiwillig, jederzeit änderbar. */
   const learnModeCards = Object.keys(LEARN_MODES).map(key => {
     const m = LEARN_MODES[key];
     const active = learnMode === key;
-    return `
-      <button type="button" class="learn-mode-card${active ? " is-active" : ""}" aria-pressed="${active ? "true" : "false"}" onclick="chooseLearnMode('${key}')">
-        <span class="learn-mode-icon" aria-hidden="true">${getIconHtml(m.icon)}</span>
-        <span class="learn-mode-text">
-          <strong>${escapeHtml(m.title)}</strong>
-          <span>${escapeHtml(m.desc)}</span>
-        </span>
-        ${active ? `<span class="learn-mode-check" aria-hidden="true">✓</span>` : ""}
-      </button>`;
+    return angebotsKachelHtml(m.title, m.icon, `chooseLearnMode('${key}')`, { aktion: true, text: m.desc, aktiv: active });
   }).join("");
 
   let companionNote = "";
@@ -8426,7 +11138,7 @@ function renderMenu() {
     <section class="learn-mode-section" aria-label="Wie möchtest du lernen?">
       <h2 class="learn-mode-title">Wie möchtest du heute lernen?</h2>
       <p class="learn-mode-sub">Such dir etwas aus. Du kannst es jederzeit ändern.</p>
-      <div class="learn-mode-grid">${learnModeCards}</div>
+      <ul class="kachel-raster kachel-raster--angebote kachel-raster--drei">${learnModeCards}</ul>
       ${companionNote}
       <p class="learn-mode-hint"><span aria-hidden="true">ℹ️</span> Du musst dich nicht festlegen. Du kannst auch einfach ein Thema wählen und loslegen.</p>
     </section>`;
@@ -8435,36 +11147,22 @@ function renderMenu() {
   }
 
   /* Themen-Seite bewusst schlank: eine Hauptaufgabe – Thema wählen (CLT).
-     Üben, Wiederholen und Lernstand liegen unter „Mein Lernweg". */
+     Ergänzende Angebote sind als Zeilen unter den Themen erreichbar. */
   content.innerHTML = `
-    <section class="start-page start-page--themen">
-      <div class="start-top-strip">
-        ${/* Navigation 20.11.2026: „Lernen starten“ (Auswahl nach Situation) steht hier, seit die
-              alte Startseite entfällt – leise und nur, wenn es nichts zum Weiterlernen gibt. */""}
-        ${buildResumeLessonChip() || `<p class="resume-lesson-wrap"><button type="button" class="bedien-pikto review-chip" onclick="renderEinstiegAuswahl()">${pictoHtml("start")}<span>${escapeHtml(RUHIG_TEXT.starten)}</span></button></p>`}
-        ${buildToolRow()}
-      </div>
+    <section class="start-page start-page--themen" data-mineral-area="1">
+      <a class="seitenkopf-rueckweg start-bereich-zurueck" href="#selbstlern-app"><span aria-hidden="true">←</span> Zurück zur Selbstlern-App</a>
+      ${buildToolRow("", "Vorlesen")}
+      ${weiterLernen ? `<div class="wiedereinstieg-haftend" data-wiedereinstieg="themen">${weiterLernen}</div>` : ""}
       ${learnModeSection}
-      <h2 class="topic-grid-title">Wähle ein Thema</h2>
-      <p class="topic-grid-hint">Tippe auf ein Thema. Dann geht es los.</p>
+      <h2 class="themen-auswahl-titel sr-only">Themen</h2>
       <nav class="topic-group-links" aria-label="Themengruppen">
         ${TOPIC_GROUPS.map((g, i) => `<button type="button" class="topic-group-link" onclick="themenGruppeAnzeigen(${i})">${escapeHtml(g.title)}</button>`).join("")}
       </nav>
       ${/* Übersicht (06.10.2026): ohne großes Bild – die Themen selbst sind
             der Inhalt und stehen so ohne Scrollen oben. Die Figur bleibt im
             Bestand (assets/figures). */""}
+      ${BildMedien.uebersicht}
       ${groupSections}
-      <aside class="handy-portal-banner handy-portal-banner--kompakt" role="region" aria-label="Direkt ausprobieren">
-        <span class="handy-portal-banner-badge">Direkt ausprobieren</span>
-        <h2 class="handy-portal-banner-title">${escapeHtml(stufenUiText("direktTitel"))}</h2>
-        <p class="handy-portal-banner-desc">${escapeHtml(stufenUiText("direktText"))}</p>
-        <div class="handy-portal-banner-actions" role="group" aria-label="Direkte Einstiege ohne Thema">
-          <a class="handy-portal-banner-link handy-portal-banner-link--secondary" href="lernkreis/index.html?ex=es_handy">Erste Schritte am Handy</a>
-          <a class="handy-portal-banner-link handy-portal-banner-link--secondary" href="lernkreis/index.html?ex=tildas_samstag">Tildas Samstag (4 Folgen)</a>
-          <button type="button" class="handy-portal-banner-link handy-portal-banner-link--secondary" onclick="renderMailPostfach()">E-Mail-Postfach (7 Übungen)</button>
-          <button type="button" class="handy-portal-banner-link handy-portal-banner-link--secondary" onclick="renderHandyHub()">Alle 34 Handy-Übungen</button>
-        </div>
-      </aside>
     </section>
   `;
   focusContent();
@@ -8475,79 +11173,93 @@ function renderMenu() {
    Seite „Mein Lernweg": Lernstand, Wiederholen, Üben
    ============================================================ */
 
+/* V225: „Mein Lernweg“ ist eine Übersicht mit einer Hauptaktion und vier
+   Angeboten. Einzelheiten erscheinen erst nach der Auswahl (#lernweg:…).
+   Ohne Angabe bleibt beim Neuzeichnen die Ansicht aus der Adresse stehen. */
+const LERNWEG_ANSICHTEN = {
+  geuebt: ["Das habe ich geübt", "Hier siehst du, was du geübt hast."],
+  nachweise: ["Erfolgs-Heft und Urkunden", "Hier kannst du Urkunden ansehen und drucken."],
+  speicherung: ["Speicherung und Datenschutz", "Hier siehst du, was die App sich merkt."]
+};
+
 function renderMyPath(optionen = {}) {
+  clearAppHerkunft();
   stopReading();
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
+  const wunsch = optionen.ansicht ?? (location.hash.startsWith("#lernweg:") ? location.hash.slice("#lernweg:".length) : "");
+  const ansicht = Object.hasOwn(LERNWEG_ANSICHTEN, wunsch) ? wunsch : "";
+  const seite = ansicht ? LERNWEG_ANSICHTEN[ansicht][0] : "Mein Lernweg";
   currentTopicId = null;
   setProgressVisible(false);
   setBottomNavVisible(false);
-  setHeader("Sicher und selbstbestimmt im Internet", "Mein Lernweg", "Mein Lernweg", "Dein Lernstand", 0);
+  setHeader("Sicher und selbstbestimmt im Internet", seite, seite, "Dein Lernstand", 0);
   setActiveTab("lernweg");
-  setOrientation("Du bist auf der Seite: Mein Lernweg.");
-  rememberRoute("lernweg");
+  setOrientation(`Du bist auf der Seite: ${seite}.`, "lernweg", "var(--area-1)");
+  setzeKopfOrientierung(ansicht ? LERNWEG_ANSICHTEN[ansicht][1] : orientierungText("lernweg"));
+  rememberRoute(ansicht ? "lernweg:" + ansicht : "lernweg");
   showNav(false, false);
 
-  const doneCount = countDoneTopics();
+  const stufe = languageLevel || "leicht";
+  const lwTexte = LERNWEG_ORIENTIERUNG_TEXTE[stufe] || LERNWEG_ORIENTIERUNG_TEXTE.leicht;
+  const lernstandZeile = (titel, icon, aktion, text = "", stil = "") =>
+    angebotsKachelHtml(titel, icon, aktion, { aktion: true, aktiv: null, darstellung: "zeile", text, style: stil });
+  const lernstandListe = (zeilen) => `<ul class="auswahlliste selbstlern-zeilen lernstand-liste">${zeilen.join("")}</ul>`;
   const dailyKarte = buildDailyQuestionCard();
-
-  /* Lernstand-Anzeige (Bandura: sichtbare Erfolgserlebnisse) –
-     zeigt auch Erfolge aus dieser Sitzung, ohne dass etwas gespeichert wird */
-  const heroProgress = doneCount > 0
-    ? `<div class="hero-progress-row" role="region" aria-label="Dein Lernfortschritt">
-         <div class="hero-progress-numbers">
-           <span class="hero-progress-count" aria-live="polite">${doneCount}</span>
-           <span class="hero-progress-of">von ${topics.length} Themen geschafft</span>
-         </div>
-         <div class="hero-progress-track" role="progressbar" aria-valuenow="${doneCount}" aria-valuemin="0" aria-valuemax="${topics.length}" aria-label="${doneCount} von ${topics.length} Themen">
-           <div class="hero-progress-fill" style="width:${Math.round((doneCount/topics.length)*100)}%"></div>
-         </div>
-       </div>`
-    : "";
-
-  const handyGesamt = gesammelteHandyWege();
-  const handyDoneKeys = Object.keys(handyGesamt);
-  const handyAnzahl = typeof KURZWEGE === "object" && KURZWEGE ? Object.keys(KURZWEGE).length : 34;
-  const handyProgressHtml = handyDoneKeys.length > 0
-    ? `<div class="hero-progress-row" role="region" aria-label="Fortschritt im Übungs-Handy" style="margin-top:10px;">
-         <div class="hero-progress-numbers">
-           <span class="hero-progress-count" aria-live="polite">${handyDoneKeys.length}</span>
-           <span class="hero-progress-of">von ${handyAnzahl} Lernwegen im Handy geschafft</span>
-         </div>
-         <div class="hero-progress-track" role="progressbar" aria-valuenow="${handyDoneKeys.length}" aria-valuemin="0" aria-valuemax="${handyAnzahl}" aria-label="${handyDoneKeys.length} von ${handyAnzahl} Lernwegen im Handy">
-           <div class="hero-progress-fill" style="width:${Math.round((handyDoneKeys.length / handyAnzahl) * 100)}%"></div>
-         </div>
-       </div>`
-    : "";
-
-  const postfachGesamt = gesammeltePostfachWege();
-  const postfachDoneKeys = Object.keys(postfachGesamt);
-  const postfachAnzahl = typeof MAILBOX_SZENARIEN === "object" && MAILBOX_SZENARIEN ? Object.keys(MAILBOX_SZENARIEN).length : 7;
-  const postfachProgressHtml = postfachDoneKeys.length > 0
-    ? `<div class="hero-progress-row" role="region" aria-label="Fortschritt im E-Mail-Übungspostfach" style="margin-top:10px;">
-         <div class="hero-progress-numbers">
-           <span class="hero-progress-count" aria-live="polite">${postfachDoneKeys.length}</span>
-           <span class="hero-progress-of">von ${postfachAnzahl} E-Mail-Übungen geschafft</span>
-         </div>
-         <div class="hero-progress-track" role="progressbar" aria-valuenow="${postfachDoneKeys.length}" aria-valuemin="0" aria-valuemax="${postfachAnzahl}" aria-label="${postfachDoneKeys.length} von ${postfachAnzahl} E-Mail-Übungen">
-           <div class="hero-progress-fill" style="width:${Math.round((postfachDoneKeys.length / postfachAnzahl) * 100)}%"></div>
-         </div>
-       </div>`
-    : "";
-
-  /* Geschaffte Themen als Liste (Erfolg sichtbar machen) */
+  const handyErledigt = gueltigeHandyErledigt();
+  const postfachErledigt = gueltigePostfachErledigt(stufe);
   const doneTopics = topics.filter(t => isTopicDone(t.id));
-  const doneSection = doneTopics.length > 0
-    ? `<div class="review-chips">
-         ${doneTopics.map(t => `
-           <button type="button" class="review-chip" style="${getTopicColorStyle(t.id)}" onclick="renderTopicChoice('${escapeHtml(t.id)}')">
-             <span aria-hidden="true">✓</span>
-             <span>${escapeHtml(t.title)}</span>
-           </button>`).join("")}
-       </div>
-       <p class="topic-grid-hint" style="margin-top:12px;">
-         <button type="button" class="setting-big-button" onclick="printSuccessBook()">${pictoHtml("drucken")} Mein Erfolgs-Heft drucken</button>
-       </p>`
-    : `<p class="topic-grid-hint">Noch nichts. Das ist in Ordnung. Fang mit einem Thema an.</p>`;
+  const fortsetzung = gueltigeSelbstlernFortsetzung(true);
+  const begonneneThemen = topics
+    .map(t => ({ topic: t, stand: themaLernentwicklung(t.id, true) }))
+    .filter(x => x.stand.art === "begonnen" || x.stand.art === "teilweise");
+
+  /* Begonnene Themen sichtbar benennen (offene Fortsetzung oder einzelne bearbeitete Übungen) */
+  const begonnenSection = begonneneThemen.length > 0
+    ? `<section class="path-block lernstand-begonnen" aria-labelledby="lernweg-begonnen-titel">
+         <h2 class="lernweg-zone-titel" id="lernweg-begonnen-titel">${escapeHtml(lwTexte.begonnenTitel)}</h2>
+         <p class="topic-grid-hint">${escapeHtml(lwTexte.begonnenHinweis)}</p>
+         ${lernstandListe(begonneneThemen.map(({ topic: t, stand }) => lernstandZeile(t.title, t.icon || "themen",
+           `merkeHerkunft('thema-${t.id}', 'lernweg:geuebt'); renderTopicChoice('${t.id}')`,
+           stand.text.replace(/^Begonnen · /, ""), getTopicColorStyle(t.id))))}
+       </section>`
+    : "";
+
+  /* Bereits bearbeitete Angebote namentlich sichtbar machen (freiwillige Wiederholung) */
+  const hatBearbeitet = doneTopics.length > 0 || handyErledigt.length > 0 || postfachErledigt.length > 0;
+  const bearbeitetGruppen = [];
+  const bearbeitetGruppe = (titel, zeilen) => bearbeitetGruppen.push(`
+      <div class="lernstand-gruppe">
+        <h3 class="lernstand-untertitel">${escapeHtml(titel)}</h3>
+        ${lernstandListe(zeilen)}
+      </div>`);
+  if (doneTopics.length > 0) {
+    bearbeitetGruppe("Themen", doneTopics.map(t => lernstandZeile(t.title, t.icon || "themen",
+      `merkeHerkunft('thema-${t.id}', 'lernweg:geuebt'); renderTopicChoice('${t.id}')`, "", getTopicColorStyle(t.id))));
+  }
+  if (handyErledigt.length > 0) {
+    bearbeitetGruppe("Im Übungs-Handy", handyErledigt.map(w => {
+      const themaObj = w.thema ? getTopicById(w.thema) : null;
+      return lernstandZeile(w.name, "handy", `merkeHerkunft('handy:${w.id}', 'lernweg:geuebt'); startHandyWeg('${w.id}')`,
+        themaObj ? themaObj.title : "", themaObj ? getTopicColorStyle(themaObj.id) : "");
+    }));
+  }
+  if (postfachErledigt.length > 0) {
+    bearbeitetGruppe("E-Mails lesen und beantworten", postfachErledigt.map(p => {
+      const themaObj = p.thema ? getTopicById(p.thema) : null;
+      const klick = p.sammlung
+        ? `merkeHerkunft('${MAIL_SCHREIBEN_ROUTE}:${p.id}', 'lernweg:geuebt'); renderMailPostfach('${p.id}', { sammlung: true })`
+        : `merkeHerkunft('postfach:${p.id}', 'lernweg:geuebt'); renderMailPostfach('${p.id}')`;
+      return lernstandZeile(p.titel, "mail", klick, "", themaObj ? getTopicColorStyle(themaObj.id) : "");
+    }));
+  }
+
+  const bearbeitetSection = hatBearbeitet
+    ? `<section class="path-block lernstand-bearbeitet" aria-labelledby="lernweg-bearbeitet-titel">
+         <h2 class="lernweg-zone-titel" id="lernweg-bearbeitet-titel">${escapeHtml(lwTexte.bearbeitetTitel)}</h2>
+         <p class="topic-grid-hint">${escapeHtml(lwTexte.bearbeitetHinweis)}</p>
+         ${bearbeitetGruppen.join("")}
+       </section>`
+    : "";
 
   /* Wiederholungs-Erinnerung (verteiltes Lernen). Phase 4 C (Bericht 110): ein freiwilliges
      Angebot, keine Warnung – darum gleicher ruhiger Aufbau wie „Da bist du gerade“
@@ -8568,19 +11280,41 @@ function renderMyPath(optionen = {}) {
        </section>`
     : "";
 
-  /* Freiwillige Lernstand-Speicherung (KDG: nur lokal, ohne Namen).
-     Der Wiedereinstieg steht bewusst als EIGENE Zeile daneben: Er wird auch
-     ohne Lernstand gespeichert, und eine Zusage darf nur das versprechen,
-     was sie hält (T05, 21.09.2026). */
+  /* KONS-5.10: Gültige Fortsetzungsstelle als wichtigste Handlung hervorheben,
+     konsistent mit dem reduzierten Selbstlern-Einstieg (V160). */
+  const hierBistDu = fortsetzung
+    ? `<section class="path-block lernweg-weiter-block" aria-labelledby="lernweg-jetzt">
+         <h2 class="sr-only" id="lernweg-jetzt">${escapeHtml(lwTexte.weiterTitel)}</h2>
+         <button type="button" class="angebotskachel angebotskachel--thema selbstlern-weiter-kachel lernweg-weiter-kachel" style="${getTopicColorStyle(fortsetzung.topic.id)}" onclick="resumeLastLesson()">
+           <span class="angebotskachel-symbol" aria-hidden="true">${pictoHtml("lernweg")}</span>
+           <span class="angebotskachel-text-block">
+             <strong class="angebotskachel-titel">Weiter lernen</strong>
+             <span class="angebotskachel-text">${escapeHtml(fortsetzung.ort)}</span>
+           </span>
+         </button>
+       </section>`
+    : hatBearbeitet || begonneneThemen.length ? "" : `
+      <section class="path-block lernstand-leer">
+        <h2 class="lernweg-zone-titel">Hier kannst du anfangen</h2>
+        <ul class="auswahlliste selbstlern-zeilen lernweg-hauptzeile">${angebotsKachelHtml("Ein Thema lernen", "themen", "#themen", { darstellung: "zeile" })}</ul>
+        ${selbstlernZeilen([["Praktisch üben", "#alltagssituationen", "example"]])}
+      </section>`;
+
+  const wiederholen = doneTopics.length || schwereAufgaben(null).length
+    ? selbstlernZeilen([["Meine Fragen wiederholen", "#wiederholen", "wiederholen"]]) : "";
+
+  /* Der Lektionsort gehört zur Bedienung. Die Position in einer einzelnen
+     Übung gehört zum einwilligungsgebundenen Lernstand. Beide haben eigene Löschwege. */
   const resumeDelete = hasResumeData() ? `
       <div class="progress-consent">
         <p class="progress-consent-title">Dein Wiedereinstieg</p>
-        <p class="progress-consent-note">Die App merkt sich, wo du stehen geblieben bist, und ob du ein Thema kurz oder ausführlich liest. Das gehört nicht zum Lernstand. Auch das bleibt nur auf diesem Gerät.</p>
+        <p class="progress-consent-note">Die App merkt sich die Stelle in deiner Lektion. Sie merkt sich auch deine Wahl: kurzer oder langer Lernweg. Das bleibt auf diesem Gerät. Den Stand in einer einzelnen Übung speichert die App nur mit deiner Zustimmung.</p>
         <button type="button" class="utility-button" onclick="loeschenRueckfrage('wiedereinstieg', this)">Wiedereinstieg löschen</button>
       </div>` : "";
 
   let progressConsent = "";
-  const hatFortschritt = doneCount > 0 || handyDoneKeys.length > 0 || postfachDoneKeys.length > 0;
+  let speicherStand = "";
+  const hatFortschritt = hatBearbeitet;
   if (PK_BEREIT && PK.lernstandVerborgen()) {
     progressConsent = `
       <div class="progress-consent">
@@ -8588,241 +11322,96 @@ function renderMyPath(optionen = {}) {
         <button type="button" class="utility-button" onclick="loeschenRueckfrage('lernstand', this)">Lernstand löschen und nicht mehr merken</button>
       </div>${resumeDelete}`;
   } else if (isProgressEnabled()) {
+    speicherStand = "Die App merkt sich deinen Lernstand.";
     progressConsent = `
       <div class="progress-consent">
-        <p class="progress-consent-title">Du hast ${doneCount} von ${topics.length} Themen geschafft.${handyDoneKeys.length > 0 ? ` Im Übungs-Handy: ${handyDoneKeys.length} von ${handyAnzahl}.` : ""}${postfachDoneKeys.length > 0 ? ` Im E-Mail-Postfach: ${postfachDoneKeys.length} von ${postfachAnzahl}.` : ""}</p>
+        <p class="progress-consent-title">Die App merkt sich deinen Lernstand.</p>
         <p class="progress-consent-note">Der Lernstand wird nur auf diesem Gerät gespeichert. Ohne Namen.</p>
         ${pauseEinwilligungHtml()}
         <button type="button" class="utility-button" onclick="loeschenRueckfrage('lernstand', this)">Lernstand löschen und nicht mehr merken</button>
       </div>${resumeDelete}`;
   } else if (hatFortschritt) {
+    speicherStand = "Dein Lernstand gilt nur für diesen Besuch.";
     progressConsent = `
       <div class="progress-consent">
+        <p class="progress-consent-note">Dein Lernstand gilt nur für diesen Besuch.</p>
         <p class="progress-consent-title">Soll ich mir merken, was du geschafft hast?</p>
         <p class="progress-consent-note">${escapeHtml(WIEDERHOLEN_TEXT.einwilligung)}</p>
         <p class="progress-consent-note">Das wird nur auf diesem Gerät gespeichert. Ohne Namen. Du kannst es jederzeit löschen.</p>
-        <p class="progress-consent-note">Auch Antworten und Treffer einer unterbrochenen Runde werden gemerkt.</p>
+        <p class="progress-consent-note">Auch deine Stelle in einer einzelnen Übung wird gemerkt. Die App merkt sich auch deine Antworten und Treffer bei einer unterbrochenen Runde.</p>
         <button type="button" class="utility-button" onclick="toggleProgressSaving()">Ja, Lernstand merken</button>
       </div>${resumeDelete}`;
   } else {
+    speicherStand = "Dein Lernstand gilt nur für diesen Besuch.";
     progressConsent = `
       <div class="progress-consent">
-        <p class="progress-consent-note">Die Seite speichert deinen Lernstand nicht von allein. Du entscheidest das. Nach deinem ersten Thema fragen wir dich.</p>
+        <p class="progress-consent-note">Dein Lernstand gilt nur für diesen Besuch. Du kannst ihn nach einem Thema speichern.</p>
       </div>${resumeDelete}`;
   }
 
-  const readCardSvg = READ_CARD_SVG;
-
-  /* Drei benannte Blöcke statt eines Regals (Prüfbericht B6): Der Name der
-     Seite verspricht einen Weg – also muss sie zuerst sagen, wo die Person
-     gerade steht, dann was geschafft ist, dann was noch aussteht. Die
-     Übungsangebote sind danach klar nachgeordnet. */
-  const resumeChip = buildResumeLessonChip();
-  const vorschlag = getNextTopicSuggestion();
-  const hierBistDu = resumeChip
-    ? `<section class="path-block" aria-label="Da bist du gerade">
-         <h3 class="topic-grid-title">Da bist du gerade</h3>
-         ${resumeChip}
-       </section>`
-    : (vorschlag
-        ? `<section class="path-block" aria-label="Da bist du gerade">
-             <h3 class="topic-grid-title">Da bist du gerade</h3>
-             <p class="topic-grid-hint">${doneCount > 0 ? "Du hast gerade kein Thema offen." : "Du hast noch nicht angefangen."}</p>
-             <button type="button" class="path-next-button" style="${getTopicColorStyle(vorschlag.id)}" onclick="renderTopicChoice('${escapeHtml(vorschlag.id)}')">
-               <span class="path-next-icon" aria-hidden="true">${getIconHtml(vorschlag.icon || "start")}</span>
-               <span class="path-next-text">
-                 <span class="path-next-label">${doneCount > 0 ? "Dein nächstes Thema" : "Starte hier"}</span>
-                 <span class="path-next-title">${escapeHtml(vorschlag.title)}</span>
-               </span>
-             </button>
-           </section>`
-        : "");
-
-  /* Deine Karte: der Sammelstand. Steht bewusst oben beim Fortschritt und
-     nicht als weitere Kachel unter "Zusätzlich üben" – dort stehen schon
-     fünf gleichrangige Angebote, und keines sagt, wann es dran ist. */
-  const kz = (typeof regelZaehlung === "function") ? regelZaehlung() : null;
-  const karteBlock = !kz ? "" : `
-    <button type="button" class="karte-block" onclick="renderRegelKarte()">
-      <span class="karte-block-kopf">
-        <span class="karte-block-titel">Deine Karte</span>
-        <span class="karte-block-zahl">${kz.gefunden} <span>von ${kz.gesamt}</span></span>
-      </span>
-      <span class="karte-block-balken" aria-hidden="true">
-        <span class="karte-block-fuell" style="width:${Math.round((kz.gefunden / kz.gesamt) * 100)}%"></span>
-      </span>
-      <span class="karte-block-sub">${
-        kz.gefunden === 0
-          ? "Beim Üben sammelst du deine eigenen Regeln."
-          : (kz.gefunden < kz.gesamt
-              ? "Du hast " + kz.gefunden + " " + (kz.gefunden === 1 ? "Regel" : "Regeln") + " gesammelt." + (kz.sitzt > 0 ? " " + kz.sitzt + " davon hast du in 2 Themen erkannt." : "")
-              : (kz.sitzt < kz.gesamt
-                  ? "Alle Regeln gefunden. " + kz.sitzt + " davon hast du schon in 2 Themen erkannt."
-                  : "Alle Regeln hast du in 2 Themen erkannt. Deine Karte ist voll."))
-      }</span>
-    </button>`;
-
-  /* Was noch offen ist – in der Reihenfolge, in der die Themenseite es zeigt. */
-  const offeneTopics = getTopicsInDisplayOrder().filter(t => !isTopicDone(t.id));
-  const offenSection = offeneTopics.length > 0
-    ? `<details class="path-block path-details">
-         <summary class="path-details-summary">${FUEHRUNG_TEXT.offenAuf} <span class="path-details-zahl">${offeneTopics.length === 1 ? "1 Thema" : offeneTopics.length + " Themen"}</span></summary>
-         <p class="topic-grid-hint">${offeneTopics.length === 1 ? "Noch 1 Thema. Fast geschafft." : "Noch " + offeneTopics.length + " Themen. Du musst nicht alle machen."}</p>
-         <div class="review-chips">
-           ${offeneTopics.map(t => `
-             <button type="button" class="review-chip review-chip--open" style="${getTopicColorStyle(t.id)}" onclick="renderTopicChoice('${escapeHtml(t.id)}')">
-               <span aria-hidden="true">${getIconHtml(t.icon || "start")}</span>
-               <span>${escapeHtml(t.title)}</span>
-             </button>`).join("")}
-         </div>
-       </details>`
-    : "";
+  let inhalt;
+  if (ansicht === "geuebt") {
+    inhalt = begonnenSection || bearbeitetSection ? begonnenSection + bearbeitetSection : `
+      <section class="path-block lernstand-leer">
+        <p>Du hast noch nichts geübt.</p>
+        ${selbstlernZeilen([["Ein Thema lernen", "#themen", "themen"], ["Praktisch üben", "#alltagssituationen", "example"]])}
+      </section>`;
+  } else if (ansicht === "nachweise") {
+    inhalt = doneTopics.length ? `
+      ${buildGrandFinish()}
+      <ul class="auswahlliste selbstlern-zeilen">
+        ${angebotsKachelHtml("Mein Erfolgs-Heft drucken", "drucken", "printSuccessBook()", { aktion: true, aktiv: null, darstellung: "zeile" })}
+        ${doneTopics.map(t => angebotsKachelHtml("Urkunde für " + t.title, t.icon, `renderCertificate('${t.id}')`, { aktion: true, aktiv: null, darstellung: "zeile" })).join("")}
+      </ul>` : `
+      <section class="path-block lernstand-leer">
+        <p>Nach einem Thema bekommst du hier deine Urkunde.</p>
+        ${selbstlernZeilen([["Ein Thema lernen", "#themen", "themen"]])}
+      </section>`;
+  } else if (ansicht === "speicherung") {
+    /* Die vollständigen Angaben und alle Verwaltungsfunktionen (§14). */
+    inhalt = `${progressConsent}
+      <a class="utility-button" href="datenschutz.html#lernstand">Datenschutz zum Lernstand</a>`;
+  } else {
+    /* Der Speicher-Zustand bleibt offen sichtbar (§14). Ist das Löschen
+       fehlgeschlagen, steht auch die Verwaltung gleich hier. */
+    const stelle = hasResumeData() && !isProgressEnabled() ? " Die App merkt sich die Stelle in deiner Lektion." : "";
+    const speicherung = speicherStand ? `
+        <p class="lernweg-speicherstand">${escapeHtml(speicherStand + stelle)}</p>
+        ${selbstlernZeilen([["Speicherung ansehen und ändern", "#lernweg:speicherung", "data"]])}`
+      : progressConsent;
+    inhalt = `
+      <section class="lernweg-zone" aria-labelledby="lernweg-zone-stand">
+        <h2 class="lernweg-zone-titel sr-only" id="lernweg-zone-stand">Mein Lernweg</h2>
+        ${hierBistDu}
+        ${selbstlernTueren([
+          ["Das habe ich geübt", "#lernweg:geuebt", "exercise"],
+          ["Meine Ziele", "mein-lernweg.html", "person", "Mein Lernprofil"],
+          ["Meine Regel-Karte", "#meine-karte", "remember"],
+          ["Erfolgs-Heft und Urkunden", "#lernweg:nachweise", "geschafft"]
+        ], "Meine Angebote")}
+      </section>
+      ${reviewSection || wiederholen || dailyKarte ? `
+      <section class="lernweg-zone" aria-labelledby="lernweg-zone-ueben">
+        <h2 class="lernweg-zone-titel" id="lernweg-zone-ueben">Möchtest du etwas wiederholen?</h2>
+        ${reviewSection}
+        ${wiederholen}
+        ${dailyKarte ? `<details id="lernweg-tagesfrage" class="path-block path-details"><summary class="path-details-summary" id="lernweg-tagesfrage-kopf">Deine Frage für heute</summary>${dailyKarte}</details>` : ""}
+      </section>` : ""}
+      <section class="lernweg-zone" aria-labelledby="lernweg-zone-datenschutz">
+        <h2 class="lernweg-zone-titel" id="lernweg-zone-datenschutz">Speicherung und Datenschutz</h2>
+        ${speicherung}
+      </section>`;
+  }
 
   content.innerHTML = `
-    <section class="start-page start-page--lernweg">
+    <section class="start-page start-page--lernweg" data-mineral-area="1">
+      ${ansicht ? rueckwegHtml(null, "#lernweg", "Zurück zu Mein Lernweg") : rueckwegHtml(null, "#selbstlern-app", "Zurück zur Selbstlern-App")}
       ${buildToolRow()}
-      <h2 class="topic-grid-title">Mein Lernweg</h2>
-      <nav class="lernweg-switch" aria-label="Ansichten unter Mein Lernweg">
-        <span class="lernweg-switch-item is-active" aria-current="page">Fortschritt, Regeln &amp; Üben</span>
-        <a class="lernweg-switch-item" href="mein-lernweg.html">Mein Lernprofil (druckbar)</a>
-      </nav>
-      ${roleFigure("lernweg")}
-      ${hierBistDu}
-      ${buildGrandFinish()}
-
-      ${/* Befund 3 (21.09.2026): Der aktuelle Schritt steht oben und allein.
-            Fortschritts-Balken und „Deine Karte" bleiben offen sichtbar –
-            beide sind eine Zeile und zeigen auf einen Blick den Stand
-            (Bandura: sichtbare Erfolgserlebnisse, §3). Die drei LANGEN
-            Listen dahinter – Bearbeitetes, offene Themen, zusätzliche
-            Übungen – sind zugeklappt, damit die nächste Handlung vor
-            ihnen erreichbar bleibt.
-            Die Zahl steht in der Zusammenfassungs-Zeile und ist damit
-            auch im zugeklappten Zustand les- und hörbar. */""}
-      ${heroProgress}
-      ${handyProgressHtml}
-      ${postfachProgressHtml}
-      ${karteBlock}
-      ${/* Phase 2.2 (Bericht 108): Das Angebot steht offen, nicht mehr im zugeklappten
-            Bereich „Geschafft“ – es erscheint nur, wenn etwas zum Wiederholen da ist. */""}
-      ${reviewSection}
-      ${/* Navigation 20.11.2026: Frage des Tages zum Wiederholen (§12), vorher nur auf der alten Startseite */""}
-      ${dailyKarte ? `<details class="path-block path-details"><summary class="path-details-summary">Deine Frage für heute</summary>${dailyKarte}</details>` : ""}
-
-      <details class="path-block path-details">
-        <summary class="path-details-summary">${FUEHRUNG_TEXT.geschafftAuf} <span class="path-details-zahl">${doneCount} von ${topics.length}</span></summary>
-        ${doneSection}
-      </details>
-
-      ${offenSection}
-
-      <details class="practice-section path-block path-details">
-        <summary class="path-details-summary">${FUEHRUNG_TEXT.uebenAuf}</summary>
-        <p class="topic-grid-hint">Hier kannst du üben. Ganz ohne Druck.</p>
-        <div class="action-grid practice-grid">
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="renderHandyHub()">
-              <span class="action-icon" aria-hidden="true">${getIconHtml("handy")}</span>
-              <span class="action-text">
-                <span class="action-title">Übungs-Handy</span>
-                <span class="action-desc">Alle 34 Lernwege am Handy üben.</span>
-              </span>
-            </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="Übungs-Handy. Alle 34 Lernwege am Handy üben." aria-label="Übungs-Handy vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="startBigQuiz()">
-            <span class="action-icon" aria-hidden="true">${getIconHtml("quiz")}</span>
-            <span class="action-text">
-              <span class="action-title">Das große Quiz</span>
-              <span class="action-desc">Fragen aus allen Themen.</span>
-            </span>
-          </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="Das große Quiz. Fragen aus allen Themen." aria-label="Das große Quiz vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="startRepeatQuiz()">
-            <span class="action-icon" aria-hidden="true">${getIconHtml("wiederholen")}</span>
-            <span class="action-text">
-              <span class="action-title">Wiederholen</span>
-              <span class="action-desc">Fragen aus deinen Themen.</span>
-            </span>
-          </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="Wiederholen. Fragen aus deinen Themen." aria-label="Wiederholen vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="renderMailPostfach()">
-            <span class="action-icon" aria-hidden="true">${getIconHtml("mail")}</span>
-            <span class="action-text">
-              <span class="action-title">E-Mail-Übungspostfach</span>
-              <span class="action-desc">E-Mails prüfen und beantworten.</span>
-            </span>
-          </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="E-Mail-Übungspostfach. E-Mails prüfen und beantworten." aria-label="E-Mail-Übungspostfach vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="startTrainingInbox()">
-            <span class="action-icon" aria-hidden="true">${getIconHtml("message")}</span>
-            <span class="action-text">
-              <span class="action-title">Trainings-Postfach</span>
-              <span class="action-desc">Trick oder echt? Gefahrlos üben.</span>
-            </span>
-          </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="Trainings-Postfach. Trick oder echt? Gefahrlos üben." aria-label="Trainings-Postfach vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-          <div class="card-read-pair card-read-pair--action">
-            <button type="button" class="action-card" onclick="renderAllMemoryCards()">
-            <span class="action-icon" aria-hidden="true">${getIconHtml("remember")}</span>
-            <span class="action-text">
-              <span class="action-title">Alle Merk-Karten</span>
-              <span class="action-desc">Alle Regeln ansehen.</span>
-            </span>
-          </button>
-            <button type="button" class="card-read-button card-read-button--path" data-read-card-text="Alle Merk-Karten. Alle Regeln ansehen." aria-label="Alle Merk-Karten vorlesen">${readCardSvg} Vorlesen</button>
-          </div>
-        </div>
-      </details>
-
-      ${(() => {
-        const sliState = (typeof readSliSessionState === "function") ? readSliSessionState() : null;
-        const ml = sliState && sliState.meinLernweg ? sliState.meinLernweg : null;
-        const zielNamen = {
-          ds1: "App-Rechte in Ruhe prüfen",
-          fb2: "Fremde Anfragen abklären",
-          be_sp1: "Bei Betrug ruhig reagieren",
-          wa_ruhe: "Ruhe in Gruppen einstellen",
-          begleiten_ueben: "Begleiten ohne Abnehmen"
-        };
-        const gewaehlteZiele = ml && Array.isArray(ml.goals)
-          ? ml.goals.map((id) => zielNamen[id] || id).filter(Boolean)
-          : [];
-        const probiertZahl = ml && Array.isArray(ml.ausprobiert) ? ml.ausprobiert.length : 0;
-        const koennenZahl = ml && ml.checked && typeof ml.checked === "object"
-          ? Object.values(ml.checked).filter(Boolean).length : 0;
-        const zusammenfassung = [];
-        if (gewaehlteZiele.length) zusammenfassung.push("Ziele: " + gewaehlteZiele.join(", "));
-        if (probiertZahl) zusammenfassung.push(probiertZahl + " Übung" + (probiertZahl === 1 ? "" : "en") + " in dieser Sitzung angesehen");
-        if (koennenZahl) zusammenfassung.push(koennenZahl + (koennenZahl === 1 ? " Punkt" : " Punkte") + " in Mein Lernprofil markiert");
-        const standHtml = zusammenfassung.length
-          ? `<p class="topic-grid-hint">${escapeHtml(zusammenfassung.join(" · "))}</p>`
-          : `<p class="topic-grid-hint">${escapeHtml(stufenUiText("koennenHinweis"))}</p>`;
-        return `
-          <section class="path-block koennen-heft-link-block" aria-label="Mein Lernprofil: Ziele, Aktivitäten und Einschätzung">
-            <h3>Mein Lernprofil: Ziele, Aktivitäten &amp; Einschätzung</h3>
-            ${standHtml}
-            <div class="certificate-actions">
-              <a class="nav-button primary" href="mein-lernweg.html">${escapeHtml(stufenUiText("koennenKnopf"))}</a>
-            </div>
-          </section>`;
-      })()}
-
-      ${/* Der Lernstand-Zustand bleibt offen sichtbar (§14): Wer wissen
-            will, ob etwas gespeichert wird, soll es sehen, ohne etwas
-            aufklappen zu müssen. */""}
-      ${progressConsent}
+      ${ansicht ? `<div class="lernweg-zone">${inhalt}</div>` : inhalt}
     </section>
   `;
-  if (optionen.fokus !== false) focusContent();
+  stelleMerken(() => renderMyPath({ ansicht }));
+  focusContent({ fokus: optionen.fokus !== false });
   renderLegalFooter();
 }
 
@@ -8861,7 +11450,7 @@ function printSuccessBook() {
     seiten +
     `<p class="heft-fuss">Alex &amp; Tilda · Eine Plattform, die mit Menschen wächst.</p>` +
     `</body></html>`;
-  const w = window.open("", "_blank");
+  const w = persoenlichesDruckfensterOeffnen();
   if (!w) return;
   w.document.write(html);
   w.document.close();
@@ -8896,7 +11485,7 @@ function printGrandCertificate() {
     `<p class="datum">Geschafft am ${datum}</p>` +
     `<p class="fuss">Alex &amp; Tilda · Eine Plattform, die mit Menschen wächst.</p>` +
     `</div></body></html>`;
-  const w = window.open("", "_blank");
+  const w = persoenlichesDruckfensterOeffnen();
   if (!w) return;
   w.document.write(html);
   w.document.close();
@@ -8925,6 +11514,10 @@ function buildGrandFinish() {
    Hilfe-Seite (27.09.2026). Fokus auf den Bereich, damit Tastatur und
    Vorlesen dort weitermachen. */
 function zurMeinung() {
+  if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) {
+    rememberRoute("hilfe:meinung");
+    return renderProfilePicker();
+  }
   renderHelpPage();
   const ziel = document.getElementById("meinung");
   if (!ziel) return;
@@ -8943,18 +11536,25 @@ function renderHelpPage() {
   setBottomNavVisible(false);
   setHeader("Sicher und selbstbestimmt im Internet", "Hilfe", "Hilfe", "Du kannst Hilfe holen", 0);
   setActiveTab("hilfe");
-  setOrientation("Du bist auf der Seite: Hilfe.");
+  setOrientation("Du bist auf der Seite: Hilfe.", "help", "var(--area-3)");
+  setzeKopfOrientierung(orientierungText("hilfeAllgemein"));
   rememberRoute("hilfe");
   showNav(false, false);
 
+  const hilfeHerkunft = herkunftFuer("hilfe");
   content.innerHTML = `
-    <section class="start-page start-page--hilfe" data-readable="true">
-      ${buildToolRow(true)}
-      <h2 class="topic-grid-title">Hilfe</h2>
-      <p class="topic-grid-hint">Du wählst deine Hilfe.</p>
+    <section class="start-page start-page--hilfe" data-mineral-area="3" data-readable="true">
+      ${hilfeHerkunft ? rueckwegHtml(null, hilfeHerkunft.hash, hilfeHerkunft.text) : ""}
+      ${buildToolRow()}
       ${/* Übersicht (06.10.2026): Der Notfall steht auch hier, immer mit
             demselben Satz wie im Thema „Hilfe bei Problemen“ (§2, H1). */""}
       <p class="hilfe-notfall bedien-pikto">${pictoHtml("anruf")}<span>Jemand ist in Gefahr? Dann ruf sofort 110 oder 112.</span></p>
+      <section aria-labelledby="hilfe-bei-vorfall">
+        <h2 id="hilfe-bei-vorfall">Ist dir im Internet etwas passiert?</h2>
+        <ul class="auswahlliste">
+          ${angebotsKachelHtml("Hilfe bekommen", "help", "#hilfe-bekommen", { darstellung: "zeile" })}
+        </ul>
+      </section>
       ${buildResumeLessonChip()}
       <div class="support-help-grid">
         <details class="support-help-card hilfe-anliegen">
@@ -8992,7 +11592,7 @@ function renderHelpPage() {
           <ul>
             <li>Das ist nicht deine Schuld.</li>
             <li>Sprich mit einer Person, der du vertraust.</li>
-            <li>Es gibt das Thema: Hilfe bei Problemen. Dort steht mehr.</li>
+            <li>Es gibt das Thema: <a href="#thema-hilfe">Hilfe bei Problemen</a>. Dort steht mehr.</li>
           </ul>
         </details>
       </div>
@@ -9000,10 +11600,10 @@ function renderHelpPage() {
       <details class="hilfe-anliegen hilfe-werkzeuge">
         <summary>Piktogramme und Pause</summary>
         ${roleFigure("hilfe")}
-        <div class="help-page-actions">
-          <button type="button" class="setting-big-button" onclick="showSymbolHelp()">Piktogramme erklären</button>
-          <button type="button" class="bedien-pikto setting-big-button" onclick="showPauseOverlay()">${pictoHtml("pause")}<span>Pause machen</span></button>
-        </div>
+        <ul class="kachel-raster kachel-raster--angebote kachel-raster--paar" style="margin-top:10px;">
+          ${angebotsKachelHtml("Piktogramme erklären", "lesen", "showSymbolHelp()", { aktion: true })}
+          ${angebotsKachelHtml("Pause machen", "pause", "showPauseOverlay()", { aktion: true })}
+        </ul>
       </details>
 
       ${/* Übersicht (06.10.2026): Der allgemeine Hilfe-Hinweis steht nur
@@ -9017,6 +11617,7 @@ function renderHelpPage() {
         <p>Du kannst diese Lern-Seite prüfen.</p>
         <p>Sag uns: Was ist gut? Was ist schwer?</p>
         <p>Es gibt kein richtig und kein falsch.</p>
+        <p><a class="bedien-pikto" href="mein-alltagsfall.html">${pictoHtml("drucken")}<span>Mein Alltagsfall ausdrucken</span></a></p>
         <div class="feedback-felder">
           <label for="fb-gut">Was ist gut?</label>
           <textarea id="fb-gut" rows="2"></textarea>
@@ -9038,15 +11639,6 @@ function renderHelpPage() {
         ${buildMenuExplainList()}
       </details>
 
-      <section class="hilfe-anliegen hilfe-unterstuetzung" aria-label="Weitere Hilfe, Begleitung und Schulung">
-        <h3>Weitere Hilfe, Begleitung &amp; Schulung ${sectionReadChip("Weitere Hilfe, Begleitung und Schulung")}</h3>
-        <p class="settings-explain">${escapeHtml(stufenUiText("hilfeUnterstuetzungText"))}</p>
-        <div class="help-page-actions">
-          <a class="setting-big-button" href="lernkreis/index.html?ex=be_sp1">Schon passiert: Schritt für Schritt handeln</a>
-          <a class="setting-big-button" href="testfassung.html#begleiten">Lernen begleiten: Kompass &amp; Begleit-Karten</a>
-          <a class="setting-big-button" href="testfassung.html#digital-begleiter">Digital-Begleiter*innen: Schulung &amp; Übung</a>
-        </div>
-      </section>
     </section>
   `;
   focusContent();
@@ -9068,6 +11660,23 @@ async function setSharedFromSettings(shared) {
   renderSettingsPage();
 }
 
+/* V225 (V222 Paket 5): die sieben Zugänge in drei verständlichen Gruppen. */
+const EINSTELLUNG_GRUPPEN = [
+  ["Lesen und Anzeigen", [["sprache", "Sprache"], ["schrift", "Schrift"], ["vorlesen", "Vorlesen und Lesehilfen"], ["farben", "Hell oder Dunkel"]]],
+  ["Lernen", [["lernform", "Lernform"], ["hilfen", "Hilfen beim Üben"]]],
+  ["Weitere Bedienung", [["bewegung", "Töne und Bewegung"]]]
+];
+
+function zeigeEinstellAbschnitt(knopf) {
+  const panel = content.querySelector("#weitere-einstellungen");
+  const ziel = document.getElementById("einstell-" + knopf.dataset.abschnitt)?.querySelector("h3");
+  if (!panel || !ziel) return;
+  panel.open = true;
+  ziel.tabIndex = -1;
+  ziel.focus();
+  ziel.scrollIntoView({ block: "start" });
+}
+
 function renderSettingsPage() {
   stopReading();
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
@@ -9076,7 +11685,8 @@ function renderSettingsPage() {
   setBottomNavVisible(false);
   setHeader("Sicher und selbstbestimmt im Internet", "Einstellungen", "Einstellungen", "Stell dir alles passend ein", 0);
   setActiveTab("einstellungen");
-  setOrientation("Du bist auf der Seite: Einstellungen.");
+  setOrientation("Du bist auf der Seite: Einstellungen.", "einstellungen", "var(--area-1)");
+  setzeKopfOrientierung(orientierungText("einstellungen"));
   rememberRoute("einstellungen");
   showNav(false, false);
 
@@ -9084,7 +11694,6 @@ function renderSettingsPage() {
      Eintrag heißt: Die Person hat hier noch nicht selbst gewählt. */
   const sliJetzt = readSliSessionState();
   const umgebung = (sliJetzt && sliJetzt.voreinstellung) || "unterstuetzt";
-  const UMGEBUNG_TEXT = { gefuehrt: "Zeig mir jeden Schritt.", unterstuetzt: "Gib mir Hilfen dazu.", frei: "Ich probiere selbst." };
   const vorGeraet = PK_BEREIT ? !PK.geraetGewaehlt() : false;
   const vor = {
     sprache: !languageChosen,
@@ -9093,7 +11702,7 @@ function renderSettingsPage() {
     tempo: pGet(READ_TEMPO_KEY) === null,
     farben: pGet(APP_THEME_KEY) === null && !sliNutzerFeld("thema"),
     geraet: vorGeraet,
-    umgebung: !sliNutzerFeld("voreinstellung") && Object.prototype.hasOwnProperty.call(UMGEBUNG_TEXT, umgebung)
+    umgebung: !sliNutzerFeld("voreinstellung") && Object.hasOwn(SLI_UMGEBUNG_TEXT, umgebung)
   };
 
   const activeProfile = getActiveProfile();
@@ -9128,18 +11737,28 @@ function renderSettingsPage() {
     standard: "Sprache, Lernform, Schriftgröße, Bewegung und Farben gelten für dein aktives Profil sowie im offenen Tab im Übungs-Handy und auf den Seiten „So lerne ich“. Die Hilfen beim Üben und die Töne gelten nur sitzungsbezogen in diesem Tab. Vorlesen und Lesehilfen gelten profilbezogen in der Lern-App. Die Einstellung unter „Dieses Gerät“ gilt geräteweit."
   };
   const geltungHinweis = EINSTELLUNGEN_GELTUNG_TEXT[languageLevel] || EINSTELLUNGEN_GELTUNG_TEXT.leicht;
+  const weitere = content.querySelector("#weitere-einstellungen");
+  const weitereOffen = weitere?.open;
+  const aktiverKnopf = weitere?.contains(document.activeElement) && document.activeElement.getAttribute("onclick");
 
   content.innerHTML = `
     <section class="start-page start-page--einstellungen" data-readable="true">
       ${buildToolRow()}
-      <h2 class="topic-grid-title">Einstellungen</h2>
       ${roleFigure("einstellungen")}
-      <p class="topic-grid-hint">Hier kannst du vieles einstellen. So passt die Seite gut zu dir.</p>
-      <p class="topic-grid-hint" id="settingsScopeHint">${escapeHtml(geltungHinweis)}</p>
-      ${buildResumeLessonChip()}
+      <div class="settings-gruppen">
+        ${EINSTELLUNG_GRUPPEN.map(([gruppe, eintraege], i) => `<section aria-labelledby="einstell-gruppe-${i}">
+          <h2 class="lernweg-zone-titel" id="einstell-gruppe-${i}">${escapeHtml(gruppe)}</h2>
+          <div class="settings-kurzwege">
+            ${eintraege.map(([id, label]) => `<button type="button" class="setting-big-button" data-abschnitt="${id}" onclick="zeigeEinstellAbschnitt(this)">${escapeHtml(label)}</button>`).join("")}
+          </div>
+        </section>`).join("")}
+      </div>
 
-      <section class="settings-page-section" aria-label="1. Sprache">
-        <h3>1. Sprache ${sectionReadChip("Sprache")}</h3>
+      <details id="weitere-einstellungen" class="path-block path-details"${weitereOffen ? " open" : ""}>
+        <summary class="path-details-summary">Weitere Einstellungen</summary>
+      <p class="topic-grid-hint" id="settingsScopeHint">${escapeHtml(geltungHinweis)}</p>
+      <section class="settings-page-section" id="einstell-sprache" aria-label="Sprache">
+        <h3>Sprache ${sectionReadChip("Sprache")}</h3>
         <p class="settings-explain">Du liest gerade: <strong>${escapeHtml(LANGUAGE_LABEL[languageLevel])}</strong>. Sprache, Lernform und Hilfen stellst du unabhängig voneinander ein.</p>
         <div class="settings-toggle-row">
           <button type="button" class="setting-big-button" onclick="renderLanguageChoice('${escapeHtml(languageLevel)}')">Sprache wechseln</button>
@@ -9151,8 +11770,8 @@ function renderSettingsPage() {
         </div>
       </section>
 
-      <section class="settings-page-section" aria-label="2. Lernform">
-        <h3>2. Lernform ${sectionReadChip("Lernform")}</h3>
+      <section class="settings-page-section" id="einstell-lernform" aria-label="Lernform">
+        <h3>Lernform ${sectionReadChip("Lernform")}</h3>
         <p class="settings-explain">${escapeHtml(stufenUiText("lernformErklaerung"))}</p>
         <div class="settings-toggle-row settings-lernform" role="group" aria-label="Lernform wählen">
           <button type="button" class="setting-big-button bedien-pikto" aria-pressed="${wirksameLernform() === "allein" ? "true" : "false"}"${voreinstellungBezug(vor.lernform, "vorLernform")} onclick="setSliLernform('allein')">${pictoHtml("person")}<span>Allein</span></button>
@@ -9162,8 +11781,8 @@ function renderSettingsPage() {
         ${vor.lernform ? voreinstellungZeile("vorLernform", "Allein") : ""}
       </section>
 
-      <section class="settings-page-section" aria-label="3. Zusätzliche Hilfen">
-        <h3>3. Zusätzliche Hilfen: Schrift ${sectionReadChip("Schrift")}</h3>
+      <section class="settings-page-section" id="einstell-schrift" aria-label="Schrift">
+        <h3>Schrift ${sectionReadChip("Schrift")}</h3>
         <p class="settings-explain">Du kannst die Schrift größer oder kleiner machen.</p>
         <div class="settings-toggle-row" role="group" aria-label="Schriftgröße ändern">
           <button type="button" class="setting-big-button font-btn font-btn-decrease" onclick="changeFontSize(-1)" aria-label="Schrift kleiner" ${fontSizeStep === 0 ? "disabled" : ""}>A− kleiner</button>
@@ -9171,7 +11790,7 @@ function renderSettingsPage() {
         </div>
       </section>
 
-      <section class="settings-page-section" aria-label="Zusätzliche Hilfen: Vorlesen">
+      <section class="settings-page-section" id="einstell-vorlesen" aria-label="Vorlesen und Lesehilfen">
         <h3>Vorlesen und Lesehilfen ${sectionReadChip("Vorlesen")}</h3>
         <p class="settings-explain">Soll jede Seite automatisch vorgelesen werden?</p>
         <div class="settings-toggle-row" role="group" aria-label="Automatisch vorlesen">
@@ -9188,7 +11807,7 @@ function renderSettingsPage() {
         ${buildLesehilfenSettings()}
       </section>
 
-      <section class="settings-page-section" aria-label="Farben: Hell oder Dunkel">
+      <section class="settings-page-section" id="einstell-farben" aria-label="Farben: Hell oder Dunkel">
         <h3>Hell oder Dunkel ${sectionReadChip("Hell oder Dunkel")}</h3>
         <p class="settings-explain">${escapeHtml(stufenUiText("farbenText"))}</p>
         <div class="settings-toggle-row" role="group" aria-label="Farb-Modus wählen">
@@ -9198,35 +11817,54 @@ function renderSettingsPage() {
         ${vor.farben ? voreinstellungZeile("vorFarben", appTheme === "dark" ? "Dunkel" : "Hell") : ""}
       </section>
 
-      <section class="settings-page-section" aria-label="Töne und Bewegung">
+      <section class="settings-page-section" id="einstell-bewegung" aria-label="Töne und Bewegung">
         <h3>Töne und Bewegung ${sectionReadChip("Töne und Bewegung")}</h3>
-        <p class="settings-explain">Du kannst Töne anschalten oder ausschalten. Das Gleiche geht mit Bewegungen.</p>
+        <p class="settings-explain">Du kannst Töne anschalten oder ausschalten. Beim Bewegen kannst du das Tempo wählen.</p>
         <div class="settings-toggle-row">
           <button type="button" class="setting-big-button sound-toggle" onclick="toggleSound()">Töne</button>
           <button type="button" class="setting-big-button motion-toggle" onclick="toggleMotion()">Bewegung</button>
         </div>
+        <div class="settings-toggle-row" role="group" aria-label="Wie soll sich die Seite bewegen?" style="margin-top:10px;flex-wrap:wrap;">
+          <button type="button" class="setting-big-button" data-motion-tempo="standard" aria-pressed="${(motionEnabled && motionSpeed === "standard") ? "true" : "false"}" onclick="setMotionTempo('standard')">Standard</button>
+          <button type="button" class="setting-big-button" data-motion-tempo="ruhig" aria-pressed="${!motionEnabled ? "true" : "false"}" onclick="setMotionTempo('ruhig')">Ohne Bewegung</button>
+          <button type="button" class="setting-big-button" data-motion-tempo="schneller" aria-pressed="${(motionEnabled && motionSpeed === "schneller") ? "true" : "false"}" onclick="setMotionTempo('schneller')">Etwas schneller</button>
+          <button type="button" class="setting-big-button" data-motion-tempo="sanft" aria-pressed="${(motionEnabled && motionSpeed === "sanft") ? "true" : "false"}" onclick="setMotionTempo('sanft')">Sanft</button>
+          <button type="button" class="setting-big-button" data-motion-tempo="langsam" aria-pressed="${(motionEnabled && motionSpeed === "langsam") ? "true" : "false"}" onclick="setMotionTempo('langsam')">Langsam</button>
+          <button type="button" class="setting-big-button" data-motion-tempo="sehr-langsam" aria-pressed="${(motionEnabled && motionSpeed === "sehr-langsam") ? "true" : "false"}" onclick="setMotionTempo('sehr-langsam')">Sehr langsam</button>
+        </div>
       </section>
 
-      <section class="settings-page-section" aria-label="Hilfen beim Üben (gelten für diese Sitzung)">
-        <h3>Hilfen beim Üben (gelten für diese Sitzung) ${sectionReadChip("Hilfen beim Üben")}</h3>
-        <p class="settings-explain">Diese Hilfen gelten beim Üben im Übungs-Handy. Sie gelten nur für diesen Tab. Die App speichert sie nicht dauerhaft.</p>
-        <div class="settings-toggle-row" role="group" aria-label="Anleitung im Übungs-Handy">
+      <section class="settings-page-section" id="einstell-hilfen" aria-labelledby="einstell-hilfen-titel">
+        <h3><span id="einstell-hilfen-titel">Hilfen beim Üben</span> ${sectionReadChip("Hilfen beim Üben")}</h3>
+        <p class="settings-explain">Du wählst die Reihenfolge der Schritte und wann du Hilfe bekommst. Die Wahl gilt für die kurzen Lernwege in den Themen und für das Übungs-Handy. Sie gilt für diese Sitzung.</p>
+        <p class="settings-explain">Bei Lernform wählst du: Lernst du allein, gemeinsam oder mit Unterstützung? Bei Sprache wählst du, wie die Texte geschrieben sind. Beides kannst du einzeln ändern.</p>
+        <div class="settings-toggle-row" role="group" aria-label="Hilfen im Thema und im Übungs-Handy wählen">
           <button type="button" class="setting-big-button" aria-pressed="${umgebung === "gefuehrt" ? "true" : "false"}"${voreinstellungBezug(vor.umgebung && umgebung === "gefuehrt", "vorUmgebung")} onclick="setSliVoreinstellung('gefuehrt')">Zeig mir jeden Schritt.</button>
           <button type="button" class="setting-big-button" aria-pressed="${umgebung === "unterstuetzt" ? "true" : "false"}"${voreinstellungBezug(vor.umgebung && umgebung === "unterstuetzt", "vorUmgebung")} onclick="setSliVoreinstellung('unterstuetzt')">Gib mir Hilfen dazu.</button>
           <button type="button" class="setting-big-button" aria-pressed="${umgebung === "frei" ? "true" : "false"}"${voreinstellungBezug(vor.umgebung && umgebung === "frei", "vorUmgebung")} onclick="setSliVoreinstellung('frei')">Ich probiere selbst.</button>
         </div>
-        ${vor.umgebung ? voreinstellungZeile("vorUmgebung", UMGEBUNG_TEXT[umgebung]) : ""}
+        ${vor.umgebung ? voreinstellungZeile("vorUmgebung", SLI_UMGEBUNG_TEXT[umgebung]) : ""}
         <div class="settings-toggle-row" style="margin-top:10px;">
-          <button type="button" class="setting-big-button" aria-pressed="${(readSliSessionState() && readSliSessionState().zweiTap) ? "true" : "false"}" onclick="toggleSliZweiTap()">Erst hören, dann nehmen</button>
+          <button type="button" class="setting-big-button" aria-pressed="${(readSliSessionState() && readSliSessionState().zweiTap) ? "true" : "false"}" onclick="toggleSliZweiTap()">Erst hören. Dann wählen.</button>
+          <button type="button" class="setting-big-button" aria-pressed="${(readSliSessionState() && readSliSessionState().screenreader) ? "true" : "false"}" onclick="toggleSliScreenreader()">Ich nutze ein Vorlese-Programm.</button>
+          <button type="button" class="setting-big-button" aria-pressed="${satzProSeiteAn() ? "true" : "false"}" onclick="toggleSliSatzProSeite()">Ein Satz pro Seite.</button>
         </div>
       </section>
 
+      </details>
       ${profileSection}
+      ${buildResumeLessonChip()}
     </section>
   `;
   updateSoundButton();
   updateMotionButton();
   focusContent();
+  if (aktiverKnopf) {
+    const knopf = [...content.querySelectorAll("#weitere-einstellungen button[onclick]")].find(
+      el => el.getAttribute("onclick") === aktiverKnopf && !el.disabled
+    );
+    if (knopf) knopf.focus();
+  }
   renderLegalFooter();
 }
 
@@ -9300,7 +11938,7 @@ function printCompanion(topicId) {
 /* QR-Karten drucken: eine Karte je Thema (Titel + QR + Adresse).
    Für Workshops und Begleitung: scannen und dasselbe Thema am eigenen
    Handy weiterlernen. QR-Codes liegen lokal in assets/qr/ (kein externer
-   Dienst, KDG-konform). */
+   Dienst). */
 function printQrCards() {
   const base = "https://alex-und-tilda.github.io/sicher-und-selbstbestimmt-im-internet/";
   const cards = topics.map(t => `
@@ -9469,87 +12107,263 @@ function rememberTopicAmount(topicId, mode) {
   saveTopicAmounts();
 }
 
-const THEMA_PRAXIS_ANGEBOTE = {
-  datenschutz: {
-    handy: [
-      { id: "ds1", titel: "Nötig oder nicht?" },
-      { id: "ds2", titel: "Wer sieht es?" }
-    ]
+/* Gemeinsamer Themenbauplan (V167, Referenz-Entwurf am Thema WhatsApp;
+   nach Abnahme der Projektleitung auf die übrigen elf Themen übertragbar).
+   Nutzt ausschließlich bestehende Bausteine (angebotsKachelHtml, gruppenRasterKlasse,
+   LERNZIELE, gesammelteHandyWege, gesammeltePostfachWege, merkeHerkunft) ohne
+   Doppelzählung von Lernständen und ohne Behauptung realer Alltagsbeherrschung. */
+const THEMA_BAUPLAN_AKTIV = new Set(["whatsapp", "youtube", "tiktok", "facebook", "instagram", "snapchat", "datenschutz", "hilfe", "betrug", "ki", "fakes", "einkaufen"]);
+
+const THEMA_BAUPLAN_TEXTE = {
+  leicht: {
+    zieleTitel: "Das übst du hier",
+    zieleLangTitel: "Mehr dazu: weitere Lernziele im ganzen Thema",
+    transferTitel: "In einer anderen Situation üben",
+    standHinweis: "Das hast du hier in der App geübt. Im Alltag entscheidest du selbst.",
+    handyAbschlussHinweis: "Du hast diese Situation hier in der Übung ausprobiert.",
+    merkKarteKnopf: "Merk-Karte ansehen"
   },
+  einfach: {
+    zieleTitel: "Das übst du in diesem Thema",
+    zieleLangTitel: "Weitere Lernziele im ausführlichen Thema",
+    transferTitel: "Auf eine andere Alltagssituation übertragen",
+    standHinweis: "Das hast du hier in der App bearbeitet und geübt. Im Alltag entscheidest du selbst.",
+    handyAbschlussHinweis: "Du hast diese Situation hier in der Übung ausprobiert.",
+    merkKarteKnopf: "Merk-Karte ansehen"
+  },
+  standard: {
+    zieleTitel: "Lernziele in diesem Thema",
+    zieleLangTitel: "Weitere Lernziele im ausführlichen Lernweg",
+    transferTitel: "Transfer in andere Alltagssituationen",
+    standHinweis: "Diese Übersicht zeigt deine bearbeiteten Inhalte und Übungen in der App – im Alltag entscheidest du selbst.",
+    handyAbschlussHinweis: "Du hast diese Situation innerhalb der Übung durchgespielt.",
+    merkKarteKnopf: "Merk-Karte ansehen"
+  }
+};
+
+const THEMA_TRANSFER_BRUECKEN = {
   whatsapp: {
-    handy: [
-      { id: "ge1", titel: "Unbekannte Nachrichten" },
-      { id: "wa2", titel: "Links in Nachrichten" },
-      { id: "wa3", titel: "Dein WhatsApp-Code" }
-    ],
-    lernkreis: [
-      { ex: "wa_ruhe", titel: "Ruhe in der Gruppe" }
+    hinweis: {
+      leicht: "Fremde Links und Druck gibt es auch bei E-Mails. Probier es dort noch einmal aus.",
+      einfach: "Fremde Links und Druck kommen auch in E-Mails oder anderen Situationen vor. Probier dein Wissen dort noch einmal aus.",
+      standard: "Ähnliche Muster wie fremde Links oder Zeitdruck begegnen dir auch per E-Mail und in weiteren Alltagssituationen. Übertrage deine Erfahrung direkt auf ein anderes Beispiel."
+    },
+    ziele: [
+      {
+        typ: "postfach",
+        id: "paket",
+        titel: {
+          leicht: "E-Mail: Paket-Nachricht prüfen",
+          einfach: "E-Mail: Paket-Nachricht prüfen",
+          standard: "E-Mail: Paket-Nachricht prüfen"
+        },
+        grund: {
+          leicht: "Link nicht antippen und erst in Ruhe prüfen. Jetzt bei einer E-Mail.",
+          einfach: "Verdächtige Links nicht antippen und Druck erkennen – jetzt auf eine Paket-E-Mail übertragen.",
+          standard: "Auch bei einer Paket-E-Mail kannst du Zeitdruck erkennen und die Nachricht prüfen, ohne einen verdächtigen Link zu öffnen."
+        }
+      },
+      {
+        typ: "handy",
+        id: "be3",
+        titel: {
+          leicht: "Eine Mahnung selbst prüfen",
+          einfach: "Eine verdächtige Mahnung selbst prüfen",
+          standard: "Eine verdächtige Mahnung über einen eigenen Zugang prüfen"
+        },
+        grund: {
+          leicht: "Öffne die Bücherei selbst. Prüfe, ob die Mahnung echt ist.",
+          einfach: "Übe den Prüfweg bei einer E-Mail, die vorgeblich aus der Bücherei kommt.",
+          standard: "Übertrage das unabhängige Prüfen vom Chat auf eine angebliche Mahnung der Bücherei."
+        }
+      }
     ]
-  },
-  facebook: {
-    handy: [
-      { id: "fb1", titel: "Dein Facebook-Profil" },
-      { id: "fb2", titel: "Unbekannte Personen" },
-      { id: "fb3", titel: "Komische Nachrichten" }
+  }
+};
+
+/* Die Transferbrücke führt zu einem bestehenden Lernweg mit eigener Fortschrittsverwaltung. */
+function handyBruecke(id, titel, grund) {
+  return {
+    hinweis: {
+      leicht: "Probier das auch in einer anderen Situation.",
+      einfach: "Probier das Gelernte auch in einer anderen Alltagssituation aus.",
+      standard: "Übertrage das Gelernte auf eine weitere Alltagssituation."
+    },
+    ziele: [{ typ: "handy", id, titel: { leicht: titel, einfach: titel, standard: titel }, grund }]
+  };
+}
+
+THEMA_TRANSFER_BRUECKEN.youtube = handyBruecke("fn1", "Eine Meldung aus der Gruppe prüfen", {
+  leicht: "Prüfe eine Nachricht aus deiner Gruppe. Such selbst eine zweite Quelle.",
+  einfach: "Nutze die Quellenprüfung aus dem Video jetzt bei einer Meldung in einer Chat-Gruppe.",
+  standard: "Übertrage die Quellenprüfung vom Video auf eine Gruppennachricht. Suche eine unabhängige Bestätigung."
+});
+THEMA_TRANSFER_BRUECKEN.tiktok = handyBruecke("yt3", "Automatische Wiedergabe ausschalten", {
+  leicht: "Du willst Pause machen. Stell im Video-Player ein: Kein neues Video startet von allein.",
+  einfach: "Beende das Anschauen bewusst. Prüfe im Video-Player die automatische Wiedergabe.",
+  standard: "Übertrage die Pausenentscheidung auf einen Videoplayer und seine automatische Wiedergabe."
+});
+THEMA_TRANSFER_BRUECKEN.facebook = handyBruecke("ge1", "Eine fremde Nummer prüfen", {
+  leicht: "Schau auch im Chat: Wer schreibt mir? Entscheide dann, was du tust.",
+  einfach: "Prüfe eine Nachricht von einer fremden Nummer und entscheide dann über deine Antwort.",
+  standard: "Übertrage die Prüfung von Profilen auf unbekannte Absender in einem Chat."
+});
+THEMA_TRANSFER_BRUECKEN.instagram = handyBruecke("sc1", "Ein Foto vor dem privaten Senden prüfen", {
+  leicht: "Schau ein anderes Foto an. Ist darauf eine private Angabe zu sehen?",
+  einfach: "Prüfe vor dem privaten Senden, welche Angaben auf einem anderen Foto zu sehen sind.",
+  standard: "Wende die Prüfung vor dem Teilen auch auf ein privat verschicktes Foto an."
+});
+THEMA_TRANSFER_BRUECKEN.snapchat = handyBruecke("ig2", "Vor dem Teilen eines Gruppenfotos fragen", {
+  leicht: "Auf einem Foto ist noch jemand zu sehen. Kläre zuerst, ob du es teilen darfst.",
+  einfach: "Prüfe jetzt ein Gruppenfoto und berücksichtige die Entscheidung der Person darauf.",
+  standard: "Übertrage deine Entscheidung vor dem privaten Senden auf die Zustimmung zu einem Gruppenfoto."
+});
+THEMA_TRANSFER_BRUECKEN.datenschutz = handyBruecke("fb1", "Sichtbarkeit eines Beitrags einstellen", {
+  leicht: "Prüfe in einem sozialen Netzwerk: Wer darf deinen Beitrag sehen?",
+  einfach: "Öffne die Einstellungen für einen Beitrag und wähle, wer ihn sehen darf.",
+  standard: "Übertrage die Prüfung von Berechtigungen auf den Empfängerkreis eines Beitrags."
+});
+THEMA_TRANSFER_BRUECKEN.hilfe = handyBruecke("be3", "Eine unerwartete Mahnung überprüfen", {
+  leicht: "Mach erst Stopp. Öffne die Bücherei selbst. Dort prüfst du die Mahnung.",
+  einfach: "Wähle auch bei einer beunruhigenden Nachricht einen sicheren ersten Schritt.",
+  standard: "Übertrage das ruhige Vorgehen bei einem Problem auf eine unerwartete Forderung. Prüfe sie über den bekannten Zugang."
+});
+THEMA_TRANSFER_BRUECKEN.betrug = handyBruecke("fn1", "Eine überraschende Meldung prüfen", {
+  leicht: "Prüfe auch bei einer Meldung: Stimmt das? Such eine zweite Stelle.",
+  einfach: "Nutze auch bei überraschenden Meldungen einen zweiten verlässlichen Weg.",
+  standard: "Übertrage den unabhängigen Prüfweg auf überraschende oder drängende Behauptungen."
+});
+THEMA_TRANSFER_BRUECKEN.ki = handyBruecke("yt1", "Eine Aussage aus einem Video prüfen", {
+  leicht: "Hat die Person im Video recht? Suche selbst eine zweite Quelle.",
+  einfach: "Vergleiche bei einem Video die Aussage mit einer zweiten verlässlichen Quelle.",
+  standard: "Nutze die unabhängige Quellenprüfung jetzt für eine Aussage in einem Video."
+});
+THEMA_TRANSFER_BRUECKEN.fakes = handyBruecke("ki2", "Eine Auskunft vom KI-Assistenten prüfen", {
+  leicht: "Eine KI nennt eine Uhrzeit. Prüfe selbst, ob sie stimmt.",
+  einfach: "Vergleiche die KI-Antwort mit der Auskunft der zuständigen Stelle.",
+  standard: "Übertrage die Quellenprüfung einer Meldung auf eine Auskunft des KI-Assistenten."
+});
+THEMA_TRANSFER_BRUECKEN.einkaufen = handyBruecke("be3", "Eine unerwartete Geld-Forderung prüfen", {
+  leicht: "Kommt später eine seltsame Geld-Bitte? Halte an und prüfe sie bei der Bücherei.",
+  einfach: "Prüfe auch bei einer unerwarteten Zahlungsaufforderung, wer Geld möchte und warum.",
+  standard: "Übertrage die Prüfung von Anbieter und Zahlungsaufforderung auf eine angebliche Mahnung."
+});
+
+function themaBauplanTexte() {
+  const stufe = (typeof languageLevel === "string" && languageLevel) || "leicht";
+  return THEMA_BAUPLAN_TEXTE[stufe] || THEMA_BAUPLAN_TEXTE.leicht;
+}
+
+function stufenTextWert(val) {
+  if (!val) return "";
+  if (typeof val === "string") return val;
+  const stufe = (typeof languageLevel === "string" && languageLevel) || "leicht";
+  return val[stufe] || val.einfach || val.leicht || val.standard || "";
+}
+
+function buildThemaLernzieleHtml(topic) {
+  if (!topic || !THEMA_BAUPLAN_AKTIV.has(topic.id)) return "";
+  const ziele = zieleFuerWeg(topic, "short");
+  if (!Array.isArray(ziele) || !ziele.length) return "";
+  const zieleLang = zieleFuerWeg(topic, "full");
+  const langUnterschied = Array.isArray(zieleLang) && zieleLang.length &&
+    JSON.stringify(zieleLang) !== JSON.stringify(ziele);
+  const tb = themaBauplanTexte();
+  const vorleseText = tb.zieleTitel + ". " + ziele.join(" ");
+  const langHtml = langUnterschied
+    ? `<details class="thema-ziele-lang">
+         <summary>${escapeHtml(tb.zieleLangTitel)}</summary>
+         <ul class="thema-lernziele-liste">
+           ${zieleLang.map((z) => `<li>${escapeHtml(z)}</li>`).join("")}
+         </ul>
+       </details>`
+    : "";
+  return `
+    <section class="thema-lernziele-panel" aria-label="${escapeHtml(tb.zieleTitel)}">
+      <h3>${escapeHtml(tb.zieleTitel)} ${sectionReadChip(vorleseText)}</h3>
+      <ul class="thema-lernziele-liste">
+        ${ziele.map((z) => `<li>${escapeHtml(z)}</li>`).join("")}
+      </ul>
+      ${langHtml}
+    </section>`;
+}
+
+function buildThemaTransferHtml(topic, { kompakt = false } = {}) {
+  if (!topic || !THEMA_BAUPLAN_AKTIV.has(topic.id)) return "";
+  const bruecke = THEMA_TRANSFER_BRUECKEN[topic.id];
+  if (!bruecke || !Array.isArray(bruecke.ziele) || !bruecke.ziele.length) return "";
+  const tb = themaBauplanTexte();
+  const geschafftPostfach = gesammeltePostfachWege();
+  const geschafftHandy = gesammelteHandyWege();
+  const herkunftRoute = topicRoute(topic.id);
+  const herkunftObj = `{ hash: '#${escapeHtml(herkunftRoute)}', text: 'Zurück zu ${escapeHtml(topic.title)}' }`;
+  const kacheln = bruecke.ziele.map((ziel) => {
+    const titel = stufenTextWert(ziel.titel);
+    const grund = stufenTextWert(ziel.grund);
+    if (ziel.typ === "postfach") {
+      const done = !!(geschafftPostfach[ziel.id] && geschafftPostfach[ziel.id].abgeschlossen);
+      return angebotsKachelHtml(
+        titel,
+        "mail",
+        `merkeHerkunft('postfach:${escapeHtml(ziel.id)}', '${escapeHtml(herkunftRoute)}'); renderMailPostfach('${escapeHtml(ziel.id)}', { herkunft: ${herkunftObj} })`,
+        { aktion: true, text: grund, status: done ? "✓ Bearbeitet" : "" }
+      );
+    }
+    if (ziel.typ === "handy") {
+      const done = !!(geschafftHandy[ziel.id] && geschafftHandy[ziel.id].abgeschlossen);
+      return angebotsKachelHtml(
+        titel,
+        THEMA_UEBUNGSZEICHEN[ziel.id] || "handy",
+        `merkeHerkunft('handy:${escapeHtml(ziel.id)}', '${escapeHtml(herkunftRoute)}'); startHandyWeg('${escapeHtml(ziel.id)}', { herkunft: ${herkunftObj} })`,
+        { aktion: true, text: grund, status: done ? "✓ Bearbeitet" : "" }
+      );
+    }
+    if (ziel.typ === "kompetenz") {
+      const komp = holeAlltagskompetenzen().find((c) => c.id === ziel.id);
+      const status = komp ? kompetenzLernentwicklung(komp) : "";
+      return angebotsKachelHtml(
+        titel,
+        (komp && komp.icon) || "help",
+        `merkeHerkunft('kompetenz:${escapeHtml(ziel.id)}', '${escapeHtml(herkunftRoute)}'); renderAlltagskompetenz('${escapeHtml(ziel.id)}')`,
+        { aktion: true, text: grund, status }
+      );
+    }
+    return "";
+  }).filter(Boolean);
+  if (!kacheln.length) return "";
+  const hinweis = stufenTextWert(bruecke.hinweis);
+  const kopfTag = kompakt ? "h3" : "h4";
+  return `
+    <div class="topic-praxis-group thema-transfer-gruppe${kompakt ? " thema-transfer-gruppe--kompakt" : ""}">
+      <${kopfTag}>${escapeHtml(tb.transferTitel)}</${kopfTag}>
+      ${hinweis ? `<p class="thema-transfer-hinweis">${escapeHtml(hinweis)}</p>` : ""}
+      <ul class="${gruppenRasterKlasse(kacheln.length)}">
+        ${kacheln.join("")}
+      </ul>
+    </div>`;
+}
+
+const THEMA_PRAXIS_ANGEBOTE = {
+  whatsapp: {
+    lernkreis: [
+      { ex: "wa_ruhe", titel: "Ruhe in der Gruppe" },
+      { ex: "tildas_samstag", folge: "2", titel: "Tildas Samstag: Fremde Nummer" }
     ]
   },
   instagram: {
-    handy: [
-      { id: "ig1", titel: "Deine Fotos auf Instagram" },
-      { id: "ig2", titel: "Fotos von anderen Personen" }
-    ]
-  },
-  youtube: {
-    handy: [
-      { id: "yt1", titel: "Videos prüfen" },
-      { id: "yt2", titel: "Werbung erkennen" },
-      { id: "yt3", titel: "Pausen machen" }
-    ]
-  },
-  snapchat: {
-    handy: [
-      { id: "sc1", titel: "Bilder verschwinden nicht wirklich" },
-      { id: "sc2", titel: "Dein Standort" },
-      { id: "sc3", titel: "Niemand darf dich zwingen" }
+    lernkreis: [
+      { ex: "tildas_samstag", folge: "3", titel: "Tildas Samstag: Foto im Garten" }
     ]
   },
   tiktok: {
-    handy: [
-      { id: "tt1", titel: "Was zeigt mir TikTok?" },
-      { id: "tt2", titel: "Trends: mitmachen oder nicht?" },
-      { id: "tt3", titel: "Pause machen" }
-    ]
-  },
-  hilfe: {
-    handy: [
-      { id: "h1", titel: "Was ist los?" },
-      { id: "h2", titel: "Was kann ich selbst tun?" },
-      { id: "h3", titel: "Welche Hilfe passt?" }
-    ]
-  },
-  ki: {
-    handy: [
-      { id: "ki1", titel: "Was ist KI?" },
-      { id: "ki2", titel: "Was kann KI?" },
-      { id: "ki3", titel: "Wann musst du aufpassen?" }
-    ]
-  },
-  fakes: {
-    handy: [
-      { id: "fn1", titel: "Was ist eine Fake-Nachricht?" },
-      { id: "fn2", titel: "Wie erkennst du Fakes?" },
-      { id: "fn3", titel: "Was tust du bei Fakes?" }
+    lernkreis: [
+      { ex: "tildas_samstag", folge: "4", titel: "Tildas Samstag: Abendpause" }
     ]
   },
   betrug: {
-    handy: [
-      { id: "be1", titel: "Was ist Betrug im Internet?" },
-      { id: "be2", titel: "Wie erkennst du Betrug?" },
-      { id: "be3", titel: "Was tust du bei Betrug?" }
-    ],
     postfach: [
-      { id: "paket", titel: "Paket-Link prüfen" },
-      { id: "sicherheit", titel: "Bank-Anfrage prüfen" },
+      { id: "paket", titel: "Paket-Nachricht prüfen" },
+      { id: "sicherheit", titel: "Sicherheits-Warnung prüfen" },
       { id: "anhang", titel: "Anhang prüfen" }
     ],
     lernkreis: [
@@ -9557,61 +12371,120 @@ const THEMA_PRAXIS_ANGEBOTE = {
     ]
   },
   einkaufen: {
-    handy: [
-      { id: "ek1", titel: "Gute Shops erkennen" },
-      { id: "ek2", titel: "Sicher bezahlen" },
-      { id: "ek3", titel: "Etwas ist schiefgelaufen" }
-    ],
     postfach: [
       { id: "ek-post1", titel: "Die Bestellung kommt nicht" }
+    ],
+    lernkreis: [
+      { ex: "tildas_samstag", folge: "1", titel: "Tildas Samstag: Konzertkarte" }
     ]
   }
 };
 
-function praxisAngebotTitel(typ, item) {
-  if (typ === "handy" && typeof KURZWEGE !== "undefined" && KURZWEGE[item.id]) {
-    const k = KURZWEGE[item.id];
-    const t = lernhandyTitelOhneCode(hubLernText(k.lektion || k.name));
-    if (t) return t;
-  }
-  if (typ === "postfach" && typeof MAILBOX_SZENARIEN !== "undefined" && MAILBOX_SZENARIEN[item.id]) {
+function postfachAngebotTitel(item) {
+  if (typeof MAILBOX_SZENARIEN !== "undefined" && MAILBOX_SZENARIEN[item.id]) {
     const t = lernhandyTitelOhneCode(hubLernText(MAILBOX_SZENARIEN[item.id].titel));
     if (t) return t;
   }
   return item.titel || item.id;
 }
 
+/* Dieselbe Kachel für Links und bestehende direkte Übungsaktionen. */
+function gruppenRasterKlasse(anzahl, { breit = false } = {}) {
+  if (breit) return "kachel-raster kachel-raster--angebote kachel-raster--zwei";
+  if (anzahl === 3) return "kachel-raster kachel-raster--angebote kachel-raster--drei";
+  if (anzahl === 2) return "kachel-raster kachel-raster--angebote kachel-raster--zwei";
+  return "kachel-raster kachel-raster--angebote";
+}
+
+function bildungsRasterKlasse(anzahl) {
+  const spalten = anzahl === 4 || anzahl === 8 ? " bildungs-kategorien--vier" : "";
+  return "kachel-raster kachel-raster--angebote bildungs-kategorien" + spalten;
+}
+
+function angebotsKachelHtml(titel, icon, ziel, { aktion = false, status = "", text = "", groesse = "", aktiv = false, vorlesen = "", style = "", id = "", darstellung = "kachel", bereich = "", motiv = "" } = {}) {
+  const tag = aktion ? "button" : "a";
+  const istZeile = darstellung === "zeile";
+  const idAttr = id ? ` id="${escapeHtml(id)}"` : "";
+  const aktivAttr = aktion && aktiv !== undefined && aktiv !== null ? ` aria-pressed="${aktiv ? "true" : "false"}"` : "";
+  const attribut = aktion ? `type="button"${aktivAttr} onclick="${escapeHtml(ziel)}"` : `href="${escapeHtml(ziel)}"`;
+  const styleAttr = style ? ` style="${escapeHtml(style)}"` : "";
+  const bereichAttr = bereich ? ` data-mineral-area="${escapeHtml(bereich)}"` : "";
+  const autoGroesse = groesse || "";
+  const liKlassen = [
+    autoGroesse === "voll" ? "kachel--voll" : autoGroesse === "breit" ? "kachel--breit" : "",
+    vorlesen ? "kachel-mit-vorlesen" : ""
+  ].filter(Boolean).join(" ");
+  const kachelKlassen = [
+    istZeile ? "auswahlzeile" : "angebotskachel",
+    motiv ? "angebotskachel--alltagsmotiv" : "",
+    style ? "angebotskachel--thema" : "",
+    aktiv ? "is-active" : ""
+  ].filter(Boolean).join(" ");
+  const titelHtml = escapeHtml(titel).replaceAll("Gruppenworkshops", "Gruppen<wbr>workshops").replaceAll("Alltagskompetenz", "Alltags<wbr>kompetenz").replaceAll("Alltagssituationen", "Alltags<wbr>situationen").replaceAll("Unterstützer*innen-System", "Unterstützer*innen-<wbr>System");
+  const textKlasse = istZeile ? "auswahlzeile-text" : "angebotskachel-text";
+  const subText = [
+    text ? `<span class="${textKlasse}">${escapeHtml(text)}</span>` : "",
+    status ? `<span class="${textKlasse} handy-hub-status">${escapeHtml(status)}</span>` : ""
+  ].filter(Boolean).join("");
+  const checkHtml = aktiv ? ` <span class="angebotskachel-check" aria-hidden="true">✓</span>` : "";
+  const vorleseBtn = vorlesen
+    ? `<button type="button" class="card-read-button card-read-button--path" data-read-card-text="${escapeHtml(vorlesen)}" aria-label="${escapeHtml(titel)} vorlesen">${typeof READ_CARD_SVG !== "undefined" ? READ_CARD_SVG : pictoHtml("vorlesen", "rb-ico")} Vorlesen</button>`
+    : "";
+  return `<li${liKlassen ? ` class="${liKlassen}"` : ""}><${tag}${idAttr} class="${kachelKlassen}"${styleAttr}${bereichAttr} ${attribut}>
+    ${motiv ? kachelMotiv("alltag", motiv, pictoHtml(icon)) : `<span class="${istZeile ? "auswahlzeile-symbol" : "angebotskachel-symbol"}" aria-hidden="true">${pictoHtml(icon)}</span>`}
+    <span class="angebotskachel-text-block"><strong class="${istZeile ? "auswahlzeile-titel" : "angebotskachel-titel"}">${titelHtml}${checkHtml}</strong>${subText}</span>
+    ${istZeile ? `<span class="auswahlzeile-pfeil" aria-hidden="true">›</span>` : ""}
+  </${tag}>${vorleseBtn}</li>`;
+}
+
+const THEMA_UEBUNGSZEICHEN = { ds1: "people", ds2: "understand", ge1: "message", wa2: "link", wa3: "code" };
+
 function buildTopicPraxisBlock(topic) {
-  const angebot = topic && THEMA_PRAXIS_ANGEBOTE[topic.id];
-  if (!angebot) return "";
+  if (!topic) return "";
+  const angebot = THEMA_PRAXIS_ANGEBOTE[topic.id] || {};
+  const handyWege = Object.values(KURZWEGE).filter(w => w.thema === topic.id);
+  const geschafftHandy = gesammelteHandyWege();
+  const geschafftPostfach = gesammeltePostfachWege();
+  const fort = gueltigeSelbstlernFortsetzung(true);
+  const offenHub = fort && fort.ctx && fort.ctx.hub ? fort.ctx.hub : null;
+  const ds1Thema = topic.id === "datenschutz";
   const gruppen = [];
-  if (Array.isArray(angebot.handy) && angebot.handy.length) {
+  if (handyWege.length) {
     gruppen.push(`
       <div class="topic-praxis-group">
         <h4>Im Übungs-Handy üben</h4>
-        <div class="topic-praxis-links">
-          ${angebot.handy.map((w) => `<button type="button" class="later-chip bedien-pikto" onclick="startHandyWeg('${escapeHtml(w.id)}', { vonThema: '${escapeHtml(topic.id)}' })">${pictoHtml("handy")}<span>${escapeHtml(praxisAngebotTitel("handy", w))}</span></button>`).join("")}
-        </div>
+        <ul class="${gruppenRasterKlasse(handyWege.length)}">
+          ${handyWege.map(w => angebotsKachelHtml(w.name, THEMA_UEBUNGSZEICHEN[w.id] || "handy", w.id === "ds1" ? "startDs1ImThema()" : `startHandyWeg('${escapeHtml(w.id)}', { vonThema: '${escapeHtml(topic.id)}' })`, {
+            aktion: true,
+            status: geschafftHandy[w.id]?.abgeschlossen ? "✓ Bearbeitet" : (offenHub && offenHub.typ === "handy" && offenHub.id === w.id ? "▶ Begonnen" : "")
+          })).join("")}
+        </ul>
+        ${ds1Thema ? `<button type="button" class="utility-button ds1-einschaetzung" onclick="startDs1ImThema(true)">Erst eine Frage beantworten</button>` : ""}
       </div>`);
   }
   if (Array.isArray(angebot.postfach) && angebot.postfach.length) {
     gruppen.push(`
       <div class="topic-praxis-group">
         <h4>Im Postfach üben</h4>
-        <div class="topic-praxis-links">
-          ${angebot.postfach.map((p) => `<button type="button" class="later-chip bedien-pikto" onclick="renderMailPostfach('${escapeHtml(p.id)}', { vonThema: '${escapeHtml(topic.id)}' })">${pictoHtml("mail")}<span>${escapeHtml(praxisAngebotTitel("postfach", p))}</span></button>`).join("")}
-        </div>
+        <ul class="${gruppenRasterKlasse(angebot.postfach.length)}">
+          ${angebot.postfach.map(p => angebotsKachelHtml(postfachAngebotTitel(p), "mail", `renderMailPostfach('${escapeHtml(p.id)}', { vonThema: '${escapeHtml(topic.id)}' })`, {
+            aktion: true,
+            status: geschafftPostfach[p.id]?.abgeschlossen ? "✓ Bearbeitet" : (offenHub && offenHub.typ === "postfach" && offenHub.id === p.id ? "▶ Begonnen" : "")
+          })).join("")}
+        </ul>
       </div>`);
   }
   if (Array.isArray(angebot.lernkreis) && angebot.lernkreis.length) {
     gruppen.push(`
       <div class="topic-praxis-group">
         <h4>Etwas ausprobieren</h4>
-        <div class="topic-praxis-links">
-          ${angebot.lernkreis.map((l) => `<a class="later-chip bedien-pikto" href="lernkreis/index.html?ex=${encodeURIComponent(l.ex)}">${pictoHtml("exercise")}<span>${escapeHtml(l.titel)}</span></a>`).join("")}
-        </div>
+        <ul class="${gruppenRasterKlasse(angebot.lernkreis.length)}">
+          ${angebot.lernkreis.map(l => angebotsKachelHtml(l.titel, l.ex === "tildas_samstag" ? "person" : "exercise", `lernkreis/index.html?ex=${encodeURIComponent(l.ex)}${l.folge ? "&folge=" + encodeURIComponent(l.folge) : ""}`)).join("")}
+        </ul>
       </div>`);
   }
+  const transferBlock = buildThemaTransferHtml(topic);
+  if (transferBlock) gruppen.push(transferBlock);
   if (!gruppen.length) return "";
   const uebenTitel = stufenUiText("themaUebenTitel");
   return `
@@ -9625,6 +12498,8 @@ function renderTopicChoice(topicId) {
   stopReading();
   const topic = getTopicById(topicId);
   if (!topic) return renderMenu();
+  const ds1Thema = topic.id === "datenschutz";
+  const praxis = buildTopicPraxisBlock(topic);
 
   currentTopicId = topic.id;
   currentStep = 0;
@@ -9641,6 +12516,14 @@ function renderTopicChoice(topicId) {
   rememberRoute(topicRoute(topic.id));
   showNav(false, false);
 
+  /* Die Wahl der Hilfen steht nach der Hauptaktion: Sie soll den Lernbeginn nicht verzögern. */
+  const bauplanAktiv = THEMA_BAUPLAN_AKTIV.has(topic.id);
+  const lernzieleBlock = buildThemaLernzieleHtml(topic);
+  const lernumgebungWahl = (ds1Thema || bauplanAktiv) && !istProfilwahlErforderlich()
+    ? `<button type="button" class="utility-button thema-lernumgebung" data-sli-umgebung="true" onclick="oeffneSoLerneIchDialog(this)">
+          ${topic.id === "whatsapp" ? "Lern-Hilfen" : "So lerne ich"}: <strong data-ds1-umgebung>${SLI_UMGEBUNG_TEXT[wirksameDs1Umgebung()]}</strong>
+        </button>` : "";
+
   /* Reihenfolge dieser Seite folgt Prüfbericht B1: erst die Hauptaktion, dann
      alles Weitere. Vorher lagen Zurück-Knopf, Vorlese-Leiste und eine 384 px
      hohe Karte davor – „Lernen starten" saß dadurch bei y=793 und damit unter
@@ -9648,8 +12531,9 @@ function renderTopicChoice(topicId) {
      ist jetzt eine Zeile; der Zurück-Knopf steht am Seitenende (die Menüleiste
      leistet dasselbe dauerhaft). */
   content.innerHTML = `
-    <section class="topic-choice" style="${getTopicColorStyle(topic.id)}" data-readable="true">
+    <section class="topic-choice" data-topic="${escapeHtml(topic.id)}" data-mineral-area="1" style="${getTopicColorStyle(topic.id)}" data-readable="true">
       ${buildToolRow()}
+      ${rueckwegHtml(herkunftFuer(topicRoute(topic.id)), "#themen", "Zurück zu den Themen")}
       ${/* Nur Bild und Titel. Das Symbol stand hier ein zweites Mal neben dem
             Bild, und die Beschreibung ein drittes Mal: sie steht schon auf der
             Kachel, die gerade angetippt wurde, und die Orientierungszeile
@@ -9660,27 +12544,30 @@ function renderTopicChoice(topicId) {
         <h2>${escapeHtml(topic.title)}</h2>
       </div>
 
+      ${ds1Thema ? `<p class="thema-handlungsziel">${DS1_HINWEIS}</p>` : (topic.desc ? `<p class="start-bereich-hinweis thema-orientierung-hinweis">${escapeHtml(topic.desc)}</p>` : "")}
+
       ${(() => {
         /* Adaptive Hauptaktion (Program Control mit Opt-out):
            1) Offene Lektion hier -> Weiter lernen
            2) Thema geschafft     -> Quiz wiederholen (Retrieval Practice)
-           3) Neu                 -> Lernen starten + Mengen-Wahl */
-        const done = isTopicDone(topic.id);
-        const resume = (lastLessonContext && lastLessonContext.topicId === topic.id) ? lastLessonContext : null;
+           3) Neu / teilweise     -> Lernen starten (mit Hinweis auf bereits bearbeitete Übungen) */
+        const stand = themaLernentwicklung(topic.id, true);
+        const done = stand.done;
+        const resume = stand.fortsetzung ? stand.fortsetzung.ctx : null;
+        const teilHinweis = (!done && !resume && stand.uebungenZahl > 0)
+          ? `<p class="resume-status-note"><span class="lern-status-symbol" aria-hidden="true">●</span> <strong>Begonnen:</strong> Du hast hier schon ${stand.uebungenZahl === 1 ? "1 Übung" : `${stand.uebungenZahl} Übungen`} bearbeitet. Das ganze Thema ist noch offen.${bauplanAktiv ? ` ${escapeHtml(themaBauplanTexte().standHinweis)}` : ""}</p>`
+          : "";
         const hasQuiz = getQuizQuestions(topic).length > 0;
-        const laterChip = (label, click, icon) => `<button type="button" class="later-chip${icon ? " bedien-pikto" : ""}" onclick="${click}">${icon ? pictoHtml(icon) : ""}<span>${label}</span></button>`;
+        const laterChip = (label, click, icon) => angebotsKachelHtml(label, icon || "start", click, { aktion: true, style: getTopicColorStyle(topic.id) });
         const trainingLabel = languageLevel === "standard"
           ? "Gemischte Nachrichten prüfen"
           : (languageLevel === "einfach" ? "Gemischte Nachrichten prüfen" : "Gemischte Nachrichten prüfen");
         const training = (topic.id === "betrug" || topic.id === "fakes")
           ? laterChip(trainingLabel, "startTrainingInbox()") : "";
         /* Älteres Themenszenario (szenarien-de.js): klar vom neuen Übungs-Handy-Block abgegrenzt. */
-        const uebungLabel = languageLevel === "standard"
-          ? "Nachrichten-Szenario zum Thema"
-          : "Nachrichten-Übung zum Thema";
         const uebung = hasScenario(topic.id)
-          ? laterChip(uebungLabel, `startScenario('${escapeHtml(topic.id)}')`, "exercise") : "";
-        const merkChip = laterChip("Merk-Karte ansehen", `renderMemoryCard('${escapeHtml(topic.id)}')`, "remember");
+          ? laterChip(NACHRICHTEN_UEBUNG, `startScenario('${escapeHtml(topic.id)}')`, "exercise") : "";
+        const merkChip = angebotsKachelHtml("Merk-Karte ansehen", "remember", "#" + topicRoute(topic.id, "merk"), { style: getTopicColorStyle(topic.id) });
         /* Alltags-Übung (alltag-de.js), nur für Themen mit eigener Übung. */
         const alltagScene = (typeof ALLTAG_SCENES !== "undefined")
           ? Object.entries(ALLTAG_SCENES).find(([, scene]) => scene && scene.topic === topic.id)
@@ -9707,28 +12594,39 @@ function renderTopicChoice(topicId) {
            die Überschrift (readCurrentPage filtert
            `details:not([open])`) – ein blosses „Oder" wäre dort für eine
            nicht lesende Person eine Sackgasse. */
-        const spaeterBlock = (titel, chips) => `
+        const spaeterBlock = (titel, chips) => {
+            const count = (chips.match(/<li\b/g) || []).length;
+            return `
             <details class="later-details">
               <summary class="later-title">${titel}</summary>
-              <div class="later-row">${chips}</div>
+              <ul class="${gruppenRasterKlasse(count)}" style="margin-top:10px;">${chips}</ul>
             </details>`;
+        };
 
         /* Vor-Nutzertest: alter Abschluss eines umgebauten Themas. */
         const ueberarbeitetHinweis = (!done && themaUeberarbeitet(topic.id))
           ? `<p class="done-note">${escapeHtml(lernwegText("ueberarbeitet").replace("{thema}", topic.title))}</p>` : "";
         if (resume) {
+          const vonVorneAktion = resume.hub
+            ? (resume.hub.typ === "handy"
+              ? `clearLastLesson(); startHandyWeg('${escapeHtml(resume.hub.id)}', { neustart: true, vonThema: '${escapeHtml(topic.id)}' })`
+              : `clearLastLesson(); renderMailPostfach('${escapeHtml(resume.hub.id)}', { neustart: true, vonThema: '${escapeHtml(topic.id)}' })`)
+            : `startTopicMode('${escapeHtml(topic.id)}', '${escapeHtml(resume.mode || "short")}')`;
           return `
             ${ueberarbeitetHinweis}
-            ${resume.pause ? buildResumeLessonChip() : `<button type="button" class="bedien-pikto topic-start-button" onclick="resumeLastLesson()">${pictoHtml("lernweg")}<span>Weiter lernen: Schritt ${resume.step + 1}</span></button>`}
+            <p class="resume-status-note"><strong>Hier kannst du weiterlernen:</strong> ${escapeHtml(wiedereinstiegOrt(resume, topic))}${!done ? " (noch nicht abgeschlossen)" : ""}.</p>
+            ${resume.pause ? buildResumeLessonChip() : `<button type="button" class="bedien-pikto topic-start-button" onclick="resumeLastLesson()">${pictoHtml("lernweg")}<span>Weiter lernen: ${escapeHtml(wiedereinstiegOrt(resume, topic))}</span></button>`}
+            ${lernumgebungWahl}${lernzieleBlock}${praxis}
             ${spaeterBlock(FUEHRUNG_TEXT.oderAuf, `
-              ${laterChip("Von vorne anfangen", `startTopicMode('${escapeHtml(topic.id)}', '${resume.mode}')`, "wiederholen")}
+              ${laterChip("Von vorne anfangen", vonVorneAktion, "wiederholen")}
               ${hasQuiz ? laterChip("Quiz machen", `startQuiz('${escapeHtml(topic.id)}')`, "quiz") : ""}
               ${handyLink}${merkChip}${alltagUebung}${uebung}${training}`)}`;
         }
         if (done) {
           return `
-            <p class="done-note">✓ Du hast dieses Thema geschafft. Wiederholen festigt dein Wissen.</p>
+            <p class="done-note">${bauplanAktiv ? `✓ Du hast dieses Thema in der App bearbeitet. Wiederholen festigt dein Wissen. ${escapeHtml(themaBauplanTexte().standHinweis)}` : "✓ Du hast dieses Thema geschafft. Wiederholen festigt dein Wissen."}</p>
             ${hasQuiz ? `<button type="button" class="bedien-pikto topic-start-button" onclick="startQuiz('${escapeHtml(topic.id)}')">${pictoHtml("wiederholen")}<span>Quiz wiederholen</span></button>` : ""}
+            ${lernumgebungWahl}${lernzieleBlock}${praxis}
             ${spaeterBlock(FUEHRUNG_TEXT.oderAuf, `
               ${laterChip("Nochmal lernen", `startTopicMode('${escapeHtml(topic.id)}', 'short')`, "wiederholen")}
               ${laterChip(`Mehr dazu: ${escapeHtml(topic.title)}`, `startTopicMode('${escapeHtml(topic.id)}', 'extra')`)}
@@ -9740,13 +12638,13 @@ function renderTopicChoice(topicId) {
            Wahl sah, bekam die Vorauswahl (Prüfgruppen-Test B-c). */
         return `
           ${ueberarbeitetHinweis}
+          ${teilHinweis}
           <button type="button" class="topic-start-button" onclick="startTopicMode('${escapeHtml(topic.id)}', 'short')">${pictoHtml("start")}<span>Lernen starten</span></button>
+          ${lernumgebungWahl}${lernzieleBlock}${praxis}
           ${spaeterBlock(spaeterTitel(hasQuiz, !!(uebung || training || alltagUebung || handyLink)), `
             ${hasQuiz ? laterChip("Quiz machen", `startQuiz('${escapeHtml(topic.id)}')`, "quiz") : ""}
             ${handyLink}${merkChip}${alltagUebung}${uebung}${training}`)}`;
       })()}
-
-      ${buildTopicPraxisBlock(topic)}
 
       ${/* Begleit-Panel direkt hinter die Hauptaktion (B21): vorher lag es bei
             y=1364 unter allem anderen, eine Fachkraft musste dreimal scrollen.
@@ -9758,7 +12656,6 @@ function renderTopicChoice(topicId) {
             Begleit-Panel, klar als Zusatz benannt. Nur wenn es einen gibt. */""}
       ${buildWeiterlernenBlock(topic)}
 
-      <button type="button" class="plain-back-button plain-back-button--end" onclick="renderMenu()">← Zu den Themen</button>
     </section>
   `;
   focusContent();
@@ -9960,6 +12857,7 @@ function buildTaskHelpBox(hinweis, vorneDran, aufRueckmeldung, mehr) {
         <h3>Hilfe zur Aufgabe</h3>
         <p>${aufRueckmeldung ? "Du kannst die Erklärung noch einmal lesen." : "Du kannst die Frage noch einmal lesen."} Oder eine Person fragen.</p>
         ${stufe1}
+        ${typeof Zeigekarten !== "undefined" ? Zeigekarten.html("assets/pictograms/") : ""}
         <button type="button" class="bedien-pikto hilfe-angebot task-help-mehr-knopf" onclick="taskHelpMehr(this)" aria-expanded="false" aria-controls="taskHelpMehr">${pictoHtml("help")}<span>Mehr Hilfe zeigen</span></button>
         <div id="taskHelpMehr" class="task-help-mehr" hidden>
           ${mehr || ""}
@@ -9999,6 +12897,7 @@ function toggleTaskHelp() {
     button.innerHTML = `${pictoHtml("help")}<span>Hilfe ausblenden</span>`;
   } else {
     panel.setAttribute("hidden", "");
+    if (typeof Zeigekarten !== "undefined") Zeigekarten.schliessen(panel);
     button.setAttribute("aria-expanded", "false");
     button.innerHTML = `${pictoHtml("help")}<span>Hilfe zur Aufgabe</span>`;
   }
@@ -10151,7 +13050,7 @@ function zusammenfassungFuerWeg(topic, lektionen, ende, schluessel) {
    (Prüfgruppen-Test F5, 26.09.2026). */
 function zieleFuerWeg(topic, mode) {
   if (mode === "extra") return getLessonsForMode(topic, mode)
-    .filter(l => !l.erinnern).map(l => (resolveLessonContent(l, languageLevel) || l).title);
+    .filter(l => !l.erinnern).map(l => sichtbarerLektionstitel(resolveLessonContent(l, languageLevel) || l));
   /* Lernweg (26.09.2026): „Danach kannst du …" je Weg und Stufe (LERNZIELE). */
   const lz = (typeof LERNZIELE !== "undefined" && LERNZIELE) ? LERNZIELE[topic.id] : null;
   const weg = lz ? lz[mode === "short" ? "kurz" : "lang"] : null;
@@ -10160,7 +13059,7 @@ function zieleFuerWeg(topic, mode) {
     if (Array.isArray(liste) && liste.length) return liste;
   }
   if (mode === "short" && Array.isArray(topic.einfachLessons) && topic.einfachLessons.length) {
-    return topic.einfachLessons.map(l => l.title);
+    return topic.einfachLessons.map(sichtbarerLektionstitel);
   }
   return Array.isArray(topic.learningGoals) ? topic.learningGoals : [];
 }
@@ -10176,11 +13075,26 @@ function startTopicMode(topicId, mode, einstiegId = null) {
   neueSituationAuswahl = null;
   /* D8 (01.10.2026): „Mehr dazu“ kommt nach dem Kern (E6). Die Einstiegsfrage
      war dann schon dran und wird nicht noch einmal gestellt. */
-  if (currentMode === "short" && (topic.vorhersage || topic.selfAssessment)) {
+  kernErklaertGesehen.clear();
+  if (currentMode === "short" && topic.id !== "datenschutz" && (topic.vorhersage || topic.selfAssessment)) {
     renderSelfAssessment();
   } else {
-    renderLesson();
+    renderLessonVorwaerts();
   }
+}
+
+function startDs1ImThema(einschaetzen = false) {
+  if (istProfilwahlErforderlich()) return renderProfilePicker();
+  const topic = getTopicById("datenschutz");
+  if (!topic) return renderMenu();
+  const step = getLessonsForMode(topic, "short").findIndex(l => lernhandyWeg(topic, l, "short") === "ds1");
+  if (step < 0) return renderTopicChoice(topic.id);
+  lernhandyEntfernen();
+  currentTopicId = topic.id;
+  currentMode = "short";
+  currentStep = step;
+  if (einschaetzen) return renderSelfAssessment();
+  renderLessonHandy();
 }
 
 /* Vorhersage (Datenschutz, Paket 2, 28.09.2026): Statt „Was weißt du
@@ -10206,11 +13120,12 @@ function renderSelfAssessment() {
   if (!topic || !(topic.vorhersage || topic.selfAssessment)) return renderLesson();
 
   const vh = vorhersageFuer(topic);
+  const vorDs1 = lernhandyWeg(topic, getLessonsForMode(topic, currentMode)[currentStep]) === "ds1";
   const sa = vh || resolveSelfAssessment(topic, languageLevel);
   setProgressVisible(false);
   setBottomNavVisible(false);
   setHeader(topic.title, "", "", "Start", 0);
-  setOrientation(`Du startest das Thema: ${topic.title}. Zuerst kommt eine Frage an dich.`);
+  setOrientation(vorDs1 ? "Du kannst die Frage beantworten oder direkt üben." : `Du startest das Thema: ${topic.title}. Zuerst kommt eine Frage an dich.`);
 
   const optionButtons = sa.options.map((opt, i) =>
     `<button class="sa-option-btn" data-index="${i}" type="button"><span class="answer-text">${escapeHtml(answerText(opt))}</span></button>`
@@ -10227,6 +13142,7 @@ function renderSelfAssessment() {
       <p class="sa-intro">Bevor wir starten:</p>
       ${vh && vh.situation ? `<p class="vorhersage-situation">${escapeHtml(vh.situation)}</p>` : ""}
       ${`${roleFigure("nachdenken")}${buildMeinung({ frage: sa.question, pikto: questionPikto(sa), optionen: optionButtons })}`}
+      ${vorDs1 ? `<button type="button" class="nav-button secondary" onclick="startDs1ImThema()">Ohne Einschätzung weiter</button>` : ""}
     </article>
   `;
 
@@ -10236,7 +13152,7 @@ function renderSelfAssessment() {
          Vorher wurde die Wahl verworfen. */
       if (vh) vorhersageStart[topic.id] = Number(btn.dataset.index);
       else selfAssessmentStart[topic.id] = Number(btn.dataset.index);
-      renderLesson();
+      renderLessonVorwaerts();
     });
   });
 
@@ -10271,14 +13187,9 @@ function buildProgress(done, total, opts) {
      Erfolgserlebnis). Bietet – falls noch nicht aktiv – das freiwillige
      Merken des Lernstands genau in dem Moment an, in dem es Sinn ergibt. */
   if (opts && opts.complete) {
-    const saveOffer = !isProgressEnabled() ? `
-    <div class="progress-consent">
-      <p class="progress-consent-title">Soll ich mir merken, welche Themen du geschafft hast?</p>
-      <p class="progress-consent-note">${escapeHtml(WIEDERHOLEN_TEXT.einwilligung)}</p>
-      <p class="progress-consent-note">Das wird nur auf diesem Gerät gespeichert. Ohne Namen. Du kannst es jederzeit löschen.</p>
-        <p class="progress-consent-note">Auch Antworten und Treffer einer unterbrochenen Runde werden gemerkt.</p>
-      <button type="button" class="utility-button" onclick="enableProgressInline(this)">Ja, Lernstand merken</button>
-    </div>` : pauseEinwilligungHtml();
+    /* V221 E1: Die Frage nach dem Lernstand steht offen auf dem Abschluss
+       (lernstandAngebotHtml). Hier bleibt nur die freiwillige Erweiterung. */
+    const saveOffer = isProgressEnabled() ? pauseEinwilligungHtml() : "";
     return `
     ${buildGrandFinish()}
     <div class="hero-progress-row" role="region" aria-label="Dein Lernfortschritt">
@@ -10565,24 +13476,75 @@ function stationBadge(key) {
 /* Szenenbild je Lernbereich (Fassung B, §11). Gemeinsame Szenen
    (szene-*) werden in mehreren Themen benutzt. */
 const SCENE_ALT = {
+  "ba-31-v216": "Alex und Tilda schauen auf ein Tablet. Groß daneben: zwei Fotos von Tilda mit verschiedenem Hintergrund.",
+  /* V201 (10.12.2026): delegiert freigegebene Fassungen der Produktionsgrundlage. */
+  "anruf-selbst-v201": "Tilda telefoniert ruhig. Alex sitzt neben ihr. Groß daneben ist ein Telefon-Hörer.",
+  "anruf-druck-v201": "Tilda telefoniert und schaut besorgt. Alex ist bei ihr. Groß daneben ist ein Anruf mit Ton-Wellen.",
+  "gruppe-lesen-v201": "Tilda liest in einer Gruppe auf ihrem Handy. Alex schaut mit. Groß daneben sind drei Nachrichten.",
+  "kaufen-warten-v201": "Tilda sieht ein Angebot mit Preis. Sie überlegt. Alex ist bei ihr.",
+  "wer-darf-sehen-v201": "Alex stellt ein, wer sein Foto sehen darf. Groß daneben sind drei Möglichkeiten.",
+  "anmelde-code-v201": "Tilda hat einen Code auf ihrem Handy. Eine fremde Person schreibt ihr. Alex schaut mit.",
+  "nachricht-link-v201": "Alex liest eine Nachricht über ein Paket. Darin ist ein Link. Er überlegt.",
+  "unbekannte-nachricht-v201": "Tilda sieht eine Nachricht von einer unbekannten Person und überlegt. Alex schaut mit.",
+  "bezahlwege-v201": "Tilda sieht auf dem Handy drei Wege zum Bezahlen. Sie hält eine Karte. Alex schaut mit.",
+  "shop-ansehen-v201": "Tilda prüft eine Seite von einem Shop. Dort sind ein Schuh, ein Preis und eine Adresse. Alex schaut mit.",
+  "video-ansehen-v201": "Alex und Tilda sehen zusammen ein Video. Sie sehen genau hin.",
+  "trend-video-v201": "Alex zeigt Tilda ein Tanz-Video. Tilda überlegt.",
+  "chat-nachricht-v201": "Tilda zeigt Alex eine Nachricht aus einem Chat. Alex überlegt.",
+  "standort-frage-v201": "Tilda wird gefragt, ob sie ihren Standort teilt. Alex schaut mit.",
+  "foto-mit-brief-v201": "Tilda will ein Foto senden. Auf dem Foto liegt hinten ein Brief.",
+  "bild-genau-ansehen-v201": "Alex und Tilda betrachten auf dem Handy ein Bild. Darauf winkt eine Person.",
+  "profil-ansehen-v201": "Tilda sieht sich auf dem Handy ihr Profil mit Porträt und Fotos an.",
+  "betrug-liebe-entwurf-v1": "Tilda hält ein Handy. Darauf sind ein Profil, ein Herz und Münzen. Alex schaut mit.",
+  "betrug-paket-entwurf-v2": "Tilda schaut auf ihr Handy und überlegt. Groß daneben: ein Paket, Textzeilen und ein Euro-Zeichen.",
+  "betrug-gewinn-lupenansicht-entwurf-v2": "Tilda schaut auf ihr Handy, Alex schaut mit. Groß daneben: ein neues Handy mit Schleife und ein Euro-Zeichen.",
+  "ki-antwort-pruefen-entwurf-v1": "Alex tippt auf ein Handy mit einer KI-Antwort. Tilda prüft mit einer Lupe in einem Buch.",
+  "betrug-grundwissen-entwurf-v1": "Tilda liest eine Nachricht mit Münzen und ist überrascht. Alex schaut mit.",
+  "betrug-tricks-entwurf-v1": "Tilda überlegt vor ihrem Handy. Darüber: ein Paket, Münzen und eine Sanduhr. Alex schaut mit.",
+  "einkaufen-hilfe-entwurf-v1": "Alex hält ein Paket. Tilda zeigt auf das Zeichen für Zurückschicken.",
+  "hilfe-unterstuetzung-entwurf-v1": "Tilda zeigt Alex eine Nachricht auf ihrem Handy und erzählt.",
+  "szene-gefuehle-entwurf-v1": "Alex und Tilda sitzen in Sesseln. Tilda schaut bedrückt, Alex hört zu.",
+  "szene-hilfe-holen-entwurf-v1": "Tilda zeigt Alex eine Nachricht auf dem Handy und erklärt etwas.",
+  "facebook-anfragen-entwurf-v1": "Tilda sieht eine Freundschafts-Anfrage auf dem Handy und überlegt. Alex schaut mit.",
+  "instagram-story-entwurf-v1": "Alex hält ein Handy mit drei Bildern. Tilda überlegt.",
+  "snapchat-bilder-entwurf-v1": "Tilda hält ein Handy mit einem Bild und einer Uhr. Ein Pfeil führt zu einem zweiten Handy, das dasselbe Bild zeigt.",
+  "snapchat-private-bilder-entwurf-v1": "Alex zeigt Tilda eine Bild-Anfrage auf einem Handy. Tilda hebt die Hand: Nein.",
+  "tiktok-aehnliche-videos-entwurf-v1": "Alex zeigt auf eine Liste mit ähnlichen Videos. Tilda schaut zu.",
+  "tiktok-video-posten-entwurf-v1": "Tilda nimmt auf dem Handy ein Video von sich auf. Alex schaut mit.",
+  "youtube-pausen-entwurf-v1": "Tilda schaltet auf einem Tablet das automatische Weiterspielen aus. Daneben eine Uhr.",
+  "youtube-werbung-entwurf-v1": "Alex zeigt auf eine Werbung zwischen vielen Videos. Tilda schaut hin.",
+  "einkaufen-versteckte-kosten-entwurf-v5": "Tilda tippt in einem Spiel auf ihrem Handy. Groß daneben: ein Euro-Zeichen, Münzen und ein Knopf.",
+  "ds2-v2": "Alex tippt auf Einstellungen in seinem Handy.",
+  "ig1-v2": "Tilda ändert Einstellungen in ihrem Handy.",
+  "be3-v2": "Tilda liest an einem Tisch mit Büchern eine Nachricht auf dem Handy.",
+  "tt1-entwurf-v1": "Alex hält ein Handy mit drei Videos und überlegt.",
+  "whatsapp-nutzen-entwurf-v3": "Tilda und Alex lesen eine Nachricht. Groß daneben: zwei Sprechblasen.",
+  "alex-tilda-unbekannt-innehalten-entwurf-v2": "Tilda sieht eine Nachricht von einer unbekannten Person und überlegt. Alex schaut mit.",
+  "online-einkauf-lieferung-entwurf-v1": "Alex sieht auf dem Handy Schuhe und ein Paket.",
+  "hilfe-gespraech-entwurf-v1": "Alex erklärt etwas an seinem Handy. Tilda hört zu.",
+  "betrug-danach-ruhig-entwurf-v1": "Alex hält eine Bankkarte und überlegt. Sein Handy liegt umgedreht auf dem Tisch.",
+  "betrug-hallo-mama-entwurf-v6": "Tilda überlegt vor ihrem Handy. Groß daneben: eine Familie, ein Euro-Zeichen und eine Uhr.",
+  "ki-fehler-entwurf-v5": "Alex zeigt auf eine Wetter-Anzeige im Handy. In Tildas Buch steht ein anderes Wetter.",
+  "szene-handlungsplan-entwurf-v5": "Alex und Tilda legen am Tisch drei Karten: Nachricht, Lupe, zwei Personen.",
+  "instagram-bearbeitet-entwurf-v5": "Alex und Tilda vergleichen auf einem Tablet zwei Fotos von Tilda.",
   "betrug-paket": "Tilda bekommt eine falsche Nachricht zu einem Paket.",
   "betrug-hallo-mama": "Eine fremde Nummer bittet Tilda um Geld und sagt: Ich bin dein Kind.",
   "betrug-schockanruf": "Ein Anruf macht Tilda Angst. Alex hilft ihr, ruhig zu bleiben.",
   "betrug-liebe": "Eine Person im Internet verspricht Tilda Liebe und fragt nach Geld.",
   "betrug-gewinn": "Eine Nachricht verspricht Tilda einen Gewinn.",
-  "betrug-abo": "Alex und Tilda prüfen ein Angebot. Es kann ein teures Abo sein.",
+  "betrug-abo": "Tilda schaut auf ihr Handy. Daneben sind Puzzle-Teile und ein Achtung-Zeichen.",
   "betrug-qr-code": "Tilda schaut auf einen QR-Code. Eine Lupe zeigt: Erst die Adresse prüfen.",
   "ki-antwort-pruefen": "Alex und Tilda prüfen eine Antwort von der KI nach.",
   "ki-gesundheit-geld": "Alex und Tilda fragen nach Gesundheit und Geld. Ein Warnzeichen erinnert: Erst Fachleute fragen.",
   "datenschutz-daten-anfrage": "Eine Nachricht fragt nach Tildas privaten Daten.",
   "facebook-beitrag": "Tilda schreibt einen Beitrag. Sie prüft, wer ihn sehen kann.",
-  "tiktok-video-posten": "Tilda prüft ein Video, bevor sie es bei TikTok teilt.",
+  "tiktok-video-posten": "Tilda prüft ein Video vor dem Teilen.",
   "betrug-grundwissen": "Tilda bekommt eine falsche E-Mail. Daneben ein Warnzeichen.",
   "betrug-hilfe": "Tilda ruft bei der Bank an. Alex ist bei ihr.",
   "betrug-schutz": "Tilda und Alex schützen das Handy. Daneben ein Schild mit Schloss.",
   "betrug-tricks": "Tilda soll Geld für ein Paket zahlen. Sie macht Stopp.",
   "datenschutz-passwort": "Tilda schützt ihr Handy. Daneben ein Schloss.",
-  "datenschutz-private-daten": "Tilda soll Daten eintragen. Sie zögert.",
+  "datenschutz-private-daten": "Alex und Tilda sehen sich eine Karte mit persönlichen Daten an. Daneben ist ein Schloss.",
   "einkaufen-achtung": "Ein Angebot drängt: nur heute. Tilda bleibt ruhig.",
   "einkaufen-bezahlen": "Tilda bezahlt sicher. Daneben ein Schloss.",
   "einkaufen-hilfe": "Alex und Tilda schicken ein Paket zurück.",
@@ -10592,10 +13554,12 @@ const SCENE_ALT = {
   "facebook-profil": "Tilda schaut ihr eigenes Profil an.",
   "fakes-bilder": "Tilda prüft ein Bild mit der Lupe.",
   "fakes-pruefen": "Alex und Tilda prüfen eine Nachricht auf zwei Geräten.",
-  "fakes-stimmen": "Tilda bekommt einen Anruf. Sie ist misstrauisch.",
+  "lernhandy-ig2-vor-dem-teilen-fragen-v1": "Tilda hält Alex das Handy mit ihrem gemeinsamen Foto hin und fragt ihn etwas.",
+  "fakes-stimmen": "Alex und Tilda halten ein Handy. Tilda schaut besorgt.",
   "hilfe-beweise": "Alex und Tilda machen ein Bild vom Bildschirm.",
-  "hilfe-handlungsplan": "Alex und Tilda melden eine gemeine Nachricht.",
-  "hilfe-stress": "Tilda bekommt gemeine Nachrichten. Sie ist traurig. Alex steht neben ihr.",
+  "hilfe-handlungsplan": "Alex und Tilda zeigen auf einen Plan mit drei Schritten.",
+  "hilfe-stress": "Tilda hält ihr Handy mit einem Pause-Zeichen und denkt nach. Alex steht ruhig neben ihr.",
+  "lernhandy-tt3-pause-v2": "Alex und Tilda machen eine Pause. Auf dem Tisch liegt ein Handy, daneben ein Pause-Zeichen.",
   "hilfe-unterstuetzung": "Alex hört Tilda zu. Er hilft ihr.",
   "instagram-bearbeitet": "Tilda und Alex vergleichen zwei Fotos. Eines ist bearbeitet.",
   "instagram-story": "Tilda filmt eine kurze Story.",
@@ -10603,20 +13567,20 @@ const SCENE_ALT = {
   "ki-fehler": "Alex prüft eine Antwort vom Chatbot nach.",
   "snapchat-bilder": "Ein Bild soll verschwinden. Aber man kann ein Bildschirmfoto machen.",
   "snapchat-private-bilder": "Tilda sagt ruhig Nein zu einer Bild-Anfrage.",
-  "szene-fotos": "Tilda will ein Foto schicken. Alex sagt: Erst prüfen.",
+  "szene-fotos": "Tilda tippt auf ihr Handy. Daneben ist ein Foto mit einem Pfeil zum Senden.",
   "szene-gefuehle": "Tilda ist traurig. Alex hört zu. Er legt die Hand auf ihre Schulter.",
   "szene-grundwissen": "Alex erklärt Tilda etwas am Tablet.",
   "szene-handlungsplan": "Alex und Tilda sitzen am Tisch. Die Handys liegen weg. Sie machen einen Plan.",
   "szene-hilfe-holen": "Tilda zeigt Alex eine Nachricht. Sie fragt nach Hilfe.",
-  "szene-ki-echt": "Alex und Tilda prüfen ein Video mit der Lupe. Ist es echt?",
-  "szene-kommentare": "Tilda liest einen gemeinen Kommentar. Alex zeigt auf Melden.",
+  "szene-ki-echt": "Alex und Tilda halten ein Tablet. Daneben sind ein Video, ein Roboter und ein Frage-Zeichen.",
+  "szene-kommentare": "Tilda sieht auf ihr Handy. Alex zeigt darauf.",
   "szene-merken": "Alex und Tilda halten eine Karte mit einem Haken hoch.",
   "szene-private-nachrichten": "Eine fremde Person schreibt Tilda. Alex hebt die Hand: Erst warten.",
   "szene-standort": "Tilda schaltet auf dem Handy den Standort aus.",
   "szene-stress": "Tilda bekommt eine Nachricht. Sie ist angespannt. Alex steht ruhig neben ihr.",
   "tiktok-aehnliche-videos": "Alex zeigt: Die App zeigt immer ähnliche Videos.",
-  "tiktok-trends": "Tilda sieht einen Tanz-Trend. Sie überlegt, ob sie mitmacht.",
-  "whatsapp-code": "Das Handy zeigt einen Code. Tilda gibt ihn nicht weiter.",
+  "tiktok-trends": "Alex hält ein Handy. Tilda überlegt. Daneben sind ein Video und ein Achtung-Zeichen.",
+  "whatsapp-code": "Alex hält ein Handy und hebt die Hand. Tilda zeigt auf das Handy. Daneben sind ein Zahlen-Feld und ein Schloss.",
   "whatsapp-fremde-nummer": "Eine fremde Nummer schreibt Tilda. Sie überlegt.",
   "whatsapp-gruppen": "Viele Nachrichten in einer Gruppe. Tilda verlässt die Gruppe.",
   "whatsapp-links": "In einer Nachricht ist ein Link. Alex hebt warnend die Hand.",
@@ -10631,73 +13595,73 @@ const MODULE_SCENES = {
   datenschutz: {
     "Deine Daten": "szene-grundwissen",
     "Nötig oder nicht?": "datenschutz-private-daten",
-    "Wer sieht es?": "facebook-einstellungen",
-    "Nachrichten": "szene-private-nachrichten",
-    "Handlungsplan": "szene-handlungsplan",
+    "Wer sieht es?": "wer-darf-sehen-v201",
+    "Nachrichten": "alex-tilda-unbekannt-innehalten-entwurf-v2",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   whatsapp: {
     "Grundwissen": "szene-grundwissen",
-    "Nachrichten": "whatsapp-fremde-nummer",
-    "Links": "whatsapp-links",
-    "Code": "whatsapp-code",
-    "Gruppen": "whatsapp-gruppen",
+    "Nachrichten": "unbekannte-nachricht-v201",
+    "Links": "nachricht-link-v201",
+    "Code": "anmelde-code-v201",
+    "Gruppen": "gruppe-lesen-v201",
     "Fotos": "szene-fotos",
-    "Stress": "szene-stress",
+    "Stress": "hilfe-stress",
     "KI": "szene-ki-echt",
-    "Handlungsplan": "szene-handlungsplan",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   facebook: {
-    "Profil": "facebook-profil",
+    "Profil": "profil-ansehen-v201",
     "Beiträge": "szene-grundwissen",
-    "Einstellungen": "facebook-einstellungen",
-    "Kontakte": "facebook-anfragen",
+    "Einstellungen": "wer-darf-sehen-v201",
+    "Kontakte": "facebook-anfragen-entwurf-v1",
     "Kommentare": "szene-kommentare",
-    "Probleme": "szene-hilfe-holen",
-    "Fotos": "szene-fotos",
-    "Handlungsplan": "szene-handlungsplan",
+    "Probleme": "szene-hilfe-holen-entwurf-v1",
+    "Fotos": "lernhandy-ig2-vor-dem-teilen-fragen-v1",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   instagram: {
-    "Fotos": "instagram-bearbeitet",
-    "Stories": "instagram-story",
+    "Fotos": "instagram-bearbeitet-entwurf-v5",
+    "Stories": "instagram-story-entwurf-v1",
     "Standort": "szene-standort",
-    "Nachrichten": "szene-private-nachrichten",
+    "Nachrichten": "unbekannte-nachricht-v201",
     "Kommentare": "szene-kommentare",
     "Medien prüfen": "szene-ki-echt",
-    "Handlungsplan": "szene-handlungsplan",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   youtube: {
     "Videos": "szene-grundwissen",
-    "Werbung": "youtube-werbung",
-    "Pausen": "youtube-pausen",
+    "Werbung": "youtube-werbung-entwurf-v1",
+    "Pausen": "lernhandy-tt3-pause-v2",
     "Gefahr": "youtube-mutproben",
-    "Gefühle": "szene-gefuehle",
+    "Gefühle": "szene-gefuehle-entwurf-v1",
     "Kommentare": "szene-kommentare",
-    "KI": "szene-ki-echt",
-    "Handlungsplan": "szene-handlungsplan",
+    "KI": "video-ansehen-v201",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   snapchat: {
-    "Bilder": "snapchat-bilder",
-    "Private Bilder": "snapchat-private-bilder",
+    "Bilder": "snapchat-bilder-entwurf-v1",
+    "Private Bilder": "snapchat-private-bilder-entwurf-v1",
     "Standort": "szene-standort",
-    "Kontakte": "szene-private-nachrichten",
-    "Stress": "szene-stress",
-    "Handlungsplan": "szene-handlungsplan",
+    "Kontakte": "unbekannte-nachricht-v201",
+    "Stress": "hilfe-stress",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   tiktok: {
-    "Trends": "tiktok-trends",
-    "Algorithmus": "tiktok-aehnliche-videos",
-    "Nachrichten": "szene-private-nachrichten",
+    "Trends": "trend-video-v201",
+    "Algorithmus": "tiktok-aehnliche-videos-entwurf-v1",
+    "Nachrichten": "unbekannte-nachricht-v201",
     "Videos": "szene-grundwissen",
     "Kommentare": "szene-kommentare",
-    "Gefühle": "szene-gefuehle",
-    "KI": "szene-ki-echt",
-    "Handlungsplan": "szene-handlungsplan",
+    "Gefühle": "szene-gefuehle-entwurf-v1",
+    "KI": "video-ansehen-v201",
+    "Handlungsplan": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   /* Paket H1 (30.09.2026): Module des neuen Wegs – nur vorhandene Bilder.
@@ -10706,37 +13670,37 @@ const MODULE_SCENES = {
     "Was ist los?": "szene-grundwissen",
     "Druck oder Angst": "hilfe-stress",
     "Selbst handeln": "hilfe-handlungsplan",
-    "Unterstützung": "hilfe-unterstuetzung",
-    "Hilfe-Check": "szene-handlungsplan",
+    "Unterstützung": "hilfe-unterstuetzung-entwurf-v1",
+    "Hilfe-Check": "hilfe-handlungsplan",
     "Zusammenfassung": "szene-merken"
   },
   ki: {
     "Grundwissen": "ki-chatbot",
     "Sicher nutzen": "szene-grundwissen",
     "Achtung": "ki-fehler",
-    "Hilfe": "szene-hilfe-holen",
+    "Hilfe": "szene-hilfe-holen-entwurf-v1",
     "Merken": "szene-merken"
   },
   fakes: {
-    "Grundwissen": "fakes-bilder",
-    "KI-Fakes": "fakes-stimmen",
+    "Grundwissen": "fakes-pruefen",
+    "KI-Fakes": "anruf-druck-v201",
     "Prüfen": "fakes-pruefen",
-    "Hilfe": "szene-hilfe-holen",
+    "Hilfe": "szene-hilfe-holen-entwurf-v1",
     "Merken": "szene-merken"
   },
   betrug: {
-    "Grundwissen": "betrug-grundwissen",
-    "Tricks": "betrug-tricks",
+    "Grundwissen": "betrug-grundwissen-entwurf-v1",
+    "Tricks": "betrug-tricks-entwurf-v1",
     "Schutz": "betrug-schutz",
-    "Handlungsplan": "szene-handlungsplan",
-    "Hilfe": "betrug-hilfe",
+    "Handlungsplan": "hilfe-handlungsplan",
+    "Hilfe": "anruf-selbst-v201",
     "Merken": "szene-merken"
   },
   einkaufen: {
-    "Einkaufen": "einkaufen-shop",
-    "Bezahlen": "einkaufen-bezahlen",
-    "Achtung": "einkaufen-achtung",
-    "Hilfe": "einkaufen-hilfe",
+    "Einkaufen": "shop-ansehen-v201",
+    "Bezahlen": "bezahlwege-v201",
+    "Achtung": "kaufen-warten-v201",
+    "Hilfe": "einkaufen-hilfe-entwurf-v1",
     "Merken": "szene-merken"
   }
 };
@@ -10746,28 +13710,28 @@ const MODULE_SCENES = {
    weil MODULE_SCENES nur die Module des langen Wegs kennt. Jetzt zeigt auch
    der Kurz-Weg die neue Serie – zugeordnet nach Inhalt der Lektion. */
 const KURZ_SCENES = {
-  datenschutz: { "Deine Daten": "szene-grundwissen", "Nötig oder nicht?": "datenschutz-private-daten", "Wer sieht es?": "facebook-einstellungen" },
-  whatsapp:    { "Unbekannte Nachrichten": "whatsapp-fremde-nummer", "Links in Nachrichten": "whatsapp-links", "Dein WhatsApp-Code": "whatsapp-code" },
-  facebook:    { "Dein Facebook-Profil": "facebook-einstellungen", "Unbekannte Personen": "facebook-anfragen", "Komische Nachrichten": "szene-private-nachrichten" },
-  instagram:   { "Deine Fotos auf Instagram": "instagram-story", "Fotos von anderen Personen": "szene-fotos", "Nachrichten von Unbekannten": "szene-private-nachrichten" },
-  youtube:     { "Videos prüfen": "szene-ki-echt", "Werbung erkennen": "youtube-werbung", "Pausen machen": "youtube-pausen" },
-  snapchat:    { "Bilder verschwinden nicht wirklich": "snapchat-bilder", "Dein Standort": "szene-standort", "Niemand darf dich zwingen": "snapchat-private-bilder" },
-  tiktok:      { "Was du bei TikTok siehst": "tiktok-trends", "Nachrichten auf TikTok": "szene-private-nachrichten", "Pause machen": "youtube-pausen" },
-  hilfe:       { "Was ist los?": "szene-grundwissen", "Was kann ich selbst tun?": "hilfe-handlungsplan", "Welche Hilfe passt?": "hilfe-unterstuetzung" },
-  ki:          { "Was ist KI?": "ki-chatbot", "Was kann KI?": "ki-fehler", "Wann musst du aufpassen?": "fakes-stimmen" },
-  fakes:       { "Was ist eine Fake-Nachricht?": "fakes-bilder", "Wie erkennst du Fakes?": "fakes-pruefen", "Was tust du bei Fakes?": "szene-hilfe-holen" },
-  betrug:      { "Was ist Betrug im Internet?": "betrug-grundwissen", "Wie erkennst du Betrug?": "betrug-tricks", "Was tust du bei Betrug?": "betrug-hilfe" },
-  einkaufen:   { "Einkaufen im Internet": "szene-grundwissen", "Gute Shops erkennen": "einkaufen-shop", "Sicher bezahlen": "einkaufen-bezahlen" }
+  datenschutz: { "Deine Daten": "szene-grundwissen", "Nötig oder nicht?": "datenschutz-private-daten", "Wer sieht es?": "wer-darf-sehen-v201" },
+  whatsapp:    { "Unbekannte Nachrichten": "unbekannte-nachricht-v201", "Links in Nachrichten": "nachricht-link-v201", "Dein Anmelde-Code": "anmelde-code-v201" },
+  facebook:    { "Dein Facebook-Profil": "wer-darf-sehen-v201", "Unbekannte Personen": "facebook-anfragen-entwurf-v1", "Komische Nachrichten": "unbekannte-nachricht-v201" },
+  instagram:   { "Deine Fotos auf Instagram": "instagram-story-entwurf-v1", "Fotos von anderen Personen": "lernhandy-ig2-vor-dem-teilen-fragen-v1", "Nachrichten von Unbekannten": "unbekannte-nachricht-v201" },
+  youtube:     { "Videos prüfen": "video-ansehen-v201", "Werbung erkennen": "youtube-werbung-entwurf-v1", "Pausen machen": "lernhandy-tt3-pause-v2" },
+  snapchat:    { "Bilder verschwinden nicht wirklich": "snapchat-bilder-entwurf-v1", "Dein Standort": "szene-standort", "Niemand darf dich zwingen": "snapchat-private-bilder-entwurf-v1" },
+  tiktok:      { "Was du bei TikTok siehst": "trend-video-v201", "Nachrichten auf TikTok": "unbekannte-nachricht-v201", "Pause machen": "lernhandy-tt3-pause-v2" },
+  hilfe:       { "Was ist los?": "szene-grundwissen", "Was kann ich selbst tun?": "hilfe-handlungsplan", "Welche Hilfe passt?": "hilfe-unterstuetzung-entwurf-v1" },
+  ki:          { "Was ist KI?": "ki-chatbot", "Was kann KI?": "ki-fehler", "Wann musst du aufpassen?": "anruf-druck-v201" },
+  fakes:       { "Was ist eine Fake-Nachricht?": "fakes-pruefen", "Wie erkennst du Fakes?": "fakes-pruefen", "Was tust du bei Fakes?": "szene-hilfe-holen-entwurf-v1" },
+  betrug:      { "Was ist Betrug im Internet?": "betrug-grundwissen-entwurf-v1", "Wie erkennst du Betrug?": "betrug-tricks-entwurf-v1", "Was tust du bei Betrug?": "anruf-selbst-v201" },
+  einkaufen:   { "Einkaufen im Internet": "szene-grundwissen", "Gute Shops erkennen": "shop-ansehen-v201", "Sicher bezahlen": "bezahlwege-v201" }
 };
 
 /* Start-Seite: Szene passend zur Einstiegs-Situation („Stell dir vor …").
    In Leicht/Einfach steht dort weiter das Piktogramm; in Alltagssprache
    fiel die Seite vorher auf eine alte Zeichnung zurück (26.09.2026). */
 const START_SCENES = {
-  datenschutz: "datenschutz-private-daten", whatsapp: "whatsapp-fremde-nummer", facebook: "facebook-anfragen",
-  instagram: "szene-fotos", youtube: "szene-ki-echt", snapchat: "snapchat-private-bilder",
-  tiktok: "tiktok-trends", hilfe: "szene-grundwissen", ki: "ki-chatbot",
-  fakes: "fakes-pruefen", betrug: "betrug-gewinn", einkaufen: "einkaufen-achtung"
+  datenschutz: "datenschutz-private-daten", whatsapp: "unbekannte-nachricht-v201", facebook: "facebook-anfragen-entwurf-v1",
+  instagram: "szene-fotos", youtube: "video-ansehen-v201", snapchat: "snapchat-private-bilder-entwurf-v1",
+  tiktok: "trend-video-v201", hilfe: "hilfe-gespraech-entwurf-v1", ki: "ki-chatbot",
+  fakes: "fakes-pruefen", betrug: "betrug-gewinn-lupenansicht-entwurf-v2", einkaufen: "kaufen-warten-v201"
 };
 
 /* Einzelne Lektionen im langen Weg, deren Modul-Szene nicht passt (27.09.2026). */
@@ -10776,25 +13740,26 @@ const LEKTION_SCENES = {
     "Deine Daten": "datenschutz-private-daten",
     "Wer will deine Daten?": "datenschutz-private-daten",
     "Fotos prüfen": "szene-fotos", "Standort teilen": "szene-standort",
-    "Eine Nachricht will deine Daten": "datenschutz-daten-anfrage"
+    "Eine Nachricht will deine Daten": "datenschutz-private-daten"
   },
-  whatsapp: { "Geld und Betrug": "betrug-hallo-mama", "Die KI in WhatsApp": "ki-chatbot" },
-  facebook: { "Beitrag schreiben": "facebook-beitrag" },
-  instagram: { "Foto posten": "szene-fotos", "Deine Fotos auf Instagram": "szene-fotos", "Andere Personen auf Fotos": "szene-fotos", "Bearbeitete Bilder": "instagram-bearbeitet" },
-  youtube: { "Videos prüfen": "szene-ki-echt" },
-  tiktok: { "Videos posten": "tiktok-video-posten" },
-  hilfe: { "Unterstützung wirklich holen": "szene-hilfe-holen" },
+  whatsapp: { "Im Chat schreiben": "whatsapp-nutzen-entwurf-v3", "Codes nie weitergeben": "whatsapp-code", "Geld und Betrug": "betrug-hallo-mama-entwurf-v6", "KI im Chat": "ki-chatbot" },
+  facebook: { "Beitrag schreiben": "szene-fotos" },
+  instagram: { "Foto posten": "szene-fotos", "Deine Fotos auf Instagram": "szene-fotos", "Andere Personen auf Fotos": "lernhandy-ig2-vor-dem-teilen-fragen-v1", "Bearbeitete Bilder": "ba-31-v216" },
+  youtube: { "Videos prüfen": "video-ansehen-v201" },
+  tiktok: { "Videos posten": "tiktok-video-posten-entwurf-v1" },
+  hilfe: { "Unterstützung wirklich holen": "szene-hilfe-holen-entwurf-v1" },
   ki: {
-    "KI macht Fehler": "ki-antwort-pruefen", "So prüfst du eine Antwort": "ki-antwort-pruefen",
-    "Was kann KI?": "ki-antwort-pruefen", "Keine privaten Daten": "datenschutz-private-daten",
-    "Gesundheit und Geld": "ki-gesundheit-geld", "KI kann Bilder und Stimmen fälschen": "fakes-stimmen"
+    "KI macht Fehler": "ki-fehler-entwurf-v5", "So prüfst du eine Antwort": "ki-antwort-pruefen-entwurf-v1",
+    "Was kann KI?": "ki-antwort-pruefen-entwurf-v1", "Keine privaten Daten": "datenschutz-private-daten",
+    "Gesundheit und Geld": "ki-gesundheit-geld", "KI kann Bilder und Stimmen fälschen": "anruf-druck-v201"
   },
-  einkaufen: { "Einkaufen im Internet": "einkaufen-shop" },
-  fakes: { "KI-Bilder erkennen": "fakes-bilder", "Gefälschte Videos: Deepfakes": "szene-ki-echt" },
+  einkaufen: { "Versteckte Kosten in Apps und Spielen": "einkaufen-versteckte-kosten-entwurf-v5", "Einkaufen im Internet": "shop-ansehen-v201" },
+  fakes: { "KI-Bilder erkennen": "bild-genau-ansehen-v201", "Gefälschte Videos: Deepfakes": "video-ansehen-v201" },
   betrug: {
-    "Der Paket-Trick": "betrug-paket", "Der Hallo-Mama-Trick": "betrug-hallo-mama",
-    "Schockanrufe": "betrug-schockanruf", "Liebe im Internet": "betrug-liebe",
-    "Falsche Gewinne": "betrug-gewinn", "Abo-Fallen": "betrug-abo",
+    "Codes nie weitergeben": "anmelde-code-v201",
+    "Der Paket-Trick": "betrug-paket-entwurf-v2", "Der Hallo-Mama-Trick": "betrug-hallo-mama-entwurf-v6",
+    "Schockanrufe": "anruf-druck-v201", "Liebe im Internet": "betrug-liebe-entwurf-v1",
+    "Falsche Gewinne": "betrug-gewinn-lupenansicht-entwurf-v2", "Abo-Fallen": "betrug-abo",
     "Vorsicht bei QR-Codes": "betrug-qr-code"
   }
 };
@@ -10813,7 +13778,7 @@ function lessonSceneKey(topicId, lesson) {
 function buildModuleScene(topicId, lesson) {
   const f = lessonSceneKey(topicId, lesson);
   if (!f) return "";
-  return `<div class="lesson-scene lesson-scene--small"><img src="assets/scenes/${f}.webp" alt="${escapeHtml(SCENE_ALT[f])}" width="96" height="96" loading="eager" onerror="this.parentNode.remove()"></div>`;
+  return BildMedien.bild({ src: `assets/scenes/${f}.webp`, alt: SCENE_ALT[f] });
 }
 
 function lessonHasExamples(topic, rawLesson, lessons) {
@@ -10821,6 +13786,84 @@ function lessonHasExamples(topic, rawLesson, lessons) {
   const lesson = resolveLessonContent(rawLesson, languageLevel);
   return !!((Array.isArray(lesson.examples) && lesson.examples.length) || vorbildFuer(topic, rawLesson, lessons));
 }
+
+/* ============================================================
+   V212 (FP-3, 11.12.2026): Die drei Lernumgebungen im Themen-Kernweg
+   ------------------------------------------------------------
+   Bisher bewirkte die Wahl „Zeig mir jeden Schritt / Gib mir Hilfen dazu / Ich probiere selbst“
+   nur im eingebetteten Lern-Handy etwas. Im Kernweg eines Themas (Start, drei Lektionen,
+   „Das merke ich mir“) lief für alle derselbe Weg: lesen, Beispiele lesen, dann erst handeln
+   (V210, Befunde B10 und B11). Jetzt ordnet die Umgebung die Teile jeder Lektion um; jeder Teil
+   bleibt erreichbar, nichts entfällt:
+   - gefuehrt     Text → Beispiele („So macht es Alex“) → Handy → Übung (wie bisher)
+   - unterstuetzt Start (die Situation) → Handy/Übung → danach „Grund und Regel“
+                  (Text, Beispiele und Vorbild auf einer Seite)
+   - frei         gleich die Übung; die Einführung und die Erklärung nur auf Wunsch
+                  („Einführung zum Thema ansehen“, „Erklärung und Beispiele ansehen“)
+   Gilt nur für den Kern (`short`) der zwölf Themen. Die Lektion „Darf die App meine Kontakte sehen?“
+   im Thema Datenschutz behält ihre eigenen drei Abläufe (DS1). Reihenfolge und Sicherheitsinhalte sind
+   in allen drei Umgebungen dieselben Texte; nur die Reihenfolge ändert sich (L19/D16 für diesen
+   Zweck gelockert, Auftrag V212). Ohne Wahl gilt wie überall „Gib mir Hilfen dazu“. */
+const KERN_ABLAUF_TEXT = {
+  danach: "Grund und Regel",
+  erklaerung: "Erklärung und Beispiele ansehen",
+  einfuehrung: "Einführung zum Thema ansehen"
+};
+const kernErklaertGesehen = new Set();   /* nur Arbeitsspeicher: „topic:schritt“, Text schon gelesen */
+function kernAblauf(topic, roh) {
+  if (currentMode !== "short" || !topic || !roh || !THEMA_BAUPLAN_AKTIV.has(topic.id)) return "gefuehrt";
+  if (lernhandyWeg(topic, roh) === "ds1") return "gefuehrt";
+  return wirksameDs1Umgebung();
+}
+function kernHatUebung(roh) {
+  return !!roh && !roh.erinnern && !!resolveLessonContent(roh, languageLevel).practice;
+}
+function kernHatErklaerung(roh) {
+  if (!roh || roh.erinnern) return false;
+  const l = resolveLessonContent(roh, languageLevel);
+  return !!((Array.isArray(l.text) && l.text.length) || (Array.isArray(l.examples) && l.examples.length) || l.remember);
+}
+/* Vorwärts in den nächsten Schritt: nach Umgebung entweder die Lektion von vorn (Text) oder gleich die Handlung. */
+function renderLessonVorwaerts() {
+  const topic = getCurrentTopic();
+  if (!topic) return renderMenu();
+  const lessons = getLessonsForMode(topic, currentMode);
+  const roh = lessons[currentStep];
+  const umg = kernAblauf(topic, roh);
+  if (umg !== "gefuehrt" && roh) {
+    if (umg === "frei" && roh.module === "Start" && currentStep < lessons.length - 1) {
+      currentStep += 1;
+      return renderLessonVorwaerts();
+    }
+    if (kernHatUebung(roh)) {
+      return lernhandyWeg(topic, roh) ? renderLessonHandy() : renderPracticePage();
+    }
+  }
+  renderLesson();
+}
+function kernErklaerungOeffnen() {
+  aufUebungsSeite = false;
+  renderLesson();
+}
+function kernEinfuehrungOeffnen() {
+  currentStep = 0;
+  aufUebungsSeite = false;
+  renderLesson();
+}
+/* Hilfe auf Wunsch: nur wo die Umgebung die Erklärung nach hinten stellt. */
+function kernHilfeAngebote() {
+  const topic = getCurrentTopic();
+  if (!topic) return "";
+  const lessons = getLessonsForMode(topic, currentMode);
+  const roh = lessons[currentStep];
+  const umg = kernAblauf(topic, roh);
+  if (umg === "gefuehrt" || !kernHatUebung(roh)) return "";
+  const knopf = (text, aktion, symbol) => `<button type="button" class="bedien-pikto hilfe-angebot" onclick="${aktion}">${pictoHtml(symbol)}<span>${escapeHtml(text)}</span></button>`;
+  const startSchrittVorhanden = lessons[0] && lessons[0].module === "Start" && currentStep > 0;
+  return (kernHatErklaerung(roh) ? knopf(KERN_ABLAUF_TEXT.erklaerung, "kernErklaerungOeffnen()", "lesen") : "")
+    + (umg === "frei" && startSchrittVorhanden ? knopf(KERN_ABLAUF_TEXT.einfuehrung, "kernEinfuehrungOeffnen()", "start") : "");
+}
+
 function renderLessonExamples() { renderLesson("beispiele"); }
 
 function renderLesson(teil = "text") {
@@ -10832,14 +13875,17 @@ function renderLesson(teil = "text") {
   if (!lessons.length) return renderTopicChoice(topic.id);
 
   currentStep = Math.max(0, Math.min(currentStep, lessons.length - 1));
+  if (lernhandyWeg(topic, lessons[currentStep]) === "ds1") return renderLessonHandy();
 
   const lesson = resolveLessonContent(lessons[currentStep], languageLevel);
   const percent = Math.round(((currentStep + 1) / lessons.length) * 100);
   const modeLabel = currentMode === "short" ? "Lernen" : currentMode === "extra" ? "Mehr dazu" : "Nachlesen";
   const hasPractice = Boolean(lesson.practice);
-  const hatBeispiele = lessonHasExamples(topic, lessons[currentStep], lessons);
-  lernTeil = teil === "beispiele" && hatBeispiele ? "beispiele" : "text";
+  const danach = teil === "danach";   /* V212: „Grund und Regel“ nach der Übung, Beispiele auf derselben Seite */
+  const hatBeispiele = !danach && lessonHasExamples(topic, lessons[currentStep], lessons);
+  lernTeil = danach ? "danach" : (teil === "beispiele" && hatBeispiele ? "beispiele" : "text");
   const beispielSeite = lernTeil === "beispiele";
+  if (!danach) kernErklaertGesehen.add(topic.id + ":" + currentStep);
 
   /* Modul-Cluster-Badge: zeigen wenn neues Modul beginnt (nicht bei Schritt 0/Start) */
   const prevLesson = currentStep > 0 ? lessons[currentStep - 1] : null;
@@ -10878,7 +13924,7 @@ function renderLesson(teil = "text") {
   if (beispielSeite) lastLessonContext.teil = "beispiele";
   saveLastLesson();
   showNav(true, true, currentStep === lessons.length - 1 ? weiterTextAmEnde(topic) : "Weiter");
-  if (hasPractice && (!hatBeispiele || beispielSeite)) setNextWaitsForPractice();
+  if (hasPractice && !danach && (!hatBeispiele || beispielSeite)) setNextWaitsForPractice();
   else if (hatBeispiele && !beispielSeite) nextButton.textContent = "Weiter";
 
   const plain = (arr) => Array.isArray(arr)
@@ -10975,12 +14021,15 @@ function renderLesson(teil = "text") {
     ${buildWegweiser(`Du lernst: ${topic.title}. Das ist Schritt ${currentStep + 1} von ${lessons.length}.`, { index: currentStep, total: lessons.length })}
     ${moduleBadge}
     <article class="card lesson-card${beispielSeite ? " beispiel-seite" : ""} page-flip page-flip--${pageDirection}${isEinfachLesson ? " lesson-card--einfach" : ""}" style="${getTopicColorStyle(topic.id)}" data-readable="true">
-      ${hatBeispiele ? `<p class="lern-teil-label">${beispielSeite ? RUHIG_TEXT.beispieleAnsehen : RUHIG_TEXT.textLesen}</p>` : ""}
+      ${danach ? `<p class="lern-teil-label">${KERN_ABLAUF_TEXT.danach}</p>` : hatBeispiele ? `<p class="lern-teil-label">${beispielSeite ? RUHIG_TEXT.beispieleAnsehen : RUHIG_TEXT.textLesen}</p>` : ""}
       <div class="symbol-heading lesson-heading">
-        ${(!beispielSeite && scene) || `<span class="access-box-symbol" aria-hidden="true">${getIconHtml(lesson.icon || topic.icon || "start")}</span>`}
-        <h2>${escapeHtml(beispielSeite ? RUHIG_TEXT.beispiele : (lesson.title || topic.title))}</h2>
+        ${!beispielSeite && scene ? "" : `<span class="access-box-symbol" aria-hidden="true">${getIconHtml(lesson.icon || topic.icon || "start")}</span>`}
+        <h2>${escapeHtml(beispielSeite ? RUHIG_TEXT.beispiele : (sichtbarerLektionstitel(lesson) || topic.title))}</h2>
+        ${beispielSeite ? "" : scene}
       </div>
       ${!beispielSeite && currentStep === 0 ? buildEinstiegHinweis(topic) : ""}
+      ${topic.id === "datenschutz" && currentMode === "short" && currentStep === 0 && !beispielSeite
+        ? `<p class="thema-handlungsziel"><strong>Das probierst du aus:</strong> ${DS1_HINWEIS}</p>` : ""}
       ${beispielSeite ? "" : lesson.erinnern
         ? erinnernHtml((lesson.kettePlan ? buildKetteMerkListe(lesson.kettePlan) : "") + text + bullets, lesson.erinnernFrage, lesson.erinnernKnopf)
         : text}
@@ -11203,12 +14252,12 @@ function buildKetteBezug(topicId, schritte) {
 }
 
 /* Der ganze Plan als Liste zum Aufdecken in „Das merke ich mir“. */
-function buildKetteMerkListe(topicId) {
+function buildKetteMerkListe(topicId, mitTitel = true) {
   const k = ketteDaten(topicId);
   if (!k) return "";
   return `
       <div class="kette-merken">
-        <h3>${escapeHtml(k.titel)}</h3>
+        ${mitTitel ? `<h3>${escapeHtml(k.titel)}</h3>` : ""}
         <ol class="kette-kurz-liste">${k.liste.map((s, i) => `
           <li class="kette-kurz-item"><span class="kette-kurz-num" aria-hidden="true">${i + 1}</span><span>${escapeHtml(ketteTun(s))}</span></li>`).join("")}</ol>
         ${ketteRueckfallHtml(k)}
@@ -11886,7 +14935,7 @@ function buildPractice(practice) {
     <div class="practice-box practice-box--frage">
       <h3 class="sr-only">Übung</h3>
       ${aktuell ? kennstDuHinweisHtml(practice.remember, aktuell.id) : ""}
-      ${buildFrage({ aufgabe: practice, frage: question, pikto: questionPikto(practice), antworten: answerHtml, hilfe: buildTaskHelpBox(taskHint(practice, "lektion"), true) })}
+      ${buildFrage({ aufgabe: practice, frage: question, pikto: questionPikto(practice), antworten: answerHtml, hilfe: buildTaskHelpBox(taskHint(practice, "lektion"), true, false, aufUebungsSeite ? kernHilfeAngebote() : "") })}
       ${Number.isInteger(uebungsAuswahl) ? `<button type="button" class="nehmen-knopf" onclick="renderPracticeFeedbackPage(${uebungsAuswahl}, ${correctIndex})">Das nehme ich</button>` : ""}
     </div>
   `;
@@ -11974,6 +15023,8 @@ function renderPracticeFeedbackPage(index, correctIndex, wieder) {
   aufUebungsSeite = true;
   setOrientation(`Du übst: ${topic.title}.`);
 
+  const weiterZuDs1 = lernhandyWeg(topic, lessons[currentStep + 1]) === "ds1";
+  const weiterText = weiterZuDs1 ? "Im Handy ausprobieren" : "Weiter";
   content.innerHTML = `
     ${buildLernLeiste(currentStep + 1, lessons.length)}
     <article class="card feedback-page ${isCorrect ? "feedback-correct" : istAuch ? "feedback-auch" : "feedback-wrong"}" data-readable="true">
@@ -12004,13 +15055,13 @@ function renderPracticeFeedbackPage(index, correctIndex, wieder) {
 
       <div class="feedback-actions">
         ${ok
-          ? `<button type="button" class="feedback-button primary" onclick="continueAfterPractice()">Weiter</button>
+          ? `<button type="button" class="feedback-button primary"${weiterZuDs1 ? ' data-leiste="haupt"' : ""} onclick="continueAfterPractice()">${weiterText}</button>
              ${korrekturHinweisHtml(merk)}`
           : `${/* D13, Bild 4: Beide Lernhandlungen stehen unten in der Leiste –
                    rechts der zweite Versuch als Hauptknopf, links „Weiter“
                    (leisteSpiegeln). Beispiel und „Lektion nochmal lesen“
                    stehen in der zweiten Hilfe-Stufe. */""}<button type="button" class="bedien-pikto feedback-button secondary" data-leiste="haupt" onclick="renderPracticePage()">${pictoHtml("wiederholen")}<span>${RUHIG_TEXT.nochmal}</span></button>
-             <button type="button" class="feedback-button quiet" data-leiste="neben" onclick="continueAfterPractice()">Weiter</button>
+             <button type="button" class="feedback-button quiet" data-leiste="neben" onclick="continueAfterPractice()">${weiterText}</button>
              <p class="feedback-spaeter">Diese Aufgabe kommt später noch einmal.</p>`
         }
       </div>
@@ -12070,14 +15121,14 @@ function lernPause() {
    danach die vorhandene Übung. Sprache, Schrift, Vorlesen, Hilfe, Pause und
    Beenden kommen aus der Lern-App. Das Lern-Handy speichert nichts; diese
    Stufe schreibt auch keinen Lernstand und keine Regel gut (§14a; Abstimmung
-   mit der Arbeit am gemeinsamen Lernstand offen). Kein neuer Speicherschlüssel,
-   der Wiedereinstieg bleibt beim vorigen Teil. Schnittstelle des Bausteins:
+   mit der Arbeit am gemeinsamen Lernstand offen). Der vorhandene Rück-Anker
+   der Lern-App merkt den Übungsteil ohne Antworten. Schnittstelle des Bausteins:
    pilot/lernhandy/EINGEBETTET.md
    ============================================================ */
 const LERNHANDY_SCHALTER = (() => { try { return new URLSearchParams(location.search).get("lernhandy") === "1"; } catch (e) { return false; } })();
 const LERNHANDY_AKTIV = {      /* Alle 32 Themen-Lernwege im integrierten Übungs-Handy aktiv (§14 / §16) */
   datenschutz: { "Nötig oder nicht?": "ds1", "Wer sieht es?": "ds2" },
-  whatsapp: { "Unbekannte Nachrichten": "ge1", "Links in Nachrichten": "wa2", "Dein WhatsApp-Code": "wa3" },
+  whatsapp: { "Unbekannte Nachrichten": "ge1", "Links in Nachrichten": "wa2", "Dein Anmelde-Code": "wa3" },
   facebook: { "Dein Facebook-Profil": "fb1", "Unbekannte Personen": "fb2", "Komische Nachrichten": "fb3" },
   instagram: { "Deine Fotos auf Instagram": "ig1", "Fotos von anderen Personen": "ig2" },
   youtube: { "Videos prüfen": "yt1", "Werbung erkennen": "yt2", "Pausen machen": "yt3" },
@@ -12097,8 +15148,8 @@ const LERNHANDY_TEXT = {
   fehler: "Das Übungs-Handy lässt sich gerade nicht öffnen. Tippe auf: Zur Übung."
 };
 let lernhandyLaden = null;
-function lernhandyWeg(topic, rohLektion) {
-  if (currentMode !== "short" || !topic || !rohLektion) return null;
+function lernhandyWeg(topic, rohLektion, mode = currentMode) {
+  if (mode !== "short" || !topic || !rohLektion) return null;
   const aktiv = LERNHANDY_AKTIV[topic.id];
   if (aktiv && aktiv[rohLektion.title]) return aktiv[rohLektion.title];
   if (!LERNHANDY_SCHALTER) return null;
@@ -12118,12 +15169,19 @@ function lernhandySkripte() {
     skin.rel = "stylesheet"; skin.href = "lernhandy/lernhandy-skin.css";
     document.head.appendChild(skin);
   }
+  if (!document.querySelector('link[href="lernhandy/satzweise.css"]')) {
+    const sw = document.createElement("link");
+    sw.rel = "stylesheet"; sw.href = "lernhandy/satzweise.css";
+    document.head.appendChild(sw);
+  }
   lernhandyLaden = [
     "lernhandy/lerneinheit-be1-de.js",
+    "lernhandy/lernkreis-wege-daten.js",
+    "lernkreis/uebungen-daten.js",
     "lernhandy/lernhandy.js",
+    "lernhandy/satzweise.js",
     "lernhandy/be1-lernweg.js",
     "lernhandy/ge1-lernweg.js",
-    "lernhandy/kurzweg-lernweg.js",
     "lernhandy/postfach-daten.js"
   ].reduce((kette, src) => kette.then(() => new Promise((fertig, fehler) => {
     const s = document.createElement("script");
@@ -12137,7 +15195,7 @@ function lernhandyEntfernen() {
   if (lernhandyHubAktiv && lernhandyHubAktiv.instanz) { try { lernhandyHubAktiv.instanz.entfernen(); } catch (e) { /* schon entfernt */ } }
   lernhandyAktiv = null; lernhandyOrt = null; lernhandyHubAktiv = null;
 }
-function renderLessonHandy() {
+function renderLessonHandy(wiedereinstieg = false, e65Zustand = null) {
   stopReading();
   const topic = getCurrentTopic();
   if (!topic) { lernhandyEntfernen(); return renderMenu(); }
@@ -12146,11 +15204,20 @@ function renderLessonHandy() {
   const wegId = lernhandyWeg(topic, roh);
   if (!wegId) { lernhandyEntfernen(); return renderPracticePage(); }
   const lesson = resolveLessonContent(roh, languageLevel);
+  const name = KURZWEGE[wegId]?.name || sichtbarerLektionstitel(lesson) || topic.title;
+  const ds1 = wegId === "ds1" ? wirksameDs1Umgebung() : null;
+  const referenzEinbettung = !ds1 && THEMA_BAUPLAN_AKTIV.has(topic.id);
+  const satzweise = referenzEinbettung && satzProSeiteAn();
+  const aktivUmgebung = ds1 || (referenzEinbettung ? wirksameDs1Umgebung() : null);
+  const hilfen = aktivUmgebung ? SLI_UMGEBUNG_TEXT[aktivUmgebung] : "";
+  const orientierung = ds1 ? `Du übst beim Thema ${topic.title}: ${name} So lernst du: ${hilfen}` : `Du übst: ${name}`;
+  const schritt = ds1 === "gefuehrt" && wiedereinstieg ? 2 : ds1 ? 1 : currentStep + 1;
+  const anzahl = ds1 === "frei" ? 2 : ds1 ? 3 : lessons.length;
   const percent = Math.round(((currentStep + 1) / lessons.length) * 100);
   setProgressVisible(false);
   setBottomNavVisible(true);
-  setHeader(topic.title, "Lernen", `Schritt ${currentStep + 1} von ${lessons.length}`, lesson.module || "Lernen", percent);
-  setOrientation(`Du übst: ${topic.title}. Das ist Schritt ${currentStep + 1} von ${lessons.length}.`);
+  setHeader(name, "Lernen", `Schritt ${schritt} von ${anzahl}`, lesson.module || "Lernen", percent);
+  setOrientation(`${orientierung} ${ds1 ? "Abschnitt" : "Schritt"} ${schritt} von ${anzahl}.`);
   /* Wie auf der Übungsseite: „Weiter“ bleibt aus, bis die Übung im Handy geschafft ist; dann „Zur Übung“ */
   showNav(true, false, "Weiter");
   document.body.classList.add("lesson-view");
@@ -12159,22 +15226,24 @@ function renderLessonHandy() {
   /* Dasselbe Handy mit seinem Stand behalten, wenn die Person an dieselbe Stelle zurückkommt: nach dem
      Sprachwechsel (T2) und von der Übung zurück. Wer die Handlung schon gemacht hat, muss sie nicht wiederholen.
      Während einer anderen Seite wartet der Baustein still (lernhandy.js). Nur im Arbeitsspeicher. */
-  const ort = { t: topic.id, mode: currentMode, step: currentStep, weg: wegId };
+  const ort = { t: topic.id, mode: currentMode, step: currentStep, weg: wegId, ds1, satzweise };
   const o = lernhandyOrt;
-  const alt = lernhandyAktiv && o && o.wurzel.classList.contains("lh") && o.t === ort.t && o.mode === ort.mode && o.step === ort.step && o.weg === ort.weg ? o.wurzel : null;
+  const alt = !e65Zustand && lernhandyAktiv && o && o.wurzel.classList.contains("lh") && o.t === ort.t && o.mode === ort.mode && o.step === ort.step && o.weg === ort.weg && o.ds1 === ds1 && !!o.satzweise === !!satzweise ? o.wurzel : null;
   if (!alt) lernhandyEntfernen();
+  const teilLabel = referenzEinbettung ? "Übung im Übungs-Handy (Teil dieser Lektion)" : LERNHANDY_TEXT.teil;
   content.innerHTML = `
-    ${buildLernLeiste(currentStep + 1, lessons.length)}
-    <article class="card lesson-card handy-teil" style="${getTopicColorStyle(topic.id)}" data-readable="true">
-      <p class="lern-teil-label">${escapeHtml(LERNHANDY_TEXT.teil)}</p>
-      <div class="symbol-heading lesson-heading">
-        <span class="access-box-symbol" aria-hidden="true">${getIconHtml(lesson.icon || topic.icon || "start")}</span>
-        <h2>${escapeHtml(lesson.title || topic.title)}</h2>
+    ${buildLernLeiste(schritt, anzahl, name, hilfen)}
+    <article class="card lesson-card handy-teil${ds1 ? " ds1-lernweg" : ""}" style="${getTopicColorStyle(topic.id)}" data-readable="true">
+      ${ds1 ? "" : `<p class="lern-teil-label">${escapeHtml(teilLabel)}</p>`}
+      <div class="symbol-heading lesson-heading${topic.id === "datenschutz" ? " ds1-kopf" : ""}">
+        <span class="access-box-symbol" aria-hidden="true">${getIconHtml(topic.id === "datenschutz" ? (THEMA_UEBUNGSZEICHEN[wegId] || lesson.icon || topic.icon || "start") : (lesson.icon || topic.icon || "start"))}</span>
+        <h2>${escapeHtml(name)}</h2>
       </div>
       <div class="lh-geraet" data-ex-typ="handy"><div id="lernhandyUebung"><p role="status">${escapeHtml(LERNHANDY_TEXT.laden)}</p></div></div>
       <div id="lernhandyHilfe"></div>
     </article>
   `;
+  if (ds1) lernBeendenZiel = "thema:" + topic.id;
   let platz = document.getElementById("lernhandyUebung");
   if (alt) { platz.replaceWith(alt); platz = alt; }
   stelleMerken(() => {
@@ -12185,14 +15254,23 @@ function renderLessonHandy() {
   renderLegalFooter();
   /* Hilfe: im gewohnten Kasten „Hilfe zur Aufgabe“ (auch für „Hilfe“ oben). Zuerst der Tipp der Übung, ohne Tipp
      der Merksatz der Lektion; gibt es beides, steht der Merksatz unter „Mehr Hilfe zeigen“. */
-  const hilfeZeigen = () => {
-    const h = lernhandyAktiv ? lernhandyAktiv.hilfe() : { tipp: "", merksatz: "" };
+  const uebungBereit = () => {
+    if (!ds1) {
+      lastLessonContext = { topicId: ort.t, step: ort.step, mode: ort.mode, titel: roh.title, teil: "handy" };
+      saveLastLesson();
+    }
+    const h = lernhandyAktiv ? lernhandyAktiv.hilfe() : { tipp: "", merksatz: "", extraHtml: "" };
     const ziel = document.getElementById("lernhandyHilfe");
-    if (ziel) ziel.innerHTML = buildTaskHelpBox(h.tipp || h.merksatz, false, false, h.tipp && h.merksatz ? `<p><strong>Wichtig:</strong> ${escapeHtml(h.merksatz)}</p>` : "");
+    const regel = h.tipp && h.merksatz ? `<p><strong>Wichtig:</strong> ${escapeHtml(h.merksatz)}</p>` : "";
+    const nachlesen = ds1 ? `<details><summary>Texte und Beispiele zur Lektion</summary>
+      ${[].concat(lesson.text || []).map(s => `<p>${escapeHtml(answerText(s))}</p>`).join("")}
+      ${(lesson.examples || []).map(b => `<p>${escapeHtml(answerText(b))}</p>`).join("")}
+    </details>` : "";
+    if (ziel) ziel.innerHTML = buildTaskHelpBox(h.tipp || h.merksatz || "", false, false, regel + nachlesen + (h.extraHtml || "") + (ds1 ? "" : kernHilfeAngebote()));
   };
   if (alt) {
     lernhandyAktiv.stufe(languageLevel);
-    hilfeZeigen();
+    uebungBereit();
     return;
   }
   lernhandySkripte().then(() => {
@@ -12201,16 +15279,57 @@ function renderLessonHandy() {
     const weg = KURZWEGE[wegId] || GEMEINSAM[wegId];
     const lernweg = weg.teile ? gemeinsamerLernweg(Q, weg) : kurzLernweg(Q, weg);
     platz.innerHTML = "";
-    lernhandyAktiv = LernHandy.lernweg({
-      wurzel: platz, lernweg, regeln: typeof REGELN !== "undefined" ? REGELN : [],
+    const nutzeSatzweise = satzweise && typeof SatzWeise !== "undefined";
+    lernhandyAktiv = (nutzeSatzweise ? SatzWeise : LernHandy).lernweg({
+      wurzel: platz, weg: { name, thema: topic.id }, lernweg, regeln: typeof REGELN !== "undefined" ? REGELN : [],
       stufe: languageLevel, piktogramme: "assets/pictograms/",
-      eingebettet: true, nur: ["uebung"], ueberschrift: 3, farben: "seite",
+      planImKopf: name,
+      eingebettet: true, nur: ds1 === "gefuehrt" ? ["s1", "s4"] : ds1 === "unterstuetzt" ? ["s4", "auftrag"] : ["uebung"],
+      schritt: ds1 === "gefuehrt" && wiedereinstieg ? 1 : undefined,
+      lernumgebung: (!ds1 && THEMA_BAUPLAN_AKTIV.has(topic.id)) ? wirksameDs1Umgebung() : undefined,
+      e65Zustand: !ds1 ? e65Zustand : null,
+      themenDs1: ds1, ueberschrift: 3, farben: "seite",
+      vorlesenStoppen: () => stopReading(),
+      lernEinstellungen: () => {
+        const einstellungen = window.SoLerneIch?.getState();
+        return { ...einstellungen, menge: readSliSessionState()?.menge ?? einstellungen?.menge };
+      },
       /* Höhe zwischen Lernleiste oben und Leiste unten, damit das Handy ganz zu sehen ist */
       platz: () => {
         const nav = document.querySelector(".nav"), leiste = content.querySelector(".lern-leiste");
         return { hoehe: window.innerHeight - (nav ? nav.getBoundingClientRect().height : 0) - (leiste ? leiste.getBoundingClientRect().height : 0) };
       },
       beiZustand: (z) => {
+        if (ds1) {
+          const abschnitt = `Abschnitt ${z.abschnitt} von ${anzahl}`;
+          content.querySelector(".lern-ort-schritt").textContent = abschnitt;
+          content.querySelector(".lern-ort-balken i").style.width = `${Math.round(z.abschnitt / anzahl * 100)}%`;
+          setOrientation(`${orientierung} ${abschnitt}.`);
+          nextButton.disabled = z.gesperrt;
+          nextButton.textContent = z.gesperrt ? "Wähle im Handy" : z.schritt === "s1" ? "Im Handy ausprobieren"
+            : z.schritt === "s4" && ds1 === "unterstuetzt" ? "Zur Regel und zum Alltag"
+            : "Im Thema weiterlernen";
+          const teil = z.schritt === "s1" ? "text" : "handy";
+          if (lastLessonContext?.teil !== teil || lastLessonContext?.topicId !== ort.t || lastLessonContext?.step !== ort.step) {
+            lastLessonContext = { topicId: ort.t, step: ort.step, mode: ort.mode, titel: roh.title, teil };
+            saveLastLesson();
+          }
+          return;
+        }
+        if (nutzeSatzweise && nextButton) {
+          nextButton.disabled = !!z.gesperrt;
+          nextButton.classList.toggle("is-waiting", !!z.gesperrt);
+          if (!z.letzte) {
+            nextButton.dataset.warten = "0";
+            nextButton.textContent = z.nehme ? "Das nehme ich" : "Weiter";
+          } else if (["ge1", "wa3"].includes(wegId)) {
+            nextButton.dataset.warten = z.gesperrt ? "1" : "0";
+            nextButton.textContent = "Weiter";
+          } else if (!z.gesperrt) {
+            setNextWaitsForPractice();
+          }
+          return;
+        }
         if (["ge1", "wa3"].includes(wegId) && nextButton) {
           /* Diese Handy-Übung ersetzt nur die unmittelbar doppelte Entscheidungsfrage.
              Quelldaten und übrige Lernwege bleiben erhalten. */
@@ -12220,14 +15339,19 @@ function renderLessonHandy() {
           nextButton.textContent = "Weiter";
         } else if (!z.gesperrt) setNextWaitsForPractice();
       },
-      beiAbschluss: (a) => handyWegMerken(wegId, topic.id, a && a.regel)
+      beiAbschluss: (a) => {
+        /* In der Lektion wird eine einzelne Handlung geübt. */
+        if (a?.regel) regelAnwendenId(a.regel, topic.id);
+      },
+      beiEnde: ds1 ? weiterImThema : undefined
     });
-    lernhandyOrt = Object.assign({ wurzel: platz }, ort);
-    hilfeZeigen();
+    lernhandyOrt = Object.assign({ wurzel: platz, satzweise: nutzeSatzweise }, ort);
+    uebungBereit();
   }).catch(() => {
     if (!platz.isConnected) return;
     platz.innerHTML = `<p role="status">${escapeHtml(LERNHANDY_TEXT.fehler)}</p>`;
     setNextWaitsForPractice();
+    if (ds1) nextButton.textContent = "Zur Übung";
   });
 }
 
@@ -12268,7 +15392,7 @@ function renderPracticePage(wieder) {
         <div class="symbol-heading">
           ${questionPiktoSrc(lesson.practice) === pictoSrc(lesson.icon || topic.icon || "start") ? ""
             : `<span class="access-box-symbol" aria-hidden="true">${getIconHtml(lesson.icon || topic.icon || "start")}</span>`}
-          <h2>${escapeHtml(lesson.title || topic.title)}</h2>
+          <h2>${escapeHtml(sichtbarerLektionstitel(lesson) || topic.title)}</h2>
         </div>
         ${buildPractice(lesson.practice)}
         ${begleitTippHtml(topic, "uebung")}
@@ -12307,9 +15431,16 @@ function continueAfterPractice() {
   const lessons = getLessonsForMode(topic, currentMode);
   if (!topic || !lessons.length) return renderMenu();
 
+  /* V212: In „Gib mir Hilfen dazu“ folgt auf die Übung „Grund und Regel“, sofern der Text nicht schon gelesen wurde. */
+  const roh = lessons[currentStep];
+  if (currentMode === "short" && kernAblauf(topic, roh) === "unterstuetzt" && kernHatErklaerung(roh)
+    && !kernErklaertGesehen.has(topic.id + ":" + currentStep)) {
+    pageDirection = "forward";
+    return renderLesson("danach");
+  }
   if (currentStep < lessons.length - 1) {
     currentStep += 1;
-    renderLesson();
+    renderLessonVorwaerts();
   } else {
     renderMiniCheck(topic.id);
   }
@@ -13227,11 +16358,10 @@ function renderBigQuizFelder(q, total) {
   showNav(false, false);
   felderAktiv = null;
   content.innerHTML = `
-    ${lernRahmenLeiste("renderMyPath")}
+    ${lernRahmenLeiste(uebungBeendenZiel("quiz"), { nummer: bigQuizIndex + 1, anzahl: total, titel: bigQuizTitle })}
     <article class="card quiz-card big-quiz-card" style="${getTopicColorStyle(q.topicId)}" data-readable="true">
       <p class="big-quiz-topic-badge">${escapeHtml(q.topicTitle)}</p>
       <h2 class="sr-only">${escapeHtml(bigQuizTitle)}</h2>
-      <p class="frage-zaehler">Frage ${bigQuizIndex + 1} von ${total}</p>
       ${buildFelderAufgabe(q.felder, "wiederholen", q.topicId)}
     </article>
   `;
@@ -13846,7 +16976,7 @@ function renderWeiterlernen(topicId, index) {
       <p class="weiterlernen-zusatz">${escapeHtml(w.zusatz)}</p>
       <div class="symbol-heading">
         <span class="access-box-symbol" aria-hidden="true">${getIconHtml(lesson.icon || "start")}</span>
-        <h2>${escapeHtml(lesson.title || "")}</h2>
+        <h2>${escapeHtml(sichtbarerLektionstitel(lesson))}</h2>
       </div>
       ${weiterlernenInhalt(lesson)}
       ${frage}
@@ -13957,8 +17087,8 @@ function renderCompletionPage(topicId, wieder = false, teil = 0) {
     istKurz ? chip(`Mehr dazu: ${escapeHtml(topic.title)}`, `startTopicMode('${id}', 'extra')`) : "",
     chip("Regeln nochmal ansehen", `renderCompletionPage('${id}', true, 0)`, "remember"),
     hatQuiz ? chip("Quiz machen", istKurz ? `startEinfachQuiz('${id}')` : `startQuiz('${id}')`, "quiz") : "",
-    hasScenario(topic.id) ? chip("Im Übungs-Handy üben", `startScenario('${id}')`, "exercise") : "",
-    !istKurz ? chip("Merk-Karte ansehen", `renderMemoryCard('${id}')`, "remember") : "",
+    hasScenario(topic.id) ? chip(NACHRICHTEN_UEBUNG, `startScenario('${id}')`, "exercise") : "",
+    (!istKurz || (typeof THEMA_BAUPLAN_AKTIV !== "undefined" && THEMA_BAUPLAN_AKTIV.has(topic.id))) ? merkKarteKnopfHtml(topic, "later-chip") : "",
     chip("Nochmal von vorne", `startTopicMode('${id}', '${currentMode}')`, "wiederholen"),
     chip("Alle Lektionen nachlesen", `startTopicMode('${id}', 'full')`, "lesen"),
     !istKurz ? chip("Urkunde ansehen", `renderCertificate('${id}')`) : "",
@@ -13998,7 +17128,7 @@ function renderCompletionPage(topicId, wieder = false, teil = 0) {
     </section>
   ` : `
     ${lernRahmenLeiste()}
-    <section class="completion-page${istKurz ? " einfach-completion" : ""}" data-readable="true">
+    <section class="completion-page completion-page--alltag${istKurz ? " einfach-completion" : ""}" data-readable="true">
       <article class="card ${istKurz ? "completion-card--einfach" : "completion-card"}" style="${getTopicColorStyle(topic.id)}">
         <h2>Für deinen Alltag</h2>
         ${topic.transfer ? `
@@ -14009,6 +17139,8 @@ function renderCompletionPage(topicId, wieder = false, teil = 0) {
           ${transferRegelHtml(topic)}
         </div>` : ""}
         ${planLink}
+        ${lernstandAngebotHtml()}
+        ${typeof buildThemaTransferHtml === "function" ? buildThemaTransferHtml(topic, { kompakt: true }) : ""}
         <div class="completion-actions">
           ${nextActionHtml()}
           <button type="button" class="bedien-pikto primary-action" data-leiste="haupt" onclick="fuerHeuteAufhoeren()">${pictoHtml("pause")}<span>Für heute aufhören</span></button>
@@ -14043,6 +17175,114 @@ function renderCompletionPage(topicId, wieder = false, teil = 0) {
 /* ============================================================
    Quiz
    ============================================================ */
+
+/* E-SL-2 (V165): Freiwilliger, unbewerteter Alltagstransfer im Quiz-Abschluss
+   (nur in der laufenden Sitzung, keine dauerhafte Speicherung, §14a / E-SL-4)
+   sowie direkter Anschluss ans passende Übungs-Handy des Themas. */
+const quizTransferWahl = {};
+const QUIZ_HANDY_ERSTER_WEG = {
+  datenschutz: "ds1", whatsapp: "ge1", facebook: "fb1", instagram: "ig1",
+  youtube: "yt1", snapchat: "sc1", tiktok: "tt1", hilfe: "h1",
+  ki: "ki1", fakes: "fn1", betrug: "be1", einkaufen: "ek1"
+};
+
+function quizTransferTexte() {
+  const stufe = (typeof languageLevel === "string" && languageLevel) || "leicht";
+  if (stufe === "standard") {
+    return {
+      titel: "Für deinen Alltag",
+      frage: "Was möchtest du im Alltag ausprobieren?",
+      hinweis: "Freiwillig und ohne Bewertung – deine Auswahl wird nicht gespeichert.",
+      optionen: [
+        "Ich probiere es allein aus.",
+        "Ich schaue gemeinsam mit einer vertrauten Person nach.",
+        "Ich entscheide später."
+      ],
+      bestaetigung: "Gut – du entscheidest selbst, welcher Schritt für dich passt."
+    };
+  }
+  if (stufe === "einfach") {
+    return {
+      titel: "Für deinen Alltag",
+      frage: "Was möchtest du im Alltag ausprobieren?",
+      hinweis: "Freiwillig – deine Wahl wird nicht gespeichert.",
+      optionen: [
+        "Ich probiere das allein aus.",
+        "Ich schaue mit einer vertrauten Person nach.",
+        "Ich entscheide später."
+      ],
+      bestaetigung: "Gut. Du entscheidest selbst, was zu dir passt."
+    };
+  }
+  return {
+    titel: "Für deinen Alltag",
+    frage: "Was willst du im Alltag ausprobieren?",
+    hinweis: "Freiwillig. Die App speichert deine Wahl nicht.",
+    optionen: [
+      "Ich probiere das allein aus.",
+      "Ich schaue mit einer vertrauten Person nach.",
+      "Ich entscheide später."
+    ],
+    bestaetigung: "Gut. Das entscheidest du selbst."
+  };
+}
+
+function quizAlltagsTransferHtml(topic) {
+  if (!topic) return "";
+  const id = escapeHtml(topic.id);
+  const tx = quizTransferTexte();
+  const gewaehlt = Object.prototype.hasOwnProperty.call(quizTransferWahl, topic.id)
+    ? quizTransferWahl[topic.id] : -1;
+  return `
+    <section class="quiz-transfer-box" aria-labelledby="quiz-transfer-titel-${id}">
+      <h3 id="quiz-transfer-titel-${id}">${escapeHtml(tx.titel)}</h3>
+      ${topic.transfer ? `<p class="quiz-transfer-idee">${escapeHtml(topic.transfer)}</p>` : ""}
+      <p class="quiz-transfer-frage">${escapeHtml(tx.frage)}</p>
+      <div class="quiz-transfer-optionen" role="group" aria-label="${escapeHtml(tx.frage)}">
+        ${tx.optionen.map((opt, idx) => `
+          <button type="button" class="quiz-transfer-opt${gewaehlt === idx ? " is-selected" : ""}" aria-pressed="${gewaehlt === idx ? "true" : "false"}" onclick="waehleQuizTransfer('${id}', ${idx})">${escapeHtml(opt)}</button>
+        `).join("")}
+      </div>
+      <p class="quiz-transfer-hinweis">${escapeHtml(tx.hinweis)}</p>
+      <p class="quiz-transfer-status" role="status" aria-live="polite">${gewaehlt >= 0 ? escapeHtml(tx.bestaetigung) : ""}</p>
+    </section>
+  `;
+}
+
+function waehleQuizTransfer(topicId, index) {
+  quizTransferWahl[topicId] = index;
+  const box = content.querySelector(".quiz-transfer-box");
+  if (!box) return;
+  const tx = quizTransferTexte();
+  box.querySelectorAll(".quiz-transfer-opt").forEach((btn, i) => {
+    const aktiv = i === index;
+    btn.classList.toggle("is-selected", aktiv);
+    btn.setAttribute("aria-pressed", aktiv ? "true" : "false");
+  });
+  const status = box.querySelector(".quiz-transfer-status");
+  if (status) status.textContent = tx.bestaetigung;
+}
+
+function offenerHandyWeg(wege) {
+  const stand = gesammelteHandyWege();
+  const fort = gueltigeSelbstlernFortsetzung(true)?.ctx?.hub;
+  const offen = wege.filter(id => !stand[id]?.abgeschlossen);
+  return fort?.typ === "handy" && offen.includes(fort.id) ? fort.id : (offen[0] || null);
+}
+
+function quizPraxisKnopfHtml(topic, btnClass = "nav-button secondary", haupt = false) {
+  if (!topic) return "";
+  const erster = QUIZ_HANDY_ERSTER_WEG[topic.id];
+  const weitere = Object.values(KURZWEGE).filter(w => w.thema === topic.id && w.id !== erster).map(w => w.id);
+  const wegId = offenerHandyWeg([erster, ...weitere].filter(Boolean));
+  if (!wegId) return "";
+  const aktion = `startHandyWeg('${escapeHtml(wegId)}', { vonThema: '${escapeHtml(topic.id)}' })`;
+  return `<button type="button" class="bedien-pikto ${btnClass}"${haupt ? ' data-leiste="haupt"' : ""} onclick="${aktion}">${pictoHtml("handy")}<span>${escapeHtml(KURZWEGE[wegId].name)}</span></button>`;
+}
+
+function merkKarteKnopfHtml(topic, klasse) {
+  return topic ? `<a class="bedien-pikto ${klasse}" href="#${escapeHtml(topicRoute(topic.id, "merk"))}">${pictoHtml("remember")}<span>Merk-Karte ansehen</span></a>` : "";
+}
 
 function startQuiz(topicId) {
   const topic = getTopicById(topicId);
@@ -14143,23 +17383,17 @@ function renderEinfachQuizQuestion(fest) {
   setOrientation(`Du machst das Quiz: ${topic.title}. Frage ${currentQuizIndex + 1} von ${questions.length}.`);
   showNav(false, false);
 
+  const einfachAnswerHtml = opts.map((opt, idx) => `
+    <button type="button" class="answer-option einfach-quiz-btn" onclick="renderEinfachQuizFeedback(${opt.index}, ${opt.correct ? "true" : "false"})">
+      ${answerNumBadge(idx)}${opt.index >= 0 ? answerPikto(null, q, opt.index) : ""}<span class="answer-text">${escapeHtml(opt.text)}</span>
+    </button>
+  `).join("");
+
   content.innerHTML = `
-    ${lernRahmenLeiste()}
-    <article class="card einfach-quiz-card" style="${getTopicColorStyle(topic.id)}" data-readable="true"${glossarAufgabenAttribut(q)}>
-      ${/* Vor-Nutzertest (29.09.2026), alle Themen: Überschrift für die
-            Überschriften-Navigation (wie „Quiz“ im langen Quiz, V-2) und
-            „Ich bin unsicher“ vor den Antworten wie in den anderen Aufgaben. */""}
+    ${lernRahmenLeiste(null, { nummer: currentQuizIndex + 1, anzahl: questions.length })}
+    <article class="card quiz-card einfach-quiz-card" style="${getTopicColorStyle(topic.id)}" data-readable="true"${glossarAufgabenAttribut(q)}>
       <h2 class="sr-only">Kurz-Quiz</h2>
-      <p class="einfach-quiz-number">Frage ${currentQuizIndex + 1} von ${questions.length}</p>
-      ${questionPikto(q)}<p class="einfach-quiz-question">${escapeHtml(q.question || "")}</p>
-      <div class="frage-hilfe">${buildTaskHelpBox(taskHint(q, "quiz"), true)}</div>
-      <div class="einfach-quiz-options">
-        ${opts.map((opt) => `
-          <button type="button" class="einfach-quiz-btn" onclick="renderEinfachQuizFeedback(${opt.index}, ${opt.correct ? "true" : "false"})">
-            ${opt.index >= 0 ? answerPikto(null, q, opt.index) : ""}${escapeHtml(opt.text)}
-          </button>
-        `).join("")}
-      </div>
+      ${buildFrage({ aufgabe: q, frage: q.question || "", pikto: questionPikto(q), antworten: einfachAnswerHtml, hilfe: buildTaskHelpBox(taskHint(q, "quiz"), true) })}
     </article>
   `;
   const lage = { topicId: topic.id, mode: currentMode, index: currentQuizIndex, wrongIndex: wrongIndex, correctFirst: correctFirst };
@@ -14197,6 +17431,8 @@ function renderEinfachQuizFeedback(optionIndex, istPassend, wieder) {
   const nochmal = (!ok && q.nachFehler)
     ? `<button type="button" class="bedien-pikto secondary-action" onclick="renderEinfachQuizQuestion()">${pictoHtml("wiederholen")}<span>Nochmal versuchen</span></button>` : "";
 
+  const correctIndex = Number(q.correctIndex ?? q.correct ?? 0);
+  const selectedText = optionIndex >= 0 ? answerText((q.answers || [])[optionIndex]) : "";
   const feedbackText = isCorrect
     ? (q.feedbackCorrect || RUECKMELDUNG.passtAnsage)
     : istAuch ? (auchFeedback(q, optionIndex) || RUECKMELDUNG.auchAnsage)
@@ -14208,11 +17444,15 @@ function renderEinfachQuizFeedback(optionIndex, istPassend, wieder) {
   setOrientation(`Du machst das Quiz: ${topic.title}.`);
 
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(null, { nummer: currentQuizIndex + 1, anzahl: questions.length })}
     <article class="card feedback-page ${isCorrect ? "feedback-correct" : istAuch ? "feedback-auch" : "feedback-wrong"}" style="${getTopicColorStyle(topic.id)}" data-readable="true">
       <h2 class="einfach-quiz-result-title">${isCorrect ? RUECKMELDUNG.passtTitel : istAuch ? RUECKMELDUNG.auchTitel : RUECKMELDUNG.nochNichtTitel}</h2>
       <p class="einfach-quiz-feedback-text">${escapeHtml(feedbackText)}</p>
-      ${korrekturHinweisHtml(merkK)}${istAuch ? nochEinWegHtml((q.answers || [])[Number(q.correctIndex ?? 0)]) : ""}
+      ${selectedText ? buildGewaehlteAntwort(selectedText) : ""}
+      ${!ok ? passendeAntwortHtml((q.answers || [])[correctIndex]) : ""}
+      ${!ok ? roleFigure("ruhig") : ""}
+      ${ok && q.remember ? `<p class="quiz-remember-note"><strong>Merke dir:</strong> ${escapeHtml(q.remember)}</p>` : ""}
+      ${korrekturHinweisHtml(merkK)}${istAuch ? nochEinWegHtml((q.answers || [])[correctIndex]) : ""}
       <div class="einfach-quiz-next-actions">
         ${nochmal}
         <button type="button" class="primary-action" onclick="einfachQuizNext()">
@@ -14253,6 +17493,7 @@ function renderEinfachQuizResult(wieder = false) {
   const allCorrect = quizScore === total;
   const praise = allCorrect ? RUECKMELDUNG.quizAlle : RUECKMELDUNG.quizNochmal;
   const streng = wiederholenStreng(topic.id);
+  const praxis = quizPraxisKnopfHtml(topic, "primary-action einfach-done-btn", true);
 
   content.innerHTML = `
     ${lernRahmenLeiste()}
@@ -14262,11 +17503,14 @@ function renderEinfachQuizResult(wieder = false) {
       ${ergebnisRuhigHtml(quizScore, total)}`}
       <p class="einfach-done-praise">${escapeHtml(praise)}</p>
       ${pauseTeilHinweisHtml("kurzquiz")}
+      ${typeof quizAlltagsTransferHtml === "function" ? quizAlltagsTransferHtml(topic) : ""}
       <div class="einfach-done-actions">
-        <button type="button" class="bedien-pikto primary-action einfach-done-btn" data-leiste="haupt" onclick="startEinfachQuiz('${escapeHtml(topic.id)}')">
+        ${praxis}
+        <button type="button" class="bedien-pikto ${praxis ? "link-action" : "primary-action einfach-done-btn"}"${praxis ? "" : ' data-leiste="haupt"'} onclick="startEinfachQuiz('${escapeHtml(topic.id)}')">
           ${pictoHtml("wiederholen")}<span>Quiz nochmal</span>
         </button>
         <div class="completion-links">
+          ${merkKarteKnopfHtml(topic, "link-action")}
           <button type="button" class="bedien-pikto link-action" onclick="startTopicMode('${escapeHtml(topic.id)}', 'short')">
             ${pictoHtml("wiederholen")}<span>Lektionen nochmal</span>
           </button>
@@ -14278,9 +17522,10 @@ function renderEinfachQuizResult(wieder = false) {
     </article>
   `;
   /* D17: Auch das kurze Ergebnis bleibt beim Sprachwechsel stehen. */
-  const t = currentTopicId, weg = currentMode, richtig = quizScore, korrigiert = quizKorrigiert;
+  const t = currentTopicId, weg = currentMode, richtig = quizScore, korrigiert = quizKorrigiert, runde = pauseTeilrunde;
   stelleMerken(() => {
     currentTopicId = t; currentMode = weg; quizScore = richtig; quizKorrigiert = korrigiert;
+    pauseTeilrunde = runde;
     renderEinfachQuizResult(true);
   });
   focusContent();
@@ -14318,13 +17563,13 @@ function renderQuizQuestion() {
   `).join("");
 
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(null, { nummer: currentQuizIndex + 1, anzahl: questions.length })}
     <article class="card quiz-card" style="${getTopicColorStyle(topic.id)}" data-readable="true">
       <!-- V-2: "Quiz" stand dreimal auf dem Schirm (Kopfzeile, Orientierungs-
            Satz, hier). Die Ueberschrift bleibt fuer Screenreader und die
            Gliederung erhalten, kostet aber keinen Platz mehr. -->
       <h2 class="sr-only">Quiz</h2>
-      ${buildFrage({ aufgabe: q, frage: q.question || "", pikto: questionPikto(q), antworten: answerHtml, zaehler: `Frage ${currentQuizIndex + 1} von ${questions.length}`, hilfe: buildTaskHelpBox(taskHint(q, "quiz"), true) })}
+      ${buildFrage({ aufgabe: q, frage: q.question || "", pikto: questionPikto(q), antworten: answerHtml, hilfe: buildTaskHelpBox(taskHint(q, "quiz"), true) })}
     </article>
   `;
   const t = topic.id, i = currentQuizIndex;
@@ -14379,7 +17624,7 @@ function renderQuizFeedbackPage(index, wieder) {
   setOrientation(`Du machst das Quiz: ${topic.title}.`);
 
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(null, { nummer: currentQuizIndex + 1, anzahl: questions.length })}
     <article class="card feedback-page ${isCorrect ? "feedback-correct" : istAuch ? "feedback-auch" : "feedback-wrong"}" data-readable="true">
       <h2>${kopf}</h2>
 
@@ -14390,6 +17635,7 @@ function renderQuizFeedbackPage(index, wieder) {
       ${buildGewaehlteAntwort(selectedText)}
       ${!ok ? passendeAntwortHtml(q.answers[correctIndex]) : istAuch ? nochEinWegHtml(q.answers[correctIndex]) : ""}
       ${!ok ? roleFigure("ruhig") : ""}
+      ${ok && q.remember ? `<p class="quiz-remember-note"><strong>Merke dir:</strong> ${escapeHtml(q.remember)}</p>` : ""}
 
       ${regelHinweis}
 
@@ -14425,6 +17671,7 @@ function renderQuizResult(wieder) {
   const total = Math.max(1, questions.length - (teilrunde ? pauseTeilrunde.ab : 0));
   pauseEnde("quiz");
   const streng = !!topic && wiederholenStreng(topic.id);
+  const praxis = quizPraxisKnopfHtml(topic, "quiz-link quiz-button", true);
   /* Paket T2: nach einem Sprachwechsel nicht noch einmal abschließen. */
   if (topic && !wieder && !teilrunde) markTopicDone(topic.id);
   if (!wieder) playSound("success");
@@ -14439,10 +17686,12 @@ function renderQuizResult(wieder) {
     ${lernRahmenLeiste()}
     <article class="card quiz-result-card" data-readable="true">
       <h2>Quiz fertig</h2>
+      ${roleFigure("erfolg")}
       ${stationBadge("pruefen")}
       ${streng ? ergebnisZeilenHtml(quizScore, quizKorrigiert, total) : ergebnisRuhigHtml(quizScore, total)}
       ${pauseTeilHinweisHtml("quiz")}
-      <p>Wichtig ist: Du hast geübt.</p>
+      <p>Du hast Fragen zu Situationen aus dem Alltag beantwortet.</p>
+      ${typeof quizAlltagsTransferHtml === "function" ? quizAlltagsTransferHtml(topic) : ""}
       ${(topic && Array.isArray(topic.helpQuestions) && topic.helpQuestions.length) ? `
       <div class="selfcheck-box">
         <h3>Prüfe dich selbst:</h3>
@@ -14451,14 +17700,23 @@ function renderQuizResult(wieder) {
         </ul>
       </div>` : ""}
       <div class="certificate-actions">
-        ${!teilrunde ? `<button type="button" class="quiz-link quiz-button" data-leiste="haupt" onclick="renderCertificate('${escapeHtml(currentTopicId)}', ${quizScore}, ${total}${streng ? ", " + quizKorrigiert : ""})">Urkunde ansehen</button>` : ""}
-        <button type="button" class="bedien-pikto ${teilrunde ? "quiz-link quiz-button" : "nav-button secondary"}"${teilrunde ? ' data-leiste="haupt"' : ""} onclick="startQuiz('${escapeHtml(currentTopicId)}')">${pictoHtml("wiederholen")}<span>Quiz wiederholen</span></button>
+        ${praxis}
+        ${merkKarteKnopfHtml(topic, "nav-button secondary")}
+        ${!teilrunde ? `<button type="button" class="${praxis ? "nav-button secondary" : "quiz-link quiz-button"}"${praxis ? "" : ' data-leiste="haupt"'} onclick="renderCertificate('${escapeHtml(currentTopicId)}', ${quizScore}, ${total}${streng ? ", " + quizKorrigiert : ""})">Urkunde ansehen</button>` : ""}
+        ${(topic && typeof ketteDaten === "function" && ketteDaten(topic.id)) ? `<button type="button" class="bedien-pikto nav-button secondary" onclick="ketteVomAbschluss('${escapeHtml(topic.id)}')">${pictoHtml("plan")}<span>${escapeHtml(planWort(LERNWEG_TEXT.planLink, topic.id))}</span></button>` : ""}
+        <button type="button" class="bedien-pikto ${teilrunde && !praxis ? "quiz-link quiz-button" : "nav-button secondary"}"${teilrunde && !praxis ? ' data-leiste="haupt"' : ""} onclick="startQuiz('${escapeHtml(currentTopicId)}')">${pictoHtml("wiederholen")}<span>Quiz wiederholen</span></button>
         <button type="button" class="nav-button secondary" onclick="renderTopicChoice('${escapeHtml(currentTopicId)}')">← Zum Thema</button>
       </div>
     </article>
   `;
-  const t = currentTopicId;
-  stelleMerken(() => { currentTopicId = t; renderQuizResult(true); });
+  const t = currentTopicId, richtig = quizScore, korrigiert = quizKorrigiert, runde = pauseTeilrunde;
+  stelleMerken(() => {
+    currentTopicId = t;
+    quizScore = richtig;
+    quizKorrigiert = korrigiert;
+    pauseTeilrunde = runde;
+    renderQuizResult(true);
+  });
   focusContent();
   renderLegalFooter();
 }
@@ -14627,49 +17885,83 @@ function buildBigQuizPool(fromTopics, count) {
   return pool.slice(0, count || BIG_QUIZ_COUNT);
 }
 
-/* Ab so vielen geschafften Themen ist das große Quiz sinnvoll. */
-const BIG_QUIZ_MIN_TOPICS = 3;
+/* Das große Quiz ist von Anfang an frei (V212, Entscheidung der Projektleitung).
+   Wer noch kein Thema geschafft hat, bekommt eine kurze Einsteigerrunde mit je
+   einer Kernfrage aus jedem Thema. Wer schon Themen geschafft hat, bekommt
+   überwiegend Fragen aus diesen Themen. Es gibt keine Sperre, keine Punkte und
+   keine Einstufung. „Wiederholen“ bleibt davon getrennt. */
+const BIG_QUIZ_EINSTIEG_COUNT = 12;
 
-function startBigQuiz() {
-  /* Schutzabfrage wie beim Nachbar-Knopf „Wiederholen" (Prüfbericht B20).
-     Vorher startete das große Quiz auch aus dem Nullzustand mit 20 Fragen aus
-     Themen, die noch niemand gelernt hatte – zwei optisch gleiche Karten
-     verhielten sich unterschiedlich. */
-  const geschafft = countDoneTopics();
-  if (geschafft < BIG_QUIZ_MIN_TOPICS) {
-    stopReading();
-    currentTopicId = null;
-    setProgressVisible(false);
-    setBottomNavVisible(false);
-    setHeader("Das große Quiz", "Üben", "Das große Quiz", "Später", 0);
-    setOrientation("Du bist beim großen Quiz.");
-    showNav(false, false);
-    const vorschlag = getNextTopicSuggestion();
-    const fehlen = BIG_QUIZ_MIN_TOPICS - geschafft;
-    content.innerHTML = `
-      ${lernRahmenLeiste("renderMyPath")}
-      <article class="card quiz-result-card" data-readable="true">
-        <h2>Das große Quiz</h2>
-        <p>Hier kommen Fragen aus allen 12 Themen.</p>
-        <p>Du hast bis jetzt ${geschafft === 0 ? "noch kein Thema" : (geschafft === 1 ? "1 Thema" : geschafft + " Themen")} geschafft.</p>
-        <p>Mach zuerst ${fehlen === 1 ? "noch 1 Thema" : "noch " + fehlen + " Themen"} fertig. Dann kannst du hier üben.</p>
-        <div class="certificate-actions">
-          ${vorschlag
-            ? `<button type="button" class="primary-action" onclick="renderTopicChoice('${escapeHtml(vorschlag.id)}')">Thema starten: ${escapeHtml(vorschlag.title)}</button>`
-            : ""}
-          <button type="button" class="bedien-pikto quiz-link quiz-button" onclick="renderMenu()">${pictoHtml("themen")}<span>Zu den Themen</span></button>
-        </div>
-      </article>
-    `;
-    focusContent();
-    renderLegalFooter();
-    return;
+function bigQuizEinstiegPool() {
+  const pool = [];
+  topics.forEach((topic) => {
+    const kern = getEinfachQuizQuestions(topic);
+    if (kern.length) pool.push(quizPoolEintrag(kern[0], topic));
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
+  return pool.slice(0, BIG_QUIZ_EINSTIEG_COUNT);
+}
+
+function bigQuizGewichtetPool() {
+  const bearbeitet = topics.filter((t) => isTopicDone(t.id));
+  const hauptteil = buildBigQuizPool(bearbeitet, Math.ceil(BIG_QUIZ_COUNT * 0.7));
+  const schluessel = new Set(hauptteil.map((q) => aufgabeSchluessel(q.quelle || q)));
+  const rest = buildBigQuizPool(topics.filter((t) => !isTopicDone(t.id)), BIG_QUIZ_COUNT)
+    .filter((q) => !schluessel.has(aufgabeSchluessel(q.quelle || q)));
+  const alle = hauptteil.concat(rest).slice(0, BIG_QUIZ_COUNT);
+  for (let i = alle.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [alle[i], alle[j]] = [alle[j], alle[i]];
+  }
+  return alle;
+}
+
+function uebungBeendenZiel(art) {
+  return appHerkunft?.ziel === art ? { ort: appHerkunft.ort } : "renderMyPath";
+}
+
+function renderBigQuizEinstieg() {
+  const herkunftQuiz = herkunftFuer("quiz");
+  const quizBeendenZiel = herkunftQuiz ? { ort: herkunftQuiz } : "renderMyPath";
+  stopReading();
+  currentTopicId = null;
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader("Das große Quiz", "Üben", "Das große Quiz", "Quiz", 0);
+  setOrientation("Du bist beim großen Quiz.");
+  showNav(false, false);
+  const vorschlag = getNextTopicSuggestion();
+  content.innerHTML = `
+    ${lernRahmenLeiste(quizBeendenZiel)}
+    <article class="card quiz-result-card" data-readable="true">
+      <h2>Das große Quiz</h2>
+      <p>Hier kommen Fragen aus allen 12 Themen.</p>
+      <p>Du musst vorher nichts gelernt haben.</p>
+      <p>Zu jeder Antwort gibt es eine Erklärung. Fehler sind in Ordnung.</p>
+      <div class="certificate-actions">
+        <button type="button" class="primary-action" onclick="startBigQuiz(true)">Quiz starten</button>
+        ${vorschlag
+          ? `<button type="button" class="bedien-pikto quiz-link quiz-button" onclick="renderTopicChoice('${escapeHtml(vorschlag.id)}')">${pictoHtml("themen")}<span>Lieber ein Thema lernen: ${escapeHtml(vorschlag.title)}</span></button>`
+          : ""}
+      </div>
+    </article>
+  `;
+  stelleMerken(() => renderBigQuizEinstieg());
+  focusContent();
+  renderLegalFooter();
+}
+
+function startBigQuiz(einstiegBestaetigt) {
+  const geschafft = countDoneTopics();
+  if (geschafft === 0 && !einstiegBestaetigt) return renderBigQuizEinstieg();
 
   pauseRundeStarten();
   zeitWiederholenThema = null;
   bigQuizTitle = "Das große Quiz";
-  bigQuizQuestions = buildBigQuizPool();
+  bigQuizQuestions = geschafft === 0 ? bigQuizEinstiegPool() : bigQuizGewichtetPool();
   bigQuizIndex  = 0;
   bigQuizScore  = 0;
   bigQuizKorrigiert = 0;
@@ -14751,12 +18043,12 @@ function renderBigQuizQuestion() {
   /* Wörter-Hilfe (Bericht 78): Die Ausnahme gilt für die ganze Karte wie im
      Kurz-Quiz, auch für den Themen-Namen über der Frage („KI und Chatbots“). */
   content.innerHTML = `
-    ${lernRahmenLeiste("renderMyPath")}
+    ${lernRahmenLeiste(uebungBeendenZiel("quiz"), { nummer: bigQuizIndex + 1, anzahl: total, titel: bigQuizTitle })}
     <article class="card quiz-card big-quiz-card" style="${getTopicColorStyle(q.topicId)}" data-readable="true"${glossarAufgabenAttribut(q)}>
       <p class="big-quiz-topic-badge">${escapeHtml(q.topicTitle)}</p>
       <!-- V-2: derselbe Titel steht schon in der Kopfzeile. -->
       <h2 class="sr-only">${escapeHtml(bigQuizTitle)}</h2>
-      ${buildFrage({ aufgabe: q, frage: q.question || "", pikto: questionPikto(q), antworten: answerHtml, zaehler: `Frage ${bigQuizIndex + 1} von ${total}`, hilfe: buildTaskHelpBox(taskHint(q, "quiz"), true) })}
+      ${buildFrage({ aufgabe: q, frage: q.question || "", pikto: questionPikto(q), antworten: answerHtml, hilfe: buildTaskHelpBox(taskHint(q, "quiz"), true) })}
     </article>
   `;
   const i = bigQuizIndex;
@@ -14799,7 +18091,7 @@ function renderBigQuizFeedback(selectedIndex, wieder) {
   const isLast = bigQuizIndex >= bigQuizQuestions.length - 1;
 
   content.innerHTML = `
-    ${lernRahmenLeiste("renderMyPath")}
+    ${lernRahmenLeiste(uebungBeendenZiel("quiz"), { nummer: bigQuizIndex + 1, anzahl: bigQuizQuestions.length, titel: bigQuizTitle })}
     <article class="card quiz-card big-quiz-card" style="${getTopicColorStyle(q.topicId)}" data-readable="true">
       <p class="big-quiz-topic-badge">${escapeHtml(q.topicTitle)}</p>
       <!-- V-2: derselbe Titel steht schon in der Kopfzeile. -->
@@ -14841,7 +18133,7 @@ function renderBigQuizResult(wieder) {
   if (!wieder) playSound("success");
   if (zeitWiederholenThema) wiederholtSitzung.add(zeitWiederholenThema);
   const nochmal = zeitWiederholenThema ? `startZeitZumWiederholen('${escapeHtml(zeitWiederholenThema)}')`
-    : bigQuizTitle === "Wiederholen" ? "startRepeatQuiz()" : "startBigQuiz()";
+    : bigQuizTitle === "Wiederholen" ? "startRepeatQuiz()" : "startBigQuiz(true)";
 
   setProgressVisible(false);
   setBottomNavVisible(false);
@@ -14850,7 +18142,7 @@ function renderBigQuizResult(wieder) {
   showNav(false, false);
 
   content.innerHTML = `
-    ${lernRahmenLeiste("renderMyPath")}
+    ${lernRahmenLeiste(uebungBeendenZiel("quiz"))}
     <article class="card quiz-result-card" data-readable="true">
       <h2>${escapeHtml(bigQuizTitle)} – Fertig!</h2>
       ${bigQuizKorrigiert > 0 ? ergebnisZeilenHtml(bigQuizScore, bigQuizKorrigiert, total) : ergebnisRuhigHtml(bigQuizScore, total)}
@@ -14908,16 +18200,20 @@ let postfachAntwort = false;
 /* Alle Fragen aus den Szenarien der geschafften Themen.
    Nur freigeschaltete Runden – sonst bekaeme jemand Runde-3-Faelle,
    ohne Runde 1 und 2 gespielt zu haben. */
-function postfachPool() {
+function postfachPool(alle) {
+  /* Ohne Sperre (V212): Szenen der geschafften Themen (je nach freigeschalteter Stufe)
+     kommen zuerst. Mit `alle` kommen Einstiegs-Szenen (Stufe 1) der anderen Themen dazu. */
   const pool = [];
   topics.forEach(function (t) {
-    if (!isTopicDone(t.id) || !hasScenario(t.id)) return;
+    if (!hasScenario(t.id)) return;
+    const erledigt = isTopicDone(t.id);
+    if (!erledigt && !alle) return;
     const scn = getScenario(t.id);
-    const frei = (typeof getStufeFrei === "function") ? getStufeFrei(t.id) : 1;
+    const frei = erledigt ? ((typeof getStufeFrei === "function") ? getStufeFrei(t.id) : 1) : 1;
     (scn.szenen || []).forEach(function (z) {
       if (!z.frage) return;
       if ((Number(z.stufe) || 1) > frei) return;
-      pool.push({ thema: t.id, titel: t.title, kanal: scn.kanal || "Posteingang", szene: z });
+      pool.push({ thema: t.id, titel: t.title, kanal: scn.kanal || "Posteingang", szene: z, bearbeitet: erledigt });
     });
   });
   return pool;
@@ -14925,49 +18221,77 @@ function postfachPool() {
 
 const POSTFACH_MAX = 8;
 
+function postfachAuswahl() {
+  const mischen = function (liste) {
+    for (let i = liste.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const h = liste[i]; liste[i] = liste[j]; liste[j] = h;
+    }
+    return liste;
+  };
+  const pool = postfachPool(true);
+  const eigene = mischen(pool.filter(function (e) { return e.bearbeitet; }));
+  const gewaehlt = eigene.slice(0, eigene.length ? Math.ceil(POSTFACH_MAX * 0.75) : 0);
+  /* Auffüllen reihum aus anderen Themen, damit nicht ein Thema überwiegt. */
+  const andere = {};
+  mischen(pool.filter(function (e) { return !e.bearbeitet; })).forEach(function (e) {
+    (andere[e.thema] = andere[e.thema] || []).push(e);
+  });
+  const themenIds = mischen(Object.keys(andere));
+  let reihe = 0;
+  while (gewaehlt.length < POSTFACH_MAX && themenIds.length) {
+    const t = themenIds[reihe % themenIds.length];
+    const e = andere[t].shift();
+    if (e) gewaehlt.push(e);
+    if (!andere[t].length) { themenIds.splice(themenIds.indexOf(t), 1); } else { reihe++; }
+  }
+  /* Rest der eigenen Szenen, falls noch Platz ist. */
+  eigene.slice(gewaehlt.length).forEach(function (e) {
+    if (gewaehlt.length < POSTFACH_MAX && gewaehlt.indexOf(e) < 0) gewaehlt.push(e);
+  });
+  return mischen(gewaehlt.slice(0, POSTFACH_MAX));
+}
+
 function startTrainingInbox() {
   stopReading();
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader("Trainings-Postfach", "", "Üben", "", 0);
-  setOrientation("Du bist im Trainings-Postfach. Hier kannst du gefahrlos üben.");
+  setHeader("Nachrichten prüfen üben", "", "Üben", "", 0);
+  setOrientation("Du bist auf der Seite: Nachrichten prüfen üben. Hier kannst du gefahrlos üben.");
   rememberRoute("training");
 
-  const pool = postfachPool();
+  const pool = postfachPool(true);
+  const eigeneAnzahl = pool.filter(function (e) { return e.bearbeitet; }).length;
   const geschafft = topics.filter(function (t) { return isTopicDone(t.id); });
   const anzahl = Math.min(pool.length, POSTFACH_MAX);
-
-  /* Leeres Postfach ist kein Fehler, sondern der Anfang: Es zeigt,
-     wofuer das Lernen gut ist, statt die Person auszusperren. */
   const leer = pool.length === 0;
 
+  const herkunftTraining = herkunftFuer("training");
+  const wachsText = !geschafft.length
+    ? "Du musst vorher nichts gelernt haben. Die Nachrichten kommen aus verschiedenen Themen."
+    : `Du hast ${geschafft.length} ${geschafft.length === 1 ? "Thema" : "Themen"} geschafft. Von dort kommen vor allem die Nachrichten.${eigeneAnzahl < POSTFACH_MAX ? " Weitere kommen aus anderen Themen." : ""} Du bekommst ${anzahl} Nachrichten – jedes Mal andere.`;
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(herkunftTraining ? { ort: herkunftTraining } : "renderMyPath")}
     <article class="card training-card" data-readable="true">
       ${stationBadge("pruefen")}
       <div class="symbol-heading">
         <span class="access-box-symbol" aria-hidden="true">${getIconHtml("message")}</span>
-        <h2>Trainings-Postfach</h2>
+        <h2>Nachrichten prüfen üben</h2>
       </div>
       ${leer ? `
         <p>Hier kommt alles durcheinander an. So wie im echten Leben.</p>
-        <p>Dein Postfach ist noch leer.</p>
-        <p>Mach ein Thema fertig. Dann kommen die Nachrichten aus diesem Thema hier an.</p>
-        <div class="access-box remember remember-box">
-          <h3>So wächst dein Postfach</h3>
-          <p class="remember-text">Für jedes Thema, das du schaffst, kommen neue Nachrichten dazu. Je mehr du kannst, desto voller wird es.</p>
-        </div>
+        <p>Im Moment liegen hier keine Nachrichten.</p>
         <div class="certificate-actions">
-          <button type="button" class="quiz-link quiz-button" onclick="renderMenu()">Erstes Thema starten</button>
-          <button type="button" class="bedien-pikto nav-button secondary" onclick="renderScenarioChooser()">${pictoHtml("exercise")}<span>Zum Übungs-Handy</span></button>
+          <button type="button" class="quiz-link quiz-button" onclick="renderMenu()">Zu den Themen</button>
+          <button type="button" class="bedien-pikto nav-button secondary" onclick="renderScenarioChooser()">${pictoHtml("exercise")}<span>Zur ${NACHRICHTEN_UEBUNG}</span></button>
         </div>
       ` : `
         <p>Hier kommt alles durcheinander an. So wie im echten Leben.</p>
         <p>Du entscheidest bei jeder Nachricht.</p>
         <div class="access-box remember remember-box">
           <h3>Dein Postfach</h3>
-          <p class="remember-text">Du hast ${geschafft.length} ${geschafft.length === 1 ? "Thema" : "Themen"} geschafft. Deshalb liegen ${pool.length} Nachrichten in deinem Postfach.${pool.length > POSTFACH_MAX ? ` Du bekommst ${POSTFACH_MAX} davon – jedes Mal andere.` : ""}</p>
+          <p class="remember-text">${wachsText}</p>
         </div>
         ${buildRememberBox("Wichtig", "Alle Nachrichten hier sind erfunden. Es gibt keine Zeit-Grenze. Fehler sind erlaubt. Du kannst jederzeit aufhören.")}
         <div class="certificate-actions">
@@ -14983,12 +18307,7 @@ function startTrainingInbox() {
 }
 
 function beginTraining() {
-  const pool = postfachPool();
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const h = pool[i]; pool[i] = pool[j]; pool[j] = h;
-  }
-  postfachListe = pool.slice(0, POSTFACH_MAX);
+  postfachListe = postfachAuswahl();
   postfachIndex = 0;
   postfachRichtig = 0;
   renderTrainingMessage();
@@ -15018,16 +18337,16 @@ function renderTrainingMessage() {
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader("Trainings-Postfach", `Nachricht ${postfachIndex + 1} von ${total}`, "Nachricht", "Üben",
+  setHeader("Nachrichten prüfen üben", `Nachricht ${postfachIndex + 1} von ${total}`, "Nachricht", "Üben",
             Math.round((postfachIndex / total) * 100));
-  setOrientation(`Du übst im Trainings-Postfach. Nachricht ${postfachIndex + 1} von ${total}.`);
+  setOrientation(`Du übst: Nachrichten prüfen. Nachricht ${postfachIndex + 1} von ${total}.`);
 
   const antworten = (frage.answers || []).map(function (a, i) {
     return `<button type="button" class="answer-option sz-answer" data-index="${i}">${answerNumBadge(i)}<span class="answer-text">${escapeHtml(answerText(a))}</span></button>`;
   }).join("");
 
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(uebungBeendenZiel("training"))}
     <article class="card scenario-card" style="${getTopicColorStyle(eintrag.thema)}" data-readable="true">
       <p class="sz-count">Nachricht ${postfachIndex + 1} von ${total}</p>
       ${frage.situation ? `<p>${escapeHtml(frage.situation)}</p>` : ""}
@@ -15136,8 +18455,8 @@ function renderTrainingResult(wieder) {
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader("Trainings-Postfach", "Ergebnis", "Ergebnis", "Fertig", 100);
-  setOrientation("Geschafft! Du hast im Trainings-Postfach geübt.");
+  setHeader("Nachrichten prüfen üben", "Ergebnis", "Ergebnis", "Fertig", 100);
+  setOrientation("Geschafft! Du hast geübt, Nachrichten zu prüfen.");
 
   const lob = postfachRichtig === total
     ? "Du hast alles sicher erkannt."
@@ -15160,9 +18479,9 @@ function renderTrainingResult(wieder) {
        </div>`;
 
   content.innerHTML = `
-    ${lernRahmenLeiste()}
+    ${lernRahmenLeiste(uebungBeendenZiel("training"))}
     <article class="card quiz-result-card" data-readable="true">
-      <h2>Trainings-Postfach – fertig!</h2>
+      <h2>Nachrichten prüfen – fertig!</h2>
       <p>Du hast ${postfachRichtig} von ${total} Nachrichten sicher entschieden.</p>
       <p>${escapeHtml(lob)}</p>
       ${themen.length ? `<p>Die Nachrichten kamen aus: ${escapeHtml(themen.join(", "))}.</p>` : ""}
@@ -15170,7 +18489,7 @@ function renderTrainingResult(wieder) {
       ${buildRememberBox("Wichtig", "Du kannst selbst handeln. Du willst Unterstützung? Dann kannst du passende Hilfe holen.")}
       <div class="certificate-actions">
         <button type="button" class="bedien-pikto quiz-link quiz-button" onclick="beginTraining()">${pictoHtml("wiederholen")}<span>Noch einmal üben</span></button>
-        <button type="button" class="nav-button secondary" onclick="renderRegelKarte()">Deine Karte ansehen</button>
+        <button type="button" class="nav-button secondary" onclick="renderRegelKarte()">Meine Regel-Karte ansehen</button>
         <button type="button" class="bedien-pikto nav-button secondary" onclick="renderMenu()">${pictoHtml("themen")}<span>Zu den Themen</span></button>
       </div>
     </article>
@@ -15396,6 +18715,8 @@ function buildScenarioScreen(scn, bis) {
 
 /* Auswahlseite: welches Uebungs-Handy? Karten statt Liste, damit der
    Vorlese-Knopf sie als Ganzes vorliest (KARTEN_SELEKTOR). */
+const NACHRICHTEN_UEBUNG = "Nachrichten-Übung";
+
 function renderScenarioChooser() {
   stopReading();
   currentTopicId = null;
@@ -15403,8 +18724,8 @@ function renderScenarioChooser() {
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader("Übungs-Handy", "", "Üben", "", 0);
-  setOrientation("Du bist im Übungs-Handy. Wähle ein Thema zum Üben.");
+  setHeader(NACHRICHTEN_UEBUNG, "", "Üben", "", 0);
+  setOrientation(`Du bist in der ${NACHRICHTEN_UEBUNG}. Wähle ein Thema zum Üben.`);
   rememberRoute("uebung");
 
   const karten = topics
@@ -15412,17 +18733,12 @@ function renderScenarioChooser() {
     .map(t => {
       const scn = getScenario(t.id);
       const text = `${t.title}. ${scn.titel}.`;
-      return `
-        <div class="card-read-pair card-read-pair--action">
-          <button type="button" class="action-card" style="${getTopicColorStyle(t.id)}" onclick="startScenario('${escapeHtml(t.id)}')">
-          <span class="action-icon" aria-hidden="true">${getIconHtml(t.icon || "start")}</span>
-          <span class="action-text">
-            <span class="action-title">${escapeHtml(t.title)}</span>
-            <span class="action-desc">${escapeHtml(scn.titel)}</span>
-          </span>
-        </button>
-          <button type="button" class="card-read-button card-read-button--path" data-read-card-text="${escapeHtml(text)}" aria-label="${escapeHtml(t.title)} vorlesen">${READ_CARD_SVG} Vorlesen</button>
-        </div>`;
+      return angebotsKachelHtml(t.title, t.icon || "start", `startScenario('${escapeHtml(t.id)}')`, {
+        aktion: true,
+        text: scn.titel,
+        style: getTopicColorStyle(t.id),
+        vorlesen: text
+      });
     }).join("");
 
   content.innerHTML = `
@@ -15430,22 +18746,20 @@ function renderScenarioChooser() {
     <article class="card" data-readable="true">
       <div class="symbol-heading">
         <span class="access-box-symbol" aria-hidden="true">${getIconHtml("start")}</span>
-        <h2>Übungs-Handy</h2>
+        <h2>${NACHRICHTEN_UEBUNG}</h2>
       </div>
       <p>Hier übst du wie auf einem Handy.</p>
       <p>Du siehst Nachrichten, Einstellungen oder einen Shop.</p>
       <p>Du entscheidest. Nichts davon ist echt.</p>
-      <div style="margin:16px 0 20px;padding:16px;background:var(--accent-soft);border-radius:14px;border:1px solid var(--accent);">
-        <strong style="display:block;margin-bottom:6px;font-size:1.1rem;">Alle 34 Lernwege im Übungs-Handy</strong>
-        <p style="margin:0 0 12px;font-size:0.95rem;">Übe alle Situationen direkt am Smartphone. Zum Beispiel Chats, Links oder Fake-Shops.</p>
-        <div class="handy-portal-banner-actions">
-          <button type="button" class="topic-start-button" onclick="renderHandyHub()">${pictoHtml("handy")}<span>Alle 34 Lernwege öffnen</span></button>
-          <button type="button" class="nav-button secondary" onclick="renderMailPostfach()">Zum E-Mail-Übungspostfach</button>
-        </div>
-      </div>
+      <h3>Alle 34 Lernwege im Übungs-Handy</h3>
+      <p>Übe alle Situationen direkt am Smartphone. Zum Beispiel Chats, Links oder Fake-Shops.</p>
+      <ul class="kachel-raster kachel-raster--angebote kachel-raster--paar" data-mineral-area="1">
+        ${angebotsKachelHtml("Alle 34 Lernwege öffnen", "handy", "renderHandyHub()", { aktion: true })}
+        ${angebotsKachelHtml("E-Mails lesen und beantworten", "mail", "renderMailPostfach()", { aktion: true })}
+      </ul>
       ${typeof buildAlltagChoices === "function" ? buildAlltagChoices() : ""}
       <h3>Wähle ein Thema</h3>
-      <div class="action-grid">${karten}</div>
+      <ul class="kachel-raster kachel-raster--angebote kachel-raster--zwei" aria-label="${NACHRICHTEN_UEBUNG}">${karten}</ul>
       <div class="certificate-actions">
         <button type="button" class="bedien-pikto nav-button secondary" onclick="renderMenu()">${pictoHtml("themen")}<span>Zu den Themen</span></button>
       </div>
@@ -15467,33 +18781,24 @@ function startScenario(topicId) {
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader(topic.title, "Übungs-Handy", "Üben", "", 0);
-  setOrientation(`Du bist im Übungs-Handy zum Thema: ${topic.title}.`);
+  setHeader(topic.title, NACHRICHTEN_UEBUNG, "Üben", "", 0);
+  setOrientation(`Du bist in der ${NACHRICHTEN_UEBUNG} zum Thema: ${topic.title}.`);
   rememberRoute(topicRoute(topic.id, "uebung"));
 
-  /* Runden-Auswahl (Sept 2026). Gibt es nur eine Runde, bleibt alles wie
-     bisher. Noch nicht freie Runden werden gezeigt, aber nicht als Verbot,
-     sondern als Ziel – niemand wird ausgesperrt oder abgewertet. */
+  /* REST-8: Alle vorhandenen Runden sind frei wählbar. */
   const stufen = scenarioStufen(scn);
-  const frei = getStufeFrei(topic.id);
   const rundenWahl = stufen.length < 2 ? "" : `
       <h3>Wähle deine Runde</h3>
       <div class="sz-runden">
         ${stufen.map(st => {
           const zahl = (scn.szenen || []).filter(z => (Number(z.stufe) || 1) === st).length;
-          const offen = st <= frei;
           const untertitel = st === 1 ? "Zum Anfangen"
                            : st === 2 ? "Weitere Nachrichten prüfen"
                            : "Weitere Situationen üben";
-          return offen
-            ? `<button type="button" class="sz-runde" onclick="beginScenario(${st})">
+          return `<button type="button" class="sz-runde" onclick="beginScenario(${st})">
                  <span class="sz-runde-titel">${escapeHtml(stufenName(st))}</span>
                  <span class="sz-runde-sub">${escapeHtml(untertitel)} · ${zahl} Nachrichten</span>
-               </button>`
-            : `<p class="sz-runde sz-runde-zu">
-                 <span class="sz-runde-titel">${escapeHtml(stufenName(st))}</span>
-                 <span class="sz-runde-sub">Schaffe zuerst ${escapeHtml(stufenName(st - 1))}. Dann geht es hier weiter.</span>
-               </p>`;
+               </button>`;
         }).join("")}
       </div>`;
 
@@ -15503,7 +18808,7 @@ function startScenario(topicId) {
       ${stationBadge("pruefen")}
       <div class="symbol-heading">
         <span class="access-box-symbol" aria-hidden="true">${getIconHtml(topic.icon || "start")}</span>
-        <h2>Übungs-Handy: ${escapeHtml(scn.titel || topic.title)}</h2>
+        <h2>${NACHRICHTEN_UEBUNG}: ${escapeHtml(scn.titel || topic.title)}</h2>
       </div>
       ${(scn.einstieg || []).map(s => `<p>${escapeHtml(s)}</p>`).join("")}
       ${buildRememberBox("Wichtig", "Alles hier ist erfunden. Es gibt keine Zeit-Grenze. Fehler sind erlaubt. Du kannst jederzeit aufhören.")}
@@ -15518,7 +18823,7 @@ function startScenario(topicId) {
           <div style="margin:16px 0;padding:14px 18px;background:var(--accent-soft);border-radius:12px;border:1px solid var(--accent);">
             <strong style="display:block;margin-bottom:4px;">Im Übungs-Handy trainieren</strong>
             <p style="margin:0 0 10px;font-size:0.95rem;">Übe diese Situation direkt am Smartphone.</p>
-            <button type="button" class="topic-start-button" onclick="startHandyWeg('${escapeHtml(weg)}')">${pictoHtml("exercise")}<span>Im Übungs-Handy starten</span></button>
+            <button type="button" class="topic-start-button" onclick="startHandyWeg('${escapeHtml(weg)}')">${pictoHtml("exercise")}<span>${escapeHtml(KURZWEGE[weg].name)}</span></button>
           </div>` : "";
       })()}
       ${rundenWahl}
@@ -15538,10 +18843,8 @@ function beginScenario(stufe) {
   const scn = getScenario(scenarioTopicId);
   const stufen = scn ? scenarioStufen(scn) : [1];
   let gewuenscht = Number(stufe) || scenarioStufe || 1;
-  /* Nie in eine gesperrte Runde springen, und nie in eine, die es nicht gibt. */
+  /* Für alte Aufrufe und Lesezeichen bleiben nur vorhandene Runden gültig. */
   if (stufen.indexOf(gewuenscht) === -1) gewuenscht = stufen[0] || 1;
-  const frei = getStufeFrei(scenarioTopicId);
-  if (gewuenscht > frei) gewuenscht = frei;
   scenarioStufe = gewuenscht;
   scenarioIndex = 0;
   scenarioRight = 0;
@@ -15568,9 +18871,9 @@ function renderScenarioScene() {
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader(topic.title, "Übungs-Handy", `${rundeText}Schritt ${scenarioIndex + 1} von ${total}`, "Üben",
+  setHeader(topic.title, NACHRICHTEN_UEBUNG, `${rundeText}Schritt ${scenarioIndex + 1} von ${total}`, "Üben",
             Math.round((scenarioIndex / total) * 100));
-  setOrientation(`Übungs-Handy: ${topic.title}. ${rundeText}Schritt ${scenarioIndex + 1} von ${total}.`);
+  setOrientation(`${NACHRICHTEN_UEBUNG}: ${topic.title}. ${rundeText}Schritt ${scenarioIndex + 1} von ${total}.`);
 
   const antworten = frage
     ? (frage.answers || []).map((a, i) => `
@@ -15699,20 +19002,21 @@ function renderScenarioResult(wieder) {
   const total = runde.szenen.filter(s => s.frage).length || 1;
   if (!wieder) playSound("success");
 
-  /* Naechste Runde freischalten (Sept 2026). Schwelle: drei Viertel richtig –
-     ueber dem Zufall, aber erreichbar. Wer sie nicht schafft, verliert nichts
-     und darf die Runde einfach noch einmal machen (keine Bestrafung). */
+  /* Die bisherige Stufenfolge gilt nur für den Fragenpool im Trainings-Postfach.
+     Eine frei gewählte Runde überspringt dort keinen erforderlichen Nachweis. */
   const stufen = scenarioStufen(scn);
   const bestanden = scenarioRight >= Math.ceil(total * 0.75);
   const naechste = stufen.filter(st => st > scenarioStufe)[0] || null;
-  if (bestanden && naechste) setStufeFrei(scenarioTopicId, naechste);
+  if (!wieder && bestanden && naechste && scenarioStufe <= getStufeFrei(scenarioTopicId)) {
+    setStufeFrei(scenarioTopicId, naechste);
+  }
   const mehrereRunden = stufen.length > 1;
 
   setProgressVisible(false);
   setBottomNavVisible(false);
   showNav(false, false);
-  setHeader(topic.title, "Übungs-Handy", mehrereRunden ? stufenName(scenarioStufe) + " – Ergebnis" : "Ergebnis", "Fertig", 100);
-  setOrientation(`Geschafft! Du hast im Übungs-Handy geübt: ${topic.title}.`);
+  setHeader(topic.title, NACHRICHTEN_UEBUNG, mehrereRunden ? stufenName(scenarioStufe) + " – Ergebnis" : "Ergebnis", "Fertig", 100);
+  setOrientation(`Geschafft! Du hast in der ${NACHRICHTEN_UEBUNG} geübt: ${topic.title}.`);
 
   const lob = scenarioRight === total
     ? "Du hast alle Entscheidungen sicher getroffen."
@@ -15721,23 +19025,10 @@ function renderScenarioResult(wieder) {
       : RUECKMELDUNG.uebenSchwer;
 
   /* Hinweis auf die naechste Runde – als Angebot, nie als Druck. */
-  const naechsteText = !mehrereRunden ? ""
-    : naechste && bestanden
-      ? `<div class="access-box remember remember-box">
-           <h3>${escapeHtml(stufenName(naechste))} ist jetzt offen</h3>
-           <p class="remember-text">${naechste === 3
-             ? "In Runde 3 übst du weitere Situationen."
-             : "In Runde 2 prüfst du weitere Nachrichten."}</p>
-         </div>`
-      : naechste
-        ? `<div class="access-box remember remember-box">
-             <h3>Noch eine Runde?</h3>
-             <p class="remember-text">Mach ${escapeHtml(stufenName(scenarioStufe))} noch einmal. Dann geht ${escapeHtml(stufenName(naechste))} auf. Du verlierst nichts dabei.</p>
-           </div>`
-        : `<div class="access-box remember remember-box">
-             <h3>Du hast alle Runden gemacht</h3>
-             <p class="remember-text">Du kannst jede Runde jederzeit wiederholen.</p>
-           </div>`;
+  const naechsteText = naechste ? `<div class="access-box remember remember-box">
+    <h3>Noch eine Runde?</h3>
+    <p class="remember-text">${naechste === 3 ? "In Runde 3 übst du weitere Situationen." : "In Runde 2 prüfst du weitere Nachrichten."}</p>
+  </div>` : "";
 
   const merksaetze = runde.szenen
     .filter(s => s.frage && s.frage.remember)
@@ -15746,7 +19037,7 @@ function renderScenarioResult(wieder) {
   content.innerHTML = `
     ${lernRahmenLeiste()}
     <article class="card quiz-result-card scenario-card" style="${getTopicColorStyle(topic.id)}" data-readable="true">
-      <h2>Übungs-Handy – fertig!</h2>
+      <h2>${NACHRICHTEN_UEBUNG} – fertig!</h2>
       <p>Du hast ${scenarioRight} von ${total} Entscheidungen sicher getroffen.</p>
       <p>${escapeHtml(lob)}</p>
       ${scn.abschluss ? `<p>${escapeHtml(scn.abschluss)}</p>` : ""}
@@ -15758,10 +19049,10 @@ function renderScenarioResult(wieder) {
       </div>` : ""}
       ${buildRememberBox("Wichtig", "Du kannst selbst handeln. Du willst Unterstützung? Dann kannst du passende Hilfe holen.")}
       <div class="certificate-actions">
-        ${(naechste && bestanden)
+        ${naechste
           ? `<button type="button" class="quiz-link quiz-button" onclick="beginScenario(${naechste})">${escapeHtml(stufenName(naechste))} starten</button>`
           : ""}
-        <button type="button" class="bedien-pikto ${(naechste && bestanden) ? "nav-button secondary" : "quiz-link quiz-button"}" onclick="beginScenario(${scenarioStufe})">${pictoHtml("wiederholen")}<span>${mehrereRunden ? escapeHtml(stufenName(scenarioStufe)) + " noch einmal" : "Noch einmal üben"}</span></button>
+        <button type="button" class="bedien-pikto ${naechste ? "nav-button secondary" : "quiz-link quiz-button"}" onclick="beginScenario(${scenarioStufe})">${pictoHtml("wiederholen")}<span>${mehrereRunden ? escapeHtml(stufenName(scenarioStufe)) + " noch einmal" : "Noch einmal üben"}</span></button>
         ${mehrereRunden ? `<button type="button" class="nav-button secondary" onclick="startScenario('${escapeHtml(topic.id)}')">Andere Runde wählen</button>` : ""}
         <button type="button" class="nav-button secondary" onclick="renderTopicChoice('${escapeHtml(topic.id)}')">← Zum Thema</button>
         <button type="button" class="bedien-pikto nav-button secondary" onclick="renderMenu()">${pictoHtml("themen")}<span>Zu den Themen</span></button>
@@ -15807,7 +19098,7 @@ function lernhandyLadeAnsicht(titel, untertitel, zurueckFn) {
   setHeader(titel, untertitel, "Laden", "Vorbereitung", 0);
   setOrientation(`${titel} wird geladen.`);
   showNav(false, false);
-  content.innerHTML = `<article class="card"><p role="status">Übung wird geladen.</p></article>`;
+  content.innerHTML = `<article class="card"><p role="status">${escapeHtml(titel)} wird geladen.</p></article>`;
   if (zurueckFn) stelleMerken(zurueckFn);
   focusContent();
   renderLegalFooter();
@@ -15817,39 +19108,52 @@ function starteHubLernweg(cfg) {
   stopReading();
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
   aufUebungsSeite = false;
+  currentTopicId = cfg.themaId || null;
   rememberRoute(cfg.route);
 
   setProgressVisible(false);
   setBottomNavVisible(true);
   setHeader(cfg.titel, cfg.untertitel, "Übung", "Im Handy", 0);
   document.body.classList.add("lesson-view");
-  setOrientation(`Du übst im Handy: ${cfg.titel}.`);
+  const uebungSatz = `Du übst ${cfg.typ === "postfach" ? "im Postfach" : "im Handy"}: ${cfg.titel}${/[.!?]$/.test(cfg.titel) ? "" : "."}`;
+  setOrientation(uebungSatz);
   showNav(true, false, "Weiter");
 
   content.innerHTML = `
-    ${buildLernLeiste(1, Math.max(1, (cfg.lw && cfg.lw.schritte ? cfg.lw.schritte.length : 1)))}
+    ${buildLernLeiste(1, Math.max(1, (cfg.lw && cfg.lw.schritte ? cfg.lw.schritte.length : 1)), cfg.titel, "", false, { zurGeschichte: Boolean(samstagHerkunft(cfg.herkunft)) })}
     <article class="card handy-teil handy-hub-lauf" ${cfg.themaId ? `style="${getTopicColorStyle(cfg.themaId)}"` : ""} data-readable="true">
-      <h2 class="handy-hub-titel">${escapeHtml(cfg.titel)}</h2>
+      <h2 class="handy-hub-titel${cfg.titel === getCurrentTopic()?.title ? " sr-only" : ""}">${escapeHtml(cfg.titel)}</h2>
       <div class="lh-geraet" data-ex-typ="${cfg.typ === "postfach" ? "postfach" : "handy"}"><div id="lernhandyHubWurzel"><p role="status">Übung wird geladen.</p></div></div>
       <div id="lernhandyHubHilfe"></div>
     </article>`;
   lernBeendenZiel = cfg.beendenZiel || null;
-  const ortTitel = content.querySelector(".lern-ort-titel");
-  if (ortTitel) ortTitel.textContent = cfg.titel;
 
   const wurzel = document.getElementById("lernhandyHubWurzel");
   const startSchritt = Number.isInteger(cfg.schritt) ? cfg.schritt : 0;
   let letzterZustand = { i: startSchritt, anzahl: (cfg.lw && cfg.lw.schritte ? cfg.lw.schritte.length : 1), kannZurueck: false };
   let hubGemerkt = false;
+  let hoerKey = null;
 
   const hilfeZeichnen = () => {
-    const h = lernhandyHubAktiv && lernhandyHubAktiv.instanz ? lernhandyHubAktiv.instanz.hilfe() : { tipp: "", merksatz: "" };
+    const h = lernhandyHubAktiv && lernhandyHubAktiv.instanz ? lernhandyHubAktiv.instanz.hilfe() : { tipp: "", merksatz: "", extraHtml: "" };
     const ziel = document.getElementById("lernhandyHubHilfe");
     if (!ziel) return;
     const zuerst = h.tipp || h.merksatz;
     const merksatzHtml = h.merksatz && h.merksatz !== zuerst
       ? `<p class="task-help-rule"><strong>Das merke ich mir:</strong> ${escapeHtml(h.merksatz)}</p>` : "";
-    ziel.innerHTML = zuerst ? buildTaskHelpBox(zuerst, false, false, merksatzHtml) : "";
+    const zusatzHtml = merksatzHtml + (h.extraHtml || "");
+    ziel.innerHTML = (zuerst || zusatzHtml) ? buildTaskHelpBox(zuerst || "", false, false, zusatzHtml) : "";
+    if (!ziel.dataset.e65Bound) {
+      ziel.dataset.e65Bound = "1";
+      ziel.addEventListener("click", (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-tun="e65Freiwillig"]') : null;
+        if (!btn) return;
+        const inst = lernhandyHubAktiv && lernhandyHubAktiv.instanz;
+        if (inst && typeof inst.oeffneFreiwillig === "function") {
+          inst.oeffneFreiwillig(btn.dataset.schrittId, btn.dataset.kat);
+        }
+      });
+    }
   };
 
   const wegMerken = (regel) => {
@@ -15858,15 +19162,26 @@ function starteHubLernweg(cfg) {
     else handyWegMerken(cfg.id, cfg.themaId || null, regel);
   };
 
-  const instanz = LernHandy.lernweg({
+  /* „Ein Satz pro Seite“: dieselben Daten und Rückrufe, andere Darstellung (lernhandy/satzweise.js). Nur für Handy-Wege. */
+  const satzweise = cfg.typ === "handy" && satzProSeiteAn() && typeof SatzWeise !== "undefined";
+  const umgebung = aktuelleHubLernumgebung();
+  const instanz = (satzweise ? SatzWeise : LernHandy).lernweg({
     wurzel,
+    weg: { name: cfg.titel, thema: (KURZWEGE[cfg.id] && KURZWEGE[cfg.id].thema) || cfg.themaId || null },
     lernweg: cfg.lw,
     regeln: typeof REGELN !== "undefined" ? REGELN : [],
     stufe: languageLevel,
     piktogramme: "assets/pictograms/",
+    planImKopf: cfg.titel,
     neustart: !Number.isInteger(cfg.schritt),
     schritt: startSchritt,
+    ansicht: Number.isInteger(cfg.ansicht) ? cfg.ansicht : undefined,
+    e65Zustand: cfg.e65Zustand || null,
     nur: ["alle"],
+    lernumgebung: umgebung,
+    lernformTexte: ["ds1", "h2", "ek-post1", "fb2", "be1"].includes(cfg.id) && window.LERNKREIS_WEGE_DATEN ? window.LERNKREIS_WEGE_DATEN[cfg.id] : null,
+    lernEinstellungen: () => readSliSessionState(),
+    vorlesenStoppen: () => stopReading(),
     ueberschrift: 3,
     eingebettet: true,
     farben: "seite",
@@ -15879,29 +19194,83 @@ function starteHubLernweg(cfg) {
       letzterZustand = info;
       if (lernhandyHubAktiv && lernhandyHubAktiv.instanz === instanz) {
         lernhandyHubAktiv.i = info.i;
+        lernhandyHubAktiv.ansicht = Number.isInteger(info.ansicht) ? info.ansicht : 0;
         lernhandyHubAktiv.gesamt = info.anzahl;
         lernhandyHubAktiv.kannZurueck = !!info.kannZurueck;
       }
       const leiste = content.querySelector(".lern-leiste");
+      const anzeigeI = info.anzeigeI ?? info.i;
+      const anzeigeAnzahl = info.anzeigeAnzahl ?? info.anzahl;
+      const ansicht = Number.isInteger(info.ansicht) ? info.ansicht : 0;
+      const ansichten = Number.isInteger(info.ansichten) && info.ansichten > 0 ? info.ansichten : 1;
+      const mitSeiten = satzweise && ansichten > 1;
       if (leiste) {
         const s = leiste.querySelector(".lern-ort-schritt");
         const b = leiste.querySelector(".lern-ort-balken > i");
-        const prozent = info.anzahl > 0 ? Math.round(((info.i + 1) / info.anzahl) * 100) : 0;
-        if (s) s.textContent = `Schritt ${info.i + 1} von ${info.anzahl}`;
+        const fortschritt = mitSeiten
+          ? (anzeigeI + (ansicht + 1) / ansichten) / anzeigeAnzahl
+          : (anzeigeI + 1) / anzeigeAnzahl;
+        const prozent = anzeigeAnzahl > 0 ? Math.min(100, Math.max(2, Math.round(fortschritt * 1000) / 10)) : 0;
+        if (s) {
+          s.textContent = mitSeiten
+            ? `Schritt ${anzeigeI + 1} von ${anzeigeAnzahl} · Seite ${ansicht + 1} von ${ansichten}`
+            : `Schritt ${anzeigeI + 1} von ${anzeigeAnzahl}`;
+        }
         if (b) b.style.width = `${prozent}%`;
       }
-      showNav(true, !info.gesperrt, info.letzte ? "Fertig" : "Weiter");
+      setOrientation(mitSeiten
+        ? `${uebungSatz} Schritt ${anzeigeI + 1} von ${anzeigeAnzahl}, Seite ${ansicht + 1} von ${ansichten}.`
+        : `${uebungSatz} Schritt ${anzeigeI + 1} von ${anzeigeAnzahl}.`);
+      showNav(true, !info.gesperrt, info.nehme ? "Das nehme ich" : info.letzte ? "Fertig" : "Weiter");
       hilfeZeichnen();
+      /* Wiedereinstieg für eigenständige Übungen, getrennt vom Ort in einer Lektion. */
+      lastLessonContext = {
+        hub: {
+          typ: cfg.typ,
+          id: cfg.id,
+          titel: cfg.titel,
+          schritt: Number.isInteger(info.i) ? info.i : 0,
+          ansicht: Number.isInteger(info.ansicht) ? info.ansicht : 0,
+          gesamt: Number.isInteger(info.anzahl) && info.anzahl > 0 ? info.anzahl : 1,
+          sicht: { index: anzeigeI, gesamt: anzeigeAnzahl, umgebung },
+          sammlung: !!cfg.sammlung,
+          vonThema: cfg.vonThema || null,
+          herkunft: cfg.herkunft && typeof cfg.herkunft.hash === "string" && typeof cfg.herkunft.text === "string"
+            ? { hash: cfg.herkunft.hash, text: cfg.herkunft.text } : null
+        },
+        topicId: cfg.themaId || null
+      };
+      saveLastLesson();
+      const sli = (typeof readSliSessionState === "function") ? readSliSessionState() : null;
+      if (sli && sli.zugang === "hoeren" && !sli.screenreader) {
+        const key = info.schritt + ":" + info.ansicht + ":" + info.stufe + ":" + wurzel.innerText;
+        if (key !== hoerKey) {
+          hoerKey = key;
+          stopReading();
+          const gen = _readGen;
+          setTimeout(() => {
+            if (wurzel.isConnected && lernhandyHubAktiv && lernhandyHubAktiv.wurzel === wurzel && gen === _readGen && !(typeof readSliSessionState === "function" && readSliSessionState()?.screenreader) && !document.querySelector(".lern-mehr,dialog[open]")) {
+              readStart();
+            }
+          }, 250);
+        }
+      }
     },
-    beiAbschluss: (a) => wegMerken(a && a.regel),
     beiEnde: () => {
-      if (!hubGemerkt) wegMerken(cfg.lw && cfg.lw.regel);
+      if (hubGemerkt) return;
+      wegMerken(cfg.lw?.regel);
+      if (lastLessonContext && lastLessonContext.hub && lastLessonContext.hub.typ === cfg.typ && lastLessonContext.hub.id === cfg.id) {
+        clearLastLesson();
+      }
       renderHandyHubAbschluss({
         typ: cfg.typ,
         id: cfg.id,
         titel: cfg.titel,
         themaId: cfg.themaId || null,
-        gesamt: cfg.gesamt
+        vonThema: cfg.vonThema || null,
+        gesamt: cfg.gesamt,
+        sammlung: cfg.sammlung,
+        herkunft: cfg.herkunft || null
       });
     }
   });
@@ -15914,12 +19283,22 @@ function starteHubLernweg(cfg) {
     instanz,
     wurzel,
     i: letzterZustand.i,
+    ansicht: letzterZustand.ansicht,
     gesamt: letzterZustand.anzahl,
     kannZurueck: !!letzterZustand.kannZurueck,
     zurueckFn: cfg.zurueckFn
   };
   hilfeZeichnen();
-  stelleMerken(() => cfg.neuStarten(lernhandyHubAktiv ? lernhandyHubAktiv.i : undefined));
+  stelleMerken(() => {
+    const e65Zustand = lernhandyHubAktiv && lernhandyHubAktiv.instanz && typeof lernhandyHubAktiv.instanz.sicherungsZustand === "function"
+      ? lernhandyHubAktiv.instanz.sicherungsZustand()
+      : null;
+    return cfg.neuStarten(
+      lernhandyHubAktiv ? lernhandyHubAktiv.i : undefined,
+      lernhandyHubAktiv ? lernhandyHubAktiv.ansicht : undefined,
+      e65Zustand
+    );
+  });
   focusContent();
   renderLegalFooter();
 }
@@ -15928,43 +19307,86 @@ function renderHandyHubAbschluss(info) {
   stopReading();
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
   const istPostfach = info && info.typ === "postfach";
-  const doneMap = istPostfach ? gesammeltePostfachWege() : gesammelteHandyWege();
-  const geschafft = Object.keys(doneMap).length;
   const gesamt = (info && info.gesamt) || (istPostfach ? 7 : 34);
-  const bereich = istPostfach ? "E-Mail-Übungen" : "Lernwege im Übungs-Handy";
-  const alleKnopf = istPostfach
-    ? `<button type="button" class="quiz-link quiz-button" onclick="renderMailPostfach()">Alle E-Mail-Übungen</button>`
-    : `<button type="button" class="quiz-link quiz-button" onclick="renderHandyHub()">Alle ${gesamt} Lernwege</button>`;
+  const titel = info.titel || "Übung";
+  const abschlussTitel = istPostfach ? "Geschafft!" : "Du bist mit der Übung fertig.";
+  const titelSatz = /[.!?]$/.test(titel) ? titel : titel + ".";
+  let postfachStand = "";
+  if (istPostfach) {
+    const doneMap = gesammeltePostfachWege();
+    const geschafft = info.sammlung
+      ? MAIL_SCHREIBEN_IDS.filter((id) => doneMap[id]?.abgeschlossen).length
+      : gueltigePostfachErledigt().length;
+    postfachStand = geschafft > 0
+      ? `<p><span class="lern-status-symbol" aria-hidden="true">✓</span> Du hast bereits <strong>${geschafft} ${geschafft === 1 ? "E-Mail-Übung" : "E-Mail-Übungen"}</strong> bearbeitet.</p>`
+      : "";
+  }
+  const themaObj = !info.sammlung && info.themaId ? getTopicById(info.themaId) : null;
+  const rueckZumThema = info.vonThema && themaObj;
+  const geschichte = samstagHerkunft(info.herkunft);
+  const uebersichtKlasse = rueckZumThema || info.herkunft ? "nav-button secondary" : "quiz-link quiz-button";
+  const alleKnopf = info.sammlung
+    ? `<button type="button" class="${uebersichtKlasse}" onclick="renderMailPostfach(null, { sammlung: true })">${MAIL_SCHREIBEN_TITEL}</button>`
+    : istPostfach
+    ? `<button type="button" class="${uebersichtKlasse}" onclick="renderMailPostfach()">Alle E-Mail-Übungen</button>`
+    : `<button type="button" class="${uebersichtKlasse}" onclick="renderHandyHub()">Alle ${gesamt} Lernwege</button>`;
   const nochmalKlick = istPostfach
-    ? `renderMailPostfach('${escapeHtml(info.id)}')`
-    : `startHandyWeg('${escapeHtml(info.id)}')`;
-  const themaObj = info && info.themaId ? getTopicById(info.themaId) : null;
+    ? `renderMailPostfach('${escapeHtml(info.id)}', { neustart: true, sammlung: ${Boolean(info.sammlung)}${info.vonThema ? `, vonThema: '${escapeHtml(info.vonThema)}'` : ""} })`
+    : geschichte ? `startSamstagPraxis(${geschichte.folge}, true)`
+    : `startHandyWeg('${escapeHtml(info.id)}'${info.vonThema ? `, { vonThema: '${escapeHtml(info.vonThema)}' }` : ""})`;
+  const themenKnopf = themaObj ? `<button type="button" class="${rueckZumThema ? "quiz-link quiz-button" : "nav-button secondary"}" onclick="renderTopicChoice('${escapeHtml(themaObj.id)}')">Zum Thema ${escapeHtml(themaObj.title)}</button>` : "";
   const saveOffer = !isProgressEnabled() ? `
     <div class="progress-consent">
       <p class="progress-consent-title">Soll ich mir merken, was du geschafft hast?</p>
+      <p class="progress-consent-note">Ich merke mir auch deine Stelle in einer einzelnen Übung.</p>
       <p class="progress-consent-note">Das wird nur auf diesem Gerät gespeichert. Ohne Namen. Du kannst es jederzeit löschen.</p>
       <button type="button" class="utility-button" onclick="enableProgressInline(this)">Ja, Lernstand merken</button>
     </div>` : "";
 
   setProgressVisible(false);
   setBottomNavVisible(false);
-  setHeader(info.titel || "Übung", "Geschafft", "Abschluss", "Geschafft", 100);
-  setOrientation(`Gut gemacht. Du hast diese Übung geschafft: ${info.titel || ""}.`);
+  setHeader(titel, istPostfach ? "Geschafft" : "Fertig", "Abschluss", istPostfach ? "Geschafft" : "Fertig", 100);
+  setOrientation(istPostfach ? `Gut gemacht. Du hast diese Übung geschafft: ${info.titel || ""}.` : `Du bist mit der Übung fertig: ${titelSatz}`);
   showNav(false, false);
 
+  const bauplanAbschluss = !istPostfach && themaObj && THEMA_BAUPLAN_AKTIV.has(themaObj.id);
+  const samstagBegleitung = geschichte && readSliSessionState()?.voreinstellung !== "frei";
   content.innerHTML = `
     <article class="card completion-page" ${themaObj ? `style="${getTopicColorStyle(themaObj.id)}"` : ""} data-readable="true">
-      ${roleFigure("erfolg")}
-      <h2>Geschafft!</h2>
-      <p>Du hast die Übung <strong>${escapeHtml(info.titel || "")}</strong> fertig gemacht.</p>
-      <p>Dein Stand: <strong>${geschafft} von ${gesamt} ${bereich}</strong> geschafft.</p>
+      ${samstagBegleitung ? roleFigure("erfolg") : ""}
+      <h2>${abschlussTitel}</h2>
+      ${istPostfach ? `<p>Du hast die Übung <strong>${escapeHtml(info.titel || "")}</strong> fertig gemacht.</p>`
+        : `<p>Übung: <strong>${escapeHtml(titel)}</strong></p>`}
+      ${bauplanAbschluss ? `<p class="handy-abschluss-hinweis">${escapeHtml(themaBauplanTexte().handyAbschlussHinweis)}</p>` : ""}
+      ${geschichte ? samstagPraxisAbschluss(geschichte) : ""}
+      ${postfachStand}
       ${saveOffer}
       <div class="certificate-actions">
+        ${rueckZumThema ? themenKnopf : ""}
+        ${info.herkunft && !geschichte ? `<a class="quiz-link quiz-button" href="${escapeHtml(info.herkunft.hash)}">${escapeHtml(info.herkunft.text)}</a>` : ""}
         ${alleKnopf}
         <button type="button" class="bedien-pikto nav-button secondary" onclick="${nochmalKlick}">${pictoHtml("wiederholen")}<span>Noch einmal üben</span></button>
-        ${themaObj ? `<button type="button" class="nav-button secondary" onclick="renderTopicChoice('${escapeHtml(themaObj.id)}')">Zum Thema ${escapeHtml(themaObj.title)}</button>` : ""}
+        ${themaObj ? merkKarteKnopfHtml(themaObj, "nav-button secondary") : ""}
+        ${rueckZumThema ? "" : themenKnopf}
         <button type="button" class="nav-button secondary" onclick="renderMyPath()">Zu Mein Lernweg</button>
       </div>
+      ${bauplanAbschluss ? buildThemaTransferHtml(themaObj, { kompakt: true }) : ""}
+      ${(() => {
+        const mat = themaObj && window.MATERIAL_INDEX && window.MATERIAL_INDEX[themaObj.id];
+        const zusatz = [];
+        if (mat && Array.isArray(mat.angebote)) {
+          mat.angebote.filter((a) => a.art === "Anleitung" || a.art === "Merk-Karte").forEach((a) => {
+            zusatz.push(`<li><a class="auswahlzeile" href="${escapeHtml(a.href)}"><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml(a.art === "Anleitung" ? "einstellungen" : "lesen")}</span><strong class="auswahlzeile-titel">${escapeHtml(a.titel)}</strong><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a></li>`);
+          });
+        }
+        if (mat && mat.workshop && mat.workshop.zuordnung && mat.workshop.zuordnung.status === "bestätigt") {
+          zusatz.push(`<li><a class="auswahlzeile" href="#workshop-weiter:${escapeHtml(mat.workshop.id)}"><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml("people")}</span><strong class="auswahlzeile-titel">Gemeinsam weiterlernen (${escapeHtml(themaObj.title)})</strong><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a></li>`);
+        } else {
+          zusatz.push(`<li><a class="auswahlzeile" href="#gemeinsam"><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml("people")}</span><strong class="auswahlzeile-titel">Gemeinsam lernen und Workshops</strong><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a></li>`);
+        }
+        zusatz.push(`<li><a class="auswahlzeile" href="#hilfe:meinung"><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml("message")}</span><strong class="auswahlzeile-titel">Eigene Idee einbringen</strong><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></a></li>`);
+        return `<details class="path-block path-details kompetenz-details start-bereich" data-mineral-area="1" style="margin-top:16px;text-align:left;"><summary class="path-details-summary">Was möchtest du noch machen?</summary><ul class="auswahlliste" style="margin-top:10px;">${zusatz.join("")}</ul></details>`;
+      })()}
     </article>`;
   stelleMerken(() => renderHandyHubAbschluss(info));
   focusContent();
@@ -15976,77 +19398,100 @@ function renderHandyHub(optionen = {}) {
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
   rememberRoute("handy");
-  if (typeof KURZWEGE === "undefined" || typeof LernHandy === "undefined" || typeof kurzLernweg === "undefined") {
-    lernhandyLadeAnsicht("Übungs-Handy", "Alle 34 Lernwege", () => renderHandyHub());
-    lernhandySkripte().then(() => renderHandyHub()).catch(() => {
-      content.innerHTML = `<article class="card"><h2>Übungs-Handy</h2><p role="status">Das Übungs-Handy konnte nicht geladen werden.</p><button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button></article>`;
-      renderLegalFooter();
-    });
-    return;
-  }
   const wegeObj = KURZWEGE;
   const alleIds = Object.keys(wegeObj);
   const geschafftMap = gesammelteHandyWege();
   const geschafftZahl = alleIds.filter((id) => !!(geschafftMap[id] && geschafftMap[id].abgeschlossen)).length;
-  const postfachZahl = Object.keys(gesammeltePostfachWege()).length;
-  const postfachGesamt = typeof MAILBOX_SZENARIEN !== "undefined" ? Object.keys(MAILBOX_SZENARIEN).length : 7;
+  const postfachZahl = gueltigePostfachErledigt().length;
 
   setProgressVisible(false);
   setBottomNavVisible(false);
-  setHeader("Übungs-Handy", `Alle ${alleIds.length} Lernwege`, "Üben", "Im Handy", 0);
-  setOrientation(`Hier wählst du eine Übung für das Handy. Du hast ${geschafftZahl} von ${alleIds.length} Lernwegen geschafft.`);
+  setHeader("Übungs-Handy", "", "Üben", "Im Handy", 0);
+  setOrientation("Du bist beim Übungs-Handy. Hier wählst du eine Übung.", "handy");
   showNav(false, false);
 
+  const offeneGruppe = optionen.offeneGruppe || content.querySelector("details[data-handy-thema][open]")?.dataset.handyThema;
+  const weitereOffen = content.querySelector("#handy-weitere-uebungen")?.open;
   const gruppenHtml = topics.map((t) => {
     const wege = alleIds.map((id) => wegeObj[id]).filter((w) => w && w.thema === t.id);
     if (!wege.length) return "";
+    const erledigtInGruppe = wege.filter((w) => !!(geschafftMap[w.id] && geschafftMap[w.id].abgeschlossen)).length;
     return `
-      <section class="handy-hub-gruppe" aria-label="${escapeHtml(t.title)}">
-        <h3 class="handy-hub-gruppe-kopf">
-          <span aria-hidden="true">${getIconHtml(t.icon || "start")}</span>
+      <details class="handy-hub-gruppe path-details" name="handy-themen" data-handy-thema="${escapeHtml(t.id)}"${offeneGruppe === t.id ? " open" : ""}>
+        <summary class="handy-hub-gruppe-kopf path-details-summary" id="handy-thema-${escapeHtml(t.id)}-kopf">
+          <span class="handy-hub-gruppe-symbol" aria-hidden="true">${getIconHtml(t.icon || "start")}</span>
           <span>${escapeHtml(t.title)}</span>
-        </h3>
-        <div class="handy-hub-grid">
-          ${wege.map((w) => {
-            const titel = (w.id === "tt2" || w.id === "ek3")
-              ? lernhandyTitelOhneCode(w.name)
-              : (w.lektion || lernhandyTitelOhneCode(w.name));
-            const erledigt = !!(geschafftMap[w.id] && geschafftMap[w.id].abgeschlossen);
-            return `
-              <button type="button" class="action-card" style="${getTopicColorStyle(t.id)}" onclick="startHandyWeg('${escapeHtml(w.id)}')">
-                <span class="action-icon" aria-hidden="true">${getIconHtml(t.icon || "handy")}</span>
-                <span>
-                  <strong>${escapeHtml(titel)}</strong>
-                  <span>Im Handy üben.</span>
-                  ${erledigt ? `<span class="handy-hub-status">✓ Geschafft</span>` : ""}
-                </span>
-              </button>`;
-          }).join("")}
-        </div>
-      </section>`;
+          ${erledigtInGruppe ? `<span class="handy-hub-gruppe-stand"><span class="lern-status-symbol" aria-hidden="true">✓</span> ${erledigtInGruppe} bearbeitet</span>` : ""}
+        </summary>
+        <ul class="kachel-raster kachel-raster--angebote">
+          ${wege.map(w => angebotsKachelHtml(w.name, "handy", `startHandyWeg('${escapeHtml(w.id)}')`, {
+            aktion: true, status: geschafftMap[w.id]?.abgeschlossen ? "✓ Bearbeitet" : ""
+          })).join("")}
+        </ul>
+      </details>`;
   }).join("");
+  const zeile = (attribute, icon, titel, text = "") => {
+    const tag = attribute.startsWith("href") ? "a" : 'button type="button"';
+    return `<li><${tag} class="auswahlzeile" ${attribute}><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml(icon)}</span><span><strong class="auswahlzeile-titel">${titel}</strong>${text ? `<span class="auswahlzeile-text">${text}</span>` : ""}</span><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></${tag.split(" ")[0]}></li>`;
+  };
 
   content.innerHTML = `
-    <article class="card" data-readable="true">
-      <div class="symbol-heading">
-        <span class="access-box-symbol" aria-hidden="true">${getIconHtml("handy")}</span>
-        <h2>Übungs-Handy: Alle ${alleIds.length} Lernwege</h2>
-      </div>
-      <p>Hier übst du echte Situationen am Handy. Zum Beispiel Chats, Links oder Schalter.</p>
-      <p>Du hast <strong>${geschafftZahl} von ${alleIds.length}</strong> Lernwegen geschafft.</p>
-      <div class="certificate-actions">
-        <button type="button" class="bedien-pikto nav-button secondary" onclick="renderMailPostfach()">${pictoHtml("mail")}<span>E-Mail-Übungspostfach (${postfachZahl} von ${postfachGesamt} geschafft)</span></button>
-        <a class="nav-button secondary" href="lernkreis/index.html?ex=es_handy" style="text-decoration:none;">Erste Schritte am Handy</a>
-        <a class="nav-button secondary" href="lernkreis/index.html?ex=tildas_samstag" style="text-decoration:none;">Tildas Samstag (4 Folgen)</a>
-        <a class="nav-button secondary" href="lernkreis/index.html?ex=be_sp1" style="text-decoration:none;">Schon passiert</a>
-        <a class="nav-button secondary" href="lernkreis/index.html?ex=begleiten_ueben" style="text-decoration:none;">Begleiten üben</a>
-        <button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button>
-      </div>
-      ${gruppenHtml}
-    </article>`;
+    <section class="start-page start-bereich handy-hub" data-mineral-area="1" data-readable="true">
+      ${buildToolRow()}
+      <header class="seitenkopf seitenkopf--kurz">
+        ${rueckwegHtml(herkunftFuer("handy"), "#selbstlern-app", "Zurück zur Selbstlern-App")}
+        <div class="seitenkopf-zeile"><div><h2 class="seitenkopf-titel topic-grid-title">Übungs-Handy</h2></div></div>
+      </header>
+      ${geschafftZahl ? `<p class="lernstand-positiv"><span class="lern-status-symbol" aria-hidden="true">✓</span> Du hast bereits <strong>${geschafftZahl} ${geschafftZahl === 1 ? "Übung" : "Übungen"} im Handy</strong> bearbeitet.</p>` : ""}
+      <div class="handy-hub-gruppen">${gruppenHtml}</div>
+      <details id="handy-weitere-uebungen" class="handy-hub-weitere path-block path-details"${weitereOffen ? " open" : ""}>
+        <summary class="path-details-summary" id="handy-weitere-kopf">Weitere Übungen</summary>
+        <ul class="auswahlliste bereich-auswahl">
+          ${zeile('onclick="renderMailPostfach()"', "mail", "E-Mails lesen und beantworten", postfachZahl ? `✓ ${postfachZahl} ${postfachZahl === 1 ? "Übung" : "Übungen"} bearbeitet` : "")}
+          ${zeile('href="lernkreis/index.html?ex=es_handy"', "handy", "Erste Schritte am Handy")}
+          ${zeile('href="lernkreis/index.html?ex=tildas_samstag"', "person", "Tildas Samstag (4 Folgen)")}
+          ${zeile('href="lernkreis/index.html?ex=be_sp1"', "help", "Schon passiert")}
+          ${zeile('href="lernkreis/index.html?ex=begleiten_ueben"', "people", "Begleiten üben")}
+        </ul>
+      </details>
+    </section>`;
   stelleMerken(() => renderHandyHub());
-  if (optionen.fokus !== false) focusContent();
+  focusContent({ fokus: optionen.fokus !== false });
+  if (optionen.fokus !== false && optionen.offeneGruppe) content.querySelector("details[data-handy-thema][open] > summary")?.focus();
   renderLegalFooter();
+}
+
+function samstagHerkunft(ort) {
+  const treffer = /^#geschichte:([1-4])$/.exec(ort?.hash || "");
+  return treffer ? window.AtRueckweg.samstagPraxis(treffer[1]) : null;
+}
+
+function startSamstagPraxis(folge, neustart = false) {
+  const praxis = window.AtRueckweg?.samstagPraxis(folge);
+  if (!praxis) return renderHandyHub();
+  return startHandyWeg(praxis.weg, {
+    neustart,
+    herkunft: window.AtRueckweg.ort("geschichte:" + praxis.folge)
+  });
+}
+
+function samstagPraxisAbschluss(praxis) {
+  const hinweis = {
+    1: "Tilda kann bei der Konzertkarte auf den Anbieter schauen. Preis und Zeitdruck reichen für die Entscheidung nicht aus.",
+    2: "Tilda kann die Nummer zuerst prüfen. Ihre Adresse kann sie für sich behalten.",
+    3: "Tilda kann Meryem vor dem Teilen fragen und auf ihre Antwort warten.",
+    4: "Tilda kann selbst bestimmen, wann sie mit den Videos für heute aufhört."
+  };
+  const naechste = window.AtRueckweg.samstagPraxis(praxis.folge + 1);
+  return `<section class="quiz-transfer-box" aria-labelledby="samstag-praxis-titel">
+    <h3 id="samstag-praxis-titel">Bei Tilda geht es weiter</h3>
+    <p>${hinweis[praxis.folge]}</p>
+    <div class="certificate-actions">
+      <a class="nav-button primary" href="${praxis.geschichtsPfad}">Zurück zu dieser Folge</a>
+      ${naechste ? `<a class="nav-button secondary" href="${naechste.geschichtsPfad}">Die nächste Folge öffnen</a>` :
+        '<a class="nav-button secondary" href="lernkreis/index.html?ex=tildas_samstag">Alle Folgen ansehen</a>'}
+    </div>
+  </section>`;
 }
 
 function startHandyWeg(wegId, opts) {
@@ -16054,7 +19499,7 @@ function startHandyWeg(wegId, opts) {
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
   if (typeof KURZWEGE === "undefined" || typeof LernHandy === "undefined" || typeof kurzLernweg === "undefined") {
-    lernhandyLadeAnsicht("Übungs-Handy", "Übung laden", () => startHandyWeg(wegId, opts));
+    lernhandyLadeAnsicht(typeof KURZWEGE !== "undefined" && KURZWEGE[wegId]?.name || "Übungs-Handy", "Übung laden", () => startHandyWeg(wegId, opts));
     lernhandySkripte().then(() => startHandyWeg(wegId, opts)).catch(() => {
       content.innerHTML = `<article class="card"><h2>Übungs-Handy</h2><p role="status">Die Übung konnte nicht geladen werden.</p><button type="button" class="nav-button secondary" onclick="renderHandyHub()">← Zu allen Lernwegen</button></article>`;
       renderLegalFooter();
@@ -16065,106 +19510,172 @@ function startHandyWeg(wegId, opts) {
   if (!weg) return renderHandyHub();
   const Q = lernhandyDatenQuelle();
   const lw = weg.teile ? gemeinsamerLernweg(Q, weg) : kurzLernweg(Q, weg);
-  const titel = (weg.id === "tt2" || weg.id === "ek3")
-    ? lernhandyTitelOhneCode(weg.name)
-    : (weg.lektion || lernhandyTitelOhneCode(weg.name || lw.titel));
-  const zielThema = (opts && opts.vonThema) || ((currentTopicId && weg.thema === currentTopicId) ? currentTopicId : null);
+  if (wegId === "fb2" && window.LERNKREIS_DATEN && window.LERNKREIS_DATEN.exercises && window.LERNKREIS_DATEN.exercises.fb2 && window.LERNKREIS_WEGE_DATEN && window.LERNKREIS_WEGE_DATEN.fb2) {
+    const ex = window.LERNKREIS_DATEN.exercises.fb2;
+    const ref = window.LERNKREIS_WEGE_DATEN.fb2;
+    const tr = (v) => (typeof v === "object" && v ? { leicht: v.leicht, einfach: v.einfach, standard: v.alltag || v.standard } : v);
+    const st = (id) => lw.schritte.find((x) => x.id === id);
+    const u = st("s4");
+    if (lw.schritte.map((x) => x.id).join(",") === "s1,s2,s3,s4,s5,s6,auftrag") {
+      st("s1").lernbereich.text = tr(ex.lagen && ex.lagen.jonas && ex.lagen.jonas.situation) || st("s1").lernbereich.text;
+      st("s3").lernbereich.text = tr(ex.rule);
+      st("s3").handy = [{ typ: "notiz", satz: tr(ex.rule) }];
+      const convert = (o) => {
+        /* Annehmen führt zur zweiten Frage: ohne Kopfzeile, nur „Warum?“ mit dem Grund (keine Meinungsfrage) */
+        const result = { wertung: o.erfolg ? "gleichwertig" : "eigene", text: tr(o.feedback) };
+        if (o.erfolg) {
+          const { tun, ...erfolg } = o.erfolg;
+          result.erfolg = { ...erfolg, tun: tr(tun) };
+        }
+        return result;
+      };
+      const h = Object.fromEntries(Object.entries(ex.outcomes).map(([key, o]) => [key, convert(o)]));
+      h.annehmen.folgeknoepfe = ex.secondDecision.choices.map((c) => ({ id: "fb2_" + c.id, text: c.label }));
+      for (const [key, o] of Object.entries(ex.secondDecision.outcomes)) {
+        h["fb2_" + key] = convert(o);
+      }
+      u.handy = [{ typ: "profil", name: "Jonas Weber", details: "2 gemeinsame Freunde", bio: "Freundschaftsanfrage", knoepfe: ex.choices.map((c) => ({ id: c.id, text: c.label })), wenig: ex.wenigChoices }];
+      u.uebung = { handlungen: h, ende: "profil" };
+      u.lernbereich = { etikett: "uebung", text: tr(ex.task), hinweis: tr(ex.helpText), texte: ["Hier gibt es mehrere gute Wege."] };
+      /* Freiwillige weitere Lage nach der Jonas-Übung (27.11.2026): Meryem aus dem Kochkurs, die harmlose Lage
+         mit den Wertungen aus F4 (KURZWEGE.fb2.lagen.meryem). Keine Gutschrift, kein zweiter Abschluss. */
+      try {
+        const lwM = kurzLernweg(Object.assign({}, Q, { lage: "meryem" }), weg);
+        const m1 = lwM.schritte.find((x) => x.id === "s1");
+        const m4 = lwM.schritte.find((x) => x.id === "s4");
+        const lage = ex.lagen && ex.lagen.meryem;
+        if (m1 && m4 && m4.uebung && lage) {
+          u.lageAngebot = { id: "meryem", name: lage.name, gradText: "Eine Lage zum Überlegen.", situation: m1.lernbereich.text, schritt: m4 };
+        }
+      } catch (e) {
+        console.warn("Das soziale Netzwerk: Die weitere Lage konnte nicht geladen werden.", e);
+      }
+      st("auftrag").lernbereich.text = ref.eineSacheFuerHeute;
+      st("auftrag").handy = [{ typ: "notiz", satz: ref.eineSacheFuerHeute }];
+    }
+  }
+  const titel = lw.titel;
+  const offenHub = !opts?.neustart && !Number.isInteger(opts?.schritt) ? hubWiedereinstieg("handy", wegId) : null;
+  const zielThema = opts?.vonThema || (!opts?.herkunft && (opts?.ausAdresse ? offenHub?.vonThema :
+    weg.thema === currentTopicId ? currentTopicId : null));
+  const herkunft = zielThema ? null : opts?.herkunft || herkunftFuer("handy:" + wegId) || (opts?.ausAdresse ? offenHub?.herkunft : null);
+  const startSchritt = opts && Number.isInteger(opts.schritt) ? opts.schritt : (offenHub ? offenHub.schritt : undefined);
+  const startAnsicht = opts && Number.isInteger(opts.ansicht) ? opts.ansicht : (offenHub && Number.isInteger(offenHub.ansicht) ? offenHub.ansicht : undefined);
   starteHubLernweg({
     typ: "handy",
+    herkunft,
     id: weg.id,
     route: "handy:" + weg.id,
     titel,
     untertitel: "Übungs-Handy",
     themaId: zielThema || weg.thema || null,
+    vonThema: zielThema,
     lw,
     gesamt: Object.keys(KURZWEGE).length,
-    beendenZiel: zielThema ? "thema:" + zielThema : "renderHandyHub",
-    schritt: opts && Number.isInteger(opts.schritt) ? opts.schritt : 0,
-    zurueckFn: () => (zielThema ? renderTopicChoice(zielThema) : renderHandyHub()),
-    neuStarten: (schritt) => startHandyWeg(wegId, { schritt, vonThema: zielThema })
+    beendenZiel: zielThema ? "thema:" + zielThema : herkunft ? { ort: herkunft } : { handyGruppe: weg.thema },
+    schritt: startSchritt,
+    ansicht: startAnsicht,
+    e65Zustand: opts && opts.e65Zustand ? opts.e65Zustand : null,
+    zurueckFn: () => (zielThema ? renderTopicChoice(zielThema) : herkunft ? zurHerkunft(herkunft) : renderHandyHub({ offeneGruppe: weg.thema })),
+    neuStarten: (schritt, ansicht, e65Zustand) => startHandyWeg(wegId, { schritt, ansicht, e65Zustand, vonThema: zielThema, herkunft })
   });
 }
+
+/* E75: Alltags-Mails bleiben dieselben Übungen im Postfach. */
+const MAIL_SCHREIBEN_IDS = ["termin", "einladung", "service"];
+const MAIL_SCHREIBEN_ROUTE = "postfach:schreiben";
+const MAIL_SCHREIBEN_TITEL = "E-Mails schreiben";
 
 function renderMailPostfach(szId, opts) {
   stopReading();
   if (typeof lernhandyEntfernen === "function") lernhandyEntfernen();
   if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) return renderProfilePicker();
+  const sammlung = opts?.sammlung === true;
+  const postfachTitel = sammlung ? MAIL_SCHREIBEN_TITEL : "E-Mails lesen und beantworten";
+  const route = sammlung ? MAIL_SCHREIBEN_ROUTE : "postfach";
+  const sammlungsKopf = sammlung ? seitenkopfHtml({
+    zurueckHref: "#themen",
+    zurueckText: "Zurück zu den Themen",
+    titel: postfachTitel,
+    bereichNr: "1",
+    symbol: "mail"
+  }) : "";
   if (typeof MAILBOX_SZENARIEN === "undefined" || typeof LernHandy === "undefined" || typeof erstellePostfachLernweg === "undefined") {
-    lernhandyLadeAnsicht("E-Mail-Übungspostfach", "Übungen laden", () => renderMailPostfach(szId, opts));
+    lernhandyLadeAnsicht(postfachTitel, "Übungen laden", () => renderMailPostfach(szId, opts));
     lernhandySkripte().then(() => renderMailPostfach(szId, opts)).catch(() => {
-      content.innerHTML = `<article class="card"><h2>E-Mail-Übungspostfach</h2><p role="status">Das E-Mail-Übungspostfach konnte nicht geladen werden.</p><button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button></article>`;
+      content.innerHTML = `<article class="card">${sammlungsKopf || `<h2>${postfachTitel}</h2>`}<p role="status">Die E-Mail-Übungen konnten nicht geladen werden.</p>${sammlung ? '' : '<button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button>'}</article>`;
       renderLegalFooter();
     });
     return;
   }
-  const alleIds = Object.keys(MAILBOX_SZENARIEN);
+  const alleIds = sammlung ? MAIL_SCHREIBEN_IDS : Object.keys(MAILBOX_SZENARIEN);
   const POSTFACH_ALIAS = { ek3: "ek-post1" };
   const zielId = (szId && POSTFACH_ALIAS[szId]) ? POSTFACH_ALIAS[szId] : szId;
-  if (zielId && MAILBOX_SZENARIEN[zielId]) {
+  if (alleIds.includes(zielId)) {
     const sz = MAILBOX_SZENARIEN[zielId];
     const lw = erstellePostfachLernweg(zielId);
     const titel = lernhandyTitelOhneCode(hubLernText(sz.titel) || zielId);
-    const zielThema = (opts && opts.vonThema) || ((currentTopicId && lw.thema === currentTopicId) ? currentTopicId : null);
+    const offenPost = !opts?.neustart && !Number.isInteger(opts?.schritt) ? hubWiedereinstieg("postfach", zielId) : null;
+    const zielThema = sammlung || opts?.herkunft ? null : opts?.vonThema || (opts?.ausAdresse ? offenPost?.vonThema :
+      lw.thema === currentTopicId ? currentTopicId : null);
+    const herkunft = zielThema ? null : opts?.herkunft || herkunftFuer(route + ":" + szId) || (opts?.ausAdresse ? offenPost?.herkunft : null);
     starteHubLernweg({
       typ: "postfach",
+      herkunft,
       id: zielId,
-      route: "postfach:" + zielId,
+      route: route + ":" + zielId,
       titel,
-      untertitel: "E-Mail-Übungspostfach",
+      untertitel: postfachTitel,
       themaId: zielThema || lw.thema || null,
+      vonThema: zielThema,
       lw,
       gesamt: alleIds.length,
-      beendenZiel: zielThema ? "thema:" + zielThema : "renderMailPostfach",
-      schritt: opts && Number.isInteger(opts.schritt) ? opts.schritt : 0,
-      zurueckFn: () => (zielThema ? renderTopicChoice(zielThema) : renderMailPostfach()),
-      neuStarten: (schritt) => renderMailPostfach(zielId, { schritt, vonThema: zielThema })
+      sammlung,
+      beendenZiel: herkunft ? { ort: herkunft } : sammlung ? MAIL_SCHREIBEN_ROUTE : zielThema ? "thema:" + zielThema : "renderMailPostfach",
+      schritt: Number.isInteger(opts?.schritt) ? opts.schritt : offenPost?.schritt ?? 0,
+      ansicht: Number.isInteger(opts?.ansicht) ? opts.ansicht : offenPost?.ansicht,
+      zurueckFn: () => (zielThema ? renderTopicChoice(zielThema) : herkunft ? zurHerkunft(herkunft) : renderMailPostfach(null, { sammlung })),
+      neuStarten: (schritt, ansicht) => renderMailPostfach(zielId, { schritt, ansicht, vonThema: zielThema, sammlung, herkunft })
     });
     return;
   }
 
-  rememberRoute("postfach");
+  rememberRoute(route);
   const geschafftMap = gesammeltePostfachWege();
   const geschafftZahl = alleIds.filter((id) => !!(geschafftMap[id] && geschafftMap[id].abgeschlossen)).length;
-  const handyZahl = Object.keys(gesammelteHandyWege()).length;
-  const handyGesamt = typeof KURZWEGE !== "undefined" ? Object.keys(KURZWEGE).length : 34;
+  const handyZahl = gueltigeHandyErledigt().length;
 
   setProgressVisible(false);
   setBottomNavVisible(false);
-  setHeader("E-Mail-Übungspostfach", `Alle ${alleIds.length} Übungen`, "Üben", "E-Mail", 0);
-  setOrientation(`Hier übst du mit E-Mails. Du hast ${geschafftZahl} von ${alleIds.length} E-Mail-Übungen geschafft.`);
+  setHeader(postfachTitel, "", "Üben", "E-Mail", 0);
+  setOrientation("", "mail", "var(--area-1)");
+  setzeKopfOrientierung("Du übst mit erfundenen E-Mails. Du verschickst keine echten E-Mails.");
   showNav(false, false);
 
   content.innerHTML = `
-    <article class="card" data-readable="true">
-      <div class="symbol-heading">
-        <span class="access-box-symbol" aria-hidden="true">${getIconHtml("mail")}</span>
-        <h2>E-Mail-Übungspostfach</h2>
-      </div>
-      <p>Hier übst du mit E-Mails. Du prüfst Mails und schreibst eigene Antworten.</p>
-      <p>Du hast <strong>${geschafftZahl} von ${alleIds.length}</strong> E-Mail-Übungen geschafft.</p>
-      <div class="certificate-actions">
-        <button type="button" class="bedien-pikto nav-button secondary" onclick="renderHandyHub()">${pictoHtml("handy")}<span>Übungs-Handy (${handyZahl} von ${handyGesamt} geschafft)</span></button>
-        <button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button>
-      </div>
-      <div class="handy-hub-grid">
-        ${alleIds.map((id) => {
-          const sz = MAILBOX_SZENARIEN[id];
-          const titel = lernhandyTitelOhneCode(hubLernText(sz.titel) || id);
-          const bereich = hubLernText(sz.thema) || "E-Mail üben";
-          const erledigt = !!(geschafftMap[id] && geschafftMap[id].abgeschlossen);
-          return `
-            <button type="button" class="action-card" onclick="renderMailPostfach('${escapeHtml(id)}')">
-              <span class="action-icon" aria-hidden="true">${getIconHtml("mail")}</span>
-              <span>
-                <strong>${escapeHtml(titel)}</strong>
-                <span>${escapeHtml(bereich)}.</span>
-                ${erledigt ? `<span class="handy-hub-status">✓ Geschafft</span>` : ""}
-              </span>
-            </button>`;
+    <section class="start-page start-bereich handy-hub" data-mineral-area="1" data-readable="true">
+      ${buildToolRow()}
+      <header class="seitenkopf seitenkopf--kurz">
+        ${rueckwegHtml(herkunftFuer(route), "#selbstlern-app", "Zurück zur Selbstlern-App")}
+        <div class="seitenkopf-zeile"><div><h2 class="seitenkopf-titel topic-grid-title">${postfachTitel}</h2></div></div>
+      </header>
+      ${geschafftZahl ? `<p class="lernstand-positiv"><span class="lern-status-symbol" aria-hidden="true">✓</span> Du hast bereits <strong>${geschafftZahl} ${geschafftZahl === 1 ? "E-Mail-Übung" : "E-Mail-Übungen"}</strong> bearbeitet.</p>` : ""}
+      <ul class="kachel-raster kachel-raster--angebote">
+        ${alleIds.map(id => {
+          const titel = lernhandyTitelOhneCode(hubLernText(MAILBOX_SZENARIEN[id].titel) || id);
+          return angebotsKachelHtml(titel, "mail", `renderMailPostfach('${escapeHtml(id)}'${sammlung ? ", { sammlung: true }" : ""})`, {
+            aktion: true, status: geschafftMap[id]?.abgeschlossen ? "✓ Bearbeitet" : ""
+          });
         }).join("")}
-      </div>
-    </article>`;
-  stelleMerken(() => renderMailPostfach());
+      </ul>
+      ${sammlung ? "" : `<details class="handy-hub-weitere path-block path-details">
+        <summary class="path-details-summary">Weitere Übungen</summary>
+        <ul class="auswahlliste bereich-auswahl">
+          <li><button type="button" class="auswahlzeile" onclick="renderHandyHub()"><span class="auswahlzeile-symbol" aria-hidden="true">${pictoHtml("handy")}</span><span><strong class="auswahlzeile-titel">Übungs-Handy</strong>${handyZahl ? `<span class="auswahlzeile-text">✓ ${handyZahl} ${handyZahl === 1 ? "Übung" : "Übungen"} bearbeitet</span>` : ""}</span><span class="auswahlzeile-pfeil" aria-hidden="true">›</span></button></li>
+        </ul>
+      </details>`}
+    </section>`;
+  stelleMerken(() => renderMailPostfach(null, { sammlung }));
   focusContent();
   renderLegalFooter();
 }
@@ -16180,6 +19691,7 @@ function renderCertificate(topicId, score, total, korrigiert) {
 
   currentTopicId = topic.id;
   const today = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
+  const vomLernweg = location.hash.startsWith("#lernweg");
   const hasResult = typeof score === "number" && typeof total === "number" && total > 0;
 
   setProgressVisible(false);
@@ -16189,6 +19701,7 @@ function renderCertificate(topicId, score, total, korrigiert) {
   showNav(false, false);
 
   content.innerHTML = `
+    ${vomLernweg ? '<button type="button" class="seitenkopf-rueckweg" onclick="renderMyPath()">← Zurück zu Erfolgs-Heft und Urkunden</button>' : ""}
     <article class="card certificate-card" style="${getTopicColorStyle(topic.id)}" data-readable="true">
       <div class="certificate-frame">
         <div class="certificate-medal" aria-hidden="true">
@@ -16247,20 +19760,196 @@ function merkKarteSchlussHtml(topic) {
       <p>${escapeHtml(s[1])}</p>`;
 }
 
+/* Die Adresse benennt die Karte. Nur der geöffnete Tab kennt die genaue
+   Herkunft, etwa die zweite Abschlussseite oder ein Quiz-Ergebnis. */
+const merkKartenVerlauf = new Map();
+let merkKartenEintrag = 0;
+const merkKartenSitzung = Date.now().toString(36);
+
+function istMerkKartenAdresse(adresse) {
+  return /^#(?:merk-alle|(?:thema-)?[a-z]+:(?:merk|memory))$/.test(adresse);
+}
+
+function istInternerMerkKartenLink(link) {
+  return link.origin === location.origin && istMerkKartenAdresse(link.hash)
+    && (link.pathname === location.pathname || link.pathname === new URL("index.html", location.href).pathname);
+}
+
+function merkKartenLinks(ziel) {
+  return Array.from(content.querySelectorAll("a[href]")).filter(link => link.hash === ziel && istInternerMerkKartenLink(link));
+}
+
+function merkKartenHerkunft(kennung) {
+  const herkunft = merkKartenVerlauf.get(kennung);
+  if (!herkunft) return null;
+  if (istProfilwahlErforderlich()) {
+    return herkunft.oeffentlich && !herkunft.profil?.zielId ? herkunft : null;
+  }
+  const aktuell = PK.ticket("wiedereinstieg");
+  const vorher = herkunft.profil;
+  return aktuell.zielId === vorher.zielId && aktuell.sitzung === vorher.sitzung
+    && aktuell.geraet === vorher.geraet && aktuell.stempel === vorher.stempel
+    && aktuell.generation === vorher.generation ? herkunft : null;
+}
+
+function merkKarteOeffnen(link) {
+  const ziel = link.hash;
+  const von = location.hash;
+  const vomNachschlagen = istNachschlagenRoute(von.slice(1));
+  if (!von || von === ziel || (istProfilwahlErforderlich() && !vomNachschlagen)) return false;
+  const thema = content.querySelector(".topic-choice") ? currentTopicId : null;
+  const wieder = thema ? () => renderTopicChoice(thema)
+    : von.startsWith("#lernweg") ? () => renderMyPath()
+    : gemerkteStelle();
+  if (!wieder) return false;
+  const kennung = merkKartenSitzung + "-" + (++merkKartenEintrag);
+  const liste = ziel === "#merk-alle";
+  const abschluss = content.querySelector(".completion-page--alltag, .completion-page");
+  const quiz = content.querySelector(".quiz-result-card, .completion-card--einfach");
+  const ort = window.AtRueckweg?.aktuell();
+  const ruecktext = abschluss ? "Zurück zum Abschluss"
+    : quiz ? "Zurück zum Quiz-Ergebnis" : ort?.text || "Zurück zur vorherigen Seite";
+  const tab = vomNachschlagen ? "" : liste ? (von.startsWith("#lernweg") ? "lernweg" : "")
+    : (ort?.von?.startsWith("lernweg") ? "lernweg" : "themen");
+  const details = Array.from(content.querySelectorAll("details"), feld => feld.open);
+  const linkIndex = merkKartenLinks(ziel).indexOf(link);
+  const hoehe = window.scrollY;
+  history.replaceState({ ...history.state, merkKartenQuelle: kennung }, "", von);
+  history.pushState({ merkKartenZiel: kennung }, "", ziel);
+  merkKartenVerlauf.set(kennung, { von, ziel, ruecktext, tab, details, linkIndex, hoehe, wieder,
+    oeffentlich: vomNachschlagen,
+    stapel: appHerkunftStack.slice(),
+    profil: PK.ticket("wiedereinstieg") });
+  handleHash();
+  return true;
+}
+
+function merkKarteZurQuelle() {
+  const kennung = history.state?.merkKartenQuelle;
+  const karte = content.querySelector(".memory-page, .all-memory-page");
+  if (!kennung || karte?.dataset.merkKartenEintrag !== kennung) return false;
+  const herkunft = merkKartenHerkunft(kennung);
+  if (!herkunft || herkunft.von !== location.hash) return false;
+  appHerkunftStack = herkunft.stapel.slice();
+  syncAppHerkunft();
+  stillerNeuaufbau = true;
+  herkunft.wieder();
+  content.querySelectorAll("details").forEach((feld, i) => { feld.open = Boolean(herkunft.details[i]); });
+  const links = merkKartenLinks(herkunft.ziel);
+  const ausloeser = links[herkunft.linkIndex] || links[0];
+  window.scrollTo({ top: herkunft.hoehe, behavior: "instant" });
+  if (ausloeser) ausloeser.focus();
+  return true;
+}
+
+function merkKartenRueckweg(herkunft, standardHash, standardText) {
+  return rueckwegHtml(herkunft ? { hash: herkunft.von, text: herkunft.ruecktext } : null, standardHash, standardText);
+}
+
+/* V225: Nachschlagen zeigt zuerst nur zwei Hauptangebote. Die Themen der
+   Merk-Karten und die Pläne für den Alltag erscheinen erst nach der Auswahl.
+   Das Ansehen startet keinen Durchgang und erfasst keinen Erfolg. */
+function themenKachelRaster(ids, ziel, label) {
+  return `<ul class="kachel-raster kachel-raster--angebote nachschlagen-themen" aria-label="${escapeHtml(label)}">${ids.map(getTopicById).filter(Boolean).map(t =>
+    angebotsKachelHtml(t.title, t.icon || "themen", ziel(t), { style: getTopicColorStyle(t.id) })).join("")}</ul>`;
+}
+function renderNachschlagen(unterseite = "") {
+  stopReading();
+  clearAppHerkunft();
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  if (!sitzungGueltig && typeof deviceShared !== "undefined" && deviceShared && typeof orientierungSprachstufe === "function") {
+    const gastStufe = orientierungSprachstufe(false);
+    if (languageLevel !== gastStufe) { languageLevel = gastStufe; sprachstufeAnwenden(); }
+  }
+  const [teil, planId] = unterseite.split(":");
+  const plan = teil === "plaene" && planId && getTopicById(planId) ? ketteDaten(planId) : null;
+  const ansicht = plan ? "plan" : teil === "merkkarten" || teil === "plaene" ? teil : "";
+  const titel = ansicht === "merkkarten" ? "Merk-Karten" : ansicht === "plaene" ? "Pläne für den Alltag"
+    : plan ? getTopicById(planId).title : "Nachschlagen";
+  currentTopicId = null;
+  setProgressVisible(false);
+  setBottomNavVisible(false);
+  setHeader(titel, "", titel, "", 0);
+  if (!sitzungGueltig) hideHeaderSign();
+  setOrientation(`Du bist auf der Seite: ${titel}.`, "remember", "var(--area-1)");
+  setzeKopfOrientierung(ansicht === "merkkarten" ? "Wähle ein Thema." : ansicht === "plaene" ? "Wähle einen Plan."
+    : plan ? "Hier siehst du die Schritte." : "Was möchtest du wiederfinden?");
+  setActiveTab("");
+  showNav(false, false);
+  rememberRoute(ansicht ? "nachschlagen:" + (plan ? "plaene:" + planId : ansicht) : "nachschlagen");
+
+  const gruppen = (ziel) => TOPIC_GROUPS.map(g => {
+    const ids = g.ids.filter(id => ansicht !== "plaene" || ketteDaten(id));
+    return ids.length ? `<section class="merk-gruppe">
+      <h2 class="lernweg-zone-titel">${escapeHtml(g.title)}</h2>
+      ${themenKachelRaster(ids, ziel, g.title)}
+    </section>` : "";
+  }).join("");
+  let inhalt;
+  if (ansicht === "merkkarten") {
+    inhalt = gruppen(t => "#" + topicRoute(t.id, "merk"));
+  } else if (ansicht === "plaene") {
+    inhalt = gruppen(t => "#nachschlagen:plaene:" + t.id);
+  } else if (plan) {
+    inhalt = `<div class="path-block merk-plan">
+      <h2 class="lernweg-zone-titel">${escapeHtml(plan.titel)}</h2>
+      ${buildKetteMerkListe(planId, false)}
+    </div>`;
+  } else {
+    inhalt = `${selbstlernTueren([
+        ["Merk-Karten", "#nachschlagen:merkkarten", "remember", "Eine Regel finden."],
+        ["Pläne für den Alltag", "#nachschlagen:plaene", "plan", "Schritte nachsehen."]
+      ], "Nachschlagen")}
+      ${selbstlernZeilen([DRUCK_LINK, HILFE_LINK])}`;
+  }
+  const zurueck = !ansicht ? ["#selbstlern-app", "Zurück zur Selbstlern-App"]
+    : plan ? ["#nachschlagen:plaene", "Zurück zu den Plänen"] : ["#nachschlagen", "Zurück zu Nachschlagen"];
+  content.innerHTML = `
+    <section class="start-page start-bereich nachschlagen" data-mineral-area="1" data-readable="true">
+      ${buildToolRow()}
+      ${rueckwegHtml(null, zurueck[0], zurueck[1])}
+      ${inhalt}
+    </section>`;
+  stelleMerken(() => renderNachschlagen(unterseite));
+  focusContent();
+  renderLegalFooter();
+}
+
 function renderMemoryCard(topicId) {
   stopReading();
   const topic = getTopicById(topicId);
   if (!topic) return renderMenu();
 
   currentTopicId = topic.id;
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  if (!sitzungGueltig && typeof deviceShared !== "undefined" && deviceShared && typeof orientierungSprachstufe === "function") {
+    const gastStufe = orientierungSprachstufe(false);
+    if (languageLevel !== gastStufe) { languageLevel = gastStufe; sprachstufeAnwenden(); }
+  }
+  const route = "#" + topicRoute(topic.id, "merk");
+  const kennung = history.state?.merkKartenZiel;
+  const ursprung = merkKartenHerkunft(kennung);
+  const herkunft = ursprung?.ziel === route ? ursprung : null;
+  setActiveTab(herkunft?.tab ?? (sitzungGueltig ? "themen" : ""));
   setProgressVisible(false);
   setBottomNavVisible(false);
   setHeader("Merk-Karte", topic.title, "Merk-Karte", "Merken", 100);
-  setOrientation(`Das ist die Merk-Karte für das Thema: ${topic.title}.`);
+  if (!sitzungGueltig) hideHeaderSign();
+  setOrientation(`Das ist die Merk-Karte für das Thema: ${topic.title}.`, "remember", (typeof TOPIC_COLORS !== "undefined" && TOPIC_COLORS[topic.id]) || "var(--area-1)");
   showNav(false, false);
 
+  const kompakteMerkKarte = topic.id === "whatsapp";
+  const paketBeispiel = languageLevel === "leicht"
+    ? "Bei einer Paket-Nachricht öffne ich die Paket-App selbst."
+    : "Bei einer verdächtigen Paket-Nachricht öffne ich die Paket-App selbst.";
   const rules = Array.isArray(topic.memoryRules)
-    ? topic.memoryRules.map(rule => `<li>${escapeHtml(rule)}</li>`).join("")
+    ? topic.memoryRules.map((regel, index) => {
+        if (!kompakteMerkKarte || index !== 0) return `<li>${escapeHtml(regel)}</li>`;
+        // Die Beispielzeile gehört zur ersten Regel, auch beim Vorlesen und Drucken.
+        const satzEnde = " " + paketBeispiel;
+        const regelText = regel.endsWith(satzEnde) ? regel.slice(0, -satzEnde.length) : regel;
+        return `<li>${escapeHtml(regelText)}<p class="merk-regel-beispiel"><strong>Beispiel:</strong> ${escapeHtml(paketBeispiel)}</p></li>`;
+      }).join("")
     : "";
 
   const questions = Array.isArray(topic.helpQuestions)
@@ -16268,8 +19957,10 @@ function renderMemoryCard(topicId) {
     : "";
 
   content.innerHTML = `
-    ${buildToolRow()}
-    <article class="card memory-card" style="${getTopicColorStyle(topic.id)}" data-readable="true">
+    <section class="start-page memory-page${kompakteMerkKarte ? " memory-page--whatsapp" : ""}" data-merk-karten-eintrag="${herkunft ? escapeHtml(kennung) : ""}" data-mineral-area="1" style="${getTopicColorStyle(topic.id)}" data-readable="true">
+      ${typeof buildToolRow === "function" ? buildToolRow() : ""}
+      ${merkKartenRueckweg(herkunft, "#" + topicRoute(topic.id), "Zurück zu " + topic.title)}
+      <article class="card memory-card" style="${getTopicColorStyle(topic.id)}">
       <div class="symbol-heading">
         <span class="access-box-symbol" aria-hidden="true">${getIconHtml("remember")}</span>
         <h2>${escapeHtml(topic.title)}</h2>
@@ -16289,10 +19980,11 @@ function renderMemoryCard(topicId) {
 
       <div class="certificate-actions">
         <button type="button" class="bedien-pikto quiz-link quiz-button" onclick="window.print()">${pictoHtml("drucken")}<span>Merk-Karte drucken</span></button>
-        <button type="button" class="nav-button secondary" onclick="renderTopicChoice('${escapeHtml(topic.id)}')">← Zum Thema</button>
       </div>
     </article>
+    </section>
   `;
+  stelleMerken(() => renderMemoryCard(topic.id));
   focusContent();
   renderLegalFooter();
 }
@@ -16305,11 +19997,15 @@ function goBack() {
   if (felderAktiv && content.querySelector(".felder-aufgabe") && felderAktiv.index > 0
     && (!felderAktiv.stand || ["bewertet", "gesperrt"].includes(felderAktiv.stand.art))) return felderSchrittZeigen(felderAktiv.index - 1);
   if (typeof lernhandyHubAktiv === "object" && lernhandyHubAktiv && content.querySelector(".handy-hub-lauf")) {
-    if (lernhandyHubAktiv.kannZurueck || lernhandyHubAktiv.i > 0) lernhandyHubAktiv.instanz.zurueck();
+    if (lernhandyHubAktiv.kannZurueck || (!(lernhandyHubAktiv.wurzel && lernhandyHubAktiv.wurzel.dataset.learnEnv) && lernhandyHubAktiv.i > 0)) lernhandyHubAktiv.instanz.zurueck();
     else lernhandyHubAktiv.zurueckFn();
     return;
   }
   if (!currentTopicId) return renderMenu();
+  if (lernhandyOrt?.ds1 && content.contains(lernhandyOrt.wurzel)) {
+    if (lernhandyAktiv.zustand().kannZurueck) return lernhandyAktiv.zurueck();
+    return renderTopicChoice(currentTopicId);
+  }
   /* D2: Von der Übung (oder ihrer Rückmeldung) zurück zum Lerntext. */
   if (aufUebungsSeite) {
     aufUebungsSeite = false; pageDirection = "back";
@@ -16317,7 +20013,11 @@ function goBack() {
     if (typeof lernhandyWeg === "function" && lernhandyWeg(t, l[currentStep])) return renderLessonHandy();   /* Stufe 2: von der Übung zurück ins Handy */
     return renderLesson(lessonHasExamples(t, l[currentStep], l) ? "beispiele" : "text");
   }
+  if (lernTeil === "danach" && content.querySelector(".lesson-card")) { pageDirection = "back"; return renderPracticePage(); }
   if (lernTeil === "handy" && content.querySelector(".handy-teil")) {
+    if (typeof lernhandyOrt !== "undefined" && lernhandyOrt?.satzweise && typeof lernhandyAktiv !== "undefined" && lernhandyAktiv && content.contains(lernhandyOrt.wurzel) && lernhandyAktiv.zustand().kannZurueck) {
+      return lernhandyAktiv.zurueck();
+    }
     pageDirection = "back";
     const t = getCurrentTopic(), l = getLessonsForMode(t, currentMode);
     return renderLesson(lessonHasExamples(t, l[currentStep], l) ? "beispiele" : "text");
@@ -16335,7 +20035,7 @@ function goBack() {
   }
 
   /* Bei Schritt 0: zurück zur Einstiegsfrage (wenn vorhanden), sonst Themenauswahl */
-  if (topic && topic.selfAssessment) {
+  if (topic && topic.id !== "datenschutz" && topic.selfAssessment) {
     renderSelfAssessment();
   } else {
     renderTopicChoice(currentTopicId);
@@ -16347,6 +20047,10 @@ function goNext() {
     lernhandyHubAktiv.instanz.weiter();
     return;
   }
+  if (lernhandyOrt?.ds1 && content.contains(lernhandyOrt.wurzel)) return lernhandyAktiv.weiter();
+  if (typeof lernhandyOrt !== "undefined" && lernhandyOrt?.satzweise && typeof lernhandyAktiv !== "undefined" && lernhandyAktiv && content.contains(lernhandyOrt.wurzel) && !lernhandyAktiv.zustand().letzte) {
+    return lernhandyAktiv.weiter();
+  }
   const t = getCurrentTopic(), ls = getLessonsForMode(t, currentMode);
   if (!aufUebungsSeite && lernTeil === "text" && content.querySelector(".lesson-card") && lessonHasExamples(t, ls[currentStep], ls)) return renderLessonExamples();
   if (nextButton && nextButton.dataset.warten === "1") {
@@ -16354,15 +20058,20 @@ function goNext() {
     if (!aufUebungsSeite && lernTeil !== "handy" && typeof lernhandyWeg === "function" && lernhandyWeg(t, ls[currentStep])) return renderLessonHandy();
     return renderPracticePage();
   }
+  weiterImThema();
+}
+
+function weiterImThema() {
   const topic = getCurrentTopic();
   if (!topic) return renderMenu();
 
   const lessons = getLessonsForMode(topic, currentMode);
   if (lessons.length) {
     if (currentStep < lessons.length - 1) {
+      if (lernhandyOrt?.ds1) lernhandyEntfernen();
       currentStep += 1;
       pageDirection = "forward";
-      renderLesson();
+      renderLessonVorwaerts();
     } else {
       renderMiniCheck(topic.id);
     }
@@ -16378,12 +20087,22 @@ function goNext() {
 
 function renderAllMemoryCards() {
   stopReading();
+  const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+  if (!sitzungGueltig && typeof deviceShared !== "undefined" && deviceShared && typeof orientierungSprachstufe === "function") {
+    const gastStufe = orientierungSprachstufe(false);
+    if (languageLevel !== gastStufe) { languageLevel = gastStufe; sprachstufeAnwenden(); }
+  }
   currentTopicId = null;
   setProgressVisible(false);
   setBottomNavVisible(false);
   setHeader("Alle Merk-Karten", "Übersicht", "Alle Themen", "Drucken", 100);
-  setActiveTab("lernweg");
-  setOrientation("Du bist auf der Seite: Alle Merk-Karten.");
+  if (!sitzungGueltig) hideHeaderSign();
+  const kennung = history.state?.merkKartenZiel;
+  const ursprung = merkKartenHerkunft(kennung);
+  const herkunft = ursprung?.ziel === "#merk-alle" ? ursprung : null;
+  setActiveTab(herkunft?.tab || "");
+  setOrientation("Du bist auf der Seite: Alle Merk-Karten.", "remember", "var(--area-1)");
+  setzeKopfOrientierung("Alle 12 Themen auf einen Blick. Du kannst diese Seite ausdrucken.");
   rememberRoute("merk-alle");
   showNav(false, false);
 
@@ -16406,16 +20125,15 @@ function renderAllMemoryCards() {
   }).join("");
 
   content.innerHTML = `
-    <section class="all-memory-page">
-      <div class="all-memory-toolbar no-print">
-        <button type="button" class="plain-back-button" onclick="renderMenu()">← Zu den Themen</button>
-        <button type="button" class="bedien-pikto quiz-link quiz-button" onclick="window.print()">${pictoHtml("drucken")}<span>Alle drucken</span></button>
-      </div>
-      <h2 class="all-memory-heading no-print">Alle Merk-Karten</h2>
-      <p class="all-memory-intro no-print">Alle 12 Themen auf einen Blick. Du kannst diese Seite ausdrucken.</p>
+    <section class="start-page all-memory-page" data-merk-karten-eintrag="${herkunft ? escapeHtml(kennung) : ""}" data-mineral-area="1" data-readable="true">
+      ${merkKartenRueckweg(herkunft, "#selbstlern-app", "Zurück zur Selbstlern-App")}
+      ${buildToolRow()}
+      <button type="button" class="bedien-pikto quiz-link quiz-button no-print" onclick="window.print()">${pictoHtml("drucken")}<span>Alle drucken</span></button>
+      <h2 class="all-memory-heading sr-only">Alle Merk-Karten</h2>
       <div class="print-memory-grid">${allCards}</div>
     </section>
   `;
+  stelleMerken(renderAllMemoryCards);
   focusContent();
 }
 
@@ -16443,10 +20161,74 @@ function openTopicRoute(topicId, action) {
 /* Erster Routen-Aufruf nach dem Laden? Nur dann greift die Personen-Frage. */
 let bootRouteDone = false;
 
+function leseRoutenHash() {
+  const hash = window.location.hash.slice(1).trim();
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return "";
+  }
+}
+
 function handleHash() {
   handlingRoute = true;
   try {
-    const hash = decodeURIComponent(window.location.hash.replace("#", "").trim());
+    /* REST-3 (29.11.2026, ersetzt die Festlegung vom 20.11.2026): Ohne Sprungmarke öffnet die gemeinsame
+       Startseite. Die Adresse erhält dabei #start, damit die Zurück-Taste später wieder hierher führt.
+       Weitere Adresszusätze bleiben stehen. */
+    const hash = leseRoutenHash() || "start";
+    if (!window.location.hash) {
+      try { history.replaceState(history.state, "", "#start"); } catch (e) { /* nichts tun */ }
+    }
+    if (merkKarteZurQuelle()) return;
+
+    /* Paket 1 & KP-1A: Öffentliche Orientierungsseiten (#start, die vier Einstiege
+       sowie die Begleit-Übersicht #situationen) sind ohne unnötige Profil-Sperrwand
+       erreichbar; persönliche Angaben (Zeichen, Weiterlernen-Anker, Auto-Vorlesen)
+       bleiben auf geteilten Geräten bei gesperrter Sitzung strikt ausgeblendet. */
+    if (istOeffentlicheOrientierung(hash)) {
+      const sitzungGueltig = !(typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich());
+      if (sitzungGueltig) {
+        bootRouteDone = true;
+      } else if (deviceShared) {
+        lastLessonContext = null;
+        autoRead = false;
+        hideHeaderSign();
+      }
+      if (hash === "start" || hash === "start:intro") return renderIntro(hash === "start:intro");
+      if (hash === "uebersicht") return renderInhaltsuebersicht();
+      if (hash === "materialien") return renderMaterialienZugang();
+      if (istNachschlagenRoute(hash)) return renderNachschlagen(hash.slice("nachschlagen:".length));
+      if (hash === "merk-alle") return renderAllMemoryCards();
+      if (istOeffentlicheMerkKarte(hash)) return renderMemoryCard(hash.slice(TOPIC_ROUTE_PREFIX.length).split(":")[0]);
+      if (hash === "digital-begleiter") return renderDigitalBegleiter();
+      if (hash === "digital-begleiter:was-ist") return renderDigitalBegleiterInfo();
+      if (hash === "unterstuetzersystem") return renderUnterstuetzersystem();
+      if (Object.hasOwn(START_BEREICHE, hash)) return renderStartBereich(hash);
+      if (istSituationenRoute(hash)) {
+        const ausAnderen = hash.startsWith("anderen-helfen:situationen");
+        const teile = hash.split(":");
+        const wunschThema = ausAnderen ? teile[2] : teile[1];
+        return renderBegleitSituationen(ausAnderen, wunschThema || begleitSituationenThemaId);
+      }
+      if (hash === "alltagssituationen" || hash === "gruppenworkshops" || hash === "begleit-kompetenzen" || hash === "digitalpraxis") {
+        return renderKompetenzUebersicht(hash);
+      }
+      if (hash.startsWith("digitalpraxis:")) {
+        return renderAlltagskompetenz(hash.slice("digitalpraxis:".length), "digitalpraxis");
+      }
+      if (hash === "gemeinsam-ueben") return renderGemeinsamUeben();
+      if (hash === "digitalrolle") return renderDigitalRolle();
+      if (hash.startsWith("workshop-weiter:")) return renderWorkshopWeiter(hash.slice("workshop-weiter:".length));
+      if (hash.startsWith("kompetenz:")) {
+        const teile = hash.split(":");
+        const kId = teile[1];
+        const istPlan = teile.includes("plan");
+        const planIdx = istPlan ? Number(teile[teile.indexOf("plan") + 1]) : null;
+        const kontext = teile[2] === "gemeinsam" ? "gemeinsam" : (teile[2] === "begleiten" ? "begleiten" : "lernen");
+        return renderAlltagskompetenz(kId, kontext, Number.isInteger(planIdx) ? planIdx : null);
+      }
+    }
 
     /* Geteiltes Gerät oder Rückkehr-Sperre: ZUERST fragen, wer lernt.
        Ohne das landet die nächste Person in der gemerkten Adresse der
@@ -16457,17 +20239,19 @@ function handleHash() {
       return renderProfilePicker();
     }
     bootRouteDone = true;
-    if (!hash) {
-      /* Navigation 20.11.2026: Ohne Sprungmarke öffnet die Themenübersicht des Bereichs
-         „Lernen und ausprobieren“, keine zweite Startseite. Die bisherige Seite bleibt unter #start. */
-      return renderMenu();
-    }
 
     /* Hauptmenü-Seiten */
+    const profilwahlZiel = zielNachProfilwahl(hash);
+    if (profilwahlZiel) {
+      window.location.hash = "#" + profilwahlZiel;
+      return handleHash();
+    }
     if (hash === "start") return renderIntro();
     if (hash.startsWith("einstieg:")) return renderEinstieg(hash.slice(9));
     if (hash === "themen") return renderMenu();
-    if (hash === "lernweg") return renderMyPath();
+    if (hash === "hilfe:meinung") return zurMeinung();
+    if (hash === "lernweg" || hash.startsWith("lernweg:")) return renderMyPath();
+    if (istNachschlagenRoute(hash)) return renderNachschlagen(hash.slice("nachschlagen:".length));
     if (hash === "hilfe") return renderHelpPage();
     if (hash === "einstellungen") return renderSettingsPage();
 
@@ -16486,9 +20270,15 @@ function handleHash() {
 
     /* Sonderrouten */
     if (hash === "handy") return renderHandyHub();
-    if (hash.startsWith("handy:")) return startHandyWeg(hash.slice(6));
+    const samstag = /^handy:geschichte-([1-4])$/.exec(hash);
+    if (samstag) return startSamstagPraxis(samstag[1]);
+    if (hash.startsWith("handy:")) return startHandyWeg(hash.slice(6), { ausAdresse: true });
     if (hash === "postfach") return renderMailPostfach();
-    if (hash.startsWith("postfach:")) return renderMailPostfach(hash.slice(9));
+    if (hash === MAIL_SCHREIBEN_ROUTE) return renderMailPostfach(null, { sammlung: true });
+    if (hash.startsWith(MAIL_SCHREIBEN_ROUTE + ":")) {
+      return renderMailPostfach(hash.slice(MAIL_SCHREIBEN_ROUTE.length + 1), { sammlung: true, ausAdresse: true });
+    }
+    if (hash.startsWith("postfach:")) return renderMailPostfach(hash.slice(9), { ausAdresse: true });
     if (hash === "grosses-quiz") return startBigQuiz();
     if (hash === "wiederholen") return startRepeatQuiz();
     if (hash === "meine-karte") return renderRegelKarte();
@@ -16513,13 +20303,22 @@ function handleHash() {
 backButton.addEventListener("click", goBack);
 nextButton.addEventListener("click", goNext);
 
+content.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const karte = link.closest(".memory-page, .all-memory-page");
+  if (karte?.dataset.merkKartenEintrag && link.classList.contains("seitenkopf-rueckweg")
+      && merkKartenHerkunft(karte.dataset.merkKartenEintrag)?.von === link.hash) {
+    event.preventDefault();
+    history.back();
+  } else if (istInternerMerkKartenLink(link) && merkKarteOeffnen(link)) {
+    event.preventDefault();
+  }
+});
+
 /* Hauptmenü (Tab-Leiste) */
 document.querySelectorAll(".main-tabbar .tab-item").forEach((item) => {
   item.addEventListener("click", () => {
-    if (item.dataset.tab === "start") {
-      window.location.href = "zugang.html";
-      return;
-    }
     navigateTab(item.dataset.tab);
   });
 });
@@ -16557,6 +20356,11 @@ function handleReadCardEvent(event) {
   event.stopPropagation();
   event.stopImmediatePropagation();
 
+  if (button === _activeReadButton && button.classList.contains("is-active")) {
+    stopReading();
+    return;
+  }
+
   const text = button.getAttribute("data-read-card-text") || button.getAttribute("data-read-card-title");
   /* Die Karte ist jetzt GESCHWISTER des Vorlese-Knopfes (nicht mehr Elternteil):
      closest() findet sie nicht mehr, deshalb der Griff ueber das Paar-Element.
@@ -16566,11 +20370,12 @@ function handleReadCardEvent(event) {
     const pair = button.closest(".card-read-pair");
     if (pair) block = pair.querySelector(".topic-card, .action-card, .sample-option");
   }
-  readShortText(text, block);
+  readShortText(text, block, button);
 }
 
 document.addEventListener("click", handleReadCardEvent, true);
 document.addEventListener("keydown", handleReadCardEvent, true);
+window.addEventListener("pagehide", stopReading);
 
 /* Sanfter Übergang bei JEDEM Seitenwechsel (nicht nur beim Blättern in
    Lektionen): Sobald der Inhalt ausgetauscht wird, blendet die neue Seite
@@ -16696,13 +20501,44 @@ if (PK_BEREIT) {
     if (info.speicherStatus) lernstandStatusZeigen(info.speicherStatus);
     if (info.speicherFehler) lernstandStatusZeigen("gast");
     if (!profilStartFertig) return;
+    const wartetAufRevision = info.grund === "aktualisierung";
+    content.inert = wartetAufRevision;
+    content.style.visibility = wartetAufRevision ? "hidden" : "";
+    if (wartetAufRevision) {
+      stopReading();
+      return;
+    }
     loadDeviceShared();
     syncProfilesFromStorage();
     if (info.status === "gesperrt" || info.status === "gast") {
       bindungUebernehmen();
       bootRouteDone = false;
       sitzungsDatenLeeren();
+      lastLessonContext = null;
+      if (info.status === "gesperrt") {
+        gastOrientierungSprache = null;
+        languageLevel = "leicht";
+        languageChosen = false;
+        sprachstufeAnwenden();
+        /* V205-S (V204S-01, V204S-02): Eigene Sätze aus „Mein Lernprofil“ und
+           persönliche Lern-Einstellungen bleiben nicht im gesperrten Tab. Der
+           gespeicherte Lernstand in der Datenbank bleibt unberührt. */
+        resetSliMeinLernweg(false, false);
+        sliTabNeutralSetzen();
+        syncSliSessionState({ sprache: "leicht" });
+        sliDialogAbgleichen(true);
+      }
       if (info.status === "gast") return renderMenu();
+      const aktHash = leseRoutenHash();
+      if ((activeTab === "start" && content?.querySelector(".start-portal-view, .start-bereich")) ||
+          (istOeffentlicheOrientierung(aktHash) && content?.querySelector(".nachschlagen, .memory-page, .all-memory-page"))) {
+        stopReading();
+        hideHeaderSign();
+        if (istOeffentlicheOrientierung(aktHash) && aktHash !== "start" && aktHash !== "start:intro") {
+          return handleHash();
+        }
+        return renderIntro();
+      }
       if (profilAnsichtOffen() && !content.querySelector(".profile-picker")) return;
       stopReading();
       renderProfilePicker();
@@ -16725,21 +20561,34 @@ if (PK_BEREIT) {
     }
     if (info.liste && content?.querySelector(".profile-picker")) return renderProfilePicker();
     if (!info.lernstand || profilAnsichtOffen()) return;
+    /* Die Antwort auf die Frage des Tages ändert selbst den Lernstand. Solange die Frage
+       offen ist, bleibt die Seite stehen – sonst wären Frage und Rückmeldung sofort weg.
+       Widerruf und Löschen zeichnen immer neu. */
+    const tagesfrageOffen = !(info.widerruf || info.loeschfehler || info.stempelWechsel) &&
+      content?.querySelector("#lernweg-tagesfrage[open]");
     if (content?.querySelector(".handy-hub-gruppe")) {
       fortschrittsAnsichtAktualisieren(renderHandyHub);
-    } else if (activeTab === "lernweg" && !content?.querySelector(".loeschen-rueckfrage")) {
+    } else if (content?.querySelector(".start-page--lernweg") && !content.querySelector(".loeschen-rueckfrage") && !tagesfrageOffen) {
+      // Quiz und Wiederholen können denselben Menüpunkt markieren. Sie bleiben beim Speichern geöffnet.
       fortschrittsAnsichtAktualisieren(renderMyPath);
     }
   });
 }
 
 document.addEventListener("click", async event => {
-  const link = event.target.closest?.('a[href="mein-lernweg.html"]');
+  const link = event.target.closest?.("a[href]");
   if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-      (link.target && link.target !== "_self") || !PK_BEREIT) return;
+      (link.target && link.target !== "_self") || !PK_BEREIT || typeof PK.istErlaubterUebergang !== "function" ||
+      !PK.istErlaubterUebergang(link.href)) return;
   event.preventDefault();
-  if (await PK.navigationVorbereiten(link.href)) location.assign(link.href);
-  else announce("Das Lernprofil konnte nicht geöffnet werden. Bitte wähle dein Zeichen erneut.");
+  if (await PK.navigationVorbereiten(link.href)) {
+    location.assign(link.href);
+  } else if (/\/(?:lernkreis\/index|mein-alltagsfall)\.html$/.test(new URL(link.href).pathname)) {
+    location.assign(link.href);
+  } else {
+    announce("Das Lernprofil konnte nicht geöffnet werden. Bitte wähle dein Zeichen erneut.");
+    if (typeof istProfilwahlErforderlich === "function" && istProfilwahlErforderlich()) renderProfilePicker();
+  }
 });
 
 /* Wenn Nutzer das System-Theme wechselt: Seite neu rendern,
@@ -16999,18 +20848,12 @@ function renderRegelKarte() {
   setBottomNavVisible(false);
   showNav(false, false);
   const z = regelZaehlung();
-  setHeader("Deine Karte", "Deine Regeln", "Deine Karte", `${z.sitzt} von ${z.gesamt} in 2 Themen erkannt`, Math.round((z.sitzt / z.gesamt) * 100));
-  setOrientation(`Du bist auf der Seite: Deine Karte. Du hast ${z.gefunden} von ${z.gesamt} Regeln gefunden.`);
+  setHeader("Meine Regel-Karte", "", "Meine Regel-Karte", "", 0);
+  setActiveTab("lernweg");
+  setOrientation("Du bist auf der Seite: Meine Regel-Karte.", "remember", "var(--area-1)");
   rememberRoute("meine-karte");
 
-  /* Gesammelte zuerst, offene als kompakter Block darunter: Die Person
-     sieht ihre Sammlung am Stueck und die Luecke als eine Aussage –
-     nicht sechs Mal denselben Platzhalter-Satz. */
   const gefundeneRegeln = REGELN.filter(function (r) { return regelStufe(r.id) >= 1; });
-  const offeneRegeln    = REGELN.filter(function (r) { return regelStufe(r.id) === 0; });
-  /* Gibt es eine gefundene Regel, die in einem zweiten Thema noch möglich ist? */
-  const zweitesMoeglich = gefundeneRegeln.some(function (r) { return regelStufe(r.id) === 1 && regelZweitesThemaMoeglich(r.id); });
-
   const plaetze = gefundeneRegeln.map(function (r) {
     const stufe = regelStufe(r.id);
     const themen = regelThemen(r.id)
@@ -17029,57 +20872,20 @@ function renderRegelKarte() {
       </li>`;
   }).join("");
 
-  const offeneHtml = offeneRegeln.length === 0 ? "" : `
-    <section class="regel-offen" aria-label="Noch offen">
-      <h3>Noch offen: ${offeneRegeln.length} ${offeneRegeln.length === 1 ? "Regel" : "Regeln"}</h3>
-      <p class="regel-offen-text">Diese Plätze füllst du beim Üben. Du bekommst die Regeln nicht gesagt – du findest sie.</p>
-      <ul class="regel-offen-reihe">
-        ${offeneRegeln.map(function () {
-          return `<li class="regel-offen-platz" aria-hidden="true">?</li>`;
-        }).join("")}
-      </ul>
-    </section>`;
-
-  const offen = z.gesamt - z.gefunden;
-  const einleitung = z.gefunden === 0
-    ? "Beim Üben sammelst du deine eigenen Regeln."
-    : (offen > 0
-        ? `Du hast ${z.gefunden} ${z.gefunden === 1 ? "Regel" : "Regeln"} gesammelt.`
-        : (z.sitzt < z.gesamt
-            ? (zweitesMoeglich ? "Du hast alle Regeln gefunden. Jetzt erkenne sie in einem zweiten Thema wieder." : "Du hast alle Regeln gefunden.")
-            : "Alle Regeln hast du in 2 Themen erkannt. Das ist deine Karte."));
-
   content.innerHTML = `
-    ${buildToolRow()}
-    <article class="card" data-readable="true">
-      <div class="symbol-heading">
-        <span class="access-box-symbol" aria-hidden="true">${getIconHtml("remember")}</span>
-        <h2>Deine Karte</h2>
-      </div>
-      <p>${escapeHtml(einleitung)}</p>
-
-      <div class="regel-stand" role="region" aria-label="Dein Stand">
-        <div class="regel-stand-zahlen">
-          <span class="regel-stand-zahl" aria-live="polite">${z.gefunden}</span>
-          <span class="regel-stand-von">von ${z.gesamt} Regeln gefunden</span>
-        </div>
-        <div class="regel-stand-balken" role="progressbar" aria-valuenow="${z.gefunden}" aria-valuemin="0" aria-valuemax="${z.gesamt}" aria-label="${z.gefunden} von ${z.gesamt} Regeln gefunden">
-          <div class="regel-stand-fuell" style="width:${Math.round((z.gefunden / z.gesamt) * 100)}%"></div>
-        </div>
-        ${z.gefunden > 0 && (z.sitzt > 0 || zweitesMoeglich) ? `<p class="regel-stand-sitzt">${z.sitzt > 0 ? z.sitzt + " davon hast du in 2 Themen erkannt." : "Erkenne eine Regel in einem zweiten Thema wieder."}</p>` : ""}
-      </div>
-
-      ${plaetze ? `<h3 class="regel-abschnitt">Das hast du gesammelt</h3>
-      <ol class="regel-liste">${plaetze}</ol>` : ""}
-      ${offeneHtml}
-
-      <div class="certificate-actions">
-        ${z.gefunden > 0 ? `<button type="button" class="quiz-link quiz-button" onclick="druckeRegelKarte()">${pictoHtml("drucken")} Deine Karte drucken</button>` : ""}
-        <button type="button" class="nav-button secondary" onclick="renderScenarioChooser()">Üben und Regeln finden</button>
-        <button type="button" class="nav-button secondary" onclick="renderMyPath()">← Zu Mein Lernweg</button>
-      </div>
-    </article>
+    <section class="start-page start-bereich regel-karte" data-mineral-area="1" data-readable="true">
+      ${buildToolRow()}
+      ${rueckwegHtml(null, "#lernweg", "Zurück zu Mein Lernweg")}
+      ${plaetze ? `<h2 class="topic-grid-title">Diese Regeln hast du beim Üben erkannt</h2>
+      <ol class="regel-liste">${plaetze}</ol>` : `
+      <p>Beim Üben findest du Regeln. Hier siehst du die Regeln, die du schon erkannt hast.</p>`}
+      ${selbstlernZeilen([["Praktisch üben", "#alltagssituationen", "example"]])}
+      ${z.gefunden > 0 ? `<div class="certificate-actions">
+        <button type="button" class="quiz-link quiz-button" onclick="druckeRegelKarte()">${pictoHtml("drucken")} Meine Regel-Karte drucken</button>
+      </div>` : ""}
+    </section>
   `;
+  stelleMerken(renderRegelKarte);
   focusContent();
   renderLegalFooter();
 }
@@ -17096,11 +20902,11 @@ function druckeRegelKarte() {
   }).join("");
 
   const heute = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
-  const fenster = window.open("", "_blank");
+  const fenster = persoenlichesDruckfensterOeffnen();
   if (!fenster) return;
   fenster.document.write(
     `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8" />` +
-    `<title>Deine Karte – meine Regeln im Internet</title>` +
+    `<title>Meine Regel-Karte</title>` +
     `<style>
        @page { size: A5; margin: 12mm; }
        body { font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif; color: #16222e; line-height: 1.5; }

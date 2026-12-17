@@ -17,7 +17,7 @@
         {
           label: "Wofür? Nachsehen",
           folge: {
-            leicht: "Du siehst erst nach: Kontakte zum Freunde finden. Danach entscheidest du selbst.",
+            leicht: "Du siehst erst nach. Die App schreibt: Mit deinen Kontakten findest du Freunde. Danach entscheidest du selbst.",
             einfach: "Du prüfst zuerst den Grund („Freunde finden“) und triffst danach deine Entscheidung.",
             standard: "Du prüfst zuerst den angegebenen Zweck und entscheidest auf dieser Grundlage."
           }
@@ -40,9 +40,9 @@
         {
           label: "Sieh erst ins Profil",
           folge: {
-            leicht: "Konto erst 3 Tage alt, 1 Foto, keine Beiträge. Tilda nimmt nicht an – dein Rat gab ihr Zeit.",
-            einfach: "Das Profil ist erst 3 Tage alt und hat kaum Inhalte. Tilda prüft erst und entscheidet dann selbst.",
-            standard: "Ein Blick ins Profil zeigt ein sehr junges Konto ohne Beiträge – so entscheidet Tilda in Ruhe gegen die Annahme."
+            leicht: "Du siehst 1 Foto. Du siehst keine Beiträge. Im Profil steht nur wenig. Tilda nimmt nicht an.",
+            einfach: "Du siehst nur 1 Foto und keine Beiträge, im Profil steht also nur wenig. Tilda prüft erst und entscheidet dann selbst.",
+            standard: "Du siehst nur ein Foto und keine Beiträge; das Profil enthält nur wenige Angaben. So entscheidet Tilda in Ruhe gegen die Annahme."
           }
         },
         {
@@ -178,9 +178,19 @@
     return picks;
   }
 
+  /* Thema eines Lernwegs für die Begleit-Hinweise (COMPANION): ausdrückliche Angabe in den Lernweg-Daten,
+     sonst das Thema des Lern-Handy-Wegs (KURZWEGE). Ohne Zuordnung: null. Kein Ersatzthema. */
+  function themaKeyFuer(id, daten) {
+    if (daten && daten.themaKey) return daten.themaKey;
+    const quelle = typeof window !== "undefined" ? window.KURZWEGE : null;
+    const weg = quelle && quelle[id];
+    return (weg && weg.thema) || null;
+  }
+
   window.LernkreisBausteine = {
     WEGE_DATEN,
     REFERENZ_WEGE,
+    themaKeyFuer,
     anbinden: function (opts) {
       const id = opts && opts.id;
       let lw = opts && opts.lw;
@@ -243,10 +253,12 @@
           return `<p class="lk-hint"><strong>Gemeinsam lernen:</strong> Lest zuerst zusammen. Sprecht kurz darüber. Dann tippt eine Person.</p>`;
         }
         if (modus === "unterstuetzung") {
-          const themaKey = daten.themaKey || (id === "ds1" ? "datenschutz" : id === "fb2" ? "facebook" : id === "h2" ? "hilfe" : id === "ek3" ? "einkaufen" : "betrug");
+          /* L10 (28.11.2026): Das Thema kommt aus dem Lernweg selbst. Fehlt eine Zuordnung, gibt es nur den
+             allgemeinen Grundsatz, nie ein fremdes Thema (früher stand hier ersatzweise „betrug“). */
+          const themaKey = themaKeyFuer(id, daten);
           const compMap = typeof COMPANION !== "undefined" ? COMPANION : (typeof window !== "undefined" ? window.COMPANION : null);
           const compHilfe = typeof COMPANION_HILFE !== "undefined" ? COMPANION_HILFE : (typeof window !== "undefined" ? window.COMPANION_HILFE : null);
-          const comp = compMap && compMap[themaKey];
+          const comp = themaKey && compMap ? compMap[themaKey] : null;
           const fragen = (comp && comp.praxis && comp.praxis.fragen) || [];
           const helfen = (comp && comp.praxis && comp.praxis.helfen) || [];
           const grundsatz = (compHilfe && compHilfe[3]) ||
@@ -304,7 +316,7 @@
         const figurSlot = fragtName === "Alex" ? "alex_schaut_auf_handy" : "tilda_fragend";
         const tildaImg = window.AlexTildaBildSlots
           ? window.AlexTildaBildSlots.hole(figurSlot, "../assets/")
-          : { src: "../assets/figures/alex-tilda-nachdenken.webp", alt: `${fragtName} schaut fragend` };
+          : { src: fragtName === "Alex" ? "../assets/figures/vormachen-alex.webp" : "../assets/figures/fragend-entwurf-v1.webp", alt: fragtName };
         const speech = showSpeech
           ? `<div class="lk-speech"><img src="${tildaImg.src}" alt="${tildaImg.alt}"><p style="margin:0;"><strong>${fragtName} fragt:</strong> ${frageText}</p></div>`
           : "";

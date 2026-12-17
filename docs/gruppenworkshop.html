@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-mineral-context="2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0D4855">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Alex und Tilda – Gemeinsam lernen · Gruppenworkshops</title>
+  <link rel="stylesheet" href="designsystem.css">
+  <link rel="stylesheet" href="design-a.css">
+  <link rel="stylesheet" href="lernhandy/so-lerne-ich.css">
+  <link rel="stylesheet" href="plattform-nav.css">
+  <link rel="stylesheet" href="orientierung.css">
+  <style>
+    @font-face {
+      font-family: "Atkinson Hyperlegible";
+      src: url("assets/fonts/atkinson-regular.woff2") format("woff2"),
+           url("assets/fonts/atkinson-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Atkinson Hyperlegible";
+      src: url("assets/fonts/atkinson-bold.woff2") format("woff2"),
+           url("assets/fonts/atkinson-bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: var(--at-bg, #F6F3ED);
+      --ink: var(--at-ink, #182627);
+      --paper: var(--at-surface, #FFFFFF);
+      --line: var(--at-control-border, #537D80);
+      --muted: var(--at-ink-soft, #2C4345);
+      --action-bg: var(--at-accent, #195B5D);
+      --action-ink: var(--at-accent-ink, #FFFFFF);
+      --action-hover: var(--at-accent-dark, #0D4855);
+      --workshop-fill: var(--area-2-fill, #D0DCBD);
+      --workshop-wash: var(--area-2-wash, #EEF2E6);
+      --workshop-edge: var(--area-2-edge, #50643B);
+    }
+    html[data-mineral-context="3"] {
+      --workshop-fill: var(--area-3-fill, #EBCDD4);
+      --workshop-wash: var(--area-3-wash, #F7EBEE);
+      --workshop-edge: var(--area-3-edge, #824355);
+    }
+    html[data-mineral-context="4"] {
+      --workshop-fill: var(--area-4-fill, #DED2EB);
+      --workshop-wash: var(--area-4-wash, #F1EBF6);
+      --workshop-edge: var(--area-4-edge, #604B78);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.15rem/1.55 "Atkinson Hyperlegible", Arial, sans-serif;
+      margin: 0;
+    }
+    main, footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 1rem;
+    }
+    main:focus { outline: none; }
+    footer a { color: var(--action-bg); font-weight: 700; }
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -20rem;
+      background: var(--action-bg);
+      color: var(--action-ink);
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.5rem; z-index: 20; }
+    .ws-mehr { margin-block-start: 1.4em; font-size: max(21px, 1.2rem); }
+    h1, h2, h3 { line-height: 1.22; margin: 0.3em 0 0.65em; }
+    p { margin: 0.5em 0 1em; }
+    button, a.action, select {
+      font: inherit;
+      min-height: 48px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 0.6em 0.95em;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+    button:hover, a.action:hover {
+      background: var(--workshop-wash);
+      border-color: var(--workshop-edge);
+    }
+    button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--at-focus, #182627);
+      outline-offset: 3px;
+    }
+    /* KP-2 Farbbefund #3 behoben: Hauptaktionen („Weiter“, „Workshop starten“)
+       nutzen die Mineral-Hauptaktionsfarbe (#195B5D / #C0D7D4) mit vollem AA-Kontrast. */
+    button.primary, a.action.primary {
+      background: var(--action-bg);
+      color: var(--action-ink);
+      border-color: var(--action-bg);
+      font-weight: 700;
+    }
+    button.primary:hover, a.action.primary:hover {
+      background: var(--action-hover);
+      color: var(--action-ink);
+      border-color: var(--action-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .angebotskachel { min-block-size: 130px; }
+    .stack { display: grid; gap: 10px; max-width: 44rem; }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0.5rem 0 1rem; }
+    .tools > * { flex: 0 1 auto; max-width: 100%; }
+    .phase { font-size: 1rem; font-weight: 700; color: var(--muted); }
+    .screen {
+      padding: clamp(1rem, 4vw, 2.5rem);
+      background: var(--paper);
+      min-height: 220px;
+      margin: 1rem 0;
+      border: 1.5px solid var(--line);
+      border-inline-start: 6px solid var(--workshop-edge);
+      border-radius: 16px;
+    }
+    .screen h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+    .screen p { font-size: clamp(1.35rem, 2.8vw, 2rem); white-space: pre-line; }
+    .screen img {
+      float: right;
+      width: clamp(60px, 12vw, 125px);
+      padding: 0.3rem;
+      background: var(--pictogram-backdrop);
+      border-radius: 10px;
+      margin: 0 0 1rem 1rem;
+    }
+    .screen::after { content: ""; display: block; clear: both; }
+    details {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      background: var(--paper);
+    }
+    summary { cursor: pointer; font-weight: 700; min-height: 44px; align-content: center; }
+    pre { font: inherit; white-space: pre-wrap; margin: 0.5rem 0; }
+    .notes {
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--workshop-edge);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      background: var(--paper);
+      margin-top: 1rem;
+    }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .paper-card {
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      min-height: 110px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .quiet { font-size: 0.95rem; color: var(--muted); }
+    [hidden] { display: none !important; }
+    body.project #at-plattform-nav, body.project footer, body.project .moderation-only { display: none !important; }
+    body.project main { max-width: 1400px; }
+    .project .screen { min-height: 45vh; }
+    body.project .screen p { font-size: clamp(1.5rem, 3.8vw, 2.85rem); }
+    .screen, .tools, .stack, .notes, .paper-card, h1, h2, h3, p, pre, button, a.action, label {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    select { width: auto; min-width: 0; max-width: 100%; white-space: normal; }
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+      .screen img { float: none; margin: 0 0 0.5rem 0; }
+    }
+    @media print {
+      .print-start { break-before: page; }
+      h2, h3 { break-after: avoid; }
+      #at-plattform-nav, footer, .tools, button, a.action, .no-print { display: none !important; }
+      html, body { color: #182627 !important; background: #FFFFFF !important; }
+      main { padding: 0; }
+      .paper-card { break-inside: avoid; min-height: 35mm; background: #FFFFFF !important; border-color: #537D80 !important; }
+      .print-block { break-inside: avoid; }
+      .screen, .notes, details { border: 0; background: #FFFFFF !important; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <script defer src="kachel-wechsel.js"></script>
+</head>
+<body data-gruppenworkshop>
+  <a class="skip" href="#main" id="skip">Direkt zum Inhalt</a>
+  <div id="at-plattform-nav" class="no-print"></div>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <ul class="fuss-links">
+      <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+  </footer>
+  <script src="rueckweg.js" data-at-root="" data-standard="gemeinsam"></script>
+<script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
+  <script src="gruppenworkshop-daten.js"></script>
+  <script>
+    "use strict";
+    const ICONS = {};
+    const root = document.getElementById("main");
+    let lang = "leicht";
+    let project = true;
+    let lastView = "";
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const btn = (label, action, cls = "") => `<button type="button" class="${cls}" data-go="${esc(action)}">${esc(label)}</button>`;
+    const paras = (lines) => (lines || []).map((t) => `<p>${esc(t)}</p>`).join("");
+    const link = (label, path) => `<a class="action" href="${esc(path)}" target="_blank" rel="noopener noreferrer">${esc(label)} (neuer Tab)</a>`;
+    const kopf = (rueckwege, titel) => `<div class="seitenkopf seitenkopf--statisch seitenkopf--kurz" data-gruppen-kopf>
+        <div class="seitenkopf-zeile">
+          <span class="seitenkopf-symbol" aria-hidden="true"><img src="assets/pictograms/people.svg" alt=""></span>
+          <div><h1 class="seitenkopf-titel">${esc(titel)}</h1></div>
+        </div>
+        <nav class="seiten-rueckwege no-print" aria-label="Rückwege">${rueckwege.map(([t, h]) => `<a class="seitenkopf-rueckweg" href="${esc(h)}"><span aria-hidden="true">←</span> ${esc(t)}</a>`).join("")}</nav>
+      </div>`;
+    const same = (label, path, cls = "") => `<a class="action${cls ? " " + cls : ""}" href="${esc(path)}">${esc(label)}</a>`;
+
+    /* Ausgangsbereich aus ?von= (feste Werte, siehe rueckweg.js) */
+    const ausgang = window.AtRueckweg.aktuell();
+    const fromBegleitung = ausgang.bereich === "3";
+    const fromLernbegleitung = ausgang.bereich === "4";
+    if (fromBegleitung) document.documentElement.dataset.mineralContext = "3";
+    else if (fromLernbegleitung) document.documentElement.dataset.mineralContext = "4";
+
+    const backRoot = [ausgang.text, window.AtRueckweg.ziel(ausgang)];
+
+    const mpath = (m) => fromBegleitung
+      ? "index.html#digitalpraxis:" + m.id
+      : fromLernbegleitung
+        ? "index.html#kompetenz:" + m.id + ":begleiten"
+        : "index.html#kompetenz:" + m.id + ":gemeinsam";
+
+    const THEMA_FUER_MOD = {
+      kontakt: "whatsapp",
+      teilen: "instagram",
+      information: "fakes",
+      daten: "datenschutz",
+      schutz: "hilfe",
+      einkaufen: "einkaufen",
+      ki: "ki",
+      handy: "hilfe"
+    };
+
+    function stop() {
+      window.SoLerneIch?.stoppVorlesen();
+    }
+    function go(h) {
+      stop();
+      if (location.hash.slice(1) === h) render();
+      else location.hash = h;
+    }
+    function route() {
+      const raw = location.hash.slice(1);
+      if (!raw) return { m: null, view: "start", n: 0 };
+      const [id, view, n] = raw.split("/");
+      return { m: MODS.find((x) => x.id === id), view: view || "start", n: Math.max(0, Math.floor(Number(n) || 0)) };
+    }
+    function read() {
+      const status = document.getElementById("audioStatus");
+      const target = document.querySelector(".screen, .practice-text");
+      if (!status || !target) return;
+      status.textContent = "Vorlesen läuft.";
+      const gestartet = window.SoLerneIch?.vorlesen(target.innerText, {
+        force: true,
+        rate: 0.85,
+        onEnd(grund) {
+          if (status.isConnected) status.textContent = grund === "fehler"
+            ? "Vorlesen nicht möglich. Bitte gemeinsam vorlesen."
+            : "Vorlesen beendet.";
+        }
+      });
+      if (!gestartet) status.textContent = "Vorlesen nicht möglich. Bitte gemeinsam vorlesen.";
+    }
+
+    function heading(m) {
+      return kopf([["Alle 8 Gruppenworkshops", "#"], backRoot], m.title);
+    }
+
+    function controls(m, view, n) {
+      const isLast = n === m.pages.length - 1;
+      return `<div class="tools no-print">
+        ${btn("Zur Übersicht", m.id + "/start")}
+        ${btn("Zurück", m.id + "/" + view + "/" + Math.max(0, n - 1))}
+        ${btn(isLast ? "Abschluss ansehen" : "Weiter", isLast ? m.id + "/nachher" : m.id + "/" + view + "/" + (n + 1), "primary")}
+        <label for="lang">Sprache</label>
+        <select id="lang">${[["leicht", "Leichte Sprache"], ["einfach", "Einfache Sprache"], ["alltag", "Alltagssprache"]].map(([k, t]) => `<option value="${k}" ${lang === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+        <button type="button" id="read">Folie vorlesen</button>
+        <button type="button" id="stop">Vorlesen stoppen</button>
+        <button type="button" id="projection">${project ? "Moderation zeigen" : "Nur Präsentation zeigen"}</button>
+      </div>
+      <p id="audioStatus" role="status" aria-live="polite" class="quiet no-print"></p>`;
+    }
+
+    function renderOverview() {
+      lastView = "";
+      project = false;
+      document.body.classList.remove("project");
+      const tiles = MODS.map((m) => `
+        <li><a class="angebotskachel" href="#${esc(m.id)}/start">
+          <span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/${{kontakt:"message",teilen:"photo",information:"search",daten:"lock",schutz:"warning",einkaufen:"einkaufen",ki:"ki",handy:"handy"}[m.id] || "people"}.svg" alt=""></span>
+          <strong class="angebotskachel-titel">${esc(m.title)}</strong>
+        </a></li>`).join("");
+      root.innerHTML = `
+        ${kopf([backRoot], "Gruppenworkshops nach Alltagskompetenz")}
+        <p>Ein Workshop dauert etwa 90 Minuten mit Pause. Ihr braucht kein eigenes Konto.</p>
+        <ul class="kachel-raster kachel-raster--angebote bildungs-kategorien bildungs-kategorien--vier" aria-label="Gruppenworkshops">${tiles}</ul>
+        <h2 class="ws-mehr">Mehr für Gruppen</h2>
+        <ul class="auswahlliste bereich-auswahl no-print">
+          <li><a class="auswahlzeile auswahlzeile--ohne-symbol" href="workshop.html">
+            <span><strong class="auswahlzeile-titel">Workshops zu einzelnen Apps</strong></span>
+            <span class="auswahlzeile-pfeil" aria-hidden="true">›</span>
+          </a></li>
+        </ul>
+        <p class="quiet">Gruppenangebot ohne Kontopflicht und ohne Speicherung persönlicher Daten. Die Gruppe bestimmt das Tempo.</p>`;
+    }
+
+    function render(focus = true) {
+      stop();
+      const { m, view, n } = route();
+      if (!m) {
+        renderOverview();
+        if (focus) root.focus();
+        return;
+      }
+      if (view === "durchfuehren" && lastView !== "durchfuehren") project = true;
+      else if (view !== "durchfuehren") project = false;
+      lastView = view;
+      document.body.classList.toggle("project", project);
+
+      let h = heading(m);
+      if (view === "start") {
+        h += `<p>Gemeinsam lernen · 90 Minuten mit Pause · ohne eigenes Konto</p>
+          <div class="stack">
+            ${btn("Workshop durchführen (Präsentation starten)", m.id + "/durchfuehren/0", "primary")}
+                      </div>
+          <h2>Weitere Zugänge</h2>
+          <ul class="kachel-raster kachel-raster--angebote bildungs-kategorien bildungs-kategorien--vier" aria-label="Weitere Zugänge">
+            ${[["Vorbereiten & Ablauf", "vorbereiten", "lesen"], ["Gemeinsam ausprobieren", "praxis", "handy"], ["Arbeitsmaterial & Druckkarten", "material", "drucken"], ["Nach dem Workshop", "nachher", "lernweg"]].map(([t, v, icon]) => `<li><a class="angebotskachel" href="#${esc(m.id)}/${v}">
+              <span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/${icon}.svg" alt=""></span>
+              <span class="angebotskachel-text-block"><strong class="angebotskachel-titel">${esc(t)}</strong></span>
+            </a></li>`).join("")}
+          </ul>`;
+      } else if (view === "vorbereiten") {
+        h += `<h2>Lernziel</h2><p>${esc(m.goal)}</p>
+          <h2>Material</h2><p>${esc(m.materials)}</p>
+          <p>4–8 Personen als Planungswert. Teilnahme und Rollen freiwillig. Keine echten Nachrichten, Konten oder Transaktionen. Texte vorlesen oder zeigen. Hilfen nach Wunsch.</p>
+          <h2>Ablauf</h2>
+          ${m.phases.map((x) => `<div class="print-block"><h3>${esc(x.phase)}</h3><p>${esc(x.note)}</p></div>`).join("")}
+          ${btn("Workshop starten", m.id + "/durchfuehren/0", "primary")}`;
+      } else if (view === "durchfuehren") {
+        const i = Math.min(n, m.pages.length - 1);
+        const s = m.pages[i];
+        h = `<div class="phase">${esc(m.title)} · ${esc(m.phases[s.phase].phase)} · Folie ${i + 1} von ${m.pages.length}</div>
+          <article class="screen" aria-label="Aktuelle Präsentationsseite">
+            ${s.image && ICONS[s.image] ? `<img src="${ICONS[s.image]}" alt="">` : ""}
+            <h1>${esc(s.title)}</h1>
+            ${paras(s.versions[lang])}
+          </article>
+          ${controls(m, view, i)}
+          <section class="moderation-only notes">
+            <h3>Hinweise für die Kursleitung</h3>
+            <pre>${esc(s.notes)}</pre>
+            ${s.phase === 2 || s.phase === 3 ? `<div class="stack">${m.links.map((x) => link(...x)).join("")}</div><p>Die Übung öffnet sich in einem anderen Tab. Die Präsentation bleibt an dieser Stelle. Nutze nur eine Übungs-Sitzung ohne persönliche Daten. Auf geteilten Geräten gilt die bestehende Profil-Auswahl.</p>` : ""}
+          </section>`;
+      } else if (view === "praxis") {
+        h += `<h2>Gemeinsam ausprobieren</h2>
+          <div class="tools no-print">
+            <label for="lang">Sprache</label>
+            <select id="lang">${[["leicht", "Leichte Sprache"], ["einfach", "Einfache Sprache"], ["alltag", "Alltagssprache"]].map(([k, t]) => `<option value="${k}" ${lang === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+            <button type="button" id="read">Übung vorlesen</button>
+            <button type="button" id="stop">Vorlesen stoppen</button>
+          </div>
+          <p id="audioStatus" role="status" aria-live="polite" class="quiet no-print"></p>
+          <div class="practice-text">${paras(m.practiceVersions[lang])}</div>
+          <details><summary>Hinweise für die Kursleitung</summary><p>${esc(m.practice)}</p></details>
+          <div class="stack">${m.links.map((x) => link(...x)).join("")}</div>
+          <h3>Ohne Handy</h3>
+          <p>${esc(m.paper)}</p>
+          <p>Die Übungen öffnen sich in einem neuen Tab. Nutzt ein Übungs-Profil ohne persönliche Daten.</p>
+          ${btn("Arbeitsmaterial ansehen", m.id + "/material")}`;
+      } else if (view === "material") {
+        h += `<h2>Arbeitsmaterial</h2>
+          <p>Fiktive Karten. Ausschneiden, vorlesen, zeigen oder gemeinsam beschriften.</p>
+          <div class="cards">${m.cards.map((t) => `<div class="paper-card">${esc(t)}</div>`).join("")}</div>
+          <h2 class="print-start">Situationen zum Ausdrucken</h2>
+          ${m.cases.map((c) => `<section class="print-block"><h3>${esc(c.name)}</h3>${paras(c.ls.split("\n"))}<p>${esc(c.task)}</p><div class="cards">${c.choices.map((t) => `<div class="paper-card">${esc(t)}</div>`).join("")}</div></section>`).join("")}
+          <section class="print-block"><h2>Neue Situation</h2>${paras(m.d10.leicht.split("\n"))}<p>${esc(m.d10.aufgabe)}</p><div class="paper-card">Unsere Idee:</div></section>
+          <section class="print-block"><h2>${esc(m.result[0])}</h2>${paras(m.result.slice(1))}<div class="paper-card">Platz für unsere Ideen:</div></section>
+          <div class="tools no-print"><button type="button" class="primary no-print" id="print">Diese Karten drucken</button></div>`;
+      } else if (view === "nachher") {
+        const themaId = THEMA_FUER_MOD[m.id] || "hilfe";
+        h += `<h2>Was möchtest du jetzt tun?</h2>
+          <p>Du entscheidest selbst. Du musst nicht weiter lernen.</p>
+          <div class="stack">
+            ${same("Zum Kompetenzbereich", mpath(m), "primary")}
+            ${same("Selbst weiter üben", "index.html#kompetenz:" + m.id)}
+            ${same("Merk-Karte ansehen", "index.html#thema-" + themaId + ":merk")}
+            ${same("Hilfe rund ums Handy", "index.html#handyhilfe")}
+            ${same("Lernen begleiten", "index.html#begleiten")}
+            ${same("Alle 8 Gruppenworkshops", "#")}
+            ${same("Workshops zu einzelnen Apps (5 Module)", "workshop.html")}
+          </div>
+          <p class="quiet">Der Gruppenworkshop speichert keinen persönlichen Lernstand.</p>`;
+      } else {
+        go(m.id + "/start");
+        return;
+      }
+
+      root.innerHTML = h + (view !== "start" && view !== "durchfuehren"
+        ? `<div class="tools no-print">${btn("← Zur Workshop-Übersicht (" + m.title + ")", m.id + "/start")}</div>`
+        : "");
+      if (focus) root.focus();
+    }
+
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-go")) go(b.dataset.go);
+      else if (b.id === "read") read();
+      else if (b.id === "stop") {
+        stop();
+        const st = document.getElementById("audioStatus");
+        if (st) st.textContent = "Vorlesen beendet.";
+      } else if (b.id === "projection") {
+        project = !project;
+        render(false);
+        const pBtn = document.getElementById("projection");
+        if (pBtn) pBtn.focus();
+      } else if (b.id === "print") window.print();
+    });
+    root.addEventListener("change", (e) => {
+      if (e.target.id === "lang") {
+        stop();
+        lang = e.target.value;
+        render(false);
+        const sel = document.getElementById("lang");
+        if (sel) sel.focus();
+      }
+    });
+    window.addEventListener("hashchange", () => { stop(); render(); });
+    window.addEventListener("pagehide", () => {
+      stop();
+      const status = document.getElementById("audioStatus");
+      if (status) status.textContent = "";
+    });
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        stop();
+        const status = document.getElementById("audioStatus");
+        if (status) status.textContent = "";
+      }
+    });
+    document.getElementById("skip").addEventListener("click", (e) => {
+      e.preventDefault();
+      root.focus();
+    });
+    render();
+  </script>
+  <script src="plattform-nav.js" data-at-root=""></script>
+</body>
+</html>

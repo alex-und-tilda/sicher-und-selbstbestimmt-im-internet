@@ -1,13 +1,13 @@
 {
-  "name": "Alex und Tilda – Beta 5",
+  "name": "Alex und Tilda – Erprobung",
   "short_name": "Alex und Tilda",
   "description": "Lern-App, Workshops und Digital-Begleiter*innen-Schulung für Kursleitungen.",
   "lang": "de",
-  "start_url": "./zugang.html",
+  "start_url": "./index.html#start",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F8F6F0",
-  "theme_color": "#365B46",
+  "background_color": "#F6F3ED",
+  "theme_color": "#0D4855",
   "icons": [
     {
       "src": "favicon.svg",

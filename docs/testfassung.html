@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mineral-context="3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="designsystem.css">
   <link rel="stylesheet" href="lernhandy/so-lerne-ich.css">
   <link rel="stylesheet" href="plattform-nav.css">
+  <link rel="stylesheet" href="orientierung.css">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; }
@@ -26,20 +27,23 @@
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 4px 20px 56px;
     }
     .hero-band {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-      margin-bottom: 28px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
     }
+    /* Die Figur steht wie in der App klein neben der Überschrift */
     .hero-fig {
-      width: 128px;
-      border-radius: var(--at-radius-lg);
-      background: var(--at-surface-soft);
-      padding: 10px 10px 0;
+      order: 1;
+      width: 88px;
+      border-radius: 50%;
+      background: var(--scene-backdrop, var(--at-surface-soft));
+      padding: 6px 6px 0;
+      aspect-ratio: 1;
       overflow: hidden;
     }
     .hero-fig img {
@@ -48,17 +52,14 @@
       display: block;
     }
     .hero-copy { min-width: 0; }
-    .hero-copy h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
-      line-height: 1.22;
-      overflow-wrap: anywhere;
-      hyphens: auto;
-    }
+    .hero-copy .seitenkopf-zeile { align-items: flex-start; min-width: 0; }
+    .hero-copy .seitenkopf-titel { min-width: 0; overflow-wrap: anywhere; }
+    .hero-copy :is(h1, p) { hyphens: manual; }
     .hero-copy p {
       margin: 0;
       color: var(--at-ink-soft);
       max-width: 62ch;
+      overflow-wrap: anywhere;
     }
     .sli-inline {
       margin-top: 10px;
@@ -124,7 +125,7 @@
     .schulung-phasen {
       margin-top: 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
     .schulung-phase {
@@ -138,32 +139,17 @@
       font-size: 0.95rem;
       color: var(--at-ink);
     }
-    .schulung-phase ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
     .schulung-unit-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 10px;
-      border: 1px solid var(--at-line);
-      border-radius: 10px;
-      background: var(--at-bg);
-      color: var(--at-accent);
       font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: left;
       cursor: pointer;
     }
-    .schulung-unit-btn:hover,
-    .schulung-unit-btn[aria-current="true"] {
-      background: var(--at-accent-soft);
-      color: var(--at-accent-dark);
-      border-color: var(--at-accent);
+    #schulung-katalog .schulung-unit-btn > .angebotskachel-titel {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    @media (max-width: 430px) {
+      #schulung-katalog, #schulung-katalog .schulung-phase { padding-inline: 5px; }
+      #schulung-katalog .schulung-unit-btn { --angebot-symbol: 28px; }
     }
     .schulung-reader {
       margin-top: 18px;
@@ -187,7 +173,7 @@
       width: 100%;
       height: 540px;
       border: 0;
-      background: #ffffff;
+      background: var(--at-surface);
     }
     .link-row {
       display: flex;
@@ -228,16 +214,11 @@
       outline: 3px solid var(--at-focus);
       outline-offset: 2px;
     }
+    /* Frei auf der Seite: nur die Auswahl darin hat eine Fläche */
     .panel {
-      background: var(--at-surface);
-      border-radius: var(--at-radius-md);
-      padding: 22px 24px;
       margin-bottom: 18px;
       min-width: 0;
       max-width: 100%;
-    }
-    .panel:target {
-      border-left: 4px solid var(--at-accent);
     }
     .panel h2 {
       margin: 0 0 8px;
@@ -336,10 +317,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: var(--at-surface-soft);
-      border: 1px solid var(--at-line);
-      border-left: 5px solid var(--at-accent);
-      border-radius: var(--at-radius-sm);
+      background: var(--kachel-hell);
+      border: 1px solid var(--kachel-rand);
+      border-radius: 12px;
       padding: 16px 18px;
       min-width: 0;
     }
@@ -366,11 +346,9 @@
       font-size: 0.9rem;
     }
     @media (max-width: 780px) {
-      .wrap { padding: 14px 12px 40px; }
-      .hero-band { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; margin-bottom: 16px; align-items: start; }
-      .hero-fig { width: 56px; padding: 4px 4px 0; border-radius: 14px; }
-      .hero-copy p:not(.sli-inline) { font-size: 0.9rem; }
-      .panel { padding: 16px 14px; }
+      .wrap { padding: 4px 16px 40px; }
+      .hero-band { gap: 12px; }
+      .hero-fig { width: 56px; padding: 4px 4px 0; }
       .schulung-katalog { padding: 10px 12px; max-width: 100%; }
       .schulung-phasen { grid-template-columns: minmax(0, 1fr); }
       .schulung-phase { min-width: 0; max-width: 100%; }
@@ -379,6 +357,7 @@
       .compass-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
+  <script defer src="kachel-wechsel.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
@@ -386,16 +365,20 @@
 
   <div class="wrap">
     <main id="hauptinhalt">
-      <section class="hero-band" aria-labelledby="hub-title">
+      <nav class="seiten-rueckwege" aria-label="Rückweg">
+        <a class="seitenkopf-rueckweg" data-rueckweg href="index.html#start"><span aria-hidden="true">←</span> <span data-rueckweg-text>Zur Startseite</span></a>
+      </nav>
+      <section class="hero-band seitenkopf--statisch" aria-labelledby="hub-title">
         <div class="hero-fig">
           <img id="brand-img" src="assets/figures/alex-tilda-ruhig.webp" alt="Ruhige Alltagsszene mit Alex und Tilda">
         </div>
         <div class="hero-copy">
-          <p id="hub-kicker" style="margin:0 0 4px;font-size:0.88rem;font-weight:700;color:var(--at-accent);">Hilfe und Unterstützung</p>
-          <h1 id="hub-title">Hilfe im Notfall</h1>
+          <div class="seitenkopf-zeile">
+            <span class="seitenkopf-symbol" aria-hidden="true"><img id="hub-symbol" src="assets/pictograms/help.svg" alt="" width="64" height="64"></span>
+            <h1 id="hub-title" class="seitenkopf-titel">Hilfe im Notfall</h1>
+          </div>
+          <p id="hub-kicker">Hilfe und Unterstützung</p>
           <p id="hub-lead">Hier findest du ruhige Schritte bei Unsicherheit, das Übungsangebot für Digital-Begleiter*innen und den Kompass für Begleitung auf Augenhöhe.</p>
-          <p style="margin:8px 0 0;"><a class="strip-btn" style="min-height:44px;padding:4px 0;" href="zugang.html">← Zur Startseite (alle 4 Bildungsbereiche)</a></p>
-          <p class="sli-inline"><span id="sli-eigene-teil" class="sli-teil" hidden>Deine Einstellung: <strong id="sli-zusammenfassung"></strong></span><span id="sli-vor-teil" class="sli-teil">Voreinstellung: <strong id="sli-voreinstellung-liste">Gib mir Hilfen dazu. · Leichte Sprache · Lesen und Hören · Allein</strong></span></p>
         </div>
       </section>
 
@@ -411,34 +394,32 @@
         <div class="link-row">
           <a class="strip-btn primary" href="lernkreis/index.html?ex=be_sp1">Schon passiert: Schritt für Schritt handeln</a>
           <a class="strip-btn" href="index.html#thema-betrug">Zu den Betrugs-Übungen im Handy</a>
-          <a class="strip-btn" href="index.html#hilfe">App-Hilfe (Bedienhilfe, Piktogramme &amp; Pause)</a>
         </div>
       </section>
 
-      <section class="panel" id="digital-begleiter" role="tabpanel" aria-labelledby="tab-digital-begleiter" hidden>
-        <h2 id="db-heading">Hilfe rund ums Handy &amp; Digital-Begleiter*innen</h2>
-        <p class="panel-lead" id="db-intro">Wähle deinen Einstieg: Suchst du selbst Hilfe am Handy oder möchtest du lernen, anderen am Handy zu helfen?</p>
+      <section class="panel" id="digital-begleiter" data-mineral-area="3" role="tabpanel" aria-labelledby="tab-digital-begleiter" hidden>
+        <h2 id="db-heading" class="orientierung-abschnitt"><span class="seitenkopf-symbol" aria-hidden="true"><img src="assets/pictograms/understand.svg" alt="" width="48" height="48"></span><span>Digital-Begleiter*innen</span></h2>
 
         <div class="entry-grid">
           <article class="entry-card" aria-labelledby="db-card-seek-title">
             <h3 id="db-card-seek-title">Ich brauche Hilfe am Handy</h3>
             <p id="db-card-seek-desc">Du hast eine Frage zum Handy? Digital-Begleiter*innen helfen dir. Ihr probiert etwas zusammen aus.</p>
-            <div class="link-row">
-              <a class="strip-btn primary" href="lernkreis/index.html?ex=es_handy&amp;mode=unterstuetzung">Erste Schritte am Handy gemeinsam ausprobieren</a>
-              <a class="strip-btn" href="index.html#thema-hilfe">Thema „Hilfe bei Problemen“ öffnen</a>
-              <a class="strip-btn" href="praxis/index.html">Apps Schritt für Schritt einstellen</a>
-              <a class="strip-btn" href="#hilfe">Notfall-Hilfe (wenn schon etwas passiert ist)</a>
-            </div>
+            <ul class="kachel-raster kachel-raster--angebote">
+              <li><a class="angebotskachel" href="lernkreis/index.html?ex=es_handy&amp;mode=unterstuetzung"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/handy.svg" alt=""></span><strong class="angebotskachel-titel">Erste Schritte am Handy gemeinsam ausprobieren</strong></a></li>
+              <li><a class="angebotskachel" href="index.html#thema-hilfe"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/help.svg" alt=""></span><strong class="angebotskachel-titel">Thema „Hilfe bei Problemen“ öffnen</strong></a></li>
+              <li><a class="angebotskachel" href="praxis/index.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/einstellungen.svg" alt=""></span><strong class="angebotskachel-titel">Apps Schritt für Schritt einstellen</strong></a></li>
+              <li><a class="angebotskachel" href="#hilfe"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/anruf.svg" alt=""></span><strong class="angebotskachel-titel">Notfall-Hilfe (wenn schon etwas passiert ist)</strong></a></li>
+            </ul>
           </article>
 
           <article class="entry-card" aria-labelledby="db-card-help-title">
             <h3 id="db-card-help-title">Ich möchte anderen am Handy helfen</h3>
             <p id="db-card-help-desc">Du kannst lernen, wie du anderen etwas am Handy zeigst. Die andere Person entscheidet selbst.</p>
-            <div class="link-row">
-              <a class="strip-btn primary" href="lernkreis/index.html?ex=begleiten_ueben">Begleiten üben: Helfen, ohne das Handy abzunehmen</a>
-              <a class="strip-btn" href="schulung/index.html">Vollständige Schulungs-Übersicht öffnen (18 Einheiten &amp; Handbuch)</a>
-              <a class="strip-btn" href="index.html#handy:fb2">Beratung am Handy üben</a>
-            </div>
+            <ul class="kachel-raster kachel-raster--angebote">
+              <li><a class="angebotskachel" href="lernkreis/index.html?ex=begleiten_ueben"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/people.svg" alt=""></span><strong class="angebotskachel-titel">Begleiten üben: Helfen, ohne das Handy abzunehmen</strong></a></li>
+              <li><a class="angebotskachel" href="schulung/index.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/lesen.svg" alt=""></span><strong class="angebotskachel-titel">Vollständige Schulungs-Übersicht öffnen (18 Einheiten &amp; Handbuch)</strong></a></li>
+              <li><a class="angebotskachel" id="handy-fb2" href="index.html#handy:fb2"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/handy.svg" alt=""></span><strong class="angebotskachel-titel">Im Übungs-Handy üben</strong></a></li>
+            </ul>
           </article>
         </div>
 
@@ -451,7 +432,7 @@
         <div class="schulung-reader" id="schulung-reader" hidden>
           <div class="reader-head">
             <strong id="schulung-reader-title">Schulungs-Einheit</strong>
-            <button type="button" class="strip-btn" id="schulung-close-btn">Schulungs-Einheit schließen</button>
+            <button type="button" class="strip-btn" id="schulung-close-btn" style="border-radius:999px;padding:8px 16px;background:var(--at-bedien-flaeche,#E0E7EF);color:var(--at-bedien-text,#344C63);border:1.5px solid var(--at-bedien-rand,#5B7691);text-decoration:none;">Schulungs-Einheit schließen</button>
           </div>
           <iframe class="reader-frame" id="schulung-iframe" title="Einheit der Digital-Begleiter-Schulung"></iframe>
         </div>
@@ -465,21 +446,21 @@
           <article class="entry-card" aria-labelledby="bg-card-cards-title">
             <h3 id="bg-card-cards-title">Karten für Workshops und Gruppen</h3>
             <p id="bg-card-cards-desc">Es gibt fertige Karten zum Ausdrucken. Zum Beispiel 9 Profil-Karten für Facebook, Karten für TikTok, Cybermobbing, Antwort-Karten A/B/C und die Begleit-Karte.</p>
-            <div class="link-row">
-              <a class="strip-btn primary" href="material/index.html#arbeitsmaterial">Alle Workshop-Karten zum Ausdrucken öffnen</a>
-              <a class="strip-btn" href="material/arbeitsmaterial/Profil-Karten_Facebook.pdf">Profil-Karten Facebook (PDF, 9 Karten)</a>
-              <a class="strip-btn" href="druckvorlage.html">Kommunikations-Tafel &amp; Begleit-Karte</a>
-            </div>
+            <ul class="kachel-raster kachel-raster--angebote">
+              <li><a class="angebotskachel" href="material/index.html#arbeitsmaterial"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/drucken.svg" alt=""></span><strong class="angebotskachel-titel">Alle Workshop-Karten zum Ausdrucken öffnen</strong></a></li>
+              <li><a class="angebotskachel" href="material/arbeitsmaterial/Profil-Karten_Facebook.pdf"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/card.svg" alt=""></span><strong class="angebotskachel-titel">Profil-Karten Facebook (PDF, 9 Karten)</strong></a></li>
+              <li><a class="angebotskachel" href="druckvorlage.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/drucken.svg" alt=""></span><strong class="angebotskachel-titel">Kommunikations-Tafel &amp; Begleit-Karte</strong></a></li>
+            </ul>
           </article>
 
           <article class="entry-card" aria-labelledby="bg-card-guides-title">
             <h3 id="bg-card-guides-title">Anleitungen für Workshops und Apps</h3>
             <p id="bg-card-guides-desc">Du leitest einen Workshop oder hilfst am Handy? Hier findest du Abläufe, Folien, Leitfäden und Schritt-für-Schritt-Hilfen.</p>
-            <div class="link-row">
-              <a class="strip-btn primary" href="workshop.html">Workshops &amp; Leitfäden im Browser öffnen</a>
-              <a class="strip-btn" href="material/index.html">Alle Materialien herunterladen</a>
-              <a class="strip-btn" href="praxis/index.html">Schritt-für-Schritt-Anleitungen für Apps</a>
-            </div>
+            <ul class="kachel-raster kachel-raster--angebote">
+              <li><a class="angebotskachel" href="workshop.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/people.svg" alt=""></span><strong class="angebotskachel-titel">Workshops &amp; Leitfäden im Browser öffnen</strong></a></li>
+              <li><a class="angebotskachel" href="material/index.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/paket.svg" alt=""></span><strong class="angebotskachel-titel">Alle Materialien herunterladen</strong></a></li>
+              <li><a class="angebotskachel" href="praxis/index.html"><span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/einstellungen.svg" alt=""></span><strong class="angebotskachel-titel">Schritt-für-Schritt-Anleitungen für Apps</strong></a></li>
+            </ul>
           </article>
         </div>
 
@@ -487,24 +468,24 @@
         <div class="compass-topics" id="compass-topics" role="group" aria-label="Thema für die Begleitung wählen"></div>
         <div class="compass-body" id="compass-body" aria-live="polite"></div>
       </section>
+      <p class="sli-inline"><span id="sli-eigene-teil" class="sli-teil" hidden>Deine Einstellung: <strong id="sli-zusammenfassung"></strong></span><span id="sli-vor-teil" class="sli-teil">Voreinstellung: <strong id="sli-voreinstellung-liste">Gib mir Hilfen dazu. · Leichte Sprache · Lesen und Hören · Allein</strong></span></p>
     </main>
 
     <footer class="foot">
-      <p>Alex &amp; Tilda · Inklusive Lernplattform · Auf dieser Seite wird ohne Einwilligung nichts gespeichert.</p>
-      <p style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;">
-        <a href="zugang.html" style="color:var(--at-accent);font-weight:700;">Startseite</a>
-        <a href="ueber-alex-und-tilda.html" style="color:var(--at-accent);font-weight:700;">Über Alex &amp; Tilda</a>
-        <a href="impressum.html" style="color:var(--at-accent);font-weight:700;">Impressum</a>
-        <a href="datenschutz.html" style="color:var(--at-accent);font-weight:700;">Datenschutz</a>
-        <a href="barrierefreiheit.html" style="color:var(--at-accent);font-weight:700;">Barrierefreiheit</a>
-        <a href="sprachstufen.html" style="color:var(--at-accent);font-weight:700;">Die Sprachstufen</a>
-      </p>
+      <ul class="fuss-links">
+        <li><a href="ueber-alex-und-tilda.html">Über Alex und Tilda</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
     </footer>
   </div>
 
-  <script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
+  <script src="rueckweg.js" data-at-root="" data-standard="start"></script>
+<script src="profil-kern.js"></script><script src="lernhandy/so-lerne-ich.js"></script>
   <script src="begleitung-de.js"></script>
   <script src="plattform-nav.js" data-at-root=""></script>
+  <script src="lernhandy/kurzweg-lernweg.js"></script>
+  <script>document.querySelector("#handy-fb2 .angebotskachel-titel").textContent = KURZWEGE.fb2.name;</script>
   <script src="lernhandy/bild-slots.js"></script>
   <script>
     (function () {
@@ -616,7 +597,6 @@ function aktualisiereStatus() {
 
       const EINSTIEG_TEXT = {
         leicht: {
-          dbIntro: "Wähle deinen Einstieg: Suchst du selbst Hilfe am Handy oder möchtest du lernen, anderen am Handy zu helfen?",
           dbSeekTitle: "Ich brauche Hilfe am Handy",
           dbSeekDesc: "Du hast eine Frage zum Handy? Digital-Begleiter*innen helfen dir. Ihr probiert etwas zusammen aus.",
           dbHelpTitle: "Ich möchte anderen am Handy helfen",
@@ -628,7 +608,6 @@ function aktualisiereStatus() {
           bgGuidesDesc: "Du leitest einen Workshop oder hilfst am Handy? Hier findest du Abläufe, Folien, Leitfäden und Schritt-für-Schritt-Hilfen."
         },
         einfach: {
-          dbIntro: "Wähle deinen Einstieg: Suchst du Unterstützung für dein eigenes Handy oder möchtest du selbst andere begleiten?",
           dbSeekTitle: "Hilfe für mein Handy",
           dbSeekDesc: "Digital-Begleiter*innen unterstützen dich bei Fragen zum Handy. Ihr könnt die einzelnen Schritte gemeinsam ausprobieren.",
           dbHelpTitle: "Anderen am Handy helfen",
@@ -640,7 +619,6 @@ function aktualisiereStatus() {
           bgGuidesDesc: "Tipps zur Vorbereitung, Folien, Trainerleitfäden für fünf Workshops sowie Schritt-für-Schritt-Anleitungen für sechs Apps."
         },
         alltag: {
-          dbIntro: "Wähle den passenden Einstieg für Unterstützung am Handy oder für die Qualifizierung als Digital-Begleiter*in.",
           dbSeekTitle: "Unterstützung beim Umgang mit dem Handy",
           dbSeekDesc: "Digital-Begleiter*innen unterstützen dich bei konkreten Fragen. Gemeinsam könnt ihr Bedienhandlungen auf dem Handy ausprobieren.",
           dbHelpTitle: "Selbst Digital-Begleiter*in werden",
@@ -665,7 +643,6 @@ function aktualisiereStatus() {
         const lang = aktuelleSprache();
         const t = EINSTIEG_TEXT[lang] || EINSTIEG_TEXT.leicht;
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setTxt("db-intro", t.dbIntro);
         setTxt("db-card-seek-title", t.dbSeekTitle);
         setTxt("db-card-seek-desc", t.dbSeekDesc);
         setTxt("db-card-help-title", t.dbHelpTitle);
@@ -695,6 +672,9 @@ function aktualisiereStatus() {
         const lead = document.getElementById("hub-lead");
         if (kicker) kicker.textContent = meta.kicker;
         if (h1) h1.textContent = meta.title;
+        const zeichen = document.getElementById("hub-symbol");
+        const symbol = { hilfe: "help", "digital-begleiter": "understand", begleiten: "lesen" }[key];
+        if (zeichen && symbol) zeichen.src = `assets/pictograms/${symbol}.svg`;
         if (lead) lead.textContent = meta.lead;
         document.title = meta.docTitle;
         aktualisiereEinstiegsTexte();
@@ -721,8 +701,16 @@ function aktualisiereStatus() {
       document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => aktiviereBereich(btn.dataset.tab, true));
       });
-      window.addEventListener("hashchange", () => aktiviereBereich(hashToTab(window.location.hash), false));
-      aktiviereBereich(hashToTab(window.location.hash), false);
+      function aktiviereSprungziel() {
+        aktiviereBereich(hashToTab(window.location.hash), false);
+        if (window.location.hash === "#schulung") {
+          const katalog = document.querySelector("#schulung-katalog > summary");
+          katalog?.focus({ preventScroll: true });
+          katalog?.scrollIntoView({ block: "start" });
+        }
+      }
+      window.addEventListener("hashchange", aktiviereSprungziel);
+      aktiviereSprungziel();
 
       // 18 Schulungs-Einheiten im eingebetteten Ansichtsrahmen ohne Plattform-Bruch (B-03)
       const SCHULUNG_PHASEN = [
@@ -817,7 +805,7 @@ function aktualisiereStatus() {
               const rawHref = a.getAttribute("href") || "";
               if (/zugang\.html/i.test(rawHref) || /^\.\.\/\.\.\/index\.html/i.test(rawHref)) {
                 ev.preventDefault();
-                window.location.href = "zugang.html";
+                window.location.href = "index.html#start";
               } else if (rawHref === "../index.html" || rawHref === "index.html") {
                 if (readerFrame.contentWindow && /LE\d+\/index\.html$/i.test(readerFrame.contentWindow.location.pathname) && rawHref === "../index.html") {
                   ev.preventDefault();
@@ -843,9 +831,12 @@ function aktualisiereStatus() {
         phasenHost.innerHTML = SCHULUNG_PHASEN.map((p) => `
           <div class="schulung-phase">
             <h3>${p.titel}</h3>
-            <ul>
+            <ul class="kachel-raster kachel-raster--angebote">
               ${p.einheiten.map(([code, title]) => `
-                <li><button type="button" class="schulung-unit-btn" data-unit="${code}" data-unit-name="${title}">${code} · ${title}</button></li>
+                <li><button type="button" class="schulung-unit-btn" data-unit="${code}" data-unit-name="${title}">
+                  <span class="angebotskachel-symbol" aria-hidden="true"><img src="assets/pictograms/lesen.svg" alt=""></span>
+                  <span class="angebotskachel-titel">${code} · ${title}</span>
+                </button></li>
               `).join("")}
             </ul>
           </div>
@@ -858,13 +849,13 @@ function aktualisiereStatus() {
 
       // Situations-Kompass für „Lernen begleiten“ aus begleitung-de.js (alle 12 Themen)
       const THEMEN_META = [
-        { key: "betrug", label: "Betrug erkennen", uebung: "index.html#handy:be1", uebungLabel: "Im Übungs-Handy üben: Jemand will einen Code" },
-        { key: "datenschutz", label: "Datenschutz", uebung: "index.html#handy:ds1", uebungLabel: "Im Übungs-Handy üben: Nötig oder nicht?" },
-        { key: "hilfe", label: "Updates & Hilfe", uebung: "index.html#handy:h2", uebungLabel: "Im Übungs-Handy üben: Was kann ich selbst tun?" },
+        { key: "betrug", label: "Betrug erkennen", uebung: "index.html#handy:be1", uebungLabel: KURZWEGE.be1.name },
+        { key: "datenschutz", label: "Datenschutz", uebung: "index.html#handy:ds1", uebungLabel: KURZWEGE.ds1.name },
+        { key: "hilfe", label: "Updates & Hilfe", uebung: "index.html#handy:h2", uebungLabel: KURZWEGE.h2.name },
         { key: "ki", label: "KI und Chatbots", uebung: "index.html#thema-ki", uebungLabel: "Thema KI & Chatbots öffnen" },
         { key: "einkaufen", label: "Einkaufen & E-Mail", uebung: "index.html#postfach:ek-post1", uebungLabel: "Im Postfach üben: Die Bestellung kommt nicht" },
         { key: "whatsapp", label: "WhatsApp", uebung: "lernkreis/index.html?ex=wa_ruhe&mode=unterstuetzung", uebungLabel: "Etwas ausprobieren: Ruhe in der Gruppe" },
-        { key: "facebook", label: "Facebook & Kettenbriefe", uebung: "index.html#handy:fb2", uebungLabel: "Im Übungs-Handy üben: Unbekannte Personen" },
+        { key: "facebook", label: "Facebook & Kettenbriefe", uebung: "index.html#handy:fb2", uebungLabel: KURZWEGE.fb2.name },
         { key: "instagram", label: "Instagram", uebung: "index.html#thema-instagram", uebungLabel: "Thema Instagram öffnen" },
         { key: "youtube", label: "YouTube", uebung: "index.html#thema-youtube", uebungLabel: "Thema YouTube öffnen" },
         { key: "snapchat", label: "Snapchat", uebung: "index.html#thema-snapchat", uebungLabel: "Thema Snapchat öffnen" },
