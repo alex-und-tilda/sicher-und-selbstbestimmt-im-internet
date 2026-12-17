@@ -5,7 +5,7 @@
    Version: update CACHE_VERSION bei jeder Veröffentlichung
    ============================================================= */
 
-const CACHE_VERSION = "v2026-237-erprobungsfassung";
+const CACHE_VERSION = "v2026-238-geraete-optimierung";
 const CACHE_NAME    = "sicher-im-netz-" + CACHE_VERSION;
 /* Altlast: früher lagen die Piktogramme bei static.arasaac.org.
    Heute sind es eigene SVGs in assets/pictograms/. Dieser alte Cache
@@ -56,131 +56,18 @@ const PRECACHE_URLS = [
   "./assets/scenes/start-lernen-begleiten-v3.webp",
   "./assets/scenes/start-gemeinsam-ueben-v2.webp",
   "./assets/scenes/start-materialien-und-unterlagen-v1.webp",
-  "./assets/praxis/n1.png",
-  "./assets/praxis/n2.png",
-  "./assets/praxis/n3.png",
-  "./assets/praxis/n4.png",
-  "./assets/praxis/n5.png",
-  "./assets/praxis/n6.png",
-  "./assets/praxis/n7.png",
+  /* Große Praxis-Bilder (n1–n7.png), Workshop-Downloads (material/) und
+     PDF-Vorschauseiten (pdf-vorschau/) werden erst beim Öffnen im
+     Cache gespeichert, damit der erste Besuch schlank bleibt. */
 
   "./paket-metadaten.js",
   /* PDF-VORSCHAU-BEGIN */
   "./pdf-vorschau-daten.js",
   "./pdf-vorschau.css",
   "./pdf-vorschau-druck.js",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-01.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-02.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-03.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-04.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-05.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-06.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-07.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-08.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-09.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-10.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-11.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-12.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-13.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/seite-14.png",
-  "./pdf-vorschau/ad16cb921ed65a1e/index.html",
-  "./pdf-vorschau/bbdd2214cc715b30/seite-1.png",
-  "./pdf-vorschau/bbdd2214cc715b30/seite-2.png",
-  "./pdf-vorschau/bbdd2214cc715b30/seite-3.png",
-  "./pdf-vorschau/bbdd2214cc715b30/index.html",
-  "./pdf-vorschau/26f028e3976b4b5b/seite-1.png",
-  "./pdf-vorschau/26f028e3976b4b5b/seite-2.png",
-  "./pdf-vorschau/26f028e3976b4b5b/index.html",
-  "./pdf-vorschau/d366114b5d762944/seite-1.png",
-  "./pdf-vorschau/d366114b5d762944/seite-2.png",
-  "./pdf-vorschau/d366114b5d762944/seite-3.png",
-  "./pdf-vorschau/d366114b5d762944/seite-4.png",
-  "./pdf-vorschau/d366114b5d762944/seite-5.png",
-  "./pdf-vorschau/d366114b5d762944/seite-6.png",
-  "./pdf-vorschau/d366114b5d762944/index.html",
-  "./pdf-vorschau/d57db0bbd8e71908/seite-1.png",
-  "./pdf-vorschau/d57db0bbd8e71908/index.html",
-  "./pdf-vorschau/c659a046306ce5c8/seite-1.png",
-  "./pdf-vorschau/c659a046306ce5c8/seite-2.png",
-  "./pdf-vorschau/c659a046306ce5c8/seite-3.png",
-  "./pdf-vorschau/c659a046306ce5c8/seite-4.png",
-  "./pdf-vorschau/c659a046306ce5c8/seite-5.png",
-  "./pdf-vorschau/c659a046306ce5c8/index.html",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-01.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-02.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-03.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-04.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-05.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-06.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-07.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-08.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-09.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-10.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-11.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-12.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-13.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/seite-14.png",
-  "./pdf-vorschau/ce4bf93e6fa0c655/index.html",
-  "./pdf-vorschau/882548db3ee4c005/seite-01.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-02.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-03.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-04.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-05.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-06.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-07.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-08.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-09.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-10.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-11.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-12.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-13.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-14.png",
-  "./pdf-vorschau/882548db3ee4c005/seite-15.png",
-  "./pdf-vorschau/882548db3ee4c005/index.html",
-  "./pdf-vorschau/68886d4770b13c2c/seite-01.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-02.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-03.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-04.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-05.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-06.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-07.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-08.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-09.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-10.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-11.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-12.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-13.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-14.png",
-  "./pdf-vorschau/68886d4770b13c2c/seite-15.png",
-  "./pdf-vorschau/68886d4770b13c2c/index.html",
-  "./pdf-vorschau/c275de4f2b3b1b01/seite-1.png",
-  "./pdf-vorschau/c275de4f2b3b1b01/seite-2.png",
-  "./pdf-vorschau/c275de4f2b3b1b01/seite-3.png",
-  "./pdf-vorschau/c275de4f2b3b1b01/index.html",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-01.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-02.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-03.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-04.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-05.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-06.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-07.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-08.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-09.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-10.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-11.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-12.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-13.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-14.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/seite-15.png",
-  "./pdf-vorschau/aceca8ecaf1e40c2/index.html",
-  "./pdf-vorschau/09c856ca83a56395/seite-1.png",
-  "./pdf-vorschau/09c856ca83a56395/seite-2.png",
-  "./pdf-vorschau/09c856ca83a56395/seite-3.png",
-  "./pdf-vorschau/09c856ca83a56395/seite-4.png",
-  "./pdf-vorschau/09c856ca83a56395/index.html",
   /* PDF-VORSCHAU-END */
   "./bedienung.css","./bildfuehrung.js","./bildfuehrung.css","./design-a.css","./orientierung.css","./kachel-wechsel.js","./zugang.html","./zugang.js","./zugang.css","./portal.css","./material-index.js","./workshop-durchfuehrung.js",
-"./workshop.html","./workshop.js","./workshop.css","./workshop-daten.js","./workshop-erweiterung.js","./material/Kahoot_Facebook_Referenzmodul.xlsx","./material/Cybermobbing_Workshop_Referenzmodul.pptx","./material/index.html","./material/Trainerleitfaden_TikTok.pdf","./material/Snapchat_Workshop_Referenzmodul.pptx","./material/Kahoot_TikTok_Referenzmodul.xlsx","./material/TikTok_Workshop_Referenzmodul.pptx","./material/Trainerleitfaden_Facebook.pdf","./material/Trainerleitfaden_Snapchat.pdf","./material/Kahoot_Snapchat_Referenzmodul.xlsx","./material/Trainerleitfaden_Instagram.pdf","./material/Trainerleitfaden_Cybermobbing.pdf","./material/Instagram_Workshop_Referenzmodul.pptx","./material/Kahoot_Instagram_Referenzmodul.xlsx","./material/Facebook_Workshop_Referenzmodul.pptx","./material/Kahoot_Cybermobbing_Referenzmodul.xlsx","./material/arbeitsmaterial/Profil-Karten_Facebook.pptx","./material/arbeitsmaterial/Situationskarten_Cybermobbing.pdf","./material/arbeitsmaterial/Situationskarten_Cybermobbing.pptx","./material/arbeitsmaterial/Regel-Plakat.pdf","./material/arbeitsmaterial/Antwortkarten_ABC.pdf","./material/arbeitsmaterial/Trend-Karten_TikTok.pptx","./material/arbeitsmaterial/Profil-Karten_Facebook.pdf","./material/arbeitsmaterial/README.md","./material/arbeitsmaterial/Antwortkarten_ABC.pptx","./material/arbeitsmaterial/Ablauf-Plakat.pdf","./material/arbeitsmaterial/Regel-Plakat.pptx","./material/arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pptx","./material/arbeitsmaterial/Hilfe-Karte_Meine_Hilfe.pdf","./material/arbeitsmaterial/Trend-Karten_TikTok.pdf","./material/arbeitsmaterial/Ablauf-Plakat.pptx","./praxis/index.html","./praxis/vorlesen.js","./praxis/facebook.html","./praxis/whatsapp.html","./praxis/youtube.html","./praxis/snapchat.html","./praxis/instagram.html","./praxis/tiktok.html",
+  "./workshop.html","./workshop.js","./workshop.css","./workshop-daten.js","./workshop-erweiterung.js","./material/index.html","./praxis/index.html","./praxis/vorlesen.js","./praxis/facebook.html","./praxis/whatsapp.html","./praxis/youtube.html","./praxis/snapchat.html","./praxis/instagram.html","./praxis/tiktok.html",
 "./entwurf.css", "./entwurf.js", "./entwurf-storage.js", "./profil-kern.js",
   /* Kern */
   "./",
@@ -200,6 +87,10 @@ const PRECACHE_URLS = [
   "./weiterlernen-de.js",
   "./alltag-de.js",
   "./favicon.svg",
+  "./assets/brand/apple-touch-icon.png",
+  "./assets/brand/icon-192.png",
+  "./assets/brand/icon-512.png",
+  "./assets/brand/icon-maskable-512.png",
   "./manifest.webmanifest",
   "./404.html",
   "./fortschritt.html",
@@ -489,31 +380,79 @@ function offlineFallback() {
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
+/* Dateien, die nicht beim Installieren, sondern erst beim Öffnen gespeichert werden
+   (Workshop-Downloads, PDF-Vorschauseiten, Praxis-Bilder) oder bei einer unterbrochenen
+   Installation fehlen können. Ist so eine Datei offline nicht gespeichert, antwortet der
+   Service Worker ehrlich: Seitenaufrufe und Downloads bekommen einen verständlichen Hinweis
+   (Status 503), Bilder und andere Teile einer Seite einen leeren Fehlerstatus. Es wird nie die
+   Startseite oder eine andere Datei als Ersatz ausgeliefert, damit niemand eine falsche Datei
+   (zum Beispiel eine „PowerPoint“, die in Wahrheit die Startseite ist) speichert. */
+const NACHLADBAR_ORDNER = /^(?:material|pdf-vorschau|assets)\//;
+const NACHLADBAR_ENDUNG = /\.(?:pdf|pptx|xlsx|docx|png|webp|jpe?g|gif|svg|woff2?|ttf)$/i;
+function istNachladbar(relativerPfad) {
+  return NACHLADBAR_ORDNER.test(relativerPfad) || NACHLADBAR_ENDUNG.test(relativerPfad);
+}
+function nichtGespeichertAntwort(seite) {
+  if (!seite) {
+    return new Response("", { status: 503, statusText: "Offline", headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const html = `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Offline nicht gespeichert – Sicher im Internet</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; min-height: 100svh;
+           margin: 0; background: #f1f5fa; color: #16222e; text-align: center; padding: 24px; }
+    h1 { font-size: 1.5rem; }
+    p  { font-size: 1.1rem; line-height: 1.6; max-width: 360px; }
+    a  { color: #00528f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Diese Datei ist offline nicht gespeichert.</h1>
+  <p>Du bist gerade offline.<br>
+     Diese Datei ist auf diesem Gerät noch nicht gespeichert.</p>
+  <p>Verbinde dich mit dem Internet.<br>
+     Öffne die Datei dann noch einmal.</p>
+  <p><a href="./">Zur Startseite</a></p>
+</body>
+</html>`;
+  return new Response(html, { status: 503, statusText: "Offline", headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
 /* ---- Install ---- */
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      /* Schriften sind optional – falls noch nicht vorhanden, weitermachen */
-      const required = PRECACHE_URLS.filter(
-        (u) => !u.includes("assets/fonts/")
-      );
-      const optional = PRECACHE_URLS.filter(
-        (u) => u.includes("assets/fonts/")
-      );
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const istOptionalesMedium = (u) =>
+        u.includes("assets/fonts/") ||
+        u.includes("assets/scenes/") ||
+        u.includes("assets/figures/") ||
+        u.includes("assets/qr/");
+      const kern = PRECACHE_URLS.filter((u) => !istOptionalesMedium(u));
+      const medien = PRECACHE_URLS.filter(istOptionalesMedium);
 
       /* cache: "reload" holt jede Datei frisch vom Server. Ohne das nimmt
          addAll Kopien aus dem HTTP-Zwischenspeicher des Browsers (GitHub
          Pages: bis zu 10 Minuten) – dann liegen im neuen Cache alte Dateien,
          und das Update kommt nie an (§16.6). */
       const frisch = (u) => new Request(u, { cache: "reload" });
-      return cache.addAll(required.map(frisch)).then(() => {
-        /* Schriften einzeln cachen, Fehler ignorieren */
-        return Promise.allSettled(
-          optional.map((url) =>
-            cache.add(frisch(url)).catch(() => { /* Datei fehlt noch – ok */ })
+      await cache.addAll(kern.map(frisch));
+
+      /* Bilder, QR-Karten und Schriften in ruhigen 6er-Gruppen cachen,
+         damit ein kurzer Funkabbruch auf dem Handy nicht die gesamte
+         Offline-Installation verhindert. */
+      const GRUPPE = 6;
+      for (let i = 0; i < medien.length; i += GRUPPE) {
+        await Promise.allSettled(
+          medien.slice(i, i + GRUPPE).map((url) =>
+            cache.add(frisch(url)).catch(() => { /* beim Öffnen nachladen */ })
           )
         );
-      });
+      }
     }).then(() => self.skipWaiting())
   );
 });
@@ -599,6 +538,8 @@ self.addEventListener("fetch", (event) => {
           if (!navigation && /\.(?:js|css)$/i.test(url.pathname)) {
             return new Response("", { status: 503, statusText: "Offline", headers: { "Content-Type": "text/plain; charset=utf-8" } });
           }
+          /* Nachladbare Dateien nie durch die Startseite ersetzen (siehe nichtGespeichertAntwort). */
+          if (istNachladbar(relativePath)) return nichtGespeichertAntwort(navigation);
           return (await caches.match("./index.html", { cacheName: CACHE_NAME })) ||
             (await caches.match("./404.html", { cacheName: CACHE_NAME })) ||
             offlineFallback();
@@ -618,7 +559,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
         }
         return response;
-      });
+      }).catch(() => nichtGespeichertAntwort(event.request.mode === "navigate"));
     })
   );
 });

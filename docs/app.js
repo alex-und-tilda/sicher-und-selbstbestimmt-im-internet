@@ -2902,12 +2902,39 @@ function lokaleStimme() {
     return lokal.find(v => v.default) || lokal.find(v => /^de[-_]DE$/i.test(v.lang)) || lokal[0] || null;
   } catch (e) { return null; }
 }
-function stimmeSetzen(u) {
+let _stimmenWartend = null;
+function stimmenWartenStoppen() {
+  if (!_stimmenWartend) return;
+  const w = _stimmenWartend;
+  _stimmenWartend = null;
+  window.clearTimeout(w.timer);
+  try { window.speechSynthesis.removeEventListener("voiceschanged", w.handler); } catch (e) { /* nicht verfügbar */ }
+}
+function stimmeSetzen(u, gen) {
+  stimmenWartenStoppen();
   const stimme = lokaleStimme();
   if (stimme) { u.voice = stimme; return true; }
-  stopReading();
   let liste = [];
   try { liste = window.speechSynthesis.getVoices() || []; } catch (e) { /* nicht verfügbar */ }
+  if (!liste.length && typeof gen === "number" && typeof window.speechSynthesis.addEventListener === "function") {
+    /* Manche Browser (besonders Chrome/Android) laden Gerätestimmen erst kurz
+       nach dem ersten Aufruf asynchron nach. Einmal kurz auf voiceschanged
+       warten, bevor „gerade nicht verfügbar“ gemeldet wird. */
+    const versuch = () => {
+      stimmenWartenStoppen();
+      if (gen !== _readGen) return;
+      if (lokaleStimme()) { speakNextSentence(gen); return; }
+      let aktuell = [];
+      try { aktuell = window.speechSynthesis.getVoices() || []; } catch (e) { /* nicht verfügbar */ }
+      stopReading();
+      updateReadingStatus(aktuell.length ? VORLESE_HINWEIS.fehlend : VORLESE_HINWEIS.wartend, true);
+    };
+    const timer = window.setTimeout(versuch, 800);
+    _stimmenWartend = { timer, handler: versuch };
+    try { window.speechSynthesis.addEventListener("voiceschanged", versuch); } catch (e) { /* Fallback über Timer */ }
+    return false;
+  }
+  stopReading();
   updateReadingStatus(liste.length ? VORLESE_HINWEIS.fehlend : VORLESE_HINWEIS.wartend, true);
   return false;
 }
@@ -2916,7 +2943,16 @@ const VORLESE_HINWEIS = {
   wartend: "Vorlesen ist gerade nicht verfügbar. Tippe später noch einmal auf Vorlesen.",
   nichtUnterstuetzt: "Vorlesen geht auf diesem Gerät nicht."
 };
-if (supportsSpeech()) { try { window.speechSynthesis.getVoices(); } catch (e) { /* vorerst kein Vorlesen */ } }
+if (supportsSpeech()) {
+  try {
+    window.speechSynthesis.getVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        try { window.speechSynthesis.getVoices(); } catch (e) { /* vorerst kein Vorlesen */ }
+      });
+    }
+  } catch (e) { /* vorerst kein Vorlesen */ }
+}
 
 /* Zustand für satzweises Vorlesen mit Mitlesen-Hervorhebung. */
 let _readQueue = [];
@@ -2997,6 +3033,7 @@ function sprichEingefuegteRueckmeldung(kasten) {
 
 function stopReading() {
   if (!supportsSpeech()) return;
+  stimmenWartenStoppen();
   _readGen++;                 /* laufenden Ablauf ungültig machen */
   _readQueue = [];
   _readIndex = 0;
@@ -3118,7 +3155,9 @@ function readCurrentPage(rate) {
     updateReadingStatus(VORLESE_HINWEIS.nichtUnterstuetzt, true);
     return;
   }
-  if (!stimmeSetzen({})) return;
+  let bekannteStimmen = [];
+  try { bekannteStimmen = window.speechSynthesis.getVoices() || []; } catch (e) { /* nicht verfügbar */ }
+  if (bekannteStimmen.length && !stimmeSetzen({})) return;
   frageAufforderungAktualisieren();
   _readGen++;
   _readQueue = [];
@@ -3353,7 +3392,7 @@ function speakNextSentence(gen) {
   const slow = _readRate && _readRate < 0.8;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "de-DE";
-  if (!stimmeSetzen(u)) return;
+  if (!stimmeSetzen(u, gen)) return;
   u.rate = _readRate;
   u.pitch = 1;
   u.volume = 1;
@@ -3371,6 +3410,7 @@ function speakNextSentence(gen) {
       ? "Vorlesen wurde unterbrochen. Tippe noch einmal auf Vorlesen."
       : "Vorlesen ist gerade nicht möglich. Tippe noch einmal auf Vorlesen.", true);
   };
+  try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) { /* nichts */ }
   window.speechSynthesis.speak(u);
 }
 
@@ -20376,6 +20416,11 @@ function handleReadCardEvent(event) {
 document.addEventListener("click", handleReadCardEvent, true);
 document.addEventListener("keydown", handleReadCardEvent, true);
 window.addEventListener("pagehide", stopReading);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden || !supportsSpeech()) return;
+  const laeuft = !!(_stimmenWartend || _readQueue.length || window.speechSynthesis.speaking || window.speechSynthesis.pending);
+  if (laeuft) stopReading();
+});
 
 /* Sanfter Übergang bei JEDEM Seitenwechsel (nicht nur beim Blättern in
    Lektionen): Sobald der Inhalt ausgetauscht wird, blendet die neue Seite

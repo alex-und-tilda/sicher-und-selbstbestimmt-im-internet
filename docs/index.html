@@ -33,7 +33,7 @@
     "inLanguage": "de",
     "learningResourceType": "Selbstlernangebot",
     "educationalUse": "Digitale Bildung und Medienkompetenz",
-    "dateModified": "2026-11-16",
+    "dateModified": "2026-12-17",
     "audience": {
       "@type": "Audience",
       "audienceType": "Menschen mit Lern- und Verständnisschwierigkeiten"
@@ -55,7 +55,7 @@
   </script>
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0D4855" />
 
@@ -91,7 +91,7 @@
       <!-- Zeichen der lernenden Person. Nur auf geteilten Geräten sichtbar
            (updateHeaderSign in app.js). Sagt auf jeder Seite, wer gerade
            lernt, und führt mit einem Tipp zur Personen-Liste. -->
-      <button type="button" id="headerSign" class="header-sign" hidden onclick="renderProfilePicker()"></button>
+      <button type="button" id="headerSign" class="header-sign" hidden aria-label="Person wechseln" onclick="renderProfilePicker()"></button>
     </header>
 
     <!-- Orientierungssatz: sagt auf jeder Seite, wo die Person ist (COGA) -->
